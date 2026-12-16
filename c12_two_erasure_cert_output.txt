@@ -1,0 +1,134 @@
+==============================================================================
+SECTION 1. SMALL-FIELD DIRECT RANK TESTS VS NORMALIZED-COLUMN CRITERION
+==============================================================================
+Exact criterion (PROVEN): for any parity-check matrix H of a code C,
+  E = {i,j} is safe (rank M_{Omega\E} = rank M_Omega, no new kernel)
+  iff rank(H_E) = 2, iff h_i,h_j are both nonzero and not scalar
+  multiples (projectively distinct).  Normalize a nonzero column by
+  the inverse of its first nonzero coordinate; compare exact tuples.
+
+F_2^4: q=16; rank calls so far=39
+  clean 3x6 H: zero=[], collisions=[], direct pair ranks all 2: True
+  exact duplicate col pair (0,1): direct rank=1, normalized collision=True
+  scalar multiple alpha=exp[1]=2: direct rank=1, normalized collision=True
+  zero column col1: direct rank(0,1)=1, zero flagged=[1]
+  combined 3x7 bad H: direct unsafe pairs=9/21, criterion unsafe=9, exact set agreement=True
+    zero list=[3], collision list=[(0, 1), (0, 2)]
+F_2^6: q=64; rank calls so far=78
+  clean 3x6 H: zero=[], collisions=[], direct pair ranks all 2: True
+  exact duplicate col pair (0,1): direct rank=1, normalized collision=True
+  scalar multiple alpha=exp[1]=2: direct rank=1, normalized collision=True
+  zero column col1: direct rank(0,1)=1, zero flagged=[1]
+  combined 3x7 bad H: direct unsafe pairs=9/21, criterion unsafe=9, exact set agreement=True
+    zero list=[3], collision list=[(0, 1), (0, 2)]
+F_2^8: q=256; rank calls so far=117
+  clean 3x6 H: zero=[], collisions=[], direct pair ranks all 2: True
+  exact duplicate col pair (0,1): direct rank=1, normalized collision=True
+  scalar multiple alpha=exp[1]=2: direct rank=1, normalized collision=True
+  zero column col1: direct rank(0,1)=1, zero flagged=[1]
+  combined 3x7 bad H: direct unsafe pairs=9/21, criterion unsafe=9, exact set agreement=True
+    zero list=[3], collision list=[(0, 1), (0, 2)]
+
+Rank identity r - rank M_{Omega\E} = |E| - rank(H_E) on small M:
+  F_2^4: M is 4x3, rank=3, h=n-r=1; all C(4,2)=6 pairs checked; rank identity=True; destructive/rank-drop pairs=6; H-criterion destructive pairs=6; zero cols=0, rep-collisions=3
+  F_2^6: M is 7x3, rank=3, h=n-r=4; all C(7,2)=21 pairs checked; rank identity=True; destructive/rank-drop pairs=0; H-criterion destructive pairs=0; zero cols=0, rep-collisions=0
+  F_2^8: M is 8x4, rank=4, h=n-r=4; all C(8,2)=28 pairs checked; rank identity=True; destructive/rank-drop pairs=0; H-criterion destructive pairs=0; zero cols=0, rep-collisions=0
+  Total small-field rank identity checks: 55, all exact: True
+
+==============================================================================
+SECTION 2. THEOREM MARGINS AND ACTUAL d=2, s=64 CONFIGURATION
+==============================================================================
+Field: k = F_{2^12} (0x1053), J = F_{2^24} = k[t]/(t^2+t+delta), delta=2048 (Tr=1).
+Parameters: d=2, s=64, q=4096, ds=128, N=16777215, C_hom=258, C_norm=257.
+Planting: x=0x123456=1193046, lambda=1=(1, 0), base-s digits (a_i,b_i)=[(17, 22), (4, 35)].
+Omega: |Omega|=2024 (c=1, eta=0); R(z) not in k for 2024/2024 samples z in Omega.
+beta=t; beta^q=(1, 1); beta^(q^2)=(0, 1); beta^-1=(2545, 2545); root_D=[(181, 1), (180, 1)]; root_A=[(2545, 2545), (0, 2545)].
+Theorem-margin checks (local thm:two / lem:interpolate / erasure proof):
+  [PASS] d >= 2: d=2
+  [PASS] s power of two: s=64=2^6
+  [PASS] s >= 32d (main thm:two): s=64, 32d=64
+  [PASS] q = s^2: q=4096
+  [PASS] N = q^d - 1: N=16777215=2^24-1
+  [PASS] beta degree d=2 over k: beta=t, beta^q=(1, 1), beta^(q^2)=(0, 1)
+  [PASS] beta_i, roots distinct / not in k: root_D=[(181, 1), (180, 1)], root_A=[(2545, 2545), (0, 2545)]
+  [PASS] c=1 in k^x, eta=0 in F_2: c=1, eta=0
+  [PASS] |Omega| > 2ds: |Omega|=2024 > 256
+  [PASS] |Omega| > ds (second-round uniqueness): 2024 > 128
+  [PASS] Hasse bound for 2|Omega|+2: 4050 vs q+1=4097, slack=47 <= 128
+  [PASS] l=2d+2 <= s/8: l=6 <= 8
+  [PASS] 2l < s: 2l=12 < 64
+  [PASS] q/8 - 2ds >= q/16 > s: 256 >= 256 > 64
+  [PASS] erasure threshold e_max=2, e_crit=3: e_max=2, e_crit=3
+  [PASS] sep(e_max) > s, sep(e_crit) = s: sep(0..3)=256,192,128,64; s=64
+  [PASS] e_max < s/2: 2 < 32
+  [PASS] h_max(e_max) <= 2d (l unchanged): floor((2ds+e+s/2)/s)=4 <= 4
+  [PASS] e0=4d+4 centered digit intervals inside [0,s): a' in [20,33], b' in [32,45]
+  [PASS] shifted divisibility margins > e0: s-(s/2+1)=31 > 12; s/2+1=33 > 12
+  [PASS] |Omega|-e_max > ds: 2022 > 128
+  [PASS] curve-count local inequalities (ancillary): m=4104, 4|m, (q+1-m)^2=49 < q
+  [NOTE] global parameters.tex requires n>=4 with d=2n; here d=2 gives n=1<4.
+         Thus this is the smallest main-local interpolation row, not a
+         global paper parameter row; all local hypothesis checks pass.
+
+Built M_Omega: 2024 x 257 = 520168 J-entries in 0.079s (stored as two k-arrays per row).
+Row-echelon basis: rank r=256/257, baseline kappa=C-r=1, h=n-r=1768, pivot columns Q missing=[215], time=13.110s.
+  P independent original row indices: count=256; first5=[0, 1, 2, 3, 4], last5=[251, 159, 175, 258, 207]
+  elimination charge: vector row updates=480580, J-scalar multiply-adds=63532184 (4 k-mults each => 254128736 k-mults).
+Inverted B=M_P[:,Q] (256x256): time=4.795s; vector updates=64550, J-scalar multiply-adds=24963198 (bound ~1.5 r^3=25165824).
+  exact I*B=I_r check passed for all 65536 entries (time=3.019s, J-scalar multiply-adds=16721408).
+  baseline kernel: nonpivot column j0=215 (A/D offset D_87), support size=88, degA=72, degD=87, M*v=0 verified=True.
+Parity-check generation Cmat=M_F[:,Q]*B^-1: 1768x256 = 452608 J-entries, time=19.301s.
+  charge: vector updates=452608, J-scalar multiply-adds=115867648 (full-loop bound h*r^2=115867648); H=[Cmat|I_h] stores 452608+1768=454376 of 3578432 J-entries (12.70%).
+  sample recovery c_f*M_P=row_f verified on 3 free rows x 257 cols (scalar ops=193007).
+
+Streamed normalized parity-check columns (exact certificate):
+  dense pivot columns streamed: 256/256; zero dense columns=0; weight-one dense columns=0.
+  normalization: first nonzero coordinate inverted and scaled over h=1768 entries; charge r*h=452608 J-scalar multiplications = 4*r*h=1810432 k-products (counter=1810432).
+  streaming digest buckets: FNV-1a-64 deterministic; bucket hits=0; exact tuple compares=0; exact dense collisions=0.
+  exact sort of 256 canonical tuples: time=0.000s; adjacent equal pairs=0; multi-item digest buckets=0; exact duplicate pairs in buckets=0.
+  free/identity columns: h=1768 standard basis vectors e_f, all nonzero and pairwise projectively distinct (h>=2); no pair enumeration; dense-vs-identity collision possible only if dense weight=1 (found 0).
+  RESULT: all n=2024 parity-check columns are nonzero and pairwise projectively distinct.
+          All C(2024,2)=2047276 two-erasure pairs are safe without enumerating pairs.
+
+Negative controls over J itself (3x5 H; direct rank vs certificate):
+  scalar multiple pair (0,1): rank=1; duplicate pair (0,3): rank=1; zero column (2): zero flagged=[2]
+  direct unsafe pairs=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (2, 4)]; criterion unsafe pairs=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (2, 4)]; exact agreement=True; collisions=[(0, 1), (0, 3)].
+
+==============================================================================
+SECTION 3. COST ACCOUNTING, RESOURCE BOUND, AND STOPPING VERDICT
+==============================================================================
+Field construction charge:
+  k=F_2^12: primitive 0x1053; exp table 5*4095=20475 cells (cyclic length 4095 + zero sentinel), log 4096, trace 4096, delta=2048, delta-mul 4096; setup ~0.004s.
+  J=F_2^24 = k[t]/(t^2+t+delta): tower pairs (a0,a1); no 2^24-sized log/exp table;
+  J multiply = 4 k-products (one delta table lookup folded in); inverse via norm in k.
+  Omega enumeration: 4095 nonzero z tests; Hasse/curve margins checked exactly.
+Baseline matrix/kernel/parity-check charge:
+  M_Omega entries: n*C=520168; row builds=2024; build time=0.079s.
+  rank row-echelon: r=256/257, kappa=1, h=1768; vector updates=480580, J-scalar updates=63532184 (254128736 k-mults); time=13.110s.
+  B inverse (256x256): vector updates=64550, J-scalar updates=24963198 (99852792 k-mults); time=4.795s; exact I*B check 16721408 J-scalar updates, time=3.019s.
+  Cmat=M_F[:,Q]*B^-1: 1768x256 stored J-entries; vector updates=452608, J-scalar updates=115867648 (463470592 k-mults); time=19.301s.
+  implicit H=[Cmat|I_h]: 454376 stored J-entries vs full h*n=3578432 (12.70%); dense-column normalization k-products=1810432; time=0.185s.
+  exact sorting/collision resolution: sort time=0.000s; digest bucket hits=0; exact tuple compares=0; exact dense collisions=0; sorted adjacent equal=0.
+  verification checks=65545.
+Explicit resource bound for this exact certificate:
+  field arithmetic: k-tables O(q) with q=s^2=4096; tower J no large table;
+  time: build 0.079s + rank 13.110s + inverse 4.795s + I*B check 3.019s + Cmat 19.301s + normalize/sort 0.185s + controls <0.2s = 40.675s total.
+  operation cap: O(n C^2 + r^3 + n C) J-operations; measured J-scalar multiply-adds = rank 63532184 + inverse 24963198 + check 16721408 + Cmat 115867648 = 221084438 (4 k-mults each).
+  memory: M_Omega 520168 J-pairs, inverse 65536 J-pairs, Cmat 452608 J-pairs; no h*n materialization.
+
+Stopping verdict:
+  [PROVEN] two-erasure criterion: E={i,j} safe iff H columns h_i,h_j
+           are nonzero and projectively distinct (rank H_E=2).
+  [EXACT]  at d=2,s=64, n=2024, C=257, r=256 (kappa=1), h=1768:
+           streamed 256 dense normalized columns + 1768 identity
+           columns; 0 zero columns, 0 weight-one columns,
+           0 exact projective collisions; all 2047276 pairs safe.
+  [TOY]    small-field exhaustive direct-rank comparisons and J
+           duplicate/scalar/zero controls agree exactly.
+  No counterexample found. The computation stops at the explicit
+  resource bound above after certifying all pairs without
+  enumerating C(n,2) pairs. This is a parameter-specific binary-field
+  parity-check certificate, separate from exponent uniqueness; no
+  O(n^(1/3)), sub-rho, practical ECDLP, or generic-curve claim.
+
+Total internal runtime: 40.675 s
