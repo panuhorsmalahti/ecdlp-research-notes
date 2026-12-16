@@ -1,0 +1,346 @@
+==============================================================================
+C12-16 SHARP ANNIHILATOR LIMIT TOY AUDIT (deterministic, stdlib)
+==============================================================================
+
+[1] Fixed-basis norm forms, Gram eigenvalues, height constants
+    q(A,B) = A^2 + T*A*B + D*B^2 = |A + B*tau|^2;  C_tau = 1+|T|+D
+    Gram G=[[1,T/2],[T/2,D]], eigenvalues lam_min, lam_max
+
+order        T   D  disc C_tau  lam_min  lam_max  note
+EIS         -1   1    -3     3   0.5000   1.5000  A^2+(-1)AB+1B^2 ; reduced; angle 120 deg
+GAU          0   1    -4     2   1.0000   1.0000  A^2+1B^2 ; reduced; orthogonal
+GAU_NR       2   2    -4     5   0.3820   2.6180  A^2+(2)AB+2B^2 ; unimodular k=1; nonorthogonal
+EIS_NR       3   3    -3     7   0.1972   3.8028  A^2+(3)AB+3B^2 ; unimodular k=2; lopsided
+O16          0   4   -16     5   1.0000   4.0000  A^2+4B^2 ; conductor 2 in Q(i)
+O20          0   5   -20     6   1.0000   5.0000  A^2+5B^2 ; class number 2
+
+Unimodular non-reduced basis changes preserve N but change coefficient height:
+  GAU->GAU_NR: alpha=3+2*tau_red, N=13; new coords (1,2), max|.| 2 vs 3; C_tau 2 -> 5, sqrt(N/C) 2.550 -> 1.612
+  EIS->EIS_NR: alpha=5+-1*tau_red, N=31; new coords (7,-1), max|.| 7 vs 5; C_tau 3 -> 7, sqrt(N/C) 3.215 -> 2.104
+
+[2] Modular norm forms q(A,B) mod r: split / ramified / inert / conductor
+    (# nonzero residue solutions in F_r^2; min positive q in nonzero
+    solutions mod r; class-number-1 orders attain r on each line)
+
+  Order EIS: A^2+(-1)AB+1B^2, disc=-3
+      r kind                #nz mod r min q>0 on lines note                        
+      3 ramified/conductor          2                3 single line (all r-1 mults); min N = r = 3
+      5 inert                       0             None r|N => r^2|N, r|A,B         
+      7 split                      12                7 two lines; min N = r = 7    
+     11 inert                       0             None r|N => r^2|N, r|A,B         
+     13 split                      24               13 two lines; min N = r = 13   
+     17 inert                       0             None r|N => r^2|N, r|A,B         
+     19 split                      36               19 two lines; min N = r = 19   
+     23 inert                       0             None r|N => r^2|N, r|A,B         
+     29 inert                       0             None r|N => r^2|N, r|A,B         
+     31 split                      60               31 two lines; min N = r = 31   
+     37 split                      72               37 two lines; min N = r = 37   
+     41 inert                       0             None r|N => r^2|N, r|A,B         
+     43 split                      84               43 two lines; min N = r = 43   
+     47 inert                       0             None r|N => r^2|N, r|A,B         
+  Order GAU: A^2+1B^2, disc=-4
+      r kind                #nz mod r min q>0 on lines note                        
+      3 inert                       0             None r|N => r^2|N, r|A,B         
+      5 split                       8                5 two lines; min N = r = 5    
+      7 inert                       0             None r|N => r^2|N, r|A,B         
+     11 inert                       0             None r|N => r^2|N, r|A,B         
+     13 split                      24               13 two lines; min N = r = 13   
+     17 split                      32               17 two lines; min N = r = 17   
+     19 inert                       0             None r|N => r^2|N, r|A,B         
+     23 inert                       0             None r|N => r^2|N, r|A,B         
+     29 split                      56               29 two lines; min N = r = 29   
+     31 inert                       0             None r|N => r^2|N, r|A,B         
+     37 split                      72               37 two lines; min N = r = 37   
+     41 split                      80               41 two lines; min N = r = 41   
+     43 inert                       0             None r|N => r^2|N, r|A,B         
+     47 inert                       0             None r|N => r^2|N, r|A,B         
+  Order O16: A^2+4B^2, disc=-16
+      r kind                #nz mod r min q>0 on lines note                        
+      3 inert                       0             None r|N => r^2|N, r|A,B         
+      5 split                       8                5 two lines; min N = r = 5    
+      7 inert                       0             None r|N => r^2|N, r|A,B         
+     11 inert                       0             None r|N => r^2|N, r|A,B         
+     13 split                      24               13 two lines; min N = r = 13   
+     17 split                      32               17 two lines; min N = r = 17   
+     19 inert                       0             None r|N => r^2|N, r|A,B         
+     23 inert                       0             None r|N => r^2|N, r|A,B         
+     29 split                      56               29 two lines; min N = r = 29   
+     31 inert                       0             None r|N => r^2|N, r|A,B         
+     37 split                      72               37 two lines; min N = r = 37   
+     41 split                      80               41 two lines; min N = r = 41   
+     43 inert                       0             None r|N => r^2|N, r|A,B         
+     47 inert                       0             None r|N => r^2|N, r|A,B         
+  Order O20: A^2+5B^2, disc=-20
+      r kind                #nz mod r min q>0 on lines note                        
+      3 split                       4                6 split, NONPRINCIPAL: min N=6 > r=3
+      5 ramified/conductor          4                5 ramified (5)=p^2 principal: min N=5
+      7 split                      12               14 two lines; min N=14         
+     11 inert                       0             None r|N => r^2|N, r|A,B         
+     13 inert                       0             None r|N => r^2|N, r|A,B         
+     17 inert                       0             None r|N => r^2|N, r|A,B         
+     19 inert                       0             None r|N => r^2|N, r|A,B         
+     23 split                      44               46 two lines; min N=46         
+     29 split                      56               29 two lines; min N=29         
+     31 inert                       0             None r|N => r^2|N, r|A,B         
+     37 inert                       0             None r|N => r^2|N, r|A,B         
+     41 split                      80               41 two lines; min N=41         
+     43 split                      84               86 two lines; min N=86         
+     47 split                      92               94 two lines; min N=94         
+
+  O_-20 = Z[sqrt(-5)], r=3 split into two nonprincipal prime ideals:
+    q(a,b)=a^2+5b^2; solutions mod 3: a = +/- b (mod 3).
+    smallest nonzero solutions: [(6, -1, -1), (6, -1, 1), (6, 1, -1), (6, 1, 1), (9, -3, 0), (9, -2, -1), (9, -2, 1), (9, 2, -1)]; min N = 6.
+    Minkowski disk bound (2/pi)*sqrt(|disc|)*r = 8.541; r=3 < minN=6 <= bound (sharpness of N=r fails; N>=r holds).
+
+[3] Finite-field CM curves: exact annihilator enumeration (box |a|,|b|<=80)
+    pi = Api + Bpi*tau; T = pi-1 = (Api-1,Bpi).  For O16/O20, tau is the
+    explicit rational endomorphism pi+3 / pi-6 acting as scalar 4 / -5.
+
+  j0_p13_E7_r7               p= 13 #E=  7 n= 7 T=(2,-1)   type=line    minN= 7 minH= 2 lbH= 2
+      best: (-2,1)N=7; (2,-1)N=7; (-3,-2)N=7; (-1,-3)N=7
+  j0_p13_E21_r3              p= 13 #E= 21 n= 3 T=(-4,1)   type=line    minN= 3 minH= 1 lbH= 1
+      best: (-1,1)N=3; (1,-1)N=3; (-2,-1)N=3; (-1,-2)N=3
+  j0_p13_E21_r7              p= 13 #E= 21 n= 7 T=(-4,1)   type=line    minN= 7 minH= 2 lbH= 2
+      best: (-1,2)N=7; (1,-2)N=7; (-3,-1)N=7; (-2,-3)N=7
+  j0_p13_E21_r21             p= 13 #E= 21 n=21 T=(-4,1)   type=index n minN=21 minH= 4 lbH= 3
+      best: (-4,1)N=21; (4,-1)N=21; (-5,-4)N=21; (-1,-5)N=21
+  j0_p31_E43_r43             p= 31 #E= 43 n=43 T=(-6,1)   type=line    minN=43 minH= 6 lbH= 4
+      best: (-6,1)N=43; (6,-1)N=43; (-7,-6)N=43; (-1,-7)N=43
+  j0_p43_E31_r31             p= 43 #E= 31 n=31 T=(5,-1)   type=line    minN=31 minH= 5 lbH= 4
+      best: (-5,1)N=31; (5,-1)N=31; (-6,-5)N=31; (-1,-6)N=31
+  j0_p43_E49_r7_eig          p= 43 #E= 49 n= 7 T=(0,7)    type=line    minN= 7 minH= 2 lbH= 2
+      best: (-1,2)N=7; (1,-2)N=7; (-3,-1)N=7; (-2,-3)N=7
+  j0_p43_E49_r7_gen          p= 43 #E= 49 n= 7 T=(0,7)    type=rO      minN=49 minH= 7 lbH= 2
+      best: (-7,-7)N=49; (-7,0)N=49; (0,-7)N=49; (0,7)N=49
+  j0_p37_E27_r3_line         p= 37 #E= 27 n= 3 T=(6,3)    type=line    minN= 3 minH= 1 lbH= 1
+      best: (-1,1)N=3; (1,-1)N=3; (-2,-1)N=3; (-1,-2)N=3
+  j0_p37_E27_r3_gen          p= 37 #E= 27 n= 3 T=(6,3)    type=rO      minN= 9 minH= 3 lbH= 1
+      best: (-3,-3)N=9; (-3,0)N=9; (0,-3)N=9; (0,3)N=9
+  j0_p31_E25_r5_inert        p= 31 #E= 25 n= 5 T=(5,5)    type=rO      minN=25 minH= 5 lbH= 2
+      best: (-5,-5)N=25; (-5,0)N=25; (0,-5)N=25; (0,5)N=25
+  j0_p31_E39_r39             p= 31 #E= 39 n=39 T=(-7,-5)  type=index n minN=39 minH= 5 lbH= 4
+      best: (-5,2)N=39; (5,-2)N=39; (-7,-5)N=39; (-2,-7)N=39
+  j1728_p13_E20_r5           p= 13 #E= 20 n= 5 T=(-4,-2)  type=line    minN= 5 minH= 2 lbH= 2
+      best: (-2,-1)N=5; (-1,2)N=5; (1,-2)N=5; (2,1)N=5
+  j1728_p17_E26_r13          p= 17 #E= 26 n=13 T=(-5,1)   type=line    minN=13 minH= 3 lbH= 3
+      best: (-3,-2)N=13; (-2,3)N=13; (2,-3)N=13; (3,2)N=13
+  j1728_p149_E164_r41        p=149 #E=164 n=41 T=(-8,-10) type=line    minN=41 minH= 5 lbH= 5
+      best: (-5,4)N=41; (-4,-5)N=41; (4,5)N=41; (5,-4)N=41
+  j1728_p37_E36_r3_inert     p= 37 #E= 36 n= 3 T=(0,6)    type=rO      minN= 9 minH= 3 lbH= 2
+      best: (-3,0)N=9; (0,-3)N=9; (0,3)N=9; (3,0)N=9
+  j1728_p113_E98_r7_inert    p=113 #E= 98 n= 7 T=(7,7)    type=rO      minN=49 minH= 7 lbH= 2
+      best: (-7,0)N=49; (0,-7)N=49; (0,7)N=49; (7,0)N=49
+  j1728_p101_E100_r5_eig     p=101 #E=100 n= 5 T=(0,10)   type=line    minN= 5 minH= 2 lbH= 2
+      best: (-2,-1)N=5; (-1,2)N=5; (1,-2)N=5; (2,1)N=5
+  j1728_p101_E100_r5_gen     p=101 #E=100 n= 5 T=(0,10)   type=rO      minN=25 minH= 5 lbH= 2
+      best: (-5,0)N=25; (0,-5)N=25; (0,5)N=25; (5,0)N=25
+  j1728_p109_E130_r65        p=109 #E=130 n=65 T=(-11,-3) type=index n minN=65 minH= 7 lbH= 6
+      best: (-7,4)N=65; (-4,-7)N=65; (4,7)N=65; (7,-4)N=65
+  O16_p13_E20_r5             p= 13 #E= 20 n= 5 T=(-4,1)   type=line    minN= 5 minH= 1 lbH= 1
+      best: (-1,-1)N=5; (1,1)N=5; (-2,-2)N=20; (2,2)N=20
+  O20_p41_E30_r3             p= 41 #E= 30 n= 3 T=(5,1)    type=line*   minN= 6 minH= 1 lbH= 1
+      best: (-1,1)N=6; (1,-1)N=6; (-2,-1)N=9; (2,1)N=9
+  O20_p41_E30_r5             p= 41 #E= 30 n= 5 T=(5,1)    type=line    minN= 5 minH= 1 lbH= 1
+      best: (0,-1)N=5; (0,1)N=5; (0,-2)N=20; (0,2)N=20
+
+  O16 curve y^2=x^3+7x+5 / F_13 has j=1 (j != 0,1728), #E=20, trace -6;
+    Z[pi] has disc -16 and is already maximal order O_-16 = Z[2i]; tau=pi+3, tau^2=-4,
+    tau(P)=[4]P on E(F_13).  Coefficient pair (a,b) means a+b*tau.
+  O20 curve y^2=x^3+x+17 / F_41 has j=40 (j != 0,1728), #E=30, trace 12;
+    Z[pi] has disc -20 = fundamental, class number 2; tau=pi-6, tau^2=-5,
+    tau(P)=[-5]P on E(F_41).
+
+  Exact E[r] partition and wrong-line counterexamples:
+    j0_p43_E49_r7_gen: exact-order-7 pts=48; ker g1\{0}=6, ker g2\{0}=6, generic=36, both=0 (expect (6, 6, 36))
+    j0_p37_E27_r3_gen: exact-order-3 pts=8; ker((1, -1))\0=2, outside=6 (expect (2, 6))
+    j1728_p101_E100_r5_gen: exact-order-5 pts=24; ker g1\{0}=4, ker g2\{0}=4, generic=16, both=0 (expect (4, 4, 16))
+    j1728_p37_E36_r3_inert: exact-order-3 pts=8; tested 24 nonzero pairs with 0<N<9: kills=0; [r] kills all: True
+    j1728_p113_E98_r7_inert: exact-order-7 pts=48; tested 144 nonzero pairs with 0<N<49: kills=0; [r] kills all: True
+    j0_p31_E25_r5_inert: exact-order-5 pts=24; tested 84 nonzero pairs with 0<N<25: kills=0; [r] kills all: True
+    j1728_p17_E26_r13: all integer solutions a^2+b^2=13: 8; kill P: [(-3, -2), (-2, 3), (2, -3), (3, 2)];
+      N=13==0 mod r but do NOT kill P: [(-3, 2), (-2, -3), (2, 3), (3, -2)] (wrong prime line).
+    => r | N(alpha) is necessary, NOT sufficient; Ann(P) (exact line) is required.
+
+[4] Signed pure-step chains: canonical vs cancelled vs equal endpoints
+
+  Canonical chain stats in Eisenstein basis (1,zeta) for T=(-5,1), (5,-1)
+  [p=17 Gaussian T lifted as integer pair] and (3,2) with N(3,2)=7:
+  endpoint     Y  tI  tJ   t   h    L1  sum d^2 m_NOTE places  N(end)
+  (-5, 1)      3   3   1   4   2     6       12      2      2      31
+  (-5, 1)      5   1   1   2   2     6       26      1      2      31
+  (-5, 1)      7   1   1   2   1     6       26      1      1      31
+  (-5, 1)     11   1   1   2   1     6       26      1      1      31
+  (3, 2)       3   1   2   3   2     5       11      1      2       7
+  (3, 2)       5   1   2   3   1     5       11      1      1       7
+  (3, 2)       7   1   2   3   1     5       11      1      1       7
+  (3, 2)      11   1   2   3   1     5       11      1      1       7
+  (5, -1)      3   3   1   4   2     6       12      2      2      31
+  (5, -1)      5   1   1   2   2     6       26      1      2      31
+  (5, -1)      7   1   1   2   1     6       26      1      1      31
+  (5, -1)     11   1   1   2   1     6       26      1      1      31
+
+  Equal endpoint (1,0) in Eisenstein basis, Y=5:
+    canonical: steps=[+1I], t=1, h=1, L1=1, sum d^2=1, N(endpoint)=1
+    cancelled: steps=[+5I,-9I,+5I], t=3, h=2, L1=19, sum d^2=131, N(endpoint)=1
+    -> same endpoint and same endpoint norm; cancellation inflates L1, sum d^2,
+       t and max place/h without changing the endpoint.
+
+  Same endpoint (5,0), Y=5, same L1=5, different (t,h):
+    A: [ +5I ]            t=1, h=2, L1=5, sum d^2=25
+    B: [ +1I, +1I, +3I ]  t=3, h=1, L1=5, sum d^2=11
+    -> endpoint height H=5 (m_NOTE=ceil(log_5 5)=1, digit places=2) does not
+       determine h: h=2 with t=1 or h=1 with t=3.  Parity: sum of two odd
+       digits is even, so 5 needs an odd number of odd digits (t>=3 for h=1).
+
+  Total L1 height does not determine max place (endpoint (10,0), Y=5, both L1=10):
+    [ +5I, +5I ]        t=2, maxplace=1, h=2, L1=10, sum d^2=50
+    ten [ +1I ] steps   t=10, maxplace=0, h=1, L1=10, sum d^2=10
+    -> total L1 alone implies no lower bound on max place/h; a bound on t
+       (or on step sizes) is required.  Bound: t(Y-2)Y^(h-1) >= H.
+
+  Nonorthogonal basis norm cancellation:
+    Eisenstein (1,zeta): 1+zeta is a unit, N(1,1)=1, while the two pure steps
+      +I, +J have sum of step degrees 1+1=2 > endpoint norm 1; L1=2.
+      N(5,5)=25 vs N(5,-5)=75: same coefficient height 5, different degree.
+    Non-reduced Gaussian (1,1+i): (A,B)=(1,-1) gives alpha=-i, N=1,
+      while pure steps +I, -J(=(1+i)) have step-degree sum 2.
+    -> sum |d_k|^2 (total step degree) can exceed N(endpoint); the annihilator
+       lower bound applies to N(endpoint), not to path norms.
+
+  Matrix cancellation and pure-axis vs mixed steps (j=1728, p=17, #E=26, r=13):
+    P=(1, 2), phi(P)=(16, 8); T=(-5,1) in (1,i):
+      (-5)P = (16, 9) != O,  1*phi(P) = (16, 8) != O,  sum T(P) = None = O.
+    Pure I-only scalar step endpoint (m,0) kills P iff 13|m: min degree 13^2=169,
+      coefficient height 13.  Pure J-only (0,m): same (m=13, degree 169).
+    Mixed endpoint from enumeration: [(13, -3, -2), (13, -2, 3), (13, 2, -3), (13, 3, 2)] (norm 13, height 3).
+    -> mixed I/J steps reach norm r and height ~sqrt(r); axis-only chains
+       need norm r^2 and height r (place count asymptotically doubled).
+
+  Growing norms: multiples k*alpha0, alpha0=(-3, -2), N=13; Y=5:
+      k       k*a0  N(k*a0) height m_NOTE places kills P h_canon
+      1   (-3, -2)       13      3      1      1    True       1
+      2   (-6, -4)       52      6      2      2    True       2
+      3   (-9, -6)      117      9      2      2    True       2
+      5 (-15, -10)      325     15      2      2    True       2
+     10 (-30, -20)     1300     30      3      3    True       3
+     25 (-75, -50)     8125     75      3      3    True       3
+    conjugate (3,-2) has N=13 but kills P: False (wrong line).
+    -> all nonzero multiples of an annihilator remain annihilators; norm and
+       height grow, so the annihilator bound is one-sided (no upper bound on
+       norm/height).  Large norm on the wrong line does not kill P.
+
+[5] Place-count lower bounds and t-vs-h tradeoff
+    For annihilator endpoint: H >= H_min=ceil(sqrt(r/C_tau)) (and H>=r if rO).
+    m_NOTE(H)=ceil(log_Y H) (min m>=0 with Y^m>=H, so m_NOTE(1)=0);
+    places(H)=floor(log_Y H)+1 (min m>=1 with H<Y^m); differ by <=1 at exact
+    powers.  h = max place+1.
+
+  Place bounds for representative Y (Hlb uses N(alpha)>=n, so Hlb=ceil sqrt(n/C);
+  Hlb=r for rO; Hact=observed min height; HT=max(|Ta|,|Tb|); A=min-norm element):
+  case                      n  C Hlb Hact  HT   Y m_lb m_act tA hA h_lb(tA) m_T t_T h_T check
+  j0_p43_E31_r31           31  3   4    5   5   3    2     2  4  2        1   2   4   2    OK
+  j0_p43_E31_r31           31  3   4    5   5   5    1     1  2  2        1   1   2   2    OK
+  j0_p43_E31_r31           31  3   4    5   5   7    1     1  2  1        1   1   2   1    OK
+  j0_p43_E31_r31           31  3   4    5   5  31    1     1  2  1        1   1   2   1    OK
+
+  j1728_p17_E26_r13        13  2   3    3   5   3    1     1  3  2        1   2   4   2    OK
+  j1728_p17_E26_r13        13  2   3    3   5   5    1     1  3  1        1   1   2   2    OK
+  j1728_p17_E26_r13        13  2   3    3   5   7    1     1  3  1        1   1   2   1    OK
+  j1728_p17_E26_r13        13  2   3    3   5  31    1     1  3  1        1   1   2   1    OK
+
+  j1728_p149_E164_r41      41  2   5    5  10   3    2     2  5  2        1   3   6   3    OK
+  j1728_p149_E164_r41      41  2   5    5  10   5    1     1  3  2        1   2   4   2    OK
+  j1728_p149_E164_r41      41  2   5    5  10   7    1     1  3  1        1   2   4   2    OK
+  j1728_p149_E164_r41      41  2   5    5  10  31    1     1  3  1        1   1   4   1    OK
+
+  j1728_p101_E100_r5_gen    5  2   5    5  10   3    2     2  3  2        2   3   2   3    OK
+  j1728_p101_E100_r5_gen    5  2   5    5  10   5    1     1  1  2        2   2   2   2    OK
+  j1728_p101_E100_r5_gen    5  2   5    5  10   7    1     1  1  1        1   2   2   2    OK
+  j1728_p101_E100_r5_gen    5  2   5    5  10  31    1     1  1  1        1   1   2   1    OK
+
+  j1728_p101_E100_r5_eig    5  2   2    2  10   3    1     1  3  1        1   3   2   3    OK
+  j1728_p101_E100_r5_eig    5  2   2    2  10   5    1     1  3  1        1   2   2   2    OK
+  j1728_p101_E100_r5_eig    5  2   2    2  10   7    1     1  3  1        1   2   2   2    OK
+  j1728_p101_E100_r5_eig    5  2   2    2  10  31    1     1  3  1        1   1   2   1    OK
+
+  j0_p43_E49_r7_gen         7  3   7    7   7   3    2     2  6  2        2   2   3   2    OK
+  j0_p43_E49_r7_gen         7  3   7    7   7   5    2     2  6  2        1   2   3   2    OK
+  j0_p43_E49_r7_gen         7  3   7    7   7   7    1     1  2  2        1   1   1   2    OK
+  j0_p43_E49_r7_gen         7  3   7    7   7  31    1     1  2  1        1   1   1   1    OK
+
+  j0_p43_E49_r7_eig         7  3   2    2   7   3    1     1  3  1        1   2   3   2    OK
+  j0_p43_E49_r7_eig         7  3   2    2   7   5    1     1  3  1        1   2   3   2    OK
+  j0_p43_E49_r7_eig         7  3   2    2   7   7    1     1  3  1        1   1   1   2    OK
+  j0_p43_E49_r7_eig         7  3   2    2   7  31    1     1  3  1        1   1   1   1    OK
+
+  j1728_p37_E36_r3_inert    3  2   3    3   6   3    1     1  1  2        2   2   2   2    OK
+  j1728_p37_E36_r3_inert    3  2   3    3   6   5    1     1  1  1        1   2   2   2    OK
+  j1728_p37_E36_r3_inert    3  2   3    3   6   7    1     1  1  1        1   1   2   1    OK
+  j1728_p37_E36_r3_inert    3  2   3    3   6  31    1     1  1  1        1   1   2   1    OK
+
+  j0_p13_E21_r21           21  3   3    4   4   3    1     2  3  2        1   2   3   2    OK
+  j0_p13_E21_r21           21  3   3    4   4   5    1     1  3  1        1   1   3   1    OK
+  j0_p13_E21_r21           21  3   3    4   4   7    1     1  3  1        1   1   3   1    OK
+  j0_p13_E21_r21           21  3   3    4   4  31    1     1  3  1        1   1   3   1    OK
+
+  j1728_p109_E130_r65      65  2   6    7  11   3    2     2  5  2        2   3   4   3    OK
+  j1728_p109_E130_r65      65  2   6    7  11   5    2     2  5  2        1   2   4   2    OK
+  j1728_p109_E130_r65      65  2   6    7  11   7    1     1  3  2        1   2   4   2    OK
+  j1728_p109_E130_r65      65  2   6    7  11  31    1     1  3  1        1   1   2   1    OK
+
+  O20_p41_E30_r3            3  6   1    1   5   3    0     0  2  1        1   2   4   2    OK
+  O20_p41_E30_r3            3  6   1    1   5   5    0     0  2  1        1   1   2   2    OK
+  O20_p41_E30_r3            3  6   1    1   5   7    0     0  2  1        1   1   2   1    OK
+  O20_p41_E30_r3            3  6   1    1   5  31    0     0  2  1        1   1   2   1    OK
+
+  Basis-geometry effect on coefficient height (same annihilator lattice/degree):
+    j0_p43_E31_r31: n=31; reduced minH=5 (lb 4); non-reduced (1,2+zeta) minH=4 (lb 3, C=7);
+      same N_min=31; coefficient height bound is basis-dependent,
+      while N(alpha)=deg(alpha) and N>=n are basis-independent.
+    j1728_p149_E164_r41: n=41; reduced minH=5 (lb 5); non-reduced (1,1+i) minH=5 (lb 3, C=5);
+      same N_min=41; coefficient height bound is basis-dependent,
+      while N(alpha)=deg(alpha) and N>=n are basis-independent.
+
+  Step-count vs quotient-count frontier: t*(Y-2)*Y^(h-1) >= H_min
+    j0_p43_E31_r31 (n=31, H_min=4), Y=3: t=1:h>=3 t=2:h>=2 t=4:h>=1 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    j0_p43_E31_r31 (n=31, H_min=4), Y=5: t=1:h>=2 t=2:h>=1 t=4:h>=1 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    j0_p43_E31_r31 (n=31, H_min=4), Y=7: t=1:h>=1 t=2:h>=1 t=4:h>=1 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    j1728_p149_E164_r41 (n=41, H_min=5), Y=3: t=1:h>=3 t=2:h>=2 t=4:h>=2 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    j1728_p149_E164_r41 (n=41, H_min=5), Y=5: t=1:h>=2 t=2:h>=1 t=4:h>=1 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    j1728_p149_E164_r41 (n=41, H_min=5), Y=7: t=1:h>=1 t=2:h>=1 t=4:h>=1 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    j1728_p37_E36_r3_inert (n=3, H_min=3), Y=3: t=1:h>=2 t=2:h>=2 t=4:h>=1 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    j1728_p37_E36_r3_inert (n=3, H_min=3), Y=5: t=1:h>=1 t=2:h>=1 t=4:h>=1 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    j1728_p37_E36_r3_inert (n=3, H_min=3), Y=7: t=1:h>=1 t=2:h>=1 t=4:h>=1 t=8:h>=1 t=16:h>=1 t=32:h>=1 t=64:h>=1
+    -> For fixed t, h >= 1+ceil(log_Y(H_min/(t(Y-2)))).  To get h=1 one needs
+       t >= ceil(H_min/(Y-2)); more steps buy smaller h.  No lower bound on h
+       (or interval count) survives without a bound on t or step sizes.
+
+[6] Asymptotic place ledger (NOTE/C12-12 parameters; log2 domain)
+    n=10^k, L=ceil(log2 n), a=ceil(sqrt n), d=ceil(sqrt(24n/L)), g=ceil(a/d),
+    A_rad=2^ceil(n/(2a)), B=A_rad^2+1, Y=B^g.
+    Lower bound on h1 per term for pure-step annihilators of order r<=#E<p<2^(n-3):
+      h1 >= (1/2) log_Y r - O(1) >= (1/2)*(n-3)/log2Y - O(1)  [tame t]
+    log2 Y = g*log2 B = g*2E(1+o(1)), E=ceil(n/(2a)).
+
+       k      L      g      log2 d   log2(log2 Y)  h1lb/(d/2)  inner/Xn  proxy/Xn    gap/Xn sqrt(24/L)
+       6     20      1     10.0980         9.9658    0.912406  1.118032  2.459675  2.15e-01    1.09545
+     100    333      4    164.1992       168.0964    0.931229  1.140518  2.455710  1.68e-01    0.26846
+   10000  33220     38  16604.4231     16614.8884    0.979063  1.199102  2.450038  5.13e-02    0.02688
+
+  Reading of the ledger:
+    * h1_lb/(d/2) -> 1 (from below) with additive gap Delta=Theta(sqrt(n)/L)=d/sqrt(L)=o(d),
+      NOT O(1) places under NOTE's Y rounding; log2(Delta*L) - log2(Xn) -> -infinity,
+      i.e. the gap in the log2 time exponent is O(sqrt n)=o(Xn).
+    * Inner window exponent (h1/2)L >= (sqrt(6)/2 - o(1)) Xn (r ~ p, tame t).
+    * Pure-step cost proxy: Y^6 * n^(h1/2): exponent 6 log2Y + (h1/2)L
+      >= (6/alpha + alpha/4 - o(1)) Xn, minimized at alpha=sqrt(24) with value
+      sqrt(6) Xn.  The published CM gate has alpha=sqrt(24), h1<=d/2 and also
+      achieves sqrt(6) Xn.  Thus alpha=sqrt(24), place~d/2 is optimal within
+      this pure-step proxy only; Y^6 is imported from the published cost form
+      and is NOT independently lower-bounded here.
+
+==============================================================================
+TOTAL ASSERTIONS: checks=989 fails=0
+Runtime: 0.220 s
+VERDICT: ALL C12-16 ANNIHILATOR LIMIT CHECKS PASSED
+==============================================================================
