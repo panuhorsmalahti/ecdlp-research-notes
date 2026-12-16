@@ -1,0 +1,119 @@
+C12-19 radial geometric weights by pair powering -- exact toy checker
+Deterministic; stdlib only; reuses codex9_interpolation_check.py.
+
+==============================================================================
+SECTION 1: block-concatenation pair identities in zero-divisor rings
+==============================================================================
+Rings: literal Z/27 (p=3,e=2,m=1,M0=27); GR(27,5) f~_lo=[1, 0, 0, 0, 2], M0=27, |k*|=242
+  Scalar rings: 100 (u,m) pair equalities, 70 concat checks, 105 shifted-exponent checks; all op-count formulas match.
+  Pair ring multiplications/additions formula: m=8 (J=7): (6, 3); m=32 (J=31): (10, 5); m=13: (8, 5); m=7: (6, 4); m=31: (12, 8)
+  Ubad=3+t: nonunit constant term confirmed; series inverse raises (rejected)
+  Unil=3X: nonunit constant term confirmed; series inverse raises (rejected)
+  Uzero=0: nonunit constant term confirmed; series inverse raises (rejected)
+  Truncated series ring R[t]/t^3: 35 (base,m) pair equalities, 15 concat checks, positive-shift and nonunit-inverse controls passed.
+  Pair series ops for J=7 (m=8): 6 series mults + 3 adds; J=31 (m=32): 10 series mults + 5 adds (independent of ring R).
+
+==============================================================================
+SECTION 2: radial table direct vs pair powering in R[t]/(t^3)
+==============================================================================
+Ring GR(27,5), p=3,e=2,m=5,M0=27, K=2; U0=1+t+3Xt^2; V=1+t; W=1+t+3Xt^2
+  Main equality checks: constant/cleared weights w0 in {1,9,18}, J in {7,31}, phases z in {1,2,X}: all direct-table scans equal pair-powering;
+  late division by 9 recovered mod 3 for w0=9 (D'=1) and w0=18 (D'=2).
+  J=7 table construction: recurrence 7 series mults 0 series smuls / naive per-entry signed powers 15 series mults 0 series smuls 7 series inv; equal on all 8 radii.
+  J=31 table construction: recurrence 31 series mults 0 series smuls / naive per-entry signed powers 147 series mults 0 series smuls 31 series inv; equal on all 32 radii.
+  J=7 (m=8) phase z=2, w0=1:
+    setup (shared once): series mults=4, inv=1; ring mul=33 add=29 smul=0
+    direct table build: table slots=24 R-elements (120 mod-27 coords); build series mults=7 smuls=0 adds=0; ring mul=42 add=42
+    direct scan per frequency: series mults=0 smuls=7 adds=7; ring mul=0
+    pair per frequency: pair series mults=6 adds=3 (squares=3 appends=0); total series mults=7 smuls=1 adds=3; ring mul=39 add=48 smul=3
+    live pair slots ~9 R-elements (45 coords) + shared pref/step 2x3 slots; no O(JK) table materialized.
+  J=31 (m=32) phase z=2, w0=1:
+    setup (shared once): series mults=8, inv=1; ring mul=57 add=53 smul=0
+    direct table build: table slots=96 R-elements (480 mod-27 coords); build series mults=31 smuls=0 adds=0; ring mul=183 add=183
+    direct scan per frequency: series mults=0 smuls=31 adds=31; ring mul=0
+    pair per frequency: pair series mults=10 adds=5 (squares=5 appends=0); total series mults=11 smuls=1 adds=5; ring mul=63 add=78 smul=3
+    live pair slots ~9 R-elements (45 coords) + shared pref/step 2x3 slots; no O(JK) table materialized.
+  Shifted exponents (shift=J and shift=5) and shifted start-index slices J0=3 (J=7), J0=5 (J=31): direct vs pair equal.
+  Geometric weights r=2, r=3 (nonunit in GR(27,5)), r=0 and zero phase z=0: direct vs pair equal for J=7,31.
+  u=1 series and a=0 fixture: direct vs pair equal for J=7,31 and both phases.
+  Nonunit/zero bases Ubad=3+t, Unil=3X, Uzero=0 with shifted exponents j>=0: direct vs pair equal for J=7,31; unshifted negative power raises (rejected).
+  Two-base V=1+t, W=1+t+3Xt^2 with a=(1,2), J=7,31: combined ratio V^a1 W^a2 direct table == pair; missing-W control mismatches (rejected).
+  Mismatch controls (J=7, r=2, z=2, unscaled weights):
+    missing_prefactor          low-coeff mismatch 2/3 (rejected)
+    missing/wrong_ratio_r=1    low-coeff mismatch 3/3 (rejected)
+    wrong_ratio_r=5            low-coeff mismatch 3/3 (rejected)
+    wrong_prefactor_sign       low-coeff mismatch 2/3 (rejected)
+    wrong_length_J             low-coeff mismatch 1/3 (rejected)
+    omitted_phase              low-coeff mismatch 3/3 (rejected)
+  Nongeometric rejection: weights w_j=j+1 (J=7) detected non-geometric; forced r=2 pair mismatches direct table 3/3 (rejected); constant and 2^j sequences pass detection.
+  Memory J=31 (K=2,m=5): direct table 96 R-elements=480 coords; pair working set 3 series=9 R-elements=45 coords (+shared pref/step).
+    tracemalloc peak delta: direct table build ~33860 bytes; pair call ~13364 bytes
+
+==============================================================================
+SECTION 3: auxiliary-prime evaluation, CRT reconstruction, late division
+==============================================================================
+  scalar_z2_U0_J7        J= 7 phase=scalar D_Z= 2 (actual  1) U_Z=21 bits (coarse primes 8)
+    primes>5: 6 primes [7, 11, 13, 17, 19, 23]; modulus=23 bits; coarse-bound primes=8 (33 bits)
+    points: 4 per prime (incl. check), total 24; root-skips [1, 1, 1, 1, 1, 1]; pair field mults=771 adds=987 series-mults=144; direct-scan field mults=925
+    actual max|coeff|=41526 <= U_Z; actual l1=78354; interp D^2 ops~162; CRT coeffs=9; reconstruction exact=True; ring reduction=True; late /9 mod3=True; unshifted undo=True; time=0.010s
+  scalar_z2_U0_J31       J=31 phase=scalar D_Z= 2 (actual  1) U_Z=49 bits (coarse primes 13)
+    primes>5: 12 primes [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]; modulus=55 bits; coarse-bound primes=13 (60 bits)
+    points: 4 per prime (incl. check), total 48; root-skips [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; pair field mults=2667 adds=3387 series-mults=480; direct-scan field mults=8571
+    actual max|coeff|=16853451669468 <= U_Z; actual l1=20332375179282; interp D^2 ops~324; CRT coeffs=9; reconstruction exact=True; ring reduction=True; late /9 mod3=True; unshifted undo=True; time=0.036s
+  ring_phaseX_U0_J7      J= 7 phase=ring   D_Z= 9 (actual  8) U_Z=16 bits (coarse primes 14)
+    primes>13: 4 primes [17, 19, 23, 29]; modulus=18 bits; coarse-bound primes=14 (74 bits)
+    points: 11 per prime (incl. check), total 44; root-skips [1, 1, 1, 1]; pair field mults=1427 adds=1823 series-mults=264; direct-scan field mults=1704
+    actual max|coeff|=351 <= U_Z; actual l1=1260; interp D^2 ops~1200; CRT coeffs=30; reconstruction exact=True; ring reduction=True; late /9 mod3=True; unshifted undo=True; time=0.015s
+  ring_phaseX_U0_J31     J=31 phase=ring   D_Z=33 (actual 32) U_Z=22 bits (coarse primes 36)
+    primes>37: 5 primes [41, 43, 47, 53, 59]; modulus=28 bits; coarse-bound primes=36 (245 bits)
+    points: 35 per prime (incl. check), total 175; root-skips [1, 1, 1, 1, 1]; pair field mults=9848 adds=12473 series-mults=1750; direct-scan field mults=31918
+    actual max|coeff|=4995 <= U_Z; actual l1=58032; interp D^2 ops~17340; CRT coeffs=102; reconstruction exact=True; ring reduction=True; late /9 mod3=True; unshifted undo=True; time=0.179s
+  scalar_z2_Udense_J31   J=31 phase=scalar D_Z= 6 (actual  6) U_Z=51 bits (coarse primes 12)
+    primes>15: 11 primes [17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]; modulus=56 bits; coarse-bound primes=12 (62 bits)
+    points: 8 per prime (incl. check), total 88; root-skips [0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0]; pair field mults=4934 adds=6254 series-mults=880; direct-scan field mults=15938
+    actual max|coeff|=37185826848750 <= U_Z; actual l1=158638912044840; interp D^2 ops~1617; CRT coeffs=21; reconstruction exact=True; ring reduction=True; late /9 mod3=True; unshifted undo=True; time=0.068s
+
+==============================================================================
+SECTION 4: cost accounting, live coefficients, 256-bit ledger, stopping
+==============================================================================
+  J=7 (m_len=8): table slots=24 R-elems=120 coords (~570.6 bits); pair live=9 R-elems=45 coords (~214.0 bits); ratio slots=2.7
+    setup shared: 4 series mults (inv=1); direct build: 7 series mults + 0 smuls, scan/freq: 0 series mults + 7 smuls; pair/freq: 7 series mults + 1 smuls + 3 adds; ring mults/freq=39
+  J=31 (m_len=32): table slots=96 R-elems=480 coords (~2282.3 bits); pair live=9 R-elems=45 coords (~214.0 bits); ratio slots=10.7
+    setup shared: 8 series mults (inv=1); direct build: 31 series mults + 0 smuls, scan/freq: 0 series mults + 31 smuls; pair/freq: 11 series mults + 1 smuls + 5 adds; ring mults/freq=63
+  256-bit ledger (C11-01 params n_paper=259,a=17,A=256,B=65537): J*=18253611008, J*+1=18253611009, log2(J*+1)=34.087463, floorlog=34, popcount=3
+    pair series mults per frequency (plus shared prefactor setup O(log J)) ~ 71; table slots (J*+1)*(K+1)=54760833027 R-elems = 273804165135 coords; pair live=9 R-elems=45 coords (J-independent)
+    table bit-scale (coords*log2 M0) ~ 1.302e+12 bits; pair live ~ 214.0 bits; ratio ~ 6.085e+09
+  Series truncation K=2 (3 t-coefficients); integer-lift polynomial growth:
+    scalar_z2_U0_J7        actual degree= 1, max|coeff|=41526 (16 bits), l1=78354
+    scalar_z2_U0_J31       actual degree= 1, max|coeff|=16853451669468 (44 bits), l1=20332375179282
+    ring_phaseX_U0_J7      actual degree= 8, max|coeff|=351 (9 bits), l1=1260
+    ring_phaseX_U0_J31     actual degree=32, max|coeff|=4995 (13 bits), l1=58032
+    scalar_z2_Udense_J31   actual degree= 6, max|coeff|=37185826848750 (46 bits), l1=158638912044840
+  Auxiliary CRT summary (tight certified l1 bound vs paper-coarse uniform bound):
+    scalar_z2_U0_J7        D_Z= 2 primes 6 vs coarse 8; modulus bits 23 vs 33; points 24; interp D^2 ops 162; CRT coeffs 9; field pair mults 771
+    scalar_z2_U0_J31       D_Z= 2 primes 12 vs coarse 13; modulus bits 55 vs 60; points 48; interp D^2 ops 324; CRT coeffs 9; field pair mults 2667
+    ring_phaseX_U0_J7      D_Z= 9 primes 4 vs coarse 14; modulus bits 18 vs 74; points 44; interp D^2 ops 1200; CRT coeffs 30; field pair mults 1427
+    ring_phaseX_U0_J31     D_Z=33 primes 5 vs coarse 36; modulus bits 28 vs 245; points 175; interp D^2 ops 17340; CRT coeffs 102; field pair mults 9848
+    scalar_z2_Udense_J31   D_Z= 6 primes 11 vs coarse 12; modulus bits 56 vs 62; points 88; interp D^2 ops 1617; CRT coeffs 21; field pair mults 4934
+  Stopping outcomes:
+    - geometric weights only: pair powering avoids O(JK) table and O(J) scan;
+      nongeometric w_j=j+1 rejected; forced geometric ratio mismatches.
+    - if all T_j are materialized to evaluate arbitrary phases, O(JK) storage
+      and O(J) work per frequency are restored -> reject that interface.
+    - cleared weights geometric only after reduction mod M0 are a caveat:
+      auxiliary-prime pair ratio must match the reduced weight sequence.
+    - scalar Fourier phase keeps D_Z J-independent (U0 scalar D_Z=2, dense D_Z=6);
+      ring-valued phase z=X raises D_Z to J+2 (stress test, not the scalar table).
+    - hidden savings only; leading constant sqrt(12) unchanged; no O(n^(1/3)) or
+      practical ECDLP claim.
+
+==============================================================================
+SUMMARY
+==============================================================================
+Assertions passed: 1105; failed: 0
+Low-coefficient equality checks: 351
+Negative-control low-coefficient mismatches: 25; negative controls: 17
+Auxiliary residue equalities (pair vs direct field scan): 1137
+Auxiliary extra-check-point equalities: 114
+Peak tracemalloc Python memory: 222899 bytes (0.213 MiB)
+Elapsed runtime: 0.750 s
