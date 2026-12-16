@@ -1,0 +1,642 @@
+========================================================================================
+c12_lattice_gaps_toy.py -- C12-21 certified successive-minima gaps for MachineFi affine seed
+Exact integer/rational arithmetic; deterministic; no ECDLP/O(n^(1/3)) claim.
+========================================================================================
+Runtime starts at t=0.00s; GAP_FACTOR=4 (certified iff Lproj > 4*max(Uk,T2))
+
+--- RANK r=2 (MachineFi Gaussian dimension s=1) ---
+[CASE] r2_block_gap  rank=2  category=block_gap  elapsed=0.00s
+  H rows=[[1, 0], [0, 25]]
+  B rows=[[1, 0], [0, 1]]  D rows=[[1, 0], [0, 25]]  t_c=[1, 1]
+  bitlen: B=1 D=5 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=1/0/0 |A|=6 A_z_bit=1 trans_entries=54
+  baseline prefix totals: queries=5 scales=23 descents=0 checks=46 ties=2
+  gap plan preprocessing: kind=split gap_tests=1 gap_lll_calls=1 (loops=0 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[1] leaf_A_sizes=[2]
+  gap plan LLL total (plan nodes): calls=2 loops=1 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=0/0/0/0/0 trans_entries=6
+    split k=1 m=1 Lproj=25 Uk=1 T2=1 cert_ratio=25.000 alpha=1/25 H_p=[[1]]
+      leaf rank=1 |A|=2 prefix(q/scl/desc/chk/ties)=0/0/0/0/0 best_gap_ratio=0.000 raw_strict=0/0
+  certified gap split: k=1: ratio=25.000 Lproj=25 Uk=1 T2=1 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=9 nodes=19 R2=26 global_min=0 parities=4 ties_ref=9
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/9
+    gap+proj: split_nodes=1 proj_classes=2 proj_enum_nodes=5 proj_candidates=3 proj_min_ties=3 near_cands=0 max_cand/class=2 lift_checks=6 inner(nodes/pts)=15/9 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=3/3/6/3/0/2
+      verify_gap(mism/tied_found/twoV?)=0/9 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=9 nodes=19 R2=26 global_min=0 parities=4 ties_ref=9
+    baseline: seed(scl/desc/chk)=5/2/35 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/9
+    gap+proj: split_nodes=1 proj_classes=2 proj_enum_nodes=5 proj_candidates=3 proj_min_ties=3 near_cands=0 max_cand/class=2 lift_checks=6 inner(nodes/pts)=15/9 leaf seed(scl/desc/chk)=3/1/7 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=3/3/6/3/0/2
+      verify_gap(mism/tied_found/twoV?)=0/9 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r2_sheared_gap  rank=2  category=sheared_gap  elapsed=0.00s
+  H rows=[[2, 1], [1, 50]]
+  B rows=[[1, 0], [0, 1]]  D rows=[[2, 1], [1, 50]]  t_c=[1, 1]
+  bitlen: B=1 D=6 H=6
+  baseline preprocessing: LLL(loops/swaps/size_red)=1/0/1 |A|=6 A_z_bit=1 trans_entries=54
+  baseline prefix totals: queries=5 scales=28 descents=1 checks=57 ties=2
+  gap plan preprocessing: kind=split gap_tests=1 gap_lll_calls=1 (loops=0 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[1] leaf_A_sizes=[2]
+  gap plan LLL total (plan nodes): calls=2 loops=1 swaps=0 size_red=1  leaf prefix(q/scl/desc/chk/ties)=0/0/0/0/0 trans_entries=6
+    split k=1 m=1 Lproj=49.5 Uk=2 T2=2 cert_ratio=24.750 alpha=2/99 H_p=[[1]]
+      leaf rank=1 |A|=2 prefix(q/scl/desc/chk/ties)=0/0/0/0/0 best_gap_ratio=0.000 raw_strict=0/0
+  certified gap split: k=1: ratio=24.750 Lproj=49.5 Uk=2 T2=2 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=7 nodes=17 R2=50 global_min=0 parities=4 ties_ref=7
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/9/0/7  verify(mism/tied_found)=0/7
+    gap+proj: split_nodes=1 proj_classes=2 proj_enum_nodes=5 proj_candidates=3 proj_min_ties=3 near_cands=0 max_cand/class=2 lift_checks=6 inner(nodes/pts)=13/7 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=3/3/6/3/0/2
+      verify_gap(mism/tied_found/twoV?)=0/7 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=7 nodes=17 R2=50 global_min=0 parities=4 ties_ref=7
+    baseline: seed(scl/desc/chk)=6/2/41 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/9/0/7  verify(mism/tied_found)=0/7
+    gap+proj: split_nodes=1 proj_classes=2 proj_enum_nodes=5 proj_candidates=3 proj_min_ties=3 near_cands=0 max_cand/class=2 lift_checks=6 inner(nodes/pts)=13/7 leaf seed(scl/desc/chk)=3/1/7 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=3/3/6/3/0/2
+      verify_gap(mism/tied_found/twoV?)=0/7 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r2_window_gap  rank=2  category=window_gap  elapsed=0.01s
+  H rows=[[26, -25], [-25, 25]]
+  B rows=[[1, 0], [-5, 5]]  D rows=[[1, 0], [0, 1]]  t_c=[1, 1]
+  bitlen: B=3 D=1 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=2/1/2 |A|=6 A_z_bit=2 trans_entries=54
+  baseline prefix totals: queries=5 scales=23 descents=0 checks=46 ties=2
+  gap plan preprocessing: kind=split gap_tests=1 gap_lll_calls=1 (loops=0 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[1] leaf_A_sizes=[2]
+  gap plan LLL total (plan nodes): calls=2 loops=2 swaps=1 size_red=2  leaf prefix(q/scl/desc/chk/ties)=0/0/0/0/0 trans_entries=6
+    split k=1 m=1 Lproj=25 Uk=1 T2=1 cert_ratio=25.000 alpha=1/25 H_p=[[1]]
+      leaf rank=1 |A|=2 prefix(q/scl/desc/chk/ties)=0/0/0/0/0 best_gap_ratio=0.000 raw_strict=0/0
+  certified gap split: k=1: ratio=25.000 Lproj=25 Uk=1 T2=1 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=9 nodes=19 R2=26 global_min=0 parities=4 ties_ref=9
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/9
+    gap+proj: split_nodes=1 proj_classes=2 proj_enum_nodes=5 proj_candidates=3 proj_min_ties=3 near_cands=0 max_cand/class=2 lift_checks=6 inner(nodes/pts)=15/9 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=3/3/6/3/0/2
+      verify_gap(mism/tied_found/twoV?)=0/9 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=6 nodes=14 R2=17 global_min=1 parities=4 ties_ref=6
+    baseline: seed(scl/desc/chk)=4/1/25 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/6
+    gap+proj: split_nodes=1 proj_classes=2 proj_enum_nodes=4 proj_candidates=2 proj_min_ties=2 near_cands=0 max_cand/class=1 lift_checks=4 inner(nodes/pts)=10/6 leaf seed(scl/desc/chk)=3/0/6 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=3/3/6/3/0/2
+      verify_gap(mism/tied_found/twoV?)=0/6 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r2_window_generic  rank=2  category=window_generic  elapsed=0.01s
+  H rows=[[61, -36], [-36, 36]]
+  B rows=[[5, 0], [-6, 6]]  D rows=[[1, 0], [0, 1]]  t_c=[1, 1]
+  bitlen: B=3 D=1 H=6
+  baseline preprocessing: LLL(loops/swaps/size_red)=2/1/2 |A|=6 A_z_bit=2 trans_entries=54
+  baseline prefix totals: queries=5 scales=27 descents=0 checks=54 ties=2
+  gap plan preprocessing: kind=leaf gap_tests=1 gap_lll_calls=1 (loops=0 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[2] leaf_A_sizes=[6]
+  gap plan LLL total (plan nodes): calls=1 loops=2 swaps=1 size_red=2  leaf prefix(q/scl/desc/chk/ties)=5/27/0/54/2 trans_entries=54
+    leaf rank=2 |A|=6 prefix(q/scl/desc/chk/ties)=5/27/0/54/2 best_gap_ratio=1.440 raw_strict=1/1
+  no certified split (best certified ratio=1.440 < 4; raw strict gaps=1)
+  SHIFT h=0 (shift representation=0):
+    reference: points=9 nodes=19 R2=61 global_min=0 parities=4 ties_ref=9
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/9
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/9 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=5 nodes=14 R2=61 global_min=2 parities=4 ties_ref=4
+    baseline: seed(scl/desc/chk)=4/0/24 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/4
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=4/0/24 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/4 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r2_nogap  rank=2  category=nogap  elapsed=0.01s
+  H rows=[[4, 0], [0, 5]]
+  B rows=[[1, 0], [0, 1]]  D rows=[[4, 0], [0, 5]]  t_c=[1, 0]
+  bitlen: B=1 D=3 H=3
+  baseline preprocessing: LLL(loops/swaps/size_red)=1/0/0 |A|=6 A_z_bit=1 trans_entries=54
+  baseline prefix totals: queries=5 scales=20 descents=0 checks=40 ties=2
+  gap plan preprocessing: kind=leaf gap_tests=1 gap_lll_calls=1 (loops=0 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[2] leaf_A_sizes=[6]
+  gap plan LLL total (plan nodes): calls=1 loops=1 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=5/20/0/40/2 trans_entries=54
+    leaf rank=2 |A|=6 prefix(q/scl/desc/chk/ties)=5/20/0/40/2 best_gap_ratio=1.250 raw_strict=1/1
+  no certified split (best certified ratio=1.250 < 4; raw strict gaps=1)
+  SHIFT h=0 (shift representation=0):
+    reference: points=9 nodes=19 R2=9 global_min=0 parities=4 ties_ref=9
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/9
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/9 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=9 nodes=19 R2=9 global_min=0 parities=4 ties_ref=9
+    baseline: seed(scl/desc/chk)=4/1/25 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/9
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=4/1/25 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/9 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r2_tie_rich  rank=2  category=tie_rich  elapsed=0.01s
+  H rows=[[1, 0], [0, 1]]
+  B rows=[[1, 0], [0, 1]]  D rows=[[1, 0], [0, 1]]  t_c=[1, 0]
+  bitlen: B=1 D=1 H=1
+  baseline preprocessing: LLL(loops/swaps/size_red)=1/0/0 |A|=6 A_z_bit=1 trans_entries=54
+  baseline prefix totals: queries=5 scales=17 descents=0 checks=34 ties=2
+  gap plan preprocessing: kind=leaf gap_tests=1 gap_lll_calls=1 (loops=0 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[2] leaf_A_sizes=[6]
+  gap plan LLL total (plan nodes): calls=1 loops=1 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=5/17/0/34/2 trans_entries=54
+    leaf rank=2 |A|=6 prefix(q/scl/desc/chk/ties)=5/17/0/34/2 best_gap_ratio=1.000 raw_strict=0/1
+  no certified split (best certified ratio=1.000 < 4; raw strict gaps=0)
+  SHIFT h=0 (shift representation=0):
+    reference: points=9 nodes=19 R2=2 global_min=0 parities=4 ties_ref=9
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/9
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/9 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=9 nodes=19 R2=2 global_min=0 parities=4 ties_ref=9
+    baseline: seed(scl/desc/chk)=3/1/19 dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7  verify(mism/tied_found)=0/9
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=3/1/19 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/9 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+--- RANK r=4 (MachineFi Gaussian dimension s=2) ---
+[CASE] r4_block_gap  rank=4  category=block_gap  elapsed=0.03s
+  H rows=[[2, 1, 0, 0], [1, 2, 0, 0], [0, 0, 25, 0], [0, 0, 0, 25]]
+  B rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  D rows=[[2, 1, 0, 0], [1, 2, 0, 0], [0, 0, 25, 0], [0, 0, 0, 25]]  t_c=[1, 1, 1, 1]
+  bitlen: B=1 D=5 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=3/0/1 |A|=30 A_z_bit=1 trans_entries=2430
+  baseline prefix totals: queries=75 scales=422 descents=1 checks=4965 ties=14
+  gap plan preprocessing: kind=split gap_tests=4 gap_lll_calls=4 (loops=3 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[2] leaf_A_sizes=[6]
+  gap plan LLL total (plan nodes): calls=2 loops=4 swaps=0 size_red=1  leaf prefix(q/scl/desc/chk/ties)=5/17/0/34/2 trans_entries=54
+    split k=2 m=2 Lproj=25 Uk=2 T2=3.5 cert_ratio=7.143 alpha=1/25 H_p=[[1, 0], [0, 1]]
+      leaf rank=2 |A|=6 prefix(q/scl/desc/chk/ties)=5/17/0/34/2 best_gap_ratio=1.000 raw_strict=0/1
+  certified gap split: k=2: ratio=7.143 Lproj=25 Uk=2 T2=3.5 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=63 nodes=193 R2=52 global_min=0 parities=16 ties_ref=63
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/99/18/81  verify(mism/tied_found)=0/63
+    gap+proj: split_nodes=1 proj_classes=4 proj_enum_nodes=19 proj_candidates=9 proj_min_ties=9 near_cands=0 max_cand/class=4 lift_checks=36 inner(nodes/pts)=153/63 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7
+      verify_gap(mism/tied_found/twoV?)=0/63 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=63 nodes=193 R2=52 global_min=0 parities=16 ties_ref=63
+    baseline: seed(scl/desc/chk)=6/4/207 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/96/15/78  verify(mism/tied_found)=0/63
+    gap+proj: split_nodes=1 proj_classes=4 proj_enum_nodes=19 proj_candidates=9 proj_min_ties=9 near_cands=0 max_cand/class=4 lift_checks=36 inner(nodes/pts)=153/63 leaf seed(scl/desc/chk)=4/2/29 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7
+      verify_gap(mism/tied_found/twoV?)=0/63 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r4_sheared_gap  rank=4  category=sheared_gap  elapsed=0.05s
+  H rows=[[2, 1, 1, 0], [1, 2, 0, 1], [1, 0, 25, 0], [0, 1, 0, 25]]
+  B rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  D rows=[[2, 1, 1, 0], [1, 2, 0, 1], [1, 0, 25, 0], [0, 1, 0, 25]]  t_c=[1, 0, 0, 0]
+  bitlen: B=1 D=5 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=3/0/4 |A|=30 A_z_bit=2 trans_entries=2430
+  baseline prefix totals: queries=75 scales=419 descents=45 checks=5093 ties=14
+  gap plan preprocessing: kind=split gap_tests=4 gap_lll_calls=4 (loops=3 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[2] leaf_A_sizes=[6]
+  gap plan LLL total (plan nodes): calls=2 loops=4 swaps=0 size_red=4  leaf prefix(q/scl/desc/chk/ties)=5/30/1/61/2 trans_entries=54
+    split k=2 m=2 Lproj=24.33 Uk=2 T2=3.5 cert_ratio=6.951 alpha=3 H_p=[[73, 1], [1, 73]]
+      leaf rank=2 |A|=6 prefix(q/scl/desc/chk/ties)=5/30/1/61/2 best_gap_ratio=1.000 raw_strict=0/1
+  certified gap split: k=2: ratio=6.951 Lproj=24.33 Uk=2 T2=3.5 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=51 nodes=169 R2=50 global_min=0 parities=16 ties_ref=51
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/95/14/77  verify(mism/tied_found)=0/51
+    gap+proj: split_nodes=1 proj_classes=4 proj_enum_nodes=19 proj_candidates=9 proj_min_ties=7 near_cands=2 max_cand/class=4 lift_checks=36 inner(nodes/pts)=147/57 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7
+      verify_gap(mism/tied_found/twoV?)=0/51 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=3 near_candidate_used=3
+      adversarial example: ('tie_miss', 1, 3, 50, 4, 6, [(-1, 0, -1, -1), (-1, 0, -1, 1), (1, 0, -1, 1)])
+      adversarial example: ('tie_miss', 2, 3, 50, 4, 6, [(-2, -1, -1, -1), (0, -1, -1, 1), (0, 1, -1, 1)])
+  SHIFT h=c (shift representation=1):
+    reference: points=51 nodes=169 R2=50 global_min=0 parities=16 ties_ref=51
+    baseline: seed(scl/desc/chk)=4/1/121 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/95/14/77  verify(mism/tied_found)=0/51
+    gap+proj: split_nodes=1 proj_classes=4 proj_enum_nodes=19 proj_candidates=9 proj_min_ties=7 near_cands=2 max_cand/class=4 lift_checks=36 inner(nodes/pts)=147/57 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7
+      verify_gap(mism/tied_found/twoV?)=0/51 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=3 near_candidate_used=3
+      adversarial example: ('tie_miss', 0, 3, 50, 4, 6, [(-2, 0, -1, -1), (-2, 0, -1, 1), (0, 0, -1, 1)])
+      adversarial example: ('tie_miss', 2, 3, 50, 4, 6, [(-2, -1, -1, -1), (-2, -1, -1, 1), (0, 1, -1, 1)])
+  recorded adversarial cosets: 5 (first shown above)
+
+[CASE] r4_window_gap  rank=4  category=window_gap  elapsed=0.06s
+  H rows=[[26, 0, 0, -25], [0, 26, -25, 0], [0, -25, 25, 0], [-25, 0, 0, 25]]
+  B rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, -5, 5, 0], [-5, 0, 0, 5]]  D rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  t_c=[1, 1, 1, 1]
+  bitlen: B=3 D=1 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=10/4/4 |A|=30 A_z_bit=2 trans_entries=2430
+  baseline prefix totals: queries=75 scales=415 descents=0 checks=4918 ties=14
+  gap plan preprocessing: kind=split gap_tests=4 gap_lll_calls=4 (loops=3 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[2] leaf_A_sizes=[6]
+  gap plan LLL total (plan nodes): calls=2 loops=11 swaps=4 size_red=4  leaf prefix(q/scl/desc/chk/ties)=5/17/0/34/2 trans_entries=54
+    split k=2 m=2 Lproj=25 Uk=1 T2=2 cert_ratio=12.500 alpha=1/25 H_p=[[1, 0], [0, 1]]
+      leaf rank=2 |A|=6 prefix(q/scl/desc/chk/ties)=5/17/0/34/2 best_gap_ratio=1.000 raw_strict=0/1
+  certified gap split: k=2: ratio=12.500 Lproj=25 Uk=1 T2=2 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=81 nodes=211 R2=52 global_min=0 parities=16 ties_ref=81
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/111/30/90  verify(mism/tied_found)=0/81
+    gap+proj: split_nodes=1 proj_classes=4 proj_enum_nodes=19 proj_candidates=9 proj_min_ties=9 near_cands=0 max_cand/class=4 lift_checks=36 inner(nodes/pts)=171/81 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7
+      verify_gap(mism/tied_found/twoV?)=0/81 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=36 nodes=108 R2=34 global_min=2 parities=16 ties_ref=36
+    baseline: seed(scl/desc/chk)=4/2/124 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/113/32/86  verify(mism/tied_found)=0/36
+    gap+proj: split_nodes=1 proj_classes=4 proj_enum_nodes=12 proj_candidates=4 proj_min_ties=4 near_cands=0 max_cand/class=1 lift_checks=16 inner(nodes/pts)=76/36 leaf seed(scl/desc/chk)=3/0/18 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7
+      verify_gap(mism/tied_found/twoV?)=0/36 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r4_window_generic  rank=4  category=window_generic  elapsed=0.08s
+  H rows=[[181, 0, 0, -81], [0, 208, -144, 0], [0, -144, 144, 0], [-81, 0, 0, 81]]
+  B rows=[[10, 0, 0, 0], [0, 8, 0, 0], [0, -12, 12, 0], [-9, 0, 0, 9]]  D rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  t_c=[1, 1, 1, 1]
+  bitlen: B=4 D=1 H=8
+  baseline preprocessing: LLL(loops/swaps/size_red)=10/4/3 |A|=30 A_z_bit=2 trans_entries=2430
+  baseline prefix totals: queries=75 scales=515 descents=0 checks=5970 ties=14
+  gap plan preprocessing: kind=leaf gap_tests=3 gap_lll_calls=3 (loops=3 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[4] leaf_A_sizes=[30]
+  gap plan LLL total (plan nodes): calls=1 loops=10 swaps=4 size_red=3  leaf prefix(q/scl/desc/chk/ties)=75/515/0/5970/14 trans_entries=2430
+    leaf rank=4 |A|=30 prefix(q/scl/desc/chk/ties)=75/515/0/5970/14 best_gap_ratio=1.266 raw_strict=3/3
+  no certified split (best certified ratio=1.266 < 4; raw strict gaps=3)
+  SHIFT h=0 (shift representation=0):
+    reference: points=81 nodes=211 R2=389 global_min=0 parities=16 ties_ref=81
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/112/31/91  verify(mism/tied_found)=0/81
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/112/31/91 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/81 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=20 nodes=117 R2=347 global_min=4 parities=16 ties_ref=16
+    baseline: seed(scl/desc/chk)=4/0/120 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/110/29/91  verify(mism/tied_found)=0/16
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=4/0/120 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/110/29/91 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/16 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r4_nogap  rank=4  category=nogap  elapsed=0.09s
+  H rows=[[4, 0, 0, 0], [0, 5, 0, 0], [0, 0, 6, 0], [0, 0, 0, 7]]
+  B rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  D rows=[[4, 0, 0, 0], [0, 5, 0, 0], [0, 0, 6, 0], [0, 0, 0, 7]]  t_c=[1, 0, 0, 0]
+  bitlen: B=1 D=3 H=3
+  baseline preprocessing: LLL(loops/swaps/size_red)=3/0/0 |A|=30 A_z_bit=1 trans_entries=2430
+  baseline prefix totals: queries=75 scales=375 descents=0 checks=4370 ties=14
+  gap plan preprocessing: kind=leaf gap_tests=3 gap_lll_calls=3 (loops=3 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[4] leaf_A_sizes=[30]
+  gap plan LLL total (plan nodes): calls=1 loops=3 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=75/375/0/4370/14 trans_entries=2430
+    leaf rank=4 |A|=30 prefix(q/scl/desc/chk/ties)=75/375/0/4370/14 best_gap_ratio=1.250 raw_strict=3/3
+  no certified split (best certified ratio=1.250 < 4; raw strict gaps=3)
+  SHIFT h=0 (shift representation=0):
+    reference: points=81 nodes=211 R2=22 global_min=0 parities=16 ties_ref=81
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/112/31/91  verify(mism/tied_found)=0/81
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/112/31/91 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/81 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=81 nodes=211 R2=22 global_min=0 parities=16 ties_ref=81
+    baseline: seed(scl/desc/chk)=4/1/121 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/112/31/91  verify(mism/tied_found)=0/81
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=4/1/121 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/112/31/91 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/81 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r4_tie_rich  rank=4  category=tie_rich  elapsed=0.10s
+  H rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+  B rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  D rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  t_c=[1, 0, 0, 0]
+  bitlen: B=1 D=1 H=1
+  baseline preprocessing: LLL(loops/swaps/size_red)=3/0/0 |A|=30 A_z_bit=1 trans_entries=2430
+  baseline prefix totals: queries=75 scales=302 descents=0 checks=3512 ties=14
+  gap plan preprocessing: kind=leaf gap_tests=3 gap_lll_calls=3 (loops=3 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[4] leaf_A_sizes=[30]
+  gap plan LLL total (plan nodes): calls=1 loops=3 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=75/302/0/3512/14 trans_entries=2430
+    leaf rank=4 |A|=30 prefix(q/scl/desc/chk/ties)=75/302/0/3512/14 best_gap_ratio=1.000 raw_strict=0/3
+  no certified split (best certified ratio=1.000 < 4; raw strict gaps=0)
+  SHIFT h=0 (shift representation=0):
+    reference: points=81 nodes=211 R2=4 global_min=0 parities=16 ties_ref=81
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/90  verify(mism/tied_found)=0/81
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/90 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/81 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=81 nodes=211 R2=4 global_min=0 parities=16 ties_ref=81
+    baseline: seed(scl/desc/chk)=3/1/91 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/90  verify(mism/tied_found)=0/81
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=3/1/91 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/90 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/81 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r4_adv_shift  rank=4  category=adversarial_shift  elapsed=0.12s
+  H rows=[[2, 1, 1, 0], [1, 2, 0, 1], [1, 0, 25, 0], [0, 1, 0, 25]]
+  B rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  D rows=[[2, 1, 1, 0], [1, 2, 0, 1], [1, 0, 25, 0], [0, 1, 0, 25]]  t_c=[Fraction(35447, 35520), Fraction(1, 35520), Fraction(29, 7104), Fraction(71, 35520)]
+  bitlen: B=1 D=5 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=3/0/4 |A|=30 A_z_bit=2 trans_entries=2430
+  baseline prefix totals: queries=75 scales=419 descents=45 checks=5093 ties=14
+  gap plan preprocessing: kind=split gap_tests=4 gap_lll_calls=4 (loops=3 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[2] leaf_A_sizes=[6]
+  gap plan LLL total (plan nodes): calls=2 loops=4 swaps=0 size_red=4  leaf prefix(q/scl/desc/chk/ties)=5/30/1/61/2 trans_entries=54
+    split k=2 m=2 Lproj=24.33 Uk=2 T2=3.5 cert_ratio=6.951 alpha=3 H_p=[[73, 1], [1, 73]]
+      leaf rank=2 |A|=6 prefix(q/scl/desc/chk/ties)=5/30/1/61/2 best_gap_ratio=1.000 raw_strict=0/1
+  certified gap split: k=2: ratio=6.951 Lproj=24.33 Uk=2 T2=3.5 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=51 nodes=169 R2=50 global_min=0 parities=16 ties_ref=51
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/95/14/77  verify(mism/tied_found)=0/51
+    gap+proj: split_nodes=1 proj_classes=4 proj_enum_nodes=19 proj_candidates=9 proj_min_ties=7 near_cands=2 max_cand/class=4 lift_checks=36 inner(nodes/pts)=147/57 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7
+      verify_gap(mism/tied_found/twoV?)=0/51 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=3 near_candidate_used=3
+      adversarial example: ('tie_miss', 1, 3, 50, 4, 6, [(-1, 0, -1, -1), (-1, 0, -1, 1), (1, 0, -1, 1)])
+      adversarial example: ('tie_miss', 2, 3, 50, 4, 6, [(-2, -1, -1, -1), (0, -1, -1, 1), (0, 1, -1, 1)])
+  SHIFT h=c (shift representation=rational):
+    reference: points=24 nodes=133 R2=49.7 global_min=0.0005082 parities=16 ties_ref=23
+    baseline: seed(scl/desc/chk)=4/1/121 dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/95/14/76  verify(mism/tied_found)=0/23
+    gap+proj: split_nodes=1 proj_classes=4 proj_enum_nodes=19 proj_candidates=9 proj_min_ties=4 near_cands=5 max_cand/class=4 lift_checks=36 inner(nodes/pts)=147/57 leaf seed(scl/desc/chk)=3/0/18 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=9/9/54/10/1/7
+      verify_gap(mism/tied_found/twoV?)=0/23 gap_vs_baseline_mism=0 proj_winner_fail=3 tie_miss=0 near_candidate_used=3
+      adversarial example: ('winner_fail', 0, 3, Fraction(35307241, 710400), Fraction(35449321, 710400), [(-2, 0, -1, -1)], [(-2, 0, -1, 1), (0, 0, -1, 1)])
+      adversarial example: ('winner_fail', 2, 3, Fraction(35307241, 710400), Fraction(35449321, 710400), [(-2, -1, -1, -1)], [(-2, -1, -1, 1), (0, 1, -1, 1)])
+  recorded adversarial cosets: 5 (first shown above)
+
+--- RANK r=6 (MachineFi Gaussian dimension s=3) ---
+[CASE] r6_block_gap  rank=6  category=block_gap  elapsed=0.43s
+  H rows=[[2, 1, 0, 0, 0, 0], [1, 2, 0, 0, 0, 0], [0, 0, 25, 0, 0, 0], [0, 0, 0, 25, 0, 0], [0, 0, 0, 0, 25, 0], [0, 0, 0, 0, 0, 25]]
+  B rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  D rows=[[2, 1, 0, 0, 0, 0], [1, 2, 0, 0, 0, 0], [0, 0, 25, 0, 0, 0], [0, 0, 0, 25, 0, 0], [0, 0, 0, 0, 25, 0], [0, 0, 0, 0, 0, 25]]  t_c=[1, 1, 1, 1, 1, 1]
+  bitlen: B=1 D=5 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=5/0/1 |A|=126 A_z_bit=1 trans_entries=91854
+  baseline prefix totals: queries=719 scales=4716 descents=1 checks=236121 ties=62
+  gap plan preprocessing: kind=split gap_tests=8 gap_lll_calls=8 (loops=13 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[4] leaf_A_sizes=[30]
+  gap plan LLL total (plan nodes): calls=2 loops=8 swaps=0 size_red=1  leaf prefix(q/scl/desc/chk/ties)=75/302/0/3512/14 trans_entries=2430
+    split k=2 m=4 Lproj=25 Uk=2 T2=3.5 cert_ratio=7.143 alpha=1/25 H_p=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+      leaf rank=4 |A|=30 prefix(q/scl/desc/chk/ties)=75/302/0/3512/14 best_gap_ratio=1.000 raw_strict=0/3
+  certified gap split: k=2: ratio=7.143 Lproj=25 Uk=2 T2=3.5 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=567 nodes=1897 R2=102 global_min=0 parities=64 ties_ref=567
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1110/381/970  verify(mism/tied_found)=0/567
+    gap+proj: split_nodes=1 proj_classes=16 proj_enum_nodes=211 proj_candidates=81 proj_min_ties=81 near_cands=0 max_cand/class=16 lift_checks=324 inner(nodes/pts)=1377/567 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/90
+      verify_gap(mism/tied_found/twoV?)=0/567 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=567 nodes=1897 R2=102 global_min=0 parities=64 ties_ref=567
+    baseline: seed(scl/desc/chk)=6/6/877 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1067/338/931  verify(mism/tied_found)=0/567
+    gap+proj: split_nodes=1 proj_classes=16 proj_enum_nodes=211 proj_candidates=81 proj_min_ties=81 near_cands=0 max_cand/class=16 lift_checks=324 inner(nodes/pts)=1377/567 leaf seed(scl/desc/chk)=4/4/147 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/91
+      verify_gap(mism/tied_found/twoV?)=0/567 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r6_sheared_gap  rank=6  category=sheared_gap  elapsed=0.81s
+  H rows=[[2, 1, 1, 0, 0, 0], [1, 2, 0, 1, 0, 0], [1, 0, 25, 0, 0, 0], [0, 1, 0, 25, 0, 0], [0, 0, 0, 0, 25, 0], [0, 0, 0, 0, 0, 25]]
+  B rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  D rows=[[2, 1, 1, 0, 0, 0], [1, 2, 0, 1, 0, 0], [1, 0, 25, 0, 0, 0], [0, 1, 0, 25, 0, 0], [0, 0, 0, 0, 25, 0], [0, 0, 0, 0, 0, 25]]  t_c=[1, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=5 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=5/0/4 |A|=126 A_z_bit=2 trans_entries=91854
+  baseline prefix totals: queries=719 scales=4713 descents=127 checks=236618 ties=62
+  gap plan preprocessing: kind=split gap_tests=8 gap_lll_calls=8 (loops=13 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[4] leaf_A_sizes=[30]
+  gap plan LLL total (plan nodes): calls=2 loops=8 swaps=0 size_red=4  leaf prefix(q/scl/desc/chk/ties)=75/488/20/5628/14 trans_entries=2430
+    split k=2 m=4 Lproj=24.33 Uk=2 T2=3.5 cert_ratio=6.951 alpha=3 H_p=[[73, 1, 0, 0], [1, 73, 0, 0], [0, 0, 75, 0], [0, 0, 0, 75]]
+      leaf rank=4 |A|=30 prefix(q/scl/desc/chk/ties)=75/488/20/5628/14 best_gap_ratio=1.000 raw_strict=1/3
+  certified gap split: k=2: ratio=6.951 Lproj=24.33 Uk=2 T2=3.5 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=459 nodes=1681 R2=100 global_min=0 parities=64 ties_ref=459
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/980/251/882  verify(mism/tied_found)=0/459
+    gap+proj: split_nodes=1 proj_classes=16 proj_enum_nodes=211 proj_candidates=81 proj_min_ties=63 near_cands=18 max_cand/class=16 lift_checks=324 inner(nodes/pts)=1323/513 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/88
+      verify_gap(mism/tied_found/twoV?)=0/459 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=12 near_candidate_used=12
+      adversarial example: ('tie_miss', 1, 3, 50, 4, 6, [(-1, 0, -1, -1, 0, 0), (-1, 0, -1, 1, 0, 0), (1, 0, -1, 1, 0, 0)])
+      adversarial example: ('tie_miss', 2, 3, 50, 4, 6, [(-2, -1, -1, -1, 0, 0), (0, -1, -1, 1, 0, 0), (0, 1, -1, 1, 0, 0)])
+  SHIFT h=c (shift representation=1):
+    reference: points=459 nodes=1681 R2=100 global_min=0 parities=64 ties_ref=459
+    baseline: seed(scl/desc/chk)=4/1/505 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/983/254/885  verify(mism/tied_found)=0/459
+    gap+proj: split_nodes=1 proj_classes=16 proj_enum_nodes=211 proj_candidates=81 proj_min_ties=63 near_cands=18 max_cand/class=16 lift_checks=324 inner(nodes/pts)=1323/513 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/88
+      verify_gap(mism/tied_found/twoV?)=0/459 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=12 near_candidate_used=12
+      adversarial example: ('tie_miss', 0, 3, 50, 4, 6, [(-2, 0, -1, -1, 0, 0), (-2, 0, -1, 1, 0, 0), (0, 0, -1, 1, 0, 0)])
+      adversarial example: ('tie_miss', 2, 3, 50, 4, 6, [(-2, -1, -1, -1, 0, 0), (-2, -1, -1, 1, 0, 0), (0, 1, -1, 1, 0, 0)])
+  recorded adversarial cosets: 5 (first shown above)
+
+[CASE] r6_window_gap  rank=6  category=window_gap  elapsed=1.08s
+  H rows=[[26, 0, 0, 0, -25, 0], [0, 26, 0, 0, 0, -25], [0, 0, 26, -25, 0, 0], [0, 0, -25, 25, 0, 0], [-25, 0, 0, 0, 25, 0], [0, -25, 0, 0, 0, 25]]
+  B rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, -5, 5, 0, 0], [-5, 0, 0, 0, 5, 0], [0, -5, 0, 0, 0, 5]]  D rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  t_c=[1, 1, 1, 1, 1, 1]
+  bitlen: B=3 D=1 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=22/9/6 |A|=126 A_z_bit=2 trans_entries=91854
+  baseline prefix totals: queries=719 scales=4624 descents=0 checks=233268 ties=62
+  gap plan preprocessing: kind=split gap_tests=7 gap_lll_calls=7 (loops=11 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[3] leaf_A_sizes=[14]
+  gap plan LLL total (plan nodes): calls=2 loops=24 swaps=9 size_red=6  leaf prefix(q/scl/desc/chk/ties)=22/81/0/418/6 trans_entries=378
+    split k=3 m=3 Lproj=25 Uk=1 T2=3 cert_ratio=8.333 alpha=1/25 H_p=[[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+      leaf rank=3 |A|=14 prefix(q/scl/desc/chk/ties)=22/81/0/418/6 best_gap_ratio=1.000 raw_strict=0/2
+  certified gap split: k=3: ratio=8.333 Lproj=25 Uk=1 T2=3 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=729 nodes=2059 R2=78 global_min=0 parities=64 ties_ref=729
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1191/462/1043  verify(mism/tied_found)=0/729
+    gap+proj: split_nodes=1 proj_classes=8 proj_enum_nodes=65 proj_candidates=27 proj_min_ties=27 near_cands=0 max_cand/class=8 lift_checks=216 inner(nodes/pts)=1755/729 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=27/27/378/33/6/26
+      verify_gap(mism/tied_found/twoV?)=0/729 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=216 nodes=722 R2=51 global_min=3 parities=64 ties_ref=216
+    baseline: seed(scl/desc/chk)=4/3/515 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1286/557/977  verify(mism/tied_found)=0/216
+    gap+proj: split_nodes=1 proj_classes=8 proj_enum_nodes=35 proj_candidates=8 proj_min_ties=8 near_cands=0 max_cand/class=1 lift_checks=64 inner(nodes/pts)=520/216 leaf seed(scl/desc/chk)=3/0/42 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=27/27/378/33/6/24
+      verify_gap(mism/tied_found/twoV?)=0/216 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r6_window_generic  rank=6  category=window_generic  elapsed=1.28s
+  H rows=[[221, 0, 0, 0, -121, 0], [0, 250, 0, 0, 0, -169], [0, 0, 208, -144, 0, 0], [0, 0, -144, 144, 0, 0], [-121, 0, 0, 0, 121, 0], [0, -169, 0, 0, 0, 169]]
+  B rows=[[10, 0, 0, 0, 0, 0], [0, 9, 0, 0, 0, 0], [0, 0, 8, 0, 0, 0], [0, 0, -12, 12, 0, 0], [-11, 0, 0, 0, 11, 0], [0, -13, 0, 0, 0, 13]]  D rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  t_c=[1, 1, 1, 1, 1, 1]
+  bitlen: B=4 D=1 H=8
+  baseline preprocessing: LLL(loops/swaps/size_red)=26/11/6 |A|=126 A_z_bit=2 trans_entries=91854
+  baseline prefix totals: queries=719 scales=5617 descents=0 checks=281526 ties=62
+  gap plan preprocessing: kind=leaf gap_tests=5 gap_lll_calls=5 (loops=10 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[6] leaf_A_sizes=[126]
+  gap plan LLL total (plan nodes): calls=1 loops=26 swaps=11 size_red=6  leaf prefix(q/scl/desc/chk/ties)=719/5617/0/281526/62 trans_entries=91854
+    leaf rank=6 |A|=126 prefix(q/scl/desc/chk/ties)=719/5617/0/281526/62 best_gap_ratio=1.266 raw_strict=3/5
+  no certified split (best certified ratio=1.266 < 4; raw strict gaps=3)
+  SHIFT h=0 (shift representation=0):
+    reference: points=729 nodes=2059 R2=679 global_min=0 parities=64 ties_ref=729
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1212/483/1074  verify(mism/tied_found)=0/729
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1212/483/1074 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/729 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=177 nodes=1124 R2=667 global_min=6 parities=64 ties_ref=64
+    baseline: seed(scl/desc/chk)=4/0/504 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1298/569/1154  verify(mism/tied_found)=0/64
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=4/0/504 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1298/569/1154 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/64 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r6_nogap  rank=6  category=nogap  elapsed=1.46s
+  H rows=[[4, 0, 0, 0, 0, 0], [0, 5, 0, 0, 0, 0], [0, 0, 6, 0, 0, 0], [0, 0, 0, 7, 0, 0], [0, 0, 0, 0, 8, 0], [0, 0, 0, 0, 0, 9]]
+  B rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  D rows=[[4, 0, 0, 0, 0, 0], [0, 5, 0, 0, 0, 0], [0, 0, 6, 0, 0, 0], [0, 0, 0, 7, 0, 0], [0, 0, 0, 0, 8, 0], [0, 0, 0, 0, 0, 9]]  t_c=[1, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=4 H=4
+  baseline preprocessing: LLL(loops/swaps/size_red)=5/0/0 |A|=126 A_z_bit=1 trans_entries=91854
+  baseline prefix totals: queries=719 scales=4218 descents=0 checks=212364 ties=62
+  gap plan preprocessing: kind=leaf gap_tests=5 gap_lll_calls=5 (loops=10 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[6] leaf_A_sizes=[126]
+  gap plan LLL total (plan nodes): calls=1 loops=5 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=719/4218/0/212364/62 trans_entries=91854
+    leaf rank=6 |A|=126 prefix(q/scl/desc/chk/ties)=719/4218/0/212364/62 best_gap_ratio=1.250 raw_strict=5/5
+  no certified split (best certified ratio=1.250 < 4; raw strict gaps=5)
+  SHIFT h=0 (shift representation=0):
+    reference: points=729 nodes=2059 R2=39 global_min=0 parities=64 ties_ref=729
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1309/580/1161  verify(mism/tied_found)=0/729
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1309/580/1161 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/729 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=729 nodes=2059 R2=39 global_min=0 parities=64 ties_ref=729
+    baseline: seed(scl/desc/chk)=4/1/505 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1309/580/1161  verify(mism/tied_found)=0/729
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=4/1/505 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1309/580/1161 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/729 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r6_tie_rich  rank=6  category=tie_rich  elapsed=1.62s
+  H rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]
+  B rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  D rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=1
+  baseline preprocessing: LLL(loops/swaps/size_red)=5/0/0 |A|=126 A_z_bit=1 trans_entries=91854
+  baseline prefix totals: queries=719 scales=3333 descents=0 checks=166794 ties=62
+  gap plan preprocessing: kind=leaf gap_tests=5 gap_lll_calls=5 (loops=10 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[6] leaf_A_sizes=[126]
+  gap plan LLL total (plan nodes): calls=1 loops=5 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=719/3333/0/166794/62 trans_entries=91854
+    leaf rank=6 |A|=126 prefix(q/scl/desc/chk/ties)=719/3333/0/166794/62 best_gap_ratio=1.000 raw_strict=0/5
+  no certified split (best certified ratio=1.000 < 4; raw strict gaps=0)
+  SHIFT h=0 (shift representation=0):
+    reference: points=729 nodes=2083 R2=6 global_min=0 parities=64 ties_ref=729
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1170/441/1048  verify(mism/tied_found)=0/729
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1170/441/1048 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/729 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=729 nodes=2083 R2=6 global_min=0 parities=64 ties_ref=729
+    baseline: seed(scl/desc/chk)=3/1/379 dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1170/441/1048  verify(mism/tied_found)=0/729
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=3/1/379 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1170/441/1048 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/729 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+--- RANK r=8 (MachineFi Gaussian dimension s=4) ---
+[CASE] r8_block_gap  rank=8  category=block_gap  elapsed=8.67s
+  H rows=[[2, 1, 0, 0, 0, 0, 0, 0], [1, 2, 0, 0, 0, 0, 0, 0], [0, 0, 25, 0, 0, 0, 0, 0], [0, 0, 0, 25, 0, 0, 0, 0], [0, 0, 0, 0, 25, 0, 0, 0], [0, 0, 0, 0, 0, 25, 0, 0], [0, 0, 0, 0, 0, 0, 25, 0], [0, 0, 0, 0, 0, 0, 0, 25]]
+  B rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  D rows=[[2, 1, 0, 0, 0, 0, 0, 0], [1, 2, 0, 0, 0, 0, 0, 0], [0, 0, 25, 0, 0, 0, 0, 0], [0, 0, 0, 25, 0, 0, 0, 0], [0, 0, 0, 0, 25, 0, 0, 0], [0, 0, 0, 0, 0, 25, 0, 0], [0, 0, 0, 0, 0, 0, 25, 0], [0, 0, 0, 0, 0, 0, 0, 25]]  t_c=[1, 1, 1, 1, 1, 1, 1, 1]
+  bitlen: B=1 D=5 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=7/0/1 |A|=510 A_z_bit=1 trans_entries=3346110
+  baseline prefix totals: queries=6133 scales=45464 descents=1 checks=9235201 ties=254
+  gap plan preprocessing: kind=split gap_tests=12 gap_lll_calls=12 (loops=31 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[6] leaf_A_sizes=[126]
+  gap plan LLL total (plan nodes): calls=2 loops=12 swaps=0 size_red=1  leaf prefix(q/scl/desc/chk/ties)=719/3333/0/166794/62 trans_entries=91854
+    split k=2 m=6 Lproj=25 Uk=2 T2=3.5 cert_ratio=7.143 alpha=1/25 H_p=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]
+      leaf rank=6 |A|=126 prefix(q/scl/desc/chk/ties)=719/3333/0/166794/62 best_gap_ratio=1.000 raw_strict=0/5
+  certified gap split: k=2: ratio=7.143 Lproj=25 Uk=2 T2=3.5 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=5103 nodes=17809 R2=152 global_min=0 parities=256 ties_ref=5103
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/12177/5616/11209  verify(mism/tied_found)=0/5103
+    gap+proj: split_nodes=1 proj_classes=64 proj_enum_nodes=2083 proj_candidates=729 proj_min_ties=729 near_cands=0 max_cand/class=64 lift_checks=2916 inner(nodes/pts)=12393/5103 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1170/441/1048
+      verify_gap(mism/tied_found/twoV?)=0/5103 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=5103 nodes=17809 R2=152 global_min=0 parities=256 ties_ref=5103
+    baseline: seed(scl/desc/chk)=6/8/3563 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/11628/5067/10670  verify(mism/tied_found)=0/5103
+    gap+proj: split_nodes=1 proj_classes=64 proj_enum_nodes=2083 proj_candidates=729 proj_min_ties=729 near_cands=0 max_cand/class=64 lift_checks=2916 inner(nodes/pts)=12393/5103 leaf seed(scl/desc/chk)=4/6/625 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1170/441/1051
+      verify_gap(mism/tied_found/twoV?)=0/5103 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r8_sheared_gap  rank=8  category=sheared_gap  elapsed=15.44s
+  H rows=[[2, 1, 1, 0, 0, 0, 0, 0], [1, 2, 0, 1, 0, 0, 0, 0], [1, 0, 25, 0, 0, 0, 0, 0], [0, 1, 0, 25, 0, 0, 0, 0], [0, 0, 0, 0, 25, 0, 0, 0], [0, 0, 0, 0, 0, 25, 0, 0], [0, 0, 0, 0, 0, 0, 25, 0], [0, 0, 0, 0, 0, 0, 0, 25]]
+  B rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  D rows=[[2, 1, 1, 0, 0, 0, 0, 0], [1, 2, 0, 1, 0, 0, 0, 0], [1, 0, 25, 0, 0, 0, 0, 0], [0, 1, 0, 25, 0, 0, 0, 0], [0, 0, 0, 0, 25, 0, 0, 0], [0, 0, 0, 0, 0, 25, 0, 0], [0, 0, 0, 0, 0, 0, 25, 0], [0, 0, 0, 0, 0, 0, 0, 25]]  t_c=[1, 0, 0, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=5 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=7/0/4 |A|=510 A_z_bit=2 trans_entries=3346110
+  baseline prefix totals: queries=6133 scales=45459 descents=807 checks=9238250 ties=254
+  gap plan preprocessing: kind=split gap_tests=12 gap_lll_calls=12 (loops=31 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[6] leaf_A_sizes=[126]
+  gap plan LLL total (plan nodes): calls=2 loops=12 swaps=0 size_red=4  leaf prefix(q/scl/desc/chk/ties)=719/5243/184/261402/62 trans_entries=91854
+    split k=2 m=6 Lproj=24.33 Uk=2 T2=3.5 cert_ratio=6.951 alpha=3 H_p=[[73, 1, 0, 0, 0, 0], [1, 73, 0, 0, 0, 0], [0, 0, 75, 0, 0, 0], [0, 0, 0, 75, 0, 0], [0, 0, 0, 0, 75, 0], [0, 0, 0, 0, 0, 75]]
+      leaf rank=6 |A|=126 prefix(q/scl/desc/chk/ties)=719/5243/184/261402/62 best_gap_ratio=1.000 raw_strict=1/5
+  certified gap split: k=2: ratio=6.951 Lproj=24.33 Uk=2 T2=3.5 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=4131 nodes=15847 R2=150 global_min=0 parities=256 ties_ref=4131
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/10714/4153/10042  verify(mism/tied_found)=0/4131
+    gap+proj: split_nodes=1 proj_classes=64 proj_enum_nodes=2083 proj_candidates=729 proj_min_ties=567 near_cands=162 max_cand/class=64 lift_checks=2916 inner(nodes/pts)=11907/4617 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1192/463/1055
+      verify_gap(mism/tied_found/twoV?)=0/4131 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=48 near_candidate_used=48
+      adversarial example: ('tie_miss', 1, 3, 50, 4, 6, [(-1, 0, -1, -1, 0, 0, 0, 0), (-1, 0, -1, 1, 0, 0, 0, 0), (1, 0, -1, 1, 0, 0, 0, 0)])
+      adversarial example: ('tie_miss', 2, 3, 50, 4, 6, [(-2, -1, -1, -1, 0, 0, 0, 0), (0, -1, -1, 1, 0, 0, 0, 0), (0, 1, -1, 1, 0, 0, 0, 0)])
+  SHIFT h=c (shift representation=1):
+    reference: points=4131 nodes=15847 R2=150 global_min=0 parities=256 ties_ref=4131
+    baseline: seed(scl/desc/chk)=4/1/2041 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/10741/4180/10069  verify(mism/tied_found)=0/4131
+    gap+proj: split_nodes=1 proj_classes=64 proj_enum_nodes=2083 proj_candidates=729 proj_min_ties=567 near_cands=162 max_cand/class=64 lift_checks=2916 inner(nodes/pts)=11907/4617 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=729/729/91854/1192/463/1055
+      verify_gap(mism/tied_found/twoV?)=0/4131 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=48 near_candidate_used=48
+      adversarial example: ('tie_miss', 0, 3, 50, 4, 6, [(-2, 0, -1, -1, 0, 0, 0, 0), (-2, 0, -1, 1, 0, 0, 0, 0), (0, 0, -1, 1, 0, 0, 0, 0)])
+      adversarial example: ('tie_miss', 2, 3, 50, 4, 6, [(-2, -1, -1, -1, 0, 0, 0, 0), (-2, -1, -1, 1, 0, 0, 0, 0), (0, 1, -1, 1, 0, 0, 0, 0)])
+  recorded adversarial cosets: 5 (first shown above)
+
+[CASE] r8_window_gap  rank=8  category=window_gap  elapsed=21.79s
+  H rows=[[26, 0, 0, 0, 0, -25, 0, 0], [0, 26, 0, 0, 0, 0, -25, 0], [0, 0, 26, 0, 0, 0, 0, -25], [0, 0, 0, 26, -25, 0, 0, 0], [0, 0, 0, -25, 25, 0, 0, 0], [-25, 0, 0, 0, 0, 25, 0, 0], [0, -25, 0, 0, 0, 0, 25, 0], [0, 0, -25, 0, 0, 0, 0, 25]]
+  B rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, -5, 5, 0, 0, 0], [-5, 0, 0, 0, 0, 5, 0, 0], [0, -5, 0, 0, 0, 0, 5, 0], [0, 0, -5, 0, 0, 0, 0, 5]]  D rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  t_c=[1, 1, 1, 1, 1, 1, 1, 1]
+  bitlen: B=3 D=1 H=5
+  baseline preprocessing: LLL(loops/swaps/size_red)=38/16/8 |A|=510 A_z_bit=2 trans_entries=3346110
+  baseline prefix totals: queries=6133 scales=44946 descents=0 checks=9168624 ties=254
+  gap plan preprocessing: kind=split gap_tests=10 gap_lll_calls=10 (loops=24 swaps=0 size_red=0) splits=1 height=1 leaf_ranks=[4] leaf_A_sizes=[30]
+  gap plan LLL total (plan nodes): calls=2 loops=41 swaps=16 size_red=8  leaf prefix(q/scl/desc/chk/ties)=75/302/0/3512/14 trans_entries=2430
+    split k=4 m=4 Lproj=25 Uk=1 T2=4 cert_ratio=6.250 alpha=1/25 H_p=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+      leaf rank=4 |A|=30 prefix(q/scl/desc/chk/ties)=75/302/0/3512/14 best_gap_ratio=1.000 raw_strict=0/3
+  certified gap split: k=4: ratio=6.250 Lproj=25 Uk=1 T2=4 pass=True
+  SHIFT h=0 (shift representation=0):
+    reference: points=6561 nodes=19171 R2=104 global_min=0 parities=256 ties_ref=6561
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/12452/5891/10940  verify(mism/tied_found)=0/6561
+    gap+proj: split_nodes=1 proj_classes=16 proj_enum_nodes=211 proj_candidates=81 proj_min_ties=81 near_cands=0 max_cand/class=16 lift_checks=1296 inner(nodes/pts)=21303/7209 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/90
+      verify_gap(mism/tied_found/twoV?)=0/6561 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=1296 nodes=4613 R2=68 global_min=4 parities=256 ties_ref=1296
+    baseline: seed(scl/desc/chk)=4/4/2066 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/14365/7804/12197  verify(mism/tied_found)=0/1296
+    gap+proj: split_nodes=1 proj_classes=16 proj_enum_nodes=111 proj_candidates=16 proj_min_ties=16 near_cands=0 max_cand/class=1 lift_checks=256 inner(nodes/pts)=4208/1424 leaf seed(scl/desc/chk)=3/0/90 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=81/81/2430/109/28/91
+      verify_gap(mism/tied_found/twoV?)=0/1296 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r8_window_generic  rank=8  category=window_generic  elapsed=28.98s
+  H rows=[[929, 0, 0, 0, 0, -529, 0, 0], [0, 845, 0, 0, 0, 0, -484, 0], [0, 0, 765, 0, 0, 0, 0, -441], [0, 0, 0, 865, -576, 0, 0, 0], [0, 0, 0, -576, 576, 0, 0, 0], [-529, 0, 0, 0, 0, 529, 0, 0], [0, -484, 0, 0, 0, 0, 484, 0], [0, 0, -441, 0, 0, 0, 0, 441]]
+  B rows=[[20, 0, 0, 0, 0, 0, 0, 0], [0, 19, 0, 0, 0, 0, 0, 0], [0, 0, 18, 0, 0, 0, 0, 0], [0, 0, 0, 17, 0, 0, 0, 0], [0, 0, 0, -24, 24, 0, 0, 0], [-23, 0, 0, 0, 0, 23, 0, 0], [0, -22, 0, 0, 0, 0, 22, 0], [0, 0, -21, 0, 0, 0, 0, 21]]  D rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  t_c=[1, 1, 1, 1, 1, 1, 1, 1]
+  bitlen: B=5 D=1 H=10
+  baseline preprocessing: LLL(loops/swaps/size_red)=38/16/8 |A|=510 A_z_bit=2 trans_entries=3346110
+  baseline prefix totals: queries=6133 scales=58661 descents=0 checks=11895642 ties=254
+  gap plan preprocessing: kind=leaf gap_tests=7 gap_lll_calls=7 (loops=21 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[8] leaf_A_sizes=[510]
+  gap plan LLL total (plan nodes): calls=1 loops=38 swaps=16 size_red=8  leaf prefix(q/scl/desc/chk/ties)=6133/58661/0/11895642/254 trans_entries=3346110
+    leaf rank=8 |A|=510 prefix(q/scl/desc/chk/ties)=6133/58661/0/11895642/254 best_gap_ratio=1.121 raw_strict=3/7
+  no certified split (best certified ratio=1.121 < 4; raw strict gaps=3)
+  SHIFT h=0 (shift representation=0):
+    reference: points=6561 nodes=19257 R2=3404 global_min=0 parities=256 ties_ref=6561
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/12575/6014/11709  verify(mism/tied_found)=0/6561
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/12575/6014/11709 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/6561 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=1229 nodes=11130 R2=3380 global_min=8 parities=256 ties_ref=256
+    baseline: seed(scl/desc/chk)=4/0/2040 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/14467/7906/13523  verify(mism/tied_found)=0/256
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=4/0/2040 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/14467/7906/13523 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/256 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r8_nogap  rank=8  category=nogap  elapsed=34.80s
+  H rows=[[4, 0, 0, 0, 0, 0, 0, 0], [0, 5, 0, 0, 0, 0, 0, 0], [0, 0, 6, 0, 0, 0, 0, 0], [0, 0, 0, 7, 0, 0, 0, 0], [0, 0, 0, 0, 8, 0, 0, 0], [0, 0, 0, 0, 0, 9, 0, 0], [0, 0, 0, 0, 0, 0, 10, 0], [0, 0, 0, 0, 0, 0, 0, 11]]
+  B rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  D rows=[[4, 0, 0, 0, 0, 0, 0, 0], [0, 5, 0, 0, 0, 0, 0, 0], [0, 0, 6, 0, 0, 0, 0, 0], [0, 0, 0, 7, 0, 0, 0, 0], [0, 0, 0, 0, 8, 0, 0, 0], [0, 0, 0, 0, 0, 9, 0, 0], [0, 0, 0, 0, 0, 0, 10, 0], [0, 0, 0, 0, 0, 0, 0, 11]]  t_c=[1, 0, 0, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=4 H=4
+  baseline preprocessing: LLL(loops/swaps/size_red)=7/0/0 |A|=510 A_z_bit=1 trans_entries=3346110
+  baseline prefix totals: queries=6133 scales=41596 descents=0 checks=8465032 ties=254
+  gap plan preprocessing: kind=leaf gap_tests=7 gap_lll_calls=7 (loops=21 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[8] leaf_A_sizes=[510]
+  gap plan LLL total (plan nodes): calls=1 loops=7 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=6133/41596/0/8465032/254 trans_entries=3346110
+    leaf rank=8 |A|=510 prefix(q/scl/desc/chk/ties)=6133/41596/0/8465032/254 best_gap_ratio=1.250 raw_strict=7/7
+  no certified split (best certified ratio=1.250 < 4; raw strict gaps=7)
+  SHIFT h=0 (shift representation=0):
+    reference: points=6561 nodes=19177 R2=60 global_min=0 parities=256 ties_ref=6561
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/15580/9019/14504  verify(mism/tied_found)=0/6561
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/15580/9019/14504 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/6561 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=6561 nodes=19177 R2=60 global_min=0 parities=256 ties_ref=6561
+    baseline: seed(scl/desc/chk)=4/1/2041 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/15580/9019/14504  verify(mism/tied_found)=0/6561
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=4/1/2041 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/15580/9019/14504 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/6561 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+[CASE] r8_tie_rich  rank=8  category=tie_rich  elapsed=39.43s
+  H rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]
+  B rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  D rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=1
+  baseline preprocessing: LLL(loops/swaps/size_red)=7/0/0 |A|=510 A_z_bit=1 trans_entries=3346110
+  baseline prefix totals: queries=6133 scales=32628 descents=0 checks=6633132 ties=254
+  gap plan preprocessing: kind=leaf gap_tests=7 gap_lll_calls=7 (loops=21 swaps=0 size_red=0) splits=0 height=0 leaf_ranks=[8] leaf_A_sizes=[510]
+  gap plan LLL total (plan nodes): calls=1 loops=7 swaps=0 size_red=0  leaf prefix(q/scl/desc/chk/ties)=6133/32628/0/6633132/254 trans_entries=3346110
+    leaf rank=8 |A|=510 prefix(q/scl/desc/chk/ties)=6133/32628/0/6633132/254 best_gap_ratio=1.000 raw_strict=0/7
+  no certified split (best certified ratio=1.000 < 4; raw strict gaps=0)
+  SHIFT h=0 (shift representation=0):
+    reference: points=6561 nodes=20103 R2=8 global_min=0 parities=256 ties_ref=6561
+    baseline: seed(scl/desc/chk)=0/0/0 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/12309/5748/11535  verify(mism/tied_found)=0/6561
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=0/0/0 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/12309/5748/11535 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/6561 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+  SHIFT h=c (shift representation=1):
+    reference: points=6561 nodes=20103 R2=8 global_min=0 parities=256 ties_ref=6561
+    baseline: seed(scl/desc/chk)=3/1/1531 dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/12309/5748/11535  verify(mism/tied_found)=0/6561
+    gap+proj: split_nodes=0 proj_classes=0 proj_enum_nodes=0 proj_candidates=0 proj_min_ties=0 near_cands=0 max_cand/class=0 lift_checks=0 inner(nodes/pts)=0/0 leaf seed(scl/desc/chk)=3/1/1531 leaf dijk(nodes/settled/relax/pushes/stale/max_pq)=6561/6561/3346110/12309/5748/11535 [leaf fallback = baseline leaf]
+      verify_gap(mism/tied_found/twoV?)=0/6561 gap_vs_baseline_mism=0 proj_winner_fail=0 tie_miss=0 near_candidate_used=0
+
+========================================================================================
+SUMMARY TABLE (one row per case; totals over both shifts)
+========================================================================================
+case               rank   plan  leaf_r base_pref_q base_pref_chk gap_pref_q gap_pref_chk base_relax  gap_relax proj_cls lift_chk win_fail tie_miss base_fail gap_fail
+block_gap             2  split     [1]          5           46          0           0        108         12        4       12        0        0        0        0
+sheared_gap           2  split     [1]          5           57          0           0        108         12        4       12        0        0        0        0
+window_gap            2  split     [1]          5           46          0           0        108         12        4       10        0        0        0        0
+window_generic        2   leaf     [2]          5           54          5          54        108        108        0        0        0        0        0        0
+nogap                 2   leaf     [2]          5           40          5          40        108        108        0        0        0        0        0        0
+tie_rich              2   leaf     [2]          5           34          5          34        108        108        0        0        0        0        0        0
+block_gap             4  split     [2]         75         4965          5          34       4860        108        8       72        0        0        0        0
+sheared_gap           4  split     [2]         75         5093          5          61       4860        108        8       72        0        6        0        0
+window_gap            4  split     [2]         75         4918          5          34       4860        108        8       52        0        0        0        0
+window_generic        4   leaf     [4]         75         5970         75        5970       4860       4860        0        0        0        0        0        0
+nogap                 4   leaf     [4]         75         4370         75        4370       4860       4860        0        0        0        0        0        0
+tie_rich              4   leaf     [4]         75         3512         75        3512       4860       4860        0        0        0        0        0        0
+adv_shift             4  split     [2]         75         5093          5          61       4860        108        8       72        3        3        0        0
+block_gap             6  split     [4]        719       236121         75        3512     183708       4860       32      648        0        0        0        0
+sheared_gap           6  split     [4]        719       236618         75        5628     183708       4860       32      648        0       24        0        0
+window_gap            6  split     [3]        719       233268         22         418     183708        756       16      280        0        0        0        0
+window_generic        6   leaf     [6]        719       281526        719      281526     183708     183708        0        0        0        0        0        0
+nogap                 6   leaf     [6]        719       212364        719      212364     183708     183708        0        0        0        0        0        0
+tie_rich              6   leaf     [6]        719       166794        719      166794     183708     183708        0        0        0        0        0        0
+block_gap             8  split     [6]       6133      9235201        719      166794    6692220     183708      128     5832        0        0        0        0
+sheared_gap           8  split     [6]       6133      9238250        719      261402    6692220     183708      128     5832        0       96        0        0
+window_gap            8  split     [4]       6133      9168624         75        3512    6692220       4860       32     1552        0        0        0        0
+window_generic        8   leaf     [8]       6133     11895642       6133    11895642    6692220    6692220        0        0        0        0        0        0
+nogap                 8   leaf     [8]       6133      8465032       6133     8465032    6692220    6692220        0        0        0        0        0        0
+tie_rich              8   leaf     [8]       6133      6633132       6133     6633132    6692220    6692220        0        0        0        0        0        0
+
+TOTALS: {'base_pref_q': 41667, 'base_pref_chk': 56036770, 'gap_pref_q': 22501, 'gap_pref_chk': 28109926, 'base_relax': 41290236, 'gap_relax': 21025908, 'proj_cls': 412, 'lift_chk': 15094, 'win_fail': 3, 'tie_miss': 129, 'base_fail': 0, 'gap_fail': 0, 'gap_tests': 124, 'gap_cert_splits': 13}
+
+========================================================================================
+COST ACCOUNTING / PROVED BOUNDS / STOPPING RULE
+========================================================================================
+Baseline proved Zhang prefix bound: (6*2^(3/2))^r = 16.970563^r = 2^(4.084963 r)
+Conditional Dijkstra+seed bound given A(Lambda): 6^r = 2^(2.584963 r); prefix bound > 6^r all r>=1.
+Gap certification criterion: Lproj > 4*max(Uk,T2), exact rational; T2=sum GS(A), q=2;
+  T2 is the Babai covering-radius-squared bound for parity-2 inner cosets; projection bound
+  R(y*)-R_min <= T2 is exact without any gap; the gap makes projected candidate sets small.
+Per-rank empirical and bound comparison:
+  rank 2: cases=6 split_cases=3; empirical base_pref_chk=277 gap_pref_chk=128 base_relax=648 gap_relax=360 proj_classes=12 lift_checks=34 winner_fail=0 tie_miss=0
+    proved baseline prefix 16.9706^2 = 2^8.170; 6^2 = 2^5.170
+    split plans at rank 2: best max leaf rank=1 (prefix bound 16.9706^1=2^4.085); worst leaf rank=1
+  rank 4: cases=7 split_cases=4; empirical base_pref_chk=33921 gap_pref_chk=14042 base_relax=34020 gap_relax=15012 proj_classes=32 lift_checks=268 winner_fail=3 tie_miss=9
+    proved baseline prefix 16.9706^4 = 2^16.340; 6^4 = 2^10.340
+    split plans at rank 4: best max leaf rank=2 (prefix bound 16.9706^2=2^8.170); worst leaf rank=2
+  rank 6: cases=6 split_cases=3; empirical base_pref_chk=1366691 gap_pref_chk=670242 base_relax=1102248 gap_relax=561600 proj_classes=80 lift_checks=1576 winner_fail=0 tie_miss=24
+    proved baseline prefix 16.9706^6 = 2^24.510; 6^6 = 2^15.510
+    split plans at rank 6: best max leaf rank=3 (prefix bound 16.9706^3=2^12.255); worst leaf rank=4
+  rank 8: cases=6 split_cases=3; empirical base_pref_chk=54635881 gap_pref_chk=27425514 base_relax=40153320 gap_relax=20448936 proj_classes=288 lift_checks=13216 winner_fail=0 tie_miss=96
+    proved baseline prefix 16.9706^8 = 2^32.680; 6^8 = 2^20.680
+    split plans at rank 8: best max leaf rank=4 (prefix bound 16.9706^4=2^16.340); worst leaf rank=6
+
+Stopping / verdict:
+ 1. Certified gaps (Lproj > 4*max(Uk,T2)) exist on block_gap, sheared_gap and window_gap;
+    sheared_gap exhibits projected-winner failures (tie misses and, on the rational-shift
+    rank-4 adversarial coset, a strict winner failure), so projection-bound candidate
+    enumeration + lifting is not optional and is charged in full.
+ 2. Generic window lattices (window_generic) have comparable successive minima (ratios well
+    below the certified threshold) so no certified split is produced; gap certification cost
+    is still charged but the plan falls back to the full-rank prefix leaf (exactly baseline).
+    nogap and tie_rich likewise have no certified split.
+ 3. On low-rank splits k=1,2 the preprocessing prefix rank drops to r-k; this is a restricted
+    factor (16.97)^k saving in the proved prefix bound (and actual small-rank counts). With
+    fixed k the base stays 16.9706 > 6, so 16.97^(r-k) exceeds 6^r for large enough r (already
+    at r>=6 for k=2: r6 leaf4=2^16.34>6^6=2^15.51; r8 leaf6=2^24.51>6^8=2^20.68).
+    Large-rank splits (window_gap k=r/2: 16.9706^(r/2)=2^(2.042r) < 6^r) do cross below 6^r,
+    but only for lattices actually possessing such a certified gap; no generic replacement is proved.
+ 4. STOP unconditional gap-replacement claim: generic window lattices show no genuine useful
+    gap and prefix preparation still dominates; keep only the restricted-rank structured
+    improvement and exact projection/lifting statement. No O(n^(1/3)) or practical ECDLP claim.
+
+ALL DONE. deterministic total runtime: 39.43s
