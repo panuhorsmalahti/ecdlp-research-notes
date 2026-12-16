@@ -1,0 +1,324 @@
+REVERSIBLE GARBAGE TOY STUDY (exact finite enumeration)
+command: python reversible_garbage_toy.py
+python: 3.13.14 | platform: win32
+
+[1] FIXTURES: actual prime-order toy elliptic curves E/F_p
+    all pairwise group-law equalities verified: ec_add(pts[i],pts[j]) == pts[(i+j) mod n]
+fixture    n  b    p  a  b_coeff  generator G  #E(Fp)  gen_order=n
+-------  ---  -  ---  -  -------  -----------  ------  -----------
+E11       11  4    7  1        6  (1, 1)           11      yes    
+E13       13  4    7  0        3  (1, 2)           13      yes    
+E17       17  5   11  2        4  (0, 2)           17      yes    
+E31       31  5   23  5        1  (0, 1)           31      yes    
+E53       53  6   41  1       20  (0, 15)          53      yes    
+E59       59  6   47  1        4  (0, 2)           59      yes    
+E67       67  7   59  1       13  (1, 29)          67      yes    
+E127     127  7  127  0        3  (1, 2)          127      yes    
+E239     239  8  227  1      206  (3, 3)          239      yes    
+E251     251  8  239  1       27  (0, 79)         251      yes    
+
+[2] EXACT MICROGATE CHECKS AND BRANCH-AMBIGUITY COLLISIONS
+  fixtures checked: 10
+  conditional translation: bijection on 2n states 10/10, inverse exact 10/10
+  conditional doubling:    bijection on 2n states 10/10, inverse exact 10/10
+  signed-trit translation: bijection on 3n states 10/10, inverse exact 10/10
+  selector erasure (0/1/2 branches), fiber sizes: translation 2 (10 fixtures), doubling 2 (10), trit 3 (10)
+  branch pair 2P and 2P+G: both bijections, identical image G in 10/10 fixtures; selector-erasure collisions counted: 868 (2 per output point)
+  full bare binary double-and-add microcircuit: bijective on K_bits x G in 10 fixtures; total states verified: 159360
+  selector-chain erasure on full (K_bits x G) (small fixtures: 6 fixtures, b=4..6):
+    each output Q has fiber 2^b in [16, 32, 64]; verified on 9088 states total
+  projective normalization: for each finite point (n-1 points), exactly p-1 projective
+    scale representatives normalize to the same affine point; normalization is (p-1)-to-1
+    without retaining the scale or a canonicalization certificate. Counts per fixture:
+fixture  finite_pts  scale_fiber  log2(scale_fiber)  exception                                   
+-------  ----------  -----------  -----------------  --------------------------------------------
+E11              10            6              2.585  Z=0 is the separate point at infinity branch
+E13              12            6              2.585  Z=0 is the separate point at infinity branch
+E17              16           10              3.322  Z=0 is the separate point at infinity branch
+E31              30           22              4.459  Z=0 is the separate point at infinity branch
+E53              52           40              5.322  Z=0 is the separate point at infinity branch
+E59              58           46              5.524  Z=0 is the separate point at infinity branch
+E67              66           58              5.858  Z=0 is the separate point at infinity branch
+E127            126          126              6.977  Z=0 is the separate point at infinity branch
+E239            238          226              7.820  Z=0 is the separate point at infinity branch
+E251            250          238              7.895  Z=0 is the separate point at infinity branch
+
+[3] CONSTRUCTIONS, GARBAGE MEASUREMENTS, AND ENUMERATIVE RECOVERY
+    Convention: microgate = conditional translation / unconditional doubling or halving /
+    signed-digit conditional add / scalar CNOT / planted oracle gate. Point register labels
+    are group elements i <-> [i]G; no circuit gate reads the label as a scalar except the
+    explicitly charged zero-garbage dlog table.
+
+3.1 Standard copy-preserving binary scalar multiplication (K retained)
+fixture    n  b  S_fwd  S_inv  gphys_bits  gstates   H(g)  log2(n)  list_size  r_eff  trials_mean  work_mean  work_worst  recovered
+-------  ---  -  -----  -----  ----------  -------  -----  -------  ---------  -----  -----------  ---------  ----------  ---------
+E11       11  4      8      8           4       11  3.459    3.459         11      4         6.00       48.0        88.0       1.00
+E13       13  4      8      8           4       13  3.700    3.700         13      4         7.00       56.0       104.0       1.00
+E17       17  5     10     10           5       17  4.087    4.087         17      5         9.00       90.0       170.0       1.00
+E31       31  5     10     10           5       31  4.954    4.954         31      5        16.00      160.0       310.0       1.00
+E53       53  6     12     12           6       53  5.728    5.728         53      6        27.00      324.0       636.0       1.00
+E59       59  6     12     12           6       59  5.883    5.883         59      6        30.00      360.0       708.0       1.00
+E67       67  7     14     14           7       67  6.066    6.066         67      7        34.00      476.0       938.0       1.00
+E127     127  7     14     14           7      127  6.989    6.989        127      7        64.00      896.0      1778.0       1.00
+E239     239  8     16     16           8      239  7.901    7.901        239      8       120.00     1920.0      3824.0       1.00
+E251     251  8     16     16           8      251  7.972    7.972        251      8       126.00     2016.0      4016.0       1.00
+    gates are microgates: b doublings + b bit-controlled translations (forward); inverse symmetric.
+    work = trials * inverse microgates; recovery uses Test: inverse state has P=0 and scalar g<n.
+
+3.2 Bennett compute-copy-uncompute (F, COPY Q, F^{-1})
+fixture    n  b  S_bit(5b)  S_micro(4b+1)  gphys_bits  gstates   H(g)  list_size  r_eff  trials_mean  work_mean  work_worst
+-------  ---  -  ---------  -------------  ----------  -------  -----  ---------  -----  -----------  ---------  ----------
+E11       11  4         20             17           4       11  3.459         11      4         6.00      102.0       187.0
+E13       13  4         20             17           4       13  3.700         13      4         7.00      119.0       221.0
+E17       17  5         25             21           5       17  4.087         17      5         9.00      189.0       357.0
+E31       31  5         25             21           5       31  4.954         31      5        16.00      336.0       651.0
+E53       53  6         30             25           6       53  5.728         53      6        27.00      675.0      1325.0
+E59       59  6         30             25           6       59  5.883         59      6        30.00      750.0      1475.0
+E67       67  7         35             29           7       67  6.066         67      7        34.00      986.0      1943.0
+E127     127  7         35             29           7      127  6.989        127      7        64.00     1856.0      3683.0
+E239     239  8         40             33           8      239  7.901        239      8       120.00     3960.0      7887.0
+E251     251  8         40             33           8      251  7.972        251      8       126.00     4158.0      8283.0
+    F retains K; after F+COPY+F^{-1} the state is (K=k, P=0, R=Q), so garbage is still K (b bits).
+    COPY is b CNOTs on the b-bit index-labelled point register (R ^= P).
+
+3.3 Signed-digit recodings NAF, wNAF(w=3), wNAF(w=4) (digit register D retained)
+fixture  recoding    n  b  L  S_fwd*  S_inv*  gphys_bits  packed_bits  gstates   H(g)  r_eff  trials_mean  work_mean  work_worst  ambient_strings  amb_avg_valid/Q  amb_max_valid/Q
+-------  --------  ---  -  -  ------  ------  ----------  -----------  -------  -----  -----  -----------  ---------  ----------  ---------------  ---------------  ---------------
+E11      NAF        11  4  5      15      15          10         7.92       11  3.459      4         6.00       90.0       165.0              243             22.1               23
+E11      wNAF3      11  4  5      15      15          15        11.61       11  3.459      4         6.00       90.0       165.0             3125            284.1              285
+E11      wNAF4      11  4  5      15      15          20        15.85       11  3.459      4         6.00       90.0       165.0            59049           5368.1             5369
+E13      NAF        13  4  5      15      15          10         7.92       13  3.700      4         7.00      105.0       195.0              243             18.7               19
+E13      wNAF3      13  4  5      15      15          15        11.61       13  3.700      4         7.00      105.0       195.0             3125            240.4              241
+E13      wNAF4      13  4  5      15      15          20        15.85       13  3.700      4         7.00      105.0       195.0            59049           4542.2             4543
+E17      NAF        17  5  6      18      18          12         9.51       17  4.087      5         9.00      162.0       306.0              729             42.9               48
+E17      wNAF3      17  5  6      18      18          18        13.93       17  4.087      5         9.00      162.0       306.0            15625            919.1              928
+E17      wNAF4      17  5  6      18      18          24        19.02       17  4.087      5         9.00      162.0       306.0           531441          31261.2            31262
+E31      NAF        31  5  6      18      18          12         9.51       31  4.954      5        16.00      288.0       558.0              729             23.5               30
+E31      wNAF3      31  5  6      18      18          18        13.93       31  4.954      5        16.00      288.0       558.0            15625            504.0              526
+E31      wNAF4      31  5  6      18      18          24        19.02       31  4.954      5        16.00      288.0       558.0           531441          17143.3            17168
+E53      NAF        53  6  7      21      21          14        11.09       53  5.728      6        27.00      567.0      1113.0             2187             41.3               47
+E53      wNAF3      53  6  7      21      21          21        16.25       53  5.728      6        27.00      567.0      1113.0            78125           1474.1             1481
+E53      wNAF4      53  6  7      21      21          28        22.19       53  5.728      6        27.00      567.0      1113.0          4782969          90244.7            90293
+E59      NAF        59  6  7      21      21          14        11.09       59  5.883      6        30.00      630.0      1239.0             2187             37.1               44
+E59      wNAF3      59  6  7      21      21          21        16.25       59  5.883      6        30.00      630.0      1239.0            78125           1324.2             1351
+E59      wNAF4      59  6  7      21      21          28        22.19       59  5.883      6        30.00      630.0      1239.0          4782969          81067.3            81136
+E67      NAF        67  7  8      24      24          16        12.68       67  6.066      7        34.00      816.0      1608.0             6561             97.9              116
+E67      wNAF3      67  7  8      24      24          24        18.58       67  6.066      7        34.00      816.0      1608.0           390625           5830.2             5947
+E67      wNAF4      67  7  8      24      24          32        25.36       67  6.066      7        34.00      816.0      1608.0         43046721         642488.4           642611
+E127     NAF       127  7  8      24      24          16        12.68      127  6.989      7        64.00     1536.0      3048.0             6561             51.7               78
+E127     wNAF3     127  7  8      24      24          24        18.58      127  6.989      7        64.00     1536.0      3048.0           390625           3075.8             3310
+E127     wNAF4     127  7  8      24      24          32        25.36      127  6.989      7        64.00     1536.0      3048.0         43046721         338950.6           339854
+E239     NAF       239  8  9      27      27          18        14.26      239  7.901      8       120.00     3240.0      6453.0            19683             82.4              112
+E239     wNAF3     239  8  9      27      27          27        20.90      239  7.901      8       120.00     3240.0      6453.0          1953125           8172.1             8543
+E239     wNAF4     239  8  9      27      27          36        28.53      239  7.901      8       120.00     3240.0      6453.0        387420489        1621006.2          1623015
+E251     NAF       251  8  9      27      27          18        14.26      251  7.972      8       126.00     3402.0      6777.0            19683             78.4              112
+E251     wNAF3     251  8  9      27      27          27        20.90      251  7.972      8       126.00     3402.0      6777.0          1953125           7781.4             8202
+E251     wNAF4     251  8  9      27      27          36        28.53      251  7.972      8       126.00     3402.0      6777.0        387420489        1543507.9          1546650
+    * proxy gate counts: L recoder stages + L doublings + L signed conditional adds forward;
+      inverse symmetric. Exact signed-digit scalar-mult state simulation and canonical-list
+      uniqueness were enumerated; bit-level recoder synthesis is NOT done (proxy).
+    gphys_bits = L * ceil(log2 alphabet_size); packed_bits = L*log2(alphabet_size).
+    Valid digit vectors for k in [0,n) number exactly n; ambient digit strings are alphabet^L.
+    amb_avg_valid/Q, amb_max_valid/Q count ALL ambient strings satisfying value(D)=Q mod n,
+    i.e. false positives if one tests only P=0 without the canonical-input-slice test.
+
+3.4 Zero-garbage table-lookup construction (uses an n-entry dlog table)
+fixture    n  b  S_oracle_micro  S_table_CNOT  table_entries  C_synth_bits  T_full_bits  gphys_bits  gstates  trials  recovered  valid+invalidK_injective
+-------  ---  -  --------------  ------------  -------------  ------------  -----------  ----------  -------  ------  ---------  ------------------------
+E11       11  4              14           100             11            44          144           0        1       1         11            yes           
+E13       13  4              14           116             13            52          168           0        1       1         13            yes           
+E17       17  5              17           185             17            85          270           0        1       1         17            yes           
+E31       31  5              17           325             31           155          480           0        1       1         31            yes           
+E53       53  6              20           654             53           318          972           0        1       1         53            yes           
+E59       59  6              20           726             59           354         1080           0        1       1         59            yes           
+E67       67  7              23           959             67           469         1428           0        1       1         67            yes           
+E127     127  7              23          1799            127           889         2688           0        1       1        127            yes           
+E239     239  8              26          3848            239          1912         5760           0        1       1        239            yes           
+E251     251  8              26          4040            251          2008         6048           0        1       1        251            yes           
+    Circuit: F (scalar mult), T: A ^= table[P] (n-entry dlog lookup), K ^= A, T again.
+    Final state (0,Q,0): zero garbage, one inverse call recovers k.  Cost is the table:
+    C_synth_bits = n*b, table CNOT count per T = n*b, T_full = C_synth + S_inv ~ 3*n*b.
+    Invalid scalar encodings K>=n stay distinct in the full K register (checked),
+    but are rejected by the input-slice Test K<n.
+
+3.5 Positive planted control: pi(k) = 3k+5 mod n, r=floor(b/3) garbage bits
+fixture    n  b  r    r/b  S_fwd  S_inv  gstates   H(g)  list_size  trials_mean  trials_max  work_mean  work_worst  recovered
+-------  ---  -  -  -----  -----  -----  -------  -----  ---------  -----------  ----------  ---------  ----------  ---------
+E11       11  4  1  0.250      8      8        2  0.994          2         1.45           2       11.6        16.0      11/11
+E13       13  4  1  0.250      8      8        2  0.996          2         1.46           2       11.7        16.0      13/13
+E17       17  5  1  0.200      9      9        2  0.998          2         1.47           2       13.2        18.0      17/17
+E31       31  5  1  0.200      9      9        2  0.999          2         1.48           2       13.4        18.0      31/31
+E53       53  6  2  0.333     11     11        4  1.999          4         2.47           4       27.2        44.0      53/53
+E59       59  6  2  0.333     11     11        4  1.999          4         2.47           4       27.2        44.0      59/59
+E67       67  7  2  0.286     12     12        4  2.000          4         2.48           4       29.7        48.0      67/67
+E127     127  7  2  0.286     12     12        4  2.000          4         2.49           4       29.9        48.0    127/127
+E239     239  8  2  0.250     13     13        4  2.000          4         2.49           4       32.4        52.0    239/239
+E251     251  8  2  0.250     13     13        4  2.000          4         2.49           4       32.4        52.0    251/251
+    Forward: P ^= pi(K); G ^= low_r(K); A ^= pi^{-1}(P); K ^= A; A ^= pi^{-1}(P).
+    pi and pi^{-1} are planted cheaply-invertible affine maps (3 planted oracle microgates,
+    plus b+r scalar CNOTs).  This is NOT a generic-group scalar-multiplication circuit:
+    the inverse of the point label is supplied by the planting.  It validates that when
+    a genuine r-bit garbage index exists, 2^r inverse calls recover k with one valid guess.
+
+3.6 Negative control: seeded random reversible circuit on b+a bits (a=b garbage bits)
+fixture    n  b  a  G_fwd  G_inv  Q_load 0/1/>=2  max_load  trials_exact_mean  trials_first_mean  first_is_target  subset_r=b//3_recovered  distinct_g   H(g)
+-------  ---  -  -  -----  -----  --------------  --------  -----------------  -----------------  ---------------  -----------------------  ----------  -----
+E11       11  4  4     48     48      8/6/2              3               8.45               1.36            0.727                   0.2727           9  3.096
+E13       13  4  4     48     48      6/7/3              2               9.92               1.23            0.769                   0.0769           9  3.085
+E17       17  5  5     60     60      24/4/4             4              17.47               1.88            0.471                   0.1176           9  3.146
+E31       31  5  5     60     60      15/9/8             4              16.52               1.71            0.548                   0.0645          19  4.180
+E53       53  6  6     72     72     22/35/7             3              39.17               1.28            0.792                   0.0000          15  3.845
+E59       59  6  6     72     72     31/16/17            4              32.88               1.64            0.559                   0.0678          46  5.416
+E67       67  7  7     84     84     72/45/11            2              63.81               1.16            0.836                   0.0597          59  5.827
+E127     127  7  7     84     84     48/45/35            3              69.83               1.46            0.630                   0.0000          58  5.608
+E239     239  8  8     96     96    118/67/71            6             117.28               1.63            0.577                   0.0084         138  6.945
+E251     251  8  8     96     96     179/4/73            8             127.94               2.57            0.307                   0.0239         119  6.768
+    Circuit = 6*N random NOT/CNOT/SWAP/Toffoli gates, N=2b, fixed seed 20261215+n.
+    Inputs: scalar k in [0,n), ancilla=0.  Output split: low b bits Q, high a bits g.
+    Valid output (Q,g): inverse circuit returns scalar<n (ancilla 0).  Q_load counts how many
+    of the 2^b Q labels have 0, 1, or >=2 valid garbage values across all 2^a garbage strings.
+    trials_exact_mean scans g=0,1,... until the target k's own g; trials_first_mean scans
+    until any valid preimage for that Q; first_is_target is the fraction where those agree.
+    subset_r=b//3_recovered is the fraction of targets recovered by scanning only 2^(b//3) g's.
+    Random circuits spread garbage over all a=b bits; no compact indexing exists.
+
+3.7 Negative control: seeded random permutation rho on Z/n (table only)
+fixture    n  b  inverse_table_entries  table_bits(n*b)  trials  recovered  compact_circuit    
+-------  ---  -  ---------------------  ---------------  ------  ---------  -------------------
+E11       11  4                     11               44       1          1  no (table Theta(n))
+E13       13  4                     13               52       1          1  no (table Theta(n))
+E17       17  5                     17               85       1          1  no (table Theta(n))
+E31       31  5                     31              155       1          1  no (table Theta(n))
+E53       53  6                     53              318       1          1  no (table Theta(n))
+E59       59  6                     59              354       1          1  no (table Theta(n))
+E67       67  7                     67              469       1          1  no (table Theta(n))
+E127     127  7                    127              889       1          1  no (table Theta(n))
+E239     239  8                    239             1912       1          1  no (table Theta(n))
+E251     251  8                    251             2008       1          1  no (table Theta(n))
+    Garbage can be taken as 0/constant and trials=1, but computing rho^{-1}(Q) needs the
+    Theta(n)-entry table; this is the same synthesis obstruction as the zero-garbage table.
+
+[4] SPARSE NONZERO-TOKEN STATISTICS VS ACTUAL GARBAGE INFORMATION
+fixture  recoding    n  b  L  avg_nonzero  max_nonzero   H(m)  H(D|m)  log2(n)  event_raw_bits  event_raw/b  sign_patterns  max_sign_fiber
+-------  --------  ---  -  -  -----------  -----------  -----  ------  -------  --------------  -----------  -------------  --------------
+E11      NAF        11  4  5        1.455            2  1.322   2.137    3.459            8.82         2.20              4               4
+E11      wNAF3      11  4  5        1.273            2  1.322   2.137    3.459            9.36         2.34              4               6
+E11      wNAF4      11  4  5        1.000            2  0.866   2.594    3.459            9.00         2.25              3               9
+E13      NAF        13  4  5        1.615            3  1.573   2.127    3.700            9.46         2.37              5               4
+E13      wNAF3      13  4  5        1.308            2  1.296   2.405    3.700            9.54         2.38              4               7
+E13      wNAF4      13  4  5        1.077            2  0.991   2.709    3.700            9.46         2.37              3              10
+E17      NAF        17  5  6        1.706            3  1.609   2.479    4.087            9.82         1.96              6               6
+E17      wNAF3      17  5  6        1.412            2  1.264   2.824    4.087           10.06         2.01              4               8
+E17      wNAF4      17  5  6        1.176            2  1.086   3.001    4.087           10.06         2.01              3              12
+E31      NAF        31  5  6        2.097            3  1.618   3.337    4.954           11.39         2.28              8               9
+E31      wNAF3      31  5  6        1.645            2  1.058   3.896    4.954           11.23         2.25              4              13
+E31      wNAF4      31  5  6        1.452            2  1.173   3.781    4.954           11.71         2.34              4              15
+E53      NAF        53  6  7        2.377            4  1.754   3.974    5.728           12.51         2.08             11              11
+E53      wNAF3      53  6  7        1.830            3  1.222   4.506    5.728           12.15         2.03              6              20
+E53      wNAF4      53  6  7        1.623            2  1.048   4.680    5.728           12.74         2.12              4              20
+E59      NAF        59  6  7        2.441            4  1.750   4.133    5.883           12.76         2.13             12              12
+E59      wNAF3      59  6  7        1.898            3  1.297   4.586    5.883           12.49         2.08              6              22
+E59      wNAF4      59  6  7        1.644            2  1.021   4.862    5.883           12.86         2.14              4              23
+E67      NAF        67  7  8        2.403            4  1.728   4.338    6.066           13.61         1.94             12              15
+E67      wNAF3      67  7  8        1.910            3  1.274   4.793    6.066           13.55         1.94              6              26
+E67      wNAF4      67  7  8        1.672            2  0.984   5.082    6.066           14.03         2.00              4              28
+E127     NAF       127  7  8        2.780            4  1.763   5.225    6.989           15.12         2.16             16              20
+E127     wNAF3     127  7  8        2.197            3  1.376   5.613    6.989           14.98         2.14              8              41
+E127     wNAF4     127  7  8        1.803            2  0.747   6.242    6.989           14.82         2.12              4              59
+E239     NAF       239  8  9        3.130            5  1.864   6.037    7.901           19.65         2.46             24              31
+E239     wNAF3     239  8  9        2.427            3  1.307   6.594    7.901           18.56         2.32              8              54
+E239     wNAF4     239  8  9        1.992            3  1.034   6.867    7.901           17.94         2.24              6              96
+E251     NAF       251  8  9        3.124            5  1.847   6.125    7.972           19.62         2.45             24              34
+E251     wNAF3     251  8  9        2.438            3  1.295   6.676    7.972           18.63         2.33              8              58
+E251     wNAF4     251  8  9        2.012            3  1.057   6.915    7.972           18.08         2.26              6             103
+    m = number of nonzero digits.  H(D)=log2(n) because D(k) is injective on k=0..n-1.
+    event_raw_bits = header_bits + m*(position_bits + digit_payload_bits), averaged over k;
+    position_bits=ceil(log2 L), digit_payload_bits=1 (NAF sign) or w-1 (wNAF odd magnitude+sign).
+    Keeping only signs of nonzero digits collapses many scalars (max_sign_fiber>1), so signs
+    alone are not a usable selector/garbage state; positions carry the remaining entropy.
+
+[5] THRESHOLD AND SCALING SUMMARY (b = ceil(log2 n), 4 <= b <= 8)
+quantity Y                                                             slope vs b  intercept      R^2
+---------------------------------------------------------------------  ----------  ---------  -------
+standard effective garbage bits r_eff                                      1.0000     0.0000  1.00000
+standard log2(garbage states)                                              1.0719    -0.7575  0.95746
+standard log2(mean inverse work)                                           1.2936     0.5008  0.97222
+CCU log2(mean inverse work)                                                1.2830     1.6267  0.97174
+NAF effective garbage bits r_eff                                           1.0000     0.0000  1.00000
+NAF log2(garbage states)                                                   1.0719    -0.7575  0.95746
+NAF physical bits L*2                                                      2.0000     2.0000  1.00000
+NAF packed bits L*log2(3)                                                  1.5850     1.5850  1.00000
+NAF avg nonzero tokens m                                                   0.3873    -0.0113  0.93496
+NAF avg event_raw bits                                                     2.4746    -1.5718  0.90660
+NAF log2(mean inverse work)                                                1.2562     1.5444  0.97046
+wNAF3 log2(garbage states)                                                 1.0719    -0.7575  0.95746
+wNAF3 physical bits 3L                                                     3.0000     3.0000  1.00000
+wNAF3 avg nonzero tokens m                                                 0.2810     0.1479  0.94884
+wNAF3 avg event_raw bits                                                   2.1914    -0.0928  0.91640
+wNAF3 log2(mean inverse work)                                              1.2562     1.5444  0.97046
+wNAF4 log2(garbage states)                                                 1.0719    -0.7575  0.95746
+wNAF4 physical bits 4L                                                     4.0000     4.0000  1.00000
+wNAF4 avg nonzero tokens m                                                 0.2350     0.1350  0.93865
+wNAF4 avg event_raw bits                                                   2.1104     0.4082  0.95260
+wNAF4 log2(mean inverse work)                                              1.2562     1.5444  0.97046
+zero-table log2(T_full)                                                    1.2936     2.0857  0.97222
+planted log2(mean inverse work)                                            0.4114     1.9234  0.87175
+planted effective garbage bits r=floor(b/3)                                0.3000    -0.2000  0.75000
+random circuit log2(target-exact mean trials)                              0.9457    -0.5854  0.99435
+random circuit log2(target-exact mean inverse work)                        1.1943     4.0512  0.99546
+random circuit log2(first-valid scan work; may return other preimage)      0.3342     4.7566  0.71804
+    Note: log2(n) = b - delta with 0 <= delta < 1, so slopes near 1 for exact garbage-state
+    entropy are structural (log2 n), not merely an empirical accident.  NAF/wNAF token
+    counts have finite-size slopes 0.39 (NAF), 0.28 (wNAF3), 0.24 (wNAF4) on b=4..8
+    (toward nonzero densities 1/3, 1/4, 1/5), but those are counts of nonzero digits,
+    NOT garbage bits: the retained digit vector still has n states.
+
+Threshold checks against b/3 (effective enumerable garbage bits r_eff = ceil(log2 list_size)):
+  scalar-mult/recoding records (standard, CCU, NAF, wNAF3, wNAF4): 50
+  records with r_eff <= b/3: 0 (minimum r_eff/b = 1.000 by construction)
+  token-count trap: NAF avg nonzero/b ranges 0.341..0.419; wNAF4 ranges 0.235..0.290
+  yet all these recodings retain n distinct garbage states (entropy log2 n ~ b bits).
+  zero-garbage table lookup: r_eff=0 passes the garbage threshold only because C_synth=n*b
+    bits (n-entry dlog table) and T_full ~ 3*n*b; synthesis is Theta(n), not sub-exponential.
+  planted control: r=floor(b/3) passes and enumerates in 2^r inverse calls, but its point
+    permutation pi and inverse pi^{-1} are planted; not a generic-group scalar-mult circuit.
+  random reversible circuit: a=b garbage bits; scanning only 2^(b/3) values recovers few/no
+    targets (see subset column); full enumeration needs ~2^(a-1) trials on average.
+  random permutation table: garbage 0, but inverse table has n entries = Theta(n) bits.
+  RESULT: no genuine scalar-multiplication or recoding construction reached r_eff <= b/3.
+          No O(n^(1/3)) claim; negative finite result.
+
+[6] PLANTED CONTROL r-SWEEP ON E251 (n=251, b=8)
+r  list_size=2^r  S_fwd=S_inv  trials_mean  trials_max  total_trials_all_k  work_mean  work_worst  distinct_g  recovered
+-  -------------  -----------  -----------  ----------  ------------------  ---------  ----------  ----------  ---------
+0              1           11         1.00           1                 251       11.0          11           1    251/251
+1              2           12         1.50           2                 376       18.0          24           2    251/251
+2              4           13         2.49           4                 626       32.4          52           4    251/251
+3              8           14         4.47           8                1122       62.6         112           8    251/251
+4             16           15         8.39          16                2106      125.9         240          16    251/251
+5             32           16        16.23          32                4074      259.7         512          32    251/251
+6             64           17        31.91          64                8010      542.5        1088          64    251/251
+    r=floor(8/3)=2 at b=8.  Enumeration work is Theta(2^r * S); at r=b//3 this is
+    ~2^(b/3)*O(b).  All 251 targets recovered exactly for every r; one valid g per Q.
+
+[7] FULL COST ACCOUNTING (per fixture, selected constructions)
+    T = C_synth + (trials_mean * S_inv) / s;  s=1 for all exact lists; memory = circuit + list.
+fixture    n  b  standard r_eff/work_mean  NAF r_eff/work_mean  NAF physical  zero-table (bits)      planted control            
+-------  ---  -  ------------------------  -------------------  ------------  ---------------------  ---------------------------
+E11       11  4                  4 / 48.0             4 / 90.0  NAF gphys=10  zero: C=44 / T=144     planted r=1: work_mean=11.6
+E13       13  4                  4 / 56.0            4 / 105.0  NAF gphys=10  zero: C=52 / T=168     planted r=1: work_mean=11.7
+E17       17  5                  5 / 90.0            5 / 162.0  NAF gphys=12  zero: C=85 / T=270     planted r=1: work_mean=13.2
+E31       31  5                 5 / 160.0            5 / 288.0  NAF gphys=12  zero: C=155 / T=480    planted r=1: work_mean=13.4
+E53       53  6                 6 / 324.0            6 / 567.0  NAF gphys=14  zero: C=318 / T=972    planted r=2: work_mean=27.2
+E59       59  6                 6 / 360.0            6 / 630.0  NAF gphys=14  zero: C=354 / T=1080   planted r=2: work_mean=27.2
+E67       67  7                 7 / 476.0            7 / 816.0  NAF gphys=16  zero: C=469 / T=1428   planted r=2: work_mean=29.7
+E127     127  7                 7 / 896.0           7 / 1536.0  NAF gphys=16  zero: C=889 / T=2688   planted r=2: work_mean=29.9
+E239     239  8                8 / 1920.0           8 / 3240.0  NAF gphys=18  zero: C=1912 / T=5760  planted r=2: work_mean=32.4
+E251     251  8                8 / 2016.0           8 / 3402.0  NAF gphys=18  zero: C=2008 / T=6048  planted r=2: work_mean=32.4
+    Standard/NAF work_mean is in inverse microgates; zero-table in CNOT/table bits;
+    planted control in planted-oracle microgates (work_mean = actual mean trials * (3+b+r)).
+    Memory for standard/recoding enumeration: O(b) circuit + list of n garbage states if
+    materialized (or O(1) streaming via recoding k -> D(k) in O(b) per trial).  Zero-table
+    memory: n*b table bits.  Planted: O(b+r) circuit + 2^r garbage list streamed.
+
+All assertions passed.  Elapsed runtime_sec = 2.255

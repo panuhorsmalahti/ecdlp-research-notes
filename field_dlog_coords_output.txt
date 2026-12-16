@@ -1,0 +1,386 @@
+==============================================================================
+Field multiplicative discrete logs of E(F_p) coordinates: exact toy study
+==============================================================================
+Deterministic seed=20261216; permutation trials B=99; generator-change trials B_unit=39.
+Map: P=[k]G -> (a_k,b_k)=(log_g x(P), log_g y(P)) mod m=p-1, undefined a
+when x=0 (marker); b always defined since y!=0 for odd prime order n.
+Domain D={k in 1..n-1: x([k]G)!=0}; half-domain H=D cap [1,(n-1)/2].
+Diagnostic is exhaustive-orbit, NOT solver preprocessing.
+
+
+C1 [C1]: p=1009 n=1013 a=1 b=14 G=(0, 584)
+------------------------------------------------------------------------------
+  checks: p prime=True, n prime=True, nonsingular=True, G on curve=True, [n]G=O=True, #E=n exact=True
+  Hasse: n-p=+4, |n-p|=4 <= 2*sqrt(p)=63.53: True; gcd(n,p-1)=1: True
+  m=p-1=1008 = 2^4 * 3^2 * 7; q_max=7
+  primitive root g=11 (order m verified): True; full log table size=1008 (O(p) time/memory)
+  orbit: 1012 affine multiples enumerated; distinct=True; closure [n]G=O=True; all on curve=True
+  field dlog: x=0 orbit points=[1, 1012] (count 2); |D|=1010; |H|=505
+  PH option tables: q=2: ceil(sqrt q)=2, baby=2, q=3: ceil(sqrt q)=2, baby=2, q=7: ceil(sqrt q)=3, baby=3; total baby entries=7
+  PH per dlog: 7 digit solves; checks PH=table: 2022/2022 exact; total BSGS giant steps=16962, mean per field dlog=8.389
+  generic BSGS in F_p*: ceil(sqrt(m))=32 baby entries and ~32 steps per coordinate dlog; PH speedup factor ~3.81x on these smooth toys
+  per ECDLP target: 2 field dlogs (x and y; 1 if x=0), i.e. average ~16.78 BSGS giant steps plus 14 digit exponentiations after baby tables
+  exact symmetries on orbit: a[n-k]=a[k] fails=0; b[n-k]=b[k]+m/2 fails=0; x=0 pairs symmetric=True
+  recoding injectivity: distinct a=505 (N/2=505), distinct b=680, distinct (a,b) pairs=1012/1012; orbit lookup table size=1012 recovers all k=True
+  full-domain Pearson with k: r(k,a)=+0.000e+00 (exact zero by k <-> n-k symmetry); r(k,b)=-0.0132 (raw)
+  geometric ratio buckets a-b=log_g(x/y): distinct=686, max bucket=3 (<=3 line-cubic cap holds: True), C/|D|=1.9624 (line intersection at most 3 points)
+  [1] exact relation rank tests over F_q (columns [1,k,a,b], [1,k,k^2,a,b], [1,k,k^2,k^3,a,b]):
+      q= 2: rank lin=4/4 (rows scanned 5), quad=4/4 (rows 5), cub=4/4 (rows 5)
+      q= 3: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=5/5 (rows 5)
+      q= 7: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=6/6 (rows 6)
+      -> full possible rank for every q: NO nonzero affine, quadratic or
+         cubic polynomial relation in k with a,b modulo m (unit-minor proof).
+  [2] half-domain H statistics: observed, block-permutation control (B=99), independent full permutation control (B=99):
+      stat      observed   block mean/sd        z_block   indep mean/sd        z_indep
+      r_a      +0.05906   +0.00392/0.04273     +1.29   +0.00663/0.04832     +1.09
+      r_b      -0.01384   +0.00648/0.03894     -0.52   +0.00477/0.04441     -0.42
+      r_da     -0.07670   -0.04790/0.03622     -0.79   -0.04128/0.04158     -0.85
+      r_db     -0.04742   -0.00671/0.03259     -1.25   -0.00385/0.04616     -0.94
+      r_de     -0.03561   -0.00516/0.04802     -0.63   -0.01404/0.04262     -0.51
+      difference collision statistics (C = sum_v count_v^2; C/h, max bucket):
+      d_da: obs C/h=1.5149 max=4 | block: C/h=1.5062/0.0447 z=+0.19; max=4.10/0.60 z=-0.17 | indep: C/h=1.5004/0.0377 z=+0.38; max=4.01/0.56 z=-0.02
+      d_db: obs C/h=1.5109 max=5 | block: C/h=1.5045/0.0416 z=+0.15; max=3.98/0.55 z=+1.85 | indep: C/h=1.5012/0.0440 z=+0.22; max=4.12/0.76 z=+1.16
+      d_de: obs C/h=1.4950 max=3 | block: n/a (value invariant under block permutation) | indep: C/h=1.4962/0.0487 z=-0.02; max=4.00/0.70 z=-1.43
+      note d_de: block permutation leaves the a-b multiset invariant; the
+      independent shuffle breaks the curve line-cubic cap (obs max 3 <= 3 vs ctrl max ~4.00),
+      a known geometric constraint y=(x/g^(a-b)) through the origin, not a
+      scalar relation (r_de vs k is the relevant k-dependent statistic).
+      rank controls: all full rank in block controls=891/891; independent controls=891/891 (all full: True, True)
+  [3] signs / carries (half-domain H): max_j |corr(feature, bit_j(k))|, j=0..2; block-permutation control B=99:
+      chi_x=a&1   balance=0.5050 max|r|=0.07325 ctrl mean=0.05863 95%=0.10494 z=+0.59
+      chi_y=b&1   balance=0.4713 max|r|=0.03361 ctrl mean=0.05792 95%=0.10127 z=-0.99
+      sign_a=half balance=0.5327 max|r|=0.04154 ctrl mean=0.06104 95%=0.11298 z=-0.68
+      sign_b=half balance=0.5089 max|r|=0.06935 ctrl mean=0.05403 95%=0.09312 z=+0.74
+  [4] planted controls:
+      planted linear a_k=(k+3) mod m, b_k=(k+7) mod m:
+        ranks over q: lin 2..2 (target 4), quad 2..3 (target 4 or 5), cub 2..4 (target 4, 5 or 6); deficient at lin 3/3 q, quad 3/3 q, cub 3/3 q
+        half stats: r(k,a)=+1.00000, r(k,b)=+1.00000, d_a max bucket=505/505 (C/h=505.000), d_b max bucket=505/505 (C/h=505.000), d_ab max bucket=505/505 (C/h=505.000)
+        detector verdict: exact rank drop AND correlation/difference concentration both fire (positive control passes)
+      planted symmetric quadratic a_k=5*k*(n-k)+9 mod m (b true):
+        ranks over q: lin 3..4 (target 4), quad 3..4 (target 4 or 5), cub 3..5 (target 4, 5 or 6); quad deficient at 3/3 q, cub deficient at 3/3 q
+        half stats: r(k,a)=-0.03878, r(k,b)=-0.01384
+  [5] generator changes g'=g^u (labels a'=u^-1 a, b'=u^-1 b mod m):
+      u=5 (u^-1=605 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0238 z=-0.64; r_b=+0.0776 z=+1.66; r_da z=+0.80; r_db z=+1.62; r_de z=+0.76
+        diff collision z (BC): C_da=+0.37 (max obs 4), C_db=-0.79 (max 4), C_de=+0.00 (max 3)
+      u=11 (u^-1=275 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=+0.0159 z=+0.76; r_b=+0.0574 z=+1.21; r_da z=-0.32; r_db z=+0.23; r_de z=-0.81
+        diff collision z (BC): C_da=-1.23 (max obs 4), C_db=-0.94 (max 4), C_de=+0.00 (max 3)
+      u=13 (u^-1=853 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=+0.0173 z=+0.35; r_b=+0.0248 z=+0.57; r_da z=+0.78; r_db z=+0.56; r_de z=+0.06
+        diff collision z (BC): C_da=+0.50 (max obs 4), C_db=+1.24 (max 4), C_de=+0.00 (max 3)
+      all units: max |z| over real-lift stats=1.66 (finite permutation noise; exact rank conclusions invariant)
+  curve runtime: 0.41 s
+
+C2 [C2]: p=3001 n=3067 a=1 b=31 G=(0, 1562)
+------------------------------------------------------------------------------
+  checks: p prime=True, n prime=True, nonsingular=True, G on curve=True, [n]G=O=True, #E=n exact=True
+  Hasse: n-p=+66, |n-p|=66 <= 2*sqrt(p)=109.56: True; gcd(n,p-1)=1: True
+  m=p-1=3000 = 2^3 * 3 * 5^3; q_max=5
+  primitive root g=14 (order m verified): True; full log table size=3000 (O(p) time/memory)
+  orbit: 3066 affine multiples enumerated; distinct=True; closure [n]G=O=True; all on curve=True
+  field dlog: x=0 orbit points=[1, 3066] (count 2); |D|=3064; |H|=1532
+  PH option tables: q=2: ceil(sqrt q)=2, baby=2, q=3: ceil(sqrt q)=2, baby=2, q=5: ceil(sqrt q)=3, baby=3; total baby entries=7
+  PH per dlog: 7 digit solves; checks PH=table: 6130/6130 exact; total BSGS giant steps=52270, mean per field dlog=8.527
+  generic BSGS in F_p*: ceil(sqrt(m))=55 baby entries and ~55 steps per coordinate dlog; PH speedup factor ~6.45x on these smooth toys
+  per ECDLP target: 2 field dlogs (x and y; 1 if x=0), i.e. average ~17.05 BSGS giant steps plus 14 digit exponentiations after baby tables
+  exact symmetries on orbit: a[n-k]=a[k] fails=0; b[n-k]=b[k]+m/2 fails=0; x=0 pairs symmetric=True
+  recoding injectivity: distinct a=1532 (N/2=1532), distinct b=1998, distinct (a,b) pairs=3066/3066; orbit lookup table size=3066 recovers all k=True
+  full-domain Pearson with k: r(k,a)=+0.000e+00 (exact zero by k <-> n-k symmetry); r(k,b)=-0.0224 (raw)
+  geometric ratio buckets a-b=log_g(x/y): distinct=2010, max bucket=3 (<=3 line-cubic cap holds: True), C/|D|=2.0313 (line intersection at most 3 points)
+  [1] exact relation rank tests over F_q (columns [1,k,a,b], [1,k,k^2,a,b], [1,k,k^2,k^3,a,b]):
+      q= 2: rank lin=4/4 (rows scanned 4), quad=4/4 (rows 4), cub=4/4 (rows 4)
+      q= 3: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=5/5 (rows 5)
+      q= 5: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=6/6 (rows 6)
+      -> full possible rank for every q: NO nonzero affine, quadratic or
+         cubic polynomial relation in k with a,b modulo m (unit-minor proof).
+  [2] half-domain H statistics: observed, block-permutation control (B=99), independent full permutation control (B=99):
+      stat      observed   block mean/sd        z_block   indep mean/sd        z_indep
+      r_a      +0.01626   -0.00160/0.02495     +0.72   -0.00204/0.02339     +0.78
+      r_b      -0.02360   -0.00416/0.02199     -0.88   -0.00057/0.02598     -0.89
+      r_da     -0.00036   +0.00186/0.01926     -0.12   +0.00428/0.02380     -0.19
+      r_db     -0.01676   -0.00300/0.01848     -0.74   -0.00022/0.02315     -0.71
+      r_de     -0.02164   -0.00111/0.02653     -0.77   -0.00264/0.02510     -0.76
+      difference collision statistics (C = sum_v count_v^2; C/h, max bucket):
+      d_da: obs C/h=1.5418 max=4 | block: C/h=1.5098/0.0281 z=+1.14; max=4.43/0.63 z=-0.69 | indep: C/h=1.5105/0.0253 z=+1.24; max=4.39/0.53 z=-0.74
+      d_db: obs C/h=1.4909 max=6 | block: C/h=1.5090/0.0267 z=-0.68; max=4.55/0.59 z=+2.45 | indep: C/h=1.5074/0.0261 z=-0.63; max=4.41/0.62 z=+2.55
+      d_de: obs C/h=1.5013 max=3 | block: n/a (value invariant under block permutation) | indep: C/h=1.5083/0.0267 z=-0.26; max=4.44/0.58 z=-2.51
+      note d_de: block permutation leaves the a-b multiset invariant; the
+      independent shuffle breaks the curve line-cubic cap (obs max 3 <= 3 vs ctrl max ~4.44),
+      a known geometric constraint y=(x/g^(a-b)) through the origin, not a
+      scalar relation (r_de vs k is the relevant k-dependent statistic).
+      rank controls: all full rank in block controls=891/891; independent controls=891/891 (all full: True, True)
+  [3] signs / carries (half-domain H): max_j |corr(feature, bit_j(k))|, j=0..2; block-permutation control B=99:
+      chi_x=a&1   balance=0.5124 max|r|=0.04571 ctrl mean=0.03571 95%=0.06399 z=+0.66
+      chi_y=b&1   balance=0.4837 max|r|=0.05878 ctrl mean=0.03424 95%=0.06139 z=+1.65
+      sign_a=half balance=0.4902 max|r|=0.06398 ctrl mean=0.03003 95%=0.05876 z=+2.14
+      sign_b=half balance=0.5065 max|r|=0.03917 ctrl mean=0.03418 95%=0.06267 z=+0.31
+  [4] planted controls:
+      planted linear a_k=(k+3) mod m, b_k=(k+7) mod m:
+        ranks over q: lin 2..2 (target 4), quad 2..3 (target 4 or 5), cub 2..4 (target 4, 5 or 6); deficient at lin 3/3 q, quad 3/3 q, cub 3/3 q
+        half stats: r(k,a)=+1.00000, r(k,b)=+1.00000, d_a max bucket=1532/1532 (C/h=1532.000), d_b max bucket=1532/1532 (C/h=1532.000), d_ab max bucket=1532/1532 (C/h=1532.000)
+        detector verdict: exact rank drop AND correlation/difference concentration both fire (positive control passes)
+      planted symmetric quadratic a_k=5*k*(n-k)+9 mod m (b true):
+        ranks over q: lin 3..4 (target 4), quad 3..4 (target 4 or 5), cub 3..5 (target 4, 5 or 6); quad deficient at 3/3 q, cub deficient at 3/3 q
+        half stats: r(k,a)=-0.01630, r(k,b)=-0.02360
+  [5] generator changes g'=g^u (labels a'=u^-1 a, b'=u^-1 b mod m):
+      u=7 (u^-1=2143 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0021 z=-0.00; r_b=-0.0154 z=-0.55; r_da z=+1.18; r_db z=-0.78; r_de z=-0.41
+        diff collision z (BC): C_da=-0.48 (max obs 4), C_db=+0.39 (max 5), C_de=+0.00 (max 3)
+      u=11 (u^-1=1091 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0242 z=-0.87; r_b=+0.0197 z=+0.63; r_da z=+1.04; r_db z=+0.41; r_de z=-1.33
+        diff collision z (BC): C_da=+1.29 (max obs 4), C_db=-0.43 (max 4), C_de=+0.00 (max 3)
+      u=13 (u^-1=2077 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=+0.0093 z=+0.30; r_b=+0.0291 z=+0.92; r_da z=+0.48; r_db z=+0.40; r_de z=-1.71
+        diff collision z (BC): C_da=-0.36 (max obs 4), C_db=+0.43 (max 4), C_de=+0.00 (max 3)
+      all units: max |z| over real-lift stats=1.71 (finite permutation noise; exact rank conclusions invariant)
+  curve runtime: 1.27 s
+
+C3 [C3]: p=10093 n=10069 a=1 b=38 G=(1, 4934)
+------------------------------------------------------------------------------
+  checks: p prime=True, n prime=True, nonsingular=True, G on curve=True, [n]G=O=True, #E=n exact=True
+  Hasse: n-p=-24, |n-p|=24 <= 2*sqrt(p)=200.93: True; gcd(n,p-1)=1: True
+  m=p-1=10092 = 2^2 * 3 * 29^2; q_max=29
+  primitive root g=2 (order m verified): True; full log table size=10092 (O(p) time/memory)
+  orbit: 10068 affine multiples enumerated; distinct=True; closure [n]G=O=True; all on curve=True
+  field dlog: x=0 orbit points=[] (count 0); |D|=10068; |H|=5034
+  PH option tables: q=2: ceil(sqrt q)=2, baby=2, q=3: ceil(sqrt q)=2, baby=2, q=29: ceil(sqrt q)=6, baby=6; total baby entries=10
+  PH per dlog: 5 digit solves; checks PH=table: 20136/20136 exact; total BSGS giant steps=184602, mean per field dlog=9.168
+  generic BSGS in F_p*: ceil(sqrt(m))=101 baby entries and ~101 steps per coordinate dlog; PH speedup factor ~11.02x on these smooth toys
+  per ECDLP target: 2 field dlogs (x and y; 1 if x=0), i.e. average ~18.34 BSGS giant steps plus 10 digit exponentiations after baby tables
+  exact symmetries on orbit: a[n-k]=a[k] fails=0; b[n-k]=b[k]+m/2 fails=0; x=0 pairs symmetric=True
+  recoding injectivity: distinct a=5034 (N/2=5034), distinct b=6684, distinct (a,b) pairs=10068/10068; orbit lookup table size=10068 recovers all k=True
+  full-domain Pearson with k: r(k,a)=+0.000e+00 (exact zero by k <-> n-k symmetry); r(k,b)=-0.0139 (raw)
+  geometric ratio buckets a-b=log_g(x/y): distinct=6766, max bucket=3 (<=3 line-cubic cap holds: True), C/|D|=1.9837 (line intersection at most 3 points)
+  [1] exact relation rank tests over F_q (columns [1,k,a,b], [1,k,k^2,a,b], [1,k,k^2,k^3,a,b]):
+      q= 2: rank lin=4/4 (rows scanned 5), quad=4/4 (rows 5), cub=4/4 (rows 5)
+      q= 3: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=5/5 (rows 5)
+      q=29: rank lin=4/4 (rows scanned 5), quad=5/5 (rows 5), cub=6/6 (rows 6)
+      -> full possible rank for every q: NO nonzero affine, quadratic or
+         cubic polynomial relation in k with a,b modulo m (unit-minor proof).
+  [2] half-domain H statistics: observed, block-permutation control (B=99), independent full permutation control (B=99):
+      stat      observed   block mean/sd        z_block   indep mean/sd        z_indep
+      r_a      -0.00212   +0.00006/0.01473     -0.15   +0.00018/0.01418     -0.16
+      r_b      -0.00007   -0.00016/0.01499     +0.01   -0.00050/0.01354     +0.03
+      r_da     -0.01006   -0.00335/0.01119     -0.60   -0.00164/0.01265     -0.67
+      r_db     -0.00973   -0.00923/0.01146     -0.04   -0.00032/0.01141     -0.82
+      r_de     +0.00309   +0.00041/0.01321     +0.20   -0.00009/0.01421     +0.22
+      difference collision statistics (C = sum_v count_v^2; C/h, max bucket):
+      d_da: obs C/h=1.4736 max=5 | block: C/h=1.4983/0.0153 z=-1.62; max=4.96/0.59 z=+0.07 | indep: C/h=1.4985/0.0139 z=-1.80; max=4.96/0.53 z=+0.08
+      d_db: obs C/h=1.5018 max=5 | block: C/h=1.5005/0.0128 z=+0.10; max=4.95/0.50 z=+0.10 | indep: C/h=1.4991/0.0135 z=+0.20; max=4.91/0.59 z=+0.15
+      d_de: obs C/h=1.5010 max=3 | block: n/a (value invariant under block permutation) | indep: C/h=1.4982/0.0153 z=+0.18; max=5.01/0.58 z=-3.46
+      note d_de: block permutation leaves the a-b multiset invariant; the
+      independent shuffle breaks the curve line-cubic cap (obs max 3 <= 3 vs ctrl max ~5.01),
+      a known geometric constraint y=(x/g^(a-b)) through the origin, not a
+      scalar relation (r_de vs k is the relevant k-dependent statistic).
+      rank controls: all full rank in block controls=891/891; independent controls=891/891 (all full: True, True)
+  [3] signs / carries (half-domain H): max_j |corr(feature, bit_j(k))|, j=0..2; block-permutation control B=99:
+      chi_x=a&1   balance=0.5072 max|r|=0.01073 ctrl mean=0.01722 95%=0.03139 z=-0.84
+      chi_y=b&1   balance=0.5038 max|r|=0.00954 ctrl mean=0.01945 95%=0.03258 z=-1.15
+      sign_a=half balance=0.5022 max|r|=0.00874 ctrl mean=0.01839 95%=0.03655 z=-1.14
+      sign_b=half balance=0.5097 max|r|=0.02066 ctrl mean=0.01924 95%=0.03417 z=+0.17
+  [4] planted controls:
+      planted linear a_k=(k+3) mod m, b_k=(k+7) mod m:
+        ranks over q: lin 2..2 (target 4), quad 2..3 (target 4 or 5), cub 2..4 (target 4, 5 or 6); deficient at lin 3/3 q, quad 3/3 q, cub 3/3 q
+        half stats: r(k,a)=+1.00000, r(k,b)=+1.00000, d_a max bucket=5034/5034 (C/h=5034.000), d_b max bucket=5034/5034 (C/h=5034.000), d_ab max bucket=5034/5034 (C/h=5034.000)
+        detector verdict: exact rank drop AND correlation/difference concentration both fire (positive control passes)
+      planted symmetric quadratic a_k=5*k*(n-k)+9 mod m (b true):
+        ranks over q: lin 3..4 (target 4), quad 3..4 (target 4 or 5), cub 3..5 (target 4, 5 or 6); quad deficient at 3/3 q, cub deficient at 3/3 q
+        half stats: r(k,a)=-0.00973, r(k,b)=-0.00007
+  [5] generator changes g'=g^u (labels a'=u^-1 a, b'=u^-1 b mod m):
+      u=5 (u^-1=4037 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0038 z=-0.47; r_b=+0.0090 z=+0.63; r_da z=-1.25; r_db z=-2.15; r_de z=+0.53
+        diff collision z (BC): C_da=-0.38 (max obs 6), C_db=+3.12 (max 6), C_de=+0.00 (max 3)
+      u=7 (u^-1=5767 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0069 z=-0.56; r_b=+0.0130 z=+1.56; r_da z=+0.73; r_db z=+1.67; r_de z=-0.80
+        diff collision z (BC): C_da=+1.26 (max obs 5), C_db=-0.07 (max 5), C_de=+0.00 (max 3)
+      u=11 (u^-1=1835 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=+0.0026 z=+0.04; r_b=+0.0148 z=+1.07; r_da z=-0.89; r_db z=-0.21; r_de z=+0.33
+        diff collision z (BC): C_da=-0.67 (max obs 5), C_db=-0.71 (max 5), C_de=+0.00 (max 3)
+      all units: max |z| over real-lift stats=3.12 (finite permutation noise; exact rank conclusions invariant)
+  curve runtime: 4.42 s
+
+C4 [C4]: p=30013 n=29717 a=1 b=28 G=(0, 15473)
+------------------------------------------------------------------------------
+  checks: p prime=True, n prime=True, nonsingular=True, G on curve=True, [n]G=O=True, #E=n exact=True
+  Hasse: n-p=-296, |n-p|=296 <= 2*sqrt(p)=346.49: True; gcd(n,p-1)=1: True
+  m=p-1=30012 = 2^2 * 3 * 41 * 61; q_max=61
+  primitive root g=2 (order m verified): True; full log table size=30012 (O(p) time/memory)
+  orbit: 29716 affine multiples enumerated; distinct=True; closure [n]G=O=True; all on curve=True
+  field dlog: x=0 orbit points=[1, 29716] (count 2); |D|=29714; |H|=14857
+  PH option tables: q=2: ceil(sqrt q)=2, baby=2, q=3: ceil(sqrt q)=2, baby=2, q=41: ceil(sqrt q)=7, baby=7, q=61: ceil(sqrt q)=8, baby=8; total baby entries=19
+  PH per dlog: 5 digit solves; checks PH=table: 59430/59430 exact; total BSGS giant steps=660146, mean per field dlog=11.108
+  generic BSGS in F_p*: ceil(sqrt(m))=174 baby entries and ~174 steps per coordinate dlog; PH speedup factor ~15.66x on these smooth toys
+  per ECDLP target: 2 field dlogs (x and y; 1 if x=0), i.e. average ~22.22 BSGS giant steps plus 10 digit exponentiations after baby tables
+  exact symmetries on orbit: a[n-k]=a[k] fails=0; b[n-k]=b[k]+m/2 fails=0; x=0 pairs symmetric=True
+  recoding injectivity: distinct a=14857 (N/2=14857), distinct b=20000, distinct (a,b) pairs=29716/29716; orbit lookup table size=29716 recovers all k=True
+  full-domain Pearson with k: r(k,a)=+0.000e+00 (exact zero by k <-> n-k symmetry); r(k,b)=-0.0090 (raw)
+  geometric ratio buckets a-b=log_g(x/y): distinct=20016, max bucket=3 (<=3 line-cubic cap holds: True), C/|D|=1.9791 (line intersection at most 3 points)
+  [1] exact relation rank tests over F_q (columns [1,k,a,b], [1,k,k^2,a,b], [1,k,k^2,k^3,a,b]):
+      q= 2: rank lin=4/4 (rows scanned 6), quad=4/4 (rows 6), cub=4/4 (rows 6)
+      q= 3: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=5/5 (rows 5)
+      q=41: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=6/6 (rows 6)
+      q=61: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=6/6 (rows 6)
+      -> full possible rank for every q: NO nonzero affine, quadratic or
+         cubic polynomial relation in k with a,b modulo m (unit-minor proof).
+  [2] half-domain H statistics: observed, block-permutation control (B=99), independent full permutation control (B=99):
+      stat      observed   block mean/sd        z_block   indep mean/sd        z_indep
+      r_a      +0.00458   +0.00032/0.00770     +0.55   +0.00071/0.00894     +0.43
+      r_b      -0.00756   -0.00033/0.00918     -0.79   +0.00016/0.00761     -1.01
+      r_da     -0.00385   -0.00013/0.00661     -0.56   -0.00066/0.00755     -0.42
+      r_db     +0.00383   -0.00325/0.00650     +1.09   -0.00245/0.00735     +0.85
+      r_de     -0.00606   -0.00030/0.00776     -0.74   +0.00032/0.00863     -0.74
+      difference collision statistics (C = sum_v count_v^2; C/h, max bucket):
+      d_da: obs C/h=1.4838 max=7 | block: C/h=1.4955/0.0076 z=-1.53; max=5.34/0.59 z=+2.80 | indep: C/h=1.4950/0.0077 z=-1.47; max=5.32/0.57 z=+2.95
+      d_db: obs C/h=1.5083 max=5 | block: C/h=1.4957/0.0083 z=+1.52; max=5.35/0.50 z=-0.71 | indep: C/h=1.4945/0.0092 z=+1.50; max=5.33/0.57 z=-0.58
+      d_de: obs C/h=1.4856 max=3 | block: n/a (value invariant under block permutation) | indep: C/h=1.4963/0.0083 z=-1.30; max=5.41/0.53 z=-4.51
+      note d_de: block permutation leaves the a-b multiset invariant; the
+      independent shuffle breaks the curve line-cubic cap (obs max 3 <= 3 vs ctrl max ~5.41),
+      a known geometric constraint y=(x/g^(a-b)) through the origin, not a
+      scalar relation (r_de vs k is the relevant k-dependent statistic).
+      rank controls: all full rank in block controls=1188/1188; independent controls=1188/1188 (all full: True, True)
+  [3] signs / carries (half-domain H): max_j |corr(feature, bit_j(k))|, j=0..2; block-permutation control B=99:
+      chi_x=a&1   balance=0.4993 max|r|=0.00787 ctrl mean=0.01153 95%=0.02161 z=-0.68
+      chi_y=b&1   balance=0.4959 max|r|=0.00599 ctrl mean=0.01058 95%=0.01851 z=-1.06
+      sign_a=half balance=0.5022 max|r|=0.01716 ctrl mean=0.01031 95%=0.01730 z=+1.59
+      sign_b=half balance=0.5035 max|r|=0.01030 ctrl mean=0.01140 95%=0.01999 z=-0.22
+  [4] planted controls:
+      planted linear a_k=(k+3) mod m, b_k=(k+7) mod m:
+        ranks over q: lin 2..2 (target 4), quad 2..3 (target 4 or 5), cub 2..4 (target 4, 5 or 6); deficient at lin 4/4 q, quad 4/4 q, cub 4/4 q
+        half stats: r(k,a)=+1.00000, r(k,b)=+1.00000, d_a max bucket=14857/14857 (C/h=14857.000), d_b max bucket=14857/14857 (C/h=14857.000), d_ab max bucket=14857/14857 (C/h=14857.000)
+        detector verdict: exact rank drop AND correlation/difference concentration both fire (positive control passes)
+      planted symmetric quadratic a_k=5*k*(n-k)+9 mod m (b true):
+        ranks over q: lin 3..4 (target 4), quad 3..4 (target 4 or 5), cub 3..5 (target 4, 5 or 6); quad deficient at 4/4 q, cub deficient at 4/4 q
+        half stats: r(k,a)=-0.00971, r(k,b)=-0.00756
+  [5] generator changes g'=g^u (labels a'=u^-1 a, b'=u^-1 b mod m):
+      u=5 (u^-1=12005 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0152 z=-1.75; r_b=-0.0074 z=-0.95; r_da z=+0.73; r_db z=-1.52; r_de z=-0.06
+        diff collision z (BC): C_da=-1.48 (max obs 5), C_db=+1.29 (max 5), C_de=+0.00 (max 3)
+      u=7 (u^-1=8575 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0087 z=-1.19; r_b=-0.0078 z=-0.90; r_da z=+0.03; r_db z=-0.11; r_de z=-0.61
+        diff collision z (BC): C_da=+0.63 (max obs 5), C_db=-0.54 (max 5), C_de=+0.00 (max 3)
+      u=11 (u^-1=21827 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0124 z=-1.35; r_b=+0.0104 z=+1.41; r_da z=-1.64; r_db z=-0.82; r_de z=+0.25
+        diff collision z (BC): C_da=+0.61 (max obs 6), C_db=+0.08 (max 5), C_de=+0.00 (max 3)
+      all units: max |z| over real-lift stats=1.75 (finite permutation noise; exact rank conclusions invariant)
+  curve runtime: 13.41 s
+
+C5 [C5]: p=50021 n=49663 a=1 b=29 G=(0, 5815)
+------------------------------------------------------------------------------
+  checks: p prime=True, n prime=True, nonsingular=True, G on curve=True, [n]G=O=True, #E=n exact=True
+  Hasse: n-p=-358, |n-p|=358 <= 2*sqrt(p)=447.31: True; gcd(n,p-1)=1: True
+  m=p-1=50020 = 2^2 * 5 * 41 * 61; q_max=61
+  primitive root g=2 (order m verified): True; full log table size=50020 (O(p) time/memory)
+  orbit: 49662 affine multiples enumerated; distinct=True; closure [n]G=O=True; all on curve=True
+  field dlog: x=0 orbit points=[1, 49662] (count 2); |D|=49660; |H|=24830
+  PH option tables: q=2: ceil(sqrt q)=2, baby=2, q=5: ceil(sqrt q)=3, baby=3, q=41: ceil(sqrt q)=7, baby=7, q=61: ceil(sqrt q)=8, baby=8; total baby entries=20
+  PH per dlog: 5 digit solves; checks PH=table: 99322/99322 exact; total BSGS giant steps=1108430, mean per field dlog=11.160
+  generic BSGS in F_p*: ceil(sqrt(m))=224 baby entries and ~224 steps per coordinate dlog; PH speedup factor ~20.07x on these smooth toys
+  per ECDLP target: 2 field dlogs (x and y; 1 if x=0), i.e. average ~22.32 BSGS giant steps plus 10 digit exponentiations after baby tables
+  exact symmetries on orbit: a[n-k]=a[k] fails=0; b[n-k]=b[k]+m/2 fails=0; x=0 pairs symmetric=True
+  recoding injectivity: distinct a=24830 (N/2=24830), distinct b=33266, distinct (a,b) pairs=49662/49662; orbit lookup table size=49662 recovers all k=True
+  full-domain Pearson with k: r(k,a)=+0.000e+00 (exact zero by k <-> n-k symmetry); r(k,b)=-0.0012 (raw)
+  geometric ratio buckets a-b=log_g(x/y): distinct=33162, max bucket=3 (<=3 line-cubic cap holds: True), C/|D|=1.9966 (line intersection at most 3 points)
+  [1] exact relation rank tests over F_q (columns [1,k,a,b], [1,k,k^2,a,b], [1,k,k^2,k^3,a,b]):
+      q= 2: rank lin=4/4 (rows scanned 4), quad=4/4 (rows 4), cub=4/4 (rows 4)
+      q= 5: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=6/6 (rows 6)
+      q=41: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=6/6 (rows 6)
+      q=61: rank lin=4/4 (rows scanned 4), quad=5/5 (rows 5), cub=6/6 (rows 6)
+      -> full possible rank for every q: NO nonzero affine, quadratic or
+         cubic polynomial relation in k with a,b modulo m (unit-minor proof).
+  [2] half-domain H statistics: observed, block-permutation control (B=99), independent full permutation control (B=99):
+      stat      observed   block mean/sd        z_block   indep mean/sd        z_indep
+      r_a      +0.00996   -0.00018/0.00681     +1.49   +0.00024/0.00607     +1.60
+      r_b      +0.00018   -0.00089/0.00590     +0.18   -0.00049/0.00681     +0.10
+      r_da     +0.00225   +0.00032/0.00526     +0.37   +0.00051/0.00585     +0.30
+      r_db     -0.00115   -0.00106/0.00489     -0.02   +0.00048/0.00540     -0.30
+      r_de     +0.01235   -0.00106/0.00670     +2.00   +0.00042/0.00621     +1.92
+      difference collision statistics (C = sum_v count_v^2; C/h, max bucket):
+      d_da: obs C/h=1.4927 max=5 | block: C/h=1.4966/0.0062 z=-0.62; max=5.51/0.54 z=-0.93 | indep: C/h=1.4967/0.0069 z=-0.58; max=5.60/0.70 z=-0.85
+      d_db: obs C/h=1.4996 max=5 | block: C/h=1.4959/0.0065 z=+0.55; max=5.55/0.58 z=-0.95 | indep: C/h=1.4975/0.0067 z=+0.30; max=5.60/0.64 z=-0.93
+      d_de: obs C/h=1.5024 max=3 | block: n/a (value invariant under block permutation) | indep: C/h=1.4965/0.0066 z=+0.88; max=5.57/0.59 z=-4.34
+      note d_de: block permutation leaves the a-b multiset invariant; the
+      independent shuffle breaks the curve line-cubic cap (obs max 3 <= 3 vs ctrl max ~5.57),
+      a known geometric constraint y=(x/g^(a-b)) through the origin, not a
+      scalar relation (r_de vs k is the relevant k-dependent statistic).
+      rank controls: all full rank in block controls=1188/1188; independent controls=1188/1188 (all full: True, True)
+  [3] signs / carries (half-domain H): max_j |corr(feature, bit_j(k))|, j=0..2; block-permutation control B=99:
+      chi_x=a&1   balance=0.5037 max|r|=0.01047 ctrl mean=0.00924 95%=0.01619 z=+0.34
+      chi_y=b&1   balance=0.5013 max|r|=0.00789 ctrl mean=0.00760 95%=0.01248 z=+0.10
+      sign_a=half balance=0.4996 max|r|=0.00781 ctrl mean=0.00846 95%=0.01410 z=-0.19
+      sign_b=half balance=0.4994 max|r|=0.00862 ctrl mean=0.00832 95%=0.01603 z=+0.08
+  [4] planted controls:
+      planted linear a_k=(k+3) mod m, b_k=(k+7) mod m:
+        ranks over q: lin 2..2 (target 4), quad 2..3 (target 4 or 5), cub 2..4 (target 4, 5 or 6); deficient at lin 4/4 q, quad 4/4 q, cub 4/4 q
+        half stats: r(k,a)=+1.00000, r(k,b)=+1.00000, d_a max bucket=24830/24830 (C/h=24830.000), d_b max bucket=24830/24830 (C/h=24830.000), d_ab max bucket=24830/24830 (C/h=24830.000)
+        detector verdict: exact rank drop AND correlation/difference concentration both fire (positive control passes)
+      planted symmetric quadratic a_k=5*k*(n-k)+9 mod m (b true):
+        ranks over q: lin 3..4 (target 4), quad 3..4 (target 4 or 5), cub 3..5 (target 4, 5 or 6); quad deficient at 4/4 q, cub deficient at 4/4 q
+        half stats: r(k,a)=-0.00168, r(k,b)=+0.00018
+  [5] generator changes g'=g^u (labels a'=u^-1 a, b'=u^-1 b mod m):
+      u=3 (u^-1=33347 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=+0.0019 z=+0.32; r_b=+0.0019 z=+0.22; r_da z=-0.32; r_db z=+0.16; r_de z=+1.29
+        diff collision z (BC): C_da=+1.15 (max obs 6), C_db=-0.11 (max 5), C_de=+0.00 (max 3)
+      u=7 (u^-1=28583 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=+0.0072 z=+1.29; r_b=+0.0111 z=+1.27; r_da z=-1.34; r_db z=+0.05; r_de z=+0.36
+        diff collision z (BC): C_da=-0.76 (max obs 5), C_db=+0.87 (max 6), C_de=+0.00 (max 3)
+      u=9 (u^-1=27789 mod m): log identity verified all D=True; symmetries=True; ranks full all q=True; planted-linear still detected=True
+        real-lift stats (B=39 block ctrl): r_a=-0.0097 z=-1.22; r_b=+0.0028 z=+0.38; r_da z=-0.50; r_db z=+0.24; r_de z=+1.40
+        diff collision z (BC): C_da=-0.61 (max obs 6), C_db=+1.37 (max 5), C_de=+0.00 (max 3)
+      all units: max |z| over real-lift stats=1.40 (finite permutation noise; exact rank conclusions invariant)
+  curve runtime: 24.57 s
+
+==============================================================================
+SUMMARY ACROSS TOYS
+==============================================================================
+curve   p      n      m factorisation                 |D|    g   PH avg | PH baby | BSGS sqrt(m) | max|z| block k-stats | max|z| indep k-stats | unit max|z|
+C1      1009   1013 2^4 * 3^2 * 7                 1010   11    8.39 |      7 |         32 |                  1.85 |                  1.16 |      1.66
+C2      3001   3067 2^3 * 3 * 5^3                 3064   14    8.53 |      7 |         55 |                  2.45 |                  2.55 |      1.71
+C3     10093  10069 2^2 * 3 * 29^2               10068    2    9.17 |     10 |        101 |                  1.62 |                  1.80 |      3.12
+C4     30013  29717 2^2 * 3 * 41 * 61            29714    2   11.11 |     19 |        174 |                  2.80 |                  2.95 |      1.75
+C5     50021  49663 2^2 * 5 * 41 * 61            49660    2   11.16 |     20 |        224 |                  2.00 |                  1.92 |      1.40
+
+Exact relation tests: all true ranks full (max possible per q) every curve: True
+Rank tests on permutation controls all full rank: True
+Planted linear detected (rank lin=2 on every q) all curves: True
+Planted symmetric quadratic detected (rank quad deficient on every q) all curves: True
+Observed-vs-control z-scores over scalar-relation stats (Pearson r_a..r_de; C/max for da,db) on all curves: max |z| block=2.80, independent=2.95
+Geometric d_de collision vs independent shuffle: C/max z range -4.51..+0.88; observed full-domain a-b max bucket per curve = [3, 3, 3, 3, 3] (all <=3: True). This is the deterministic
+line-through-origin intersection cap, not a scalar relation; block
+permutation leaves d_de invariant and r_de vs k stays in the null.
+Exact structural check: max |r_full(k,a)|=0.000e+00 (zero by k <-> n-k symmetry); r_full(k,b) range -0.0224..-0.0012
+Injectivity: every curve has distinct (a,b) pairs = n-1, orbit lookup
+table recovers every k; pair equality is a recoding of coordinates, not
+an extractor without an O(n) orbit table.
+
+STOPPING RULE / VERDICT:
+  - All exact linear/quadratic/cubic relation rank tests are full rank
+    for every prime q | (p-1), on every toy curve and every permutation
+    control; planted linear and planted symmetric quadratic controls fire.
+  - All measured Pearson correlations (a, b, a-k, b-k, a-b) and the
+    d_a, d_b difference collision statistics lie within permutation-control
+    fluctuations; bit/sign features show no excess correlation with scalar bits.
+  - The only systematic control deviation is d_ab=(a-b) collision under
+    independent shuffling; it is fully explained by the geometric cap
+    max bucket <= 3 (y=(x/g^(a-b)) is a line through the origin meeting
+    the cubic in <=3 points). Block permutation leaves that multiset
+    invariant and r(k,a-b) shows no scalar relation.
+  - Generator changes g'=g^u only rescale labels by a unit mod m: exact
+    rank/injectivity/symmetry conclusions are invariant; raw real-lift
+    statistics vary but stay in the permutation null.
+  - Only exact structural relations found are a[n-k]=a[k] and
+    b[n-k]=b[k]+m/2 (point negation), which carry no scalar beyond sign,
+    plus the k-free geometric ratio-bucket cap a-b <=3 above.
+  - Verdict: no low-complexity public relation between (a_k,b_k) and k
+    exists in these toys. Extraction from (a,b) without a public formula
+    requires an orbit/pair lookup table of size n-1 (O(n) memory/time),
+    i.e. exhaustive diagnostic preprocessing, not an attack. Stop here.
+  - Cost at crypto p: field DLP per coordinate is PH/BSGS O(sqrt(q_max))
+    if p-1 has largest prime factor q_max (no gain if q_max ~ p), or
+    subexponential NFS/index calculus in F_p* (still huge at 256-bit p),
+    and yields only (a,b), not k; no homomorphism E(F_p)->F_p* exists
+    here because gcd(n,p-1)=1. No O(n^(1/3)) or ECDLP claim is made.
+------------------------------------------------------------------------------
+Runtime (internal): 44.13 s; curves=5; seed=20261216; B=99; B_unit=39
+No O(n^(1/3)) or ECDLP algorithm claim is made.
+==============================================================================

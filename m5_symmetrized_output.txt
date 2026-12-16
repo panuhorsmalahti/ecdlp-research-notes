@@ -1,0 +1,111 @@
+Symmetrized m=5 Semaev decomposition over E(F_{q^6}) with x_i in F_q
+FAMILY-SPECIFIC extension-field toy; NOT prime-field ECDLP.
+S_6(x1..x5,xR) symmetric in x1..x5 -> variables e1..e5 (S_5 quotient).
+Standard: Semaev S_6, Weil descent, Joux-Vitse symmetrized summation
+polynomials, reduced arity m=d-1=5/overdetermined (Gorla-Massierer Rmk 3.3),
+generic F4/resultant, sparse LA.  Original toy: this support/quotient
+analysis, exact orbit solver, comparisons and measurements.
+
+== 1. Symmetrization support law and exact quotient checks ==
+  q=3: multisets C(q+4,5)=21, distinct 5-subsets C(q,5)=0, ordered q^5=243, unique e1..e5 tuples=21, sum orbits=243
+  q=5: multisets C(q+4,5)=126, distinct 5-subsets C(q,5)=1, ordered q^5=3125, unique e1..e5 tuples=126, sum orbits=3125
+  Per-x_i degree cap D=2^(m-1) implies ordinary e-degree <= D (support simplex):
+    S6 m=5: D=16, monomials <= C(21,5)=20,349 (weighted x-degree 80 is automatic since 5*16=80)
+    S5 m=4: D=8,  monomials <= C(12,4)=495 (not built here)
+    S4 m=3: D=4,  simplex C(7,3)=35
+    S3 m=2: D=2,  simplex C(4,2)=6
+    exact SymPy m=2: 9 x-terms -> 6 e-terms, total e-deg=2 <= D=2, simplex max=6, rem_zero=True
+    exact SymPy m=3: 125 x-terms -> 35 e-terms, total e-deg=4 <= D=4, simplex max=35, rem_zero=True
+  Characteristic notes: fundamental theorem/degree proof and elementary
+  variables need no division by 120=5!; Reynolds averaging fails in char 3,5
+  (3,5 divide 5!) and Newton power-sum identities lose e5 in char 5 / e3 in
+  char 3.  The representative-evaluation orbit solver uses no averaging.
+  For q=3 no distinct 5-subset exists (C(3,5)=0); q=5 has one distinct 5-subset
+  versus 126 multiset orbits, so repeated-x multiplicities matter in both toys.
+
+== 2. Exact support / Macaulay comparison (descended scalar F_q systems) ==
+  sym m=5   : 5 vars, 6 eqs, total deg 16; support/comp <= 20,349, 6 comps <= 122,094 coeffs
+    initial homogeneous D=16: 4,845 cols, dense initial 6 rows <= 122,094 entries
+    generic Froberg estimate: deg_of_regularity=46, max cols ~ 230,300 at D=46, peak Hilbert=30,210 at D=33
+  direct m=5: 5 vars, 6 eqs, total deg 80 (per-var 16); support/comp <= 1,419,857, 6 comps <= 8,519,142 coeffs
+    initial homogeneous D=80: 1,929,501 cols, dense initial 6 rows ~ 11,577,006 entries
+    generic Froberg estimate: deg_of_regularity=238, cols at D=238 = 139,389,580
+    sym vs direct: support factor 69.8x smaller; initial D cols factor 398.2x; estimate solve cols factor 605x
+  chain m=5 : 23 vars, 24 deg<=4 eqs: D=4 14,950, D=8 5,852,925, D=12 548,354,040 cols
+    sym m=5 D=46 cols 230,300 is 25.4x smaller than chain D=8
+  sym m=6   : 6 vars, 6 square eqs, total deg 32; support/comp <= 2,760,681, 6 comps <= 16,564,086
+    initial D=32 cols 435,897; square complete-intersection top D=186 and D+1 cols 2,063,130,048
+  direct m=6: 6 vars, 6 eqs, total deg 192 (per-var 32), support/comp <= 1,291,467,969, initial D=192 cols 2,349,279,569
+  chain m=6 : 30 vars, 30 deg<=4 eqs: D=4 40,920, D=8 38,608,020 cols
+  sym m=5 vs sym m=6: support 136x, initial cols 90x, solve-cols 8958x smaller for m=5
+  (Froberg values are generic-form estimates; S_6 coefficients are structured and
+   overdetermined failed targets may terminate earlier, but no F4 run is feasible
+   at these matrix sizes; prior direct reduced F4 took 15s at q=3 and timed out at q=5.)
+
+== 3. End-to-end symmetrized orbit vs direct truth vs MITM (same walk seeds) ==
+  q=3: n=757 Bx=3 |F|=6 cols=4
+    sym orbits/attempt=21 (C(3+4,5)) vs direct ordered q^5=243; orbit totals=231 vs direct tuple evals=2,673 (11.6x)
+    attempts=11 relations=8 rel_attempts=4 fail_attempts=7 (sym=direct=mitm attempt/relation sets)
+    ordered algebraic solutions=135 (sym expanded = direct), ordered witnesses=320, spurious=0, relation checks=8 fail=0
+    relation-key sets equal sym==direct: True (8 keys); alpha=735 verified=True
+    solver ms/attempt: sym=1.12, direct=14.91, mitm=0.55; precompute Fcache 27 in 1.31 ms
+    MITM: triples=47/22 x-keys, precompute=0.37 ms, pair scans total=231, lookup hits=118
+    avg survivors/attempt (d0=0; d0=d1=0; ...):
+      orbit reps: 7.64, 3.27, 1.82, 0.82, 0.73, 0.73  (of 21)
+      expanded ordered (=direct): 82.73, 40.73, 25.09, 13.18, 12.27, 12.27  (of 243)
+    total time: sym=0.02s direct=0.17s mitm=0.01s; LA mat=(8, 4) rank=4 LA_ms=0.11
+  q=5: n=15619 Bx=5 |F|=10 cols=6
+    sym orbits/attempt=126 (C(5+4,5)) vs direct ordered q^5=3125; orbit totals=9,450 vs direct tuple evals=234,375 (24.8x)
+    attempts=75 relations=9 rel_attempts=6 fail_attempts=69 (sym=direct=mitm attempt/relation sets)
+    ordered algebraic solutions=280 (sym expanded = direct), ordered witnesses=280, spurious=0, relation checks=9 fail=0
+    relation-key sets equal sym==direct: True (9 keys); alpha=34 verified=True
+    solver ms/attempt: sym=9.26, direct=143.85, mitm=1.14; precompute Fcache 125 in 11.58 ms
+    MITM: triples=195/90 x-keys, precompute=1.48 ms, pair scans total=4,125, lookup hits=176
+    avg survivors/attempt (d0=0; d0=d1=0; ...):
+      orbit reps: 25.04, 5.35, 1.15, 0.31, 0.15, 0.12  (of 126)
+      expanded ordered (=direct): 605.05, 125.33, 29.16, 7.68, 4.13, 3.73  (of 3125)
+    total time: sym=0.91s direct=10.97s mitm=0.23s; LA mat=(9, 6) rank=6 LA_ms=0.10
+
+== 4. Exact per-target controls (sym orbit vs direct q^5 truth table) ==
+  q=3: 7 targets, all ordered-zero sets, stage vectors and relation key sets equal; total ordered zeros=136
+       reachable_5sum: xR=  101 ordered_zeros=30 multiset_zeros= 1 relations=1 stage=[65, 30, 30, 30, 30, 30]
+       reachable_5sum: xR=    2 ordered_zeros=61 multiset_zeros= 6 relations=6 stage=[111, 76, 71, 61, 61, 61]
+       reachable_5sum: xR=  390 ordered_zeros=45 multiset_zeros= 3 relations=3 stage=[105, 75, 45, 45, 45, 45]
+      random_curve_pt: xR=  214 ordered_zeros= 0 multiset_zeros= 0 relations=0 stage=[27, 0, 0, 0, 0, 0]
+      random_curve_pt: xR=  382 ordered_zeros= 0 multiset_zeros= 0 relations=0 stage=[96, 70, 30, 0, 0, 0]
+      random_field_xR: xR=  259 ordered_zeros= 0 multiset_zeros= 0 relations=0 stage=[51, 6, 5, 5, 0, 0]
+      random_field_xR: xR=  426 ordered_zeros= 0 multiset_zeros= 0 relations=0 stage=[86, 55, 0, 0, 0, 0]
+  q=5: 7 targets, all ordered-zero sets, stage vectors and relation key sets equal; total ordered zeros=310
+       reachable_5sum: xR=14738 ordered_zeros=180 multiset_zeros= 5 relations=5 stage=[992, 311, 200, 180, 180, 180]
+       reachable_5sum: xR=10824 ordered_zeros=70 multiset_zeros= 2 relations=2 stage=[632, 95, 80, 80, 70, 70]
+       reachable_5sum: xR= 6025 ordered_zeros=60 multiset_zeros= 1 relations=1 stage=[467, 160, 60, 60, 60, 60]
+      random_curve_pt: xR=13918 ordered_zeros= 0 multiset_zeros= 0 relations=0 stage=[546, 40, 0, 0, 0, 0]
+      random_curve_pt: xR=10732 ordered_zeros= 0 multiset_zeros= 0 relations=0 stage=[445, 100, 20, 0, 0, 0]
+      random_field_xR: xR=13427 ordered_zeros= 0 multiset_zeros= 0 relations=0 stage=[633, 135, 135, 0, 0, 0]
+      random_field_xR: xR= 6265 ordered_zeros= 0 multiset_zeros= 0 relations=0 stage=[510, 40, 0, 0, 0, 0]
+
+== 5. Symmetry, reachable/wrong controls, and Frobenius component span ==
+  q=3: S6 permutation invariance 30/30, reachable zero 6/6, wrong xR nonzero 5/6
+    component zeros over 21 orbit reps: coords=[6, 7, 8, 6, 9, 8]; random linear-combo zero count mean=9.29 range=[5,13], N/q=7.0; all-6-zero sols=3
+      exact mean zeros over ALL 728 nonzero F_q-linear combos=8.98 (nonzero value kill prob 0.3324 ~ 1/q=0.3333)
+  q=5: S6 permutation invariance 30/30, reachable zero 6/6, wrong xR nonzero 6/6
+    component zeros over 126 orbit reps: coords=[30, 30, 28, 34, 30, 26]; random linear-combo zero count mean=28.33 range=[20,42], N/q=25.2; all-6-zero sols=5
+      exact mean zeros over ALL 15624 nonzero F_q-linear combos=29.19 (nonzero value kill prob 0.1999 ~ 1/q=0.2000)
+  Degree-drop check (q=3, xR=146): f4(x4,x5,xR) has z-degree<4 for pairs [(2, 2)]; old pres gives 27/243 values differing from fixed-degree specialization and 104/243 non-symmetric ordered tuples; fixed-degree Sylvester has 0/243 non-symmetric.  All runs here use the fixed-degree form.
+  All six nonzero F_q-linear functionals (including Frobenius-conjugate trace
+  components in any basis) vanish with density ~1/q on orbit reps; no sparse
+  linear combination was found.  Early rejection multiplies candidate checks
+  by 1+1/q+... ~ q/(q-1), not an exponent or even large constant gain.
+
+== 6. Cost accounting and verdict summary ==
+  Yield p5 ~ (2 Bx)^5/(5! q^6): Bx=q -> 4/(15q), attempts ~(Bx+1)/p ~ 3.75 q^2;
+  Bx=q/2 -> 1/(120q), attempts ~ 60 q^2.  LA: dense toy Bx^3; scalable Wiedemann q^2.
+  Sym orbit truth: Theta(C(q+4,5))=Theta(q^5/120) S6 evals/attempt -> total Theta(q^7/120)
+    (distinct-only C(q,5) if repeated x discarded; repeated fraction O(1/q) for q>>1).
+  Sym MITM 3+2: q^3 precompute/memory, q^2 scans/attempt -> total q^4; full 5-sum table q^5;
+  generic BSGS q^3.  All implemented toy methods remain above q^3 except BSGS itself.
+  Formal fixed-(m,d) elimination: 6 deg-16 eqs in 5 vars has q-independent field-op
+    complexity (huge ~2.3e5-column Macaulay constant), so strict q^{o(1)}/attempt is
+    formally attainable with catastrophic constants; practical q^{o(1)} is not.
+  Family-specific: uses subfield F_q of F_{q^6}; no prime-field/n^(1/3) claim.
+Total script wall time: 15.38s

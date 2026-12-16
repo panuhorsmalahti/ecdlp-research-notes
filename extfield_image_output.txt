@@ -1,0 +1,47 @@
+﻿ExtField image hypersurface toy -- family-specific F_{q^d} only; no prime-field/O(n^(1/3)) claim
+
+== Geometric invariants (generic E/F_{q^d}, d prime, A,B outside proper subfields) ==
+Cbar = fiber product of E_i -> P^1_x; geometrically irreducible if square classes independent
+genus g = 1 + 3(d-1)2^{d-2}; x-degree 2^d; branch points 3d+1
+d=3,m=2: g=13, deg_x=8, branch=10, delta=8, D_class=16*Theta, chi(O_D)=4096, chi(O_Sym^m C)=66, chi_diff=4030, direct_unsym_mult=2 (direct degree/coord ~ 16)
+d=4,m=3: g=37, deg_x=16, branch=13, delta=256, D_class=512*Theta, chi(O_D)=-68719476736, chi(O_Sym^m C)=-7140, chi_diff=-68719469596, direct_unsym_mult=6 (direct degree/coord ~ 1536)
+d=6,m=5: g=241, deg_x=64, branch=19, delta=16777216, D_class=33554432*Theta, chi(O_D)=-1427247692705959881058285969449495136382746624, chi(O_Sym^m C)=-6363048048, chi_diff=-1427247692705959881058285969449495130019698576, direct_unsym_mult=120 (direct degree/coord ~ 2013265920)
+d=3: D_class=16*Theta; D^3/6=4096; normalization Sym^2(C) chi=binom(12,2)=66; diff=4030
+d=3: x-resultant H normalization V incidence: chi(V)=20, chi(H)=344, diff=324
+d=4: D_class=512*Theta; chi(O_D)=-512^4; Sym^3(C) chi=-binom(36,3)=-7140
+d=6: delta=2^24=16,777,216, D_class=2^25*Theta, chi(O_D)=-2^150, Sym^5(C) chi=-binom(240,5)
+Generic degree of Sym^{d-1}(C)->D is 1 (birational) when the resultant H is irreducible.
+Singularities d=3: O (from contracted anti-diagonal P+(-P)), image of diagonal 2C,
+double curve where two unordered pairs have same sum / H_x has two conic roots,
+and isolated branch/ramification intersections; non-normal (chi diff 4030).
+
+== d=3,m=2 factor-base curve and exact point frequency ==
+q=3,d=3,n=37, B_x=3, |F_aff|=6: pair_coprime=True, norm_squarefree=True, genus=13, deg_x=8, branch=10
+  n=37, all_F_q(R)_points=37, F_aff=6
+  geom D(F_q)=23, rat_split_aff=17, rat_split_allow_O=23, rat_e_Fq=19
+  geom\rat_aff=6 (factor_base_only=6), geom\rat_proj=0, geom\rat_e=4
+  fractions: aff/geom=17/23=0.739, proj/geom=23/23=1.000, extraneous_nonsplit=0/23=0.000
+q=5,d=3,n=127, B_x=5, |F_aff|=10: pair_coprime=True, norm_squarefree=True, genus=13, deg_x=8, branch=10
+  n=127, all_F_q(R)_points=127, F_aff=10
+  geom D(F_q)=59, rat_split_aff=37, rat_split_allow_O=47, rat_e_Fq=47
+  geom\rat_aff=22 (factor_base_only=10), geom\rat_proj=12, geom\rat_e=12
+  fractions: aff/geom=37/59=0.627, proj/geom=47/59=0.797, extraneous_nonsplit=12/59=0.203
+  note: q=3,5 toy curves have B_x=q (all x in F_q valid); generic E has B_x~q/2.
+
+== d=3 intrinsic resultant H_x vs direct unsymmetrized resultant ==
+H_x generic over Q: Dixon matrix (5, 5), true factor terms=484, multidegree=(8, 8, 8), total_degree=15; extraneous factors (deg,mult)=[(1, 1), (1, 1), (1, 1)]
+H_x is pullback under x:A->(P^1)^3; independent of y_R; O(D)=O_A(16 Theta) d=3.
+Direct ordered (x1,x2) Semaev resultant: generically H_x^2 (S_2 orbit multiplicity 2),
+degree per target conjugate 16 vs 8; d=4: ordered S_3 multiplicity 6 -> 1536 vs 256.
+
+== d=4,m=3 partial measurement (q=3, e-rational incidence vs split) ==
+q=3,d=4,n=73, B_x=3, |F_aff|=6: pair_coprime=True, norm_squarefree=True, genus=37, deg_x=16, branch=13
+  sym S4 terms=118, validation=(27, 27)
+  n=73, all points=73, F_aff=6
+  rat_split_aff=44, rat_split_allow_O=45, rat_e_Fq3=59, candidate_geom_lower=59
+  rat_aff\rat_e=0, rat_proj\rat_e=0, rat_e\rat_aff=15, rat_e\rat_proj=14
+  fractions vs e-incidence: aff/e=44/59=0.746, proj/e=45/59=0.763
+  NOTE: full geometric D(F_q) not tested for d=4; d=3 q=5 showed 4 non-F_q-e geometric
+  points besides boundary, so cand_geom_lower is a lower bound for D(F_q), not exact.
+
+Elapsed 20.60 s

@@ -1,0 +1,474 @@
+
+==============================================================================
+C10 IDEA 18 TOY: JOINT ELLIPTIC-NET COLUMN PLANNING (EXACT SMALL-SCALE)
+==============================================================================
+Official TeX: nets.tex (Sec.3), search.tex (Sec.4), tate.tex (Sec.5),
+lifting.tex (Sec.7), arithmetic.tex (Sec.8), cost.tex (Sec.10).
+Deterministic; runtime printed at end. No O(n^(1/3)) or ECDLP claim.
+
+==============================================================================
+0. EXACT SECTION 4/3 EXTRACTION AND TEST-FIXTURE SANITY
+==============================================================================
+
+Columns in search.tex Sec.4.3:
+  keep first column e_1;
+  ordinary columns B^l e_1 (base-Y digit place r of endpoint multiplier * base-B
+    input digit place p, l=g*r+p, retaining convolution without carries);
+  if needed rank-2 quotient columns Y^s e_2 (s = quotient shift);
+  shift each column j>=2 by c_j e_1, c_j in {0,...,2j-1}, avoiding O and all
+  previous points/negatives (at most 2j-1 exclusions), and subtract c_j times
+  its coefficient from the coefficient of column e_1.
+Change of variables (search.tex (4.4)-(4.5)):
+  W_{Tv}=J_T(v) tildeW_v, J_T(v)=prod_l W_{t_l}^{A_l(v)} prod_{i<j} W_{t_i+t_j}^{v_i v_j},
+  C_{b,Tv}=J_T(v)^{b^2-1} tildeC_{b,v}; A_l(v)=2v_l^2-v_l sum_m v_m.
+Branch count (tate.tex (5.3)): 2^s, W_eps(S)=D(S)^{e0} prod_i (y_i-Y_i^{-eps_i})/(Y_i^{eps_i}-Y_i^{-eps_i}).
+e0=h0 H_W^2+(H_C+2)^2 sum b_nu^2; K>=max(4Y^2,128 s^2(e0+1)).
+Nominal proxies used below:
+  N_nom=1+3K (r0=J0=1,E_*=0 in N=1+E_*+3 K r0 J0; declared proxy),
+  W_nom=3*s(s+1) (column-dependent positivity pairs: s theta + s(s-1)/2 pair
+                  bases and s J_T + s(s-1)/2 pair normalizers, J0-proxy=1),
+  cost_proxy=2^s * (K^4+N K+N^3+K+N) * W_nom; log2 reported.
+Exact small-multiple identities (no unknown logs):
+  W_e=1, W_{2e}=Z_1, C_{1,v}=1, W_{-v}=-W_v, C_{b,-v}=C_{b,v},
+  W_{Mv+e}=W_e=1 for any odd annihilator M of the base points, and
+  W_{Mv+2e}=W_{2e}=Z_1 if a middle coefficient A_j+A_{j+1}=M.
+
+Test fixtures:
+  F13_order_compact: p=13 r=9 P=(4, 2) rank1  (Example 3.3 curve E/F13, P=(4,2), r=9; rank-1 order query, B=5,d=2,k0=2,C=25,J=4)
+  F101_order_paper_stress: p=101 r=107 P=(78, 4) rank1  (T101 E/F101 y^2=x^3+59x+6, P=(78,4), r=107; rank-1 order-phase center A=107,k0=2,B=17,d=6)
+  F13_search_compact: p=13 r=9 P=(4, 2) Q=(8, 1) log_Q=2  (Example 3.3 curve E/F13, P=(4,2), Q=2P=(8,1), r=9; rank-2 search, B=5,d=2,k0=1,C=0,J=4)
+  F101_search_paper: p=101 r=107 P=(78, 4) Q=(16, 20) log_Q=53  (T101 E/F101, P=(78,4) r=107, Q=[53]P; rank-2 search, B=17,d=6,k0=1,C=51,J=4)
+  F1009_order_paper: p=1009 r=517 P=(0, 1) rank1  (E/F1009 y^2=x^3+x+1, P=(0,1) r=517; rank-1, B=17,d=7,k0=1,C=340,J=4)
+  F1009_search_paper: p=1009 r=517 P=(0, 1) Q=(830, 839) log_Q=342  (E/F1009, P=(0,1) r=517, Q=[342]P; rank-2 search, B=17,d=7,k0=1,C=340,J=4)
+
+Chain extractor check M=9,Y=5: steps=[3, 1, 5], endpoints=[0, 3, 4, 9]; quotients per step=[[(3, 0)], [], [(5, 0)]]
+
+==============================================================================
+1. SCENARIO F13_order_compact: Example 3.3 curve E/F13, P=(4,2), r=9; rank-1 order query, B=5,d=2,k0=2,C=25,J=4
+==============================================================================
+curve: p=13, y^2=x^3+1x+1; ord(P)=9; rank=1
+params: B=5, g=1, Y=5, d=2, a_paper?; k0=2, C=25, J=4, ceil(sqrtJ)=2, M=9
+chain: steps b_j=[3, 1, 5]
+       endpoints A_j=[0, 3, 4, 9] (t=3, raw h0=2t-1=5)
+  term j=0: step=3, quotient factors (beta,shift)=[(3, 0)], h1=1, sum beta^2=9
+  term j=1: step=1, quotient factors (beta,shift)=[], h1=0, sum beta^2=0
+  term j=2: step=5, quotient factors (beta,shift)=[(5, 0)], h1=1, sum beta^2=25
+canonical columns (4): e1[0, 1, 2, 3]
+  e1 column count=4 Ls=[0, 1, 2, 3], e2 count=0 Ss=[]
+  input base-B digit positions/c_digits: [(0, 0, 0), (1, 0, 1), (2, 1, None)] (center C=25, k0=2)
+raw ordinary factor count per term: [5, 5, 5]; effective after W_e=1/Z1 constants: [3, 1, 3]
+constant-one factors removed: ['sq A=9', 'sq A=0', 'sq A=9', 'sq A=0']
+constant-Z1 factors removed: []
+symbolic old-index vector forms: 8 distinct among 11 factor records; repeated-form classes=5
+quotient factor types shared across chain terms: {}
+unshifted canonical column points: zero=0, distinct x=3/4, equal_point_pairs=0, negation_pairs=1, x-collision classes=[[0, 3]]
+baseline full shifted plan: shifts=[0, 0, 0, 4], candidate tests=7, point adds=4, prev checks=18, recon_fail=0
+  shifted column classes: zero=0, distinct x=4/4, neg/equal pairs=0/0
+
+  Plans (subset search over all subsets containing mandatory columns):
+  plan                         s  br    H_W  H_C h0 h1           e0              K  log2proxy    delta        HJ shiftsum cand  ok
+  e1[0]                        1   2    483   37  3  1       737892       94450304    109.557   +7.632    164025        0    0 yes
+  e1[0, 1]                     2   4    103    9  3  1        34852       17844736    102.526   +0.601      6785        0    1 yes
+  e1[0, 2]                     2   4     75   13  3  1        22500       11520512    100.001   -1.924      1967        0    1 yes
+  e1[0, 3]                     2   4    229   37  3  1       195348      100018688    112.473  +10.548     22495        3    4 yes
+  e1[0, 1, 2]                  3   8     35    5  3  1         4900        5645952     97.885   -4.040       566        0    2 yes
+  e1[0, 1, 3]                  3   8     57    9  3  1        12772       14714496    103.413   +1.488      1441        3    5 yes
+  e1[0, 2, 3]                  3   8     71   13  3  1        20748       23902848    106.213   +4.287      1689        4    6 yes
+  e1[0, 1, 2, 3]               4  16     31    5  3  1         4108        8415232    101.925   +0.000       406        4    7 yes
+
+  baseline full plan RAW metrics: s=4 H_W=31 H_C=5 h0=5 e0=6030 K=12351488 N_nom=37054465 W_nom=60 log2cost=104.140
+  baseline full plan EFF metrics: s=4 H_W=31 H_C=5 h0=3 e0=4108 K=8415232 N_nom=25245697 W_nom=60 log2cost=101.925
+  best EFF plan: e1[0, 1, 2] s=3 delta=-4.040 bits (H_W=35, H_C=5, K=5645952)
+  worst EFF plan: e1[0, 3] s=2 delta=+10.548 bits (H_W=229, H_C=37, K=100018688)
+  rank-reducing plans: winners=2, losers=5 (vs full baseline, EFF factors)
+  LOSING-MERGE CONTROL: e1[0, 3] s=2 branches=4 H_W 31->229, H_C 5->37, e0 4108->195348, K 8415232->100018688, proxy delta=+10.548 bits
+  WINNING-REDUCTION: e1[0, 1, 2] s=3 branches=8 H_W 31->35, H_C 5->5, e0 4108->4900, K 8415232->5645952, proxy delta=-4.040 bits
+
+==============================================================================
+1. SCENARIO F101_order_paper_stress: T101 E/F101 y^2=x^3+59x+6, P=(78,4), r=107; rank-1 order-phase center A=107,k0=2,B=17,d=6
+==============================================================================
+curve: p=101, y^2=x^3+59x+6; ord(P)=107; rank=1
+params: B=17, g=1, Y=17, d=6, a_paper?; k0=2, C=30923, J=1, ceil(sqrtJ)=1, M=107
+chain: steps b_j=[5, 85, 17]
+       endpoints A_j=[0, 5, 90, 107] (t=3, raw h0=2t-1=5)
+  term j=0: step=5, quotient factors (beta,shift)=[(5, 0)], h1=1, sum beta^2=25
+  term j=1: step=85, quotient factors (beta,shift)=[(5, 1), (17, 0)], h1=2, sum beta^2=314
+  term j=2: step=17, quotient factors (beta,shift)=[(17, 0)], h1=1, sum beta^2=289
+canonical columns (5): e1[0, 1, 2, 3, 4]
+  e1 column count=5 Ls=[0, 1, 2, 3, 4], e2 count=0 Ss=[]
+  input base-B digit positions/c_digits: [(0, 0, 0), (1, 0, 1), (2, 5, None), (3, 6, None)] (center C=30923, k0=2)
+raw ordinary factor count per term: [5, 5, 5]; effective after W_e=1/Z1 constants: [3, 1, 3]
+constant-one factors removed: ['sq A=107', 'sq A=0', 'sq A=107', 'sq A=0']
+constant-Z1 factors removed: []
+symbolic old-index vector forms: 9 distinct among 13 factor records; repeated-form classes=5
+quotient factor types shared across chain terms: {(17, 0): [1, 2]}
+unshifted canonical column points: zero=0, distinct x=5/5, equal_point_pairs=0, negation_pairs=0, x-collision classes=[]
+baseline full shifted plan: shifts=[0, 0, 0, 0, 0], candidate tests=4, point adds=0, prev checks=10, recon_fail=0
+  shifted column classes: zero=0, distinct x=5/5, neg/equal pairs=0/0
+
+  Plans (subset search over all subsets containing mandatory columns):
+  plan                         s  br    H_W  H_C h0 h1           e0              K  log2proxy    delta        HJ shiftsum cand  ok
+  e1[0]                        1   2 6095379 525997  3  2 191419995433212 24501759415451264    221.360  +90.672 37153645153641        0    0 yes
+  e1[0, 1]                     2   4 358563 30941  3  2 662410887868 339154374588928    199.246  +68.558 128563122069        0    1 yes
+  e1[0, 2]                     2   4  21459 1837  3  2   2358841212  1207726701056    166.712  +36.024 467247839        0    1 yes
+  e1[0, 3]                     2   4  19235 1469  3  2   1735305724   888476531200    164.940  +34.252 344661361        0    1 yes
+  e1[0, 4]                     2   4 583059 30941  3  2 1296582005404 663849986767360    203.121  +72.434 339919311231        0    1 yes
+  e1[0, 1, 2]                  3   8  21123 1821  3  2   2298985468  2648431260288    173.243  +42.555 446370043        0    2 yes
+  e1[0, 1, 3]                  3   8   2307  125  3  2     20628028    23763489408    146.042  +15.354   2575673        0    2 yes
+  e1[0, 1, 4]                  3   8  34371 1821  3  2   4504539004  5189228933760    177.125  +46.437 1178682579        0    2 yes
+  e1[0, 2, 3]                  3   8   1667  125  3  2     12997948    14973637248    143.377  +12.689   3186200        0    2 yes
+  e1[0, 2, 4]                  3   8   2451  125  3  2     22683484    26131374720    146.590  +15.902   6527843        0    2 yes
+  e1[0, 3, 4]                  3   8  18179 1469  3  2   1616778172  1862528455296    171.212  +40.524 327190831        0    2 yes
+  e1[0, 1, 2, 3]               4  16   1331  109  3  2      8875452    18176927744    146.232  +15.545   1752888        0    3 yes
+  e1[0, 1, 2, 4]               4  16   2115  109  3  2     16980444    34775951360    149.976  +19.289   4350883        0    3 yes
+  e1[0, 1, 3, 4]               4  16   1251   93  3  2      7303228    14957012992    145.107  +14.420   1335119        0    3 yes
+  e1[0, 2, 3, 4]               4  16    611   29  3  2      1397692     2862475264    135.565   +4.878    427628        0    3 yes
+  e1[0, 1, 2, 3, 4]            5  32    275   13  3  2       291900      934083200    130.688   +0.000     58764        0    4 yes
+
+  baseline full plan RAW metrics: s=5 H_W=275 H_C=13 h0=5 e0=448775 K=1436083200 N_nom=4308249601 W_nom=90 log2cost=133.170
+  baseline full plan EFF metrics: s=5 H_W=275 H_C=13 h0=3 e0=291900 K=934083200 N_nom=2802249601 W_nom=90 log2cost=130.688
+  best EFF plan: e1[0, 1, 2, 3, 4] s=5 delta=+0.000 bits (H_W=275, H_C=13, K=934083200)
+  worst EFF plan: e1[0] s=1 delta=+90.672 bits (H_W=6095379, H_C=525997, K=24501759415451264)
+  rank-reducing plans: winners=0, losers=15 (vs full baseline, EFF factors)
+  LOSING-MERGE CONTROL: e1[0] s=1 branches=2 H_W 275->6095379, H_C 13->525997, e0 291900->191419995433212, K 934083200->24501759415451264, proxy delta=+90.672 bits
+
+==============================================================================
+1. SCENARIO F13_search_compact: Example 3.3 curve E/F13, P=(4,2), Q=2P=(8,1), r=9; rank-2 search, B=5,d=2,k0=1,C=0,J=4
+==============================================================================
+curve: p=13, y^2=x^3+1x+1; ord(P)=9; rank=2
+params: B=5, g=1, Y=5, d=2, a_paper?; k0=1, C=0, J=4, ceil(sqrtJ)=2, M=9
+chain: steps b_j=[3, 1, 5]
+       endpoints A_j=[0, 3, 4, 9] (t=3, raw h0=2t-1=5)
+  term j=0: step=3, quotient factors (beta,shift)=[(3, 0)], h1=1, sum beta^2=9
+  term j=1: step=1, quotient factors (beta,shift)=[], h1=0, sum beta^2=0
+  term j=2: step=5, quotient factors (beta,shift)=[(5, 0)], h1=1, sum beta^2=25
+canonical columns (4): e1[0, 1]+e2[0, 1]
+  e1 column count=2 Ls=[0, 1], e2 count=2 Ss=[0, 1]
+  input base-B digit positions/c_digits: [(0, 0, 0)] (center C=0, k0=1)
+raw ordinary factor count per term: [5, 5, 5]; effective after W_e=1/Z1 constants: [3, 1, 3]
+constant-one factors removed: ['sq A=9', 'sq A=0', 'sq A=9', 'sq A=0']
+constant-Z1 factors removed: []
+symbolic old-index vector forms: 8 distinct among 11 factor records; repeated-form classes=5
+quotient factor types shared across chain terms: {}
+unshifted canonical column points: zero=0, distinct x=3/4, equal_point_pairs=1, negation_pairs=0, x-collision classes=[[0, 3]]
+baseline full shifted plan: shifts=[0, 0, 0, 2], candidate tests=5, point adds=2, prev checks=12, recon_fail=0
+  shifted column classes: zero=0, distinct x=4/4, neg/equal pairs=0/0
+
+  Plans (subset search over all subsets containing mandatory columns):
+  plan                         s  br    H_W  H_C h0 h1           e0              K  log2proxy    delta        HJ shiftsum cand  ok
+  e1[0]+e2[0]                  2   4     41    3  3  1         5668        2902528     92.045   -5.576       979        0    1 yes
+  e1[0, 1]+e2[0]               3   8     25    3  3  1         2500        2881152     94.003   -3.618       465        0    2 yes
+  e1[0]+e2[0, 1]               3   8     37    3  3  1         4732        5452416     97.684   +0.063       653        2    4 yes
+  e1[0, 1]+e2[0, 1]            4  16     21    3  3  1         1948        3991552     97.621   +0.000       247        2    5 yes
+
+  baseline full plan RAW metrics: s=4 H_W=21 H_C=3 h0=5 e0=2830 K=5797888 N_nom=17393665 W_nom=60 log2cost=99.775
+  baseline full plan EFF metrics: s=4 H_W=21 H_C=3 h0=3 e0=1948 K=3991552 N_nom=11974657 W_nom=60 log2cost=97.621
+  best EFF plan: e1[0]+e2[0] s=2 delta=-5.576 bits (H_W=41, H_C=3, K=2902528)
+  worst EFF plan: e1[0]+e2[0, 1] s=3 delta=+0.063 bits (H_W=37, H_C=3, K=5452416)
+  rank-reducing plans: winners=2, losers=1 (vs full baseline, EFF factors)
+  LOSING-MERGE CONTROL: e1[0]+e2[0, 1] s=3 branches=8 H_W 21->37, H_C 3->3, e0 1948->4732, K 3991552->5452416, proxy delta=+0.063 bits
+  WINNING-REDUCTION: e1[0]+e2[0] s=2 branches=4 H_W 21->41, H_C 3->3, e0 1948->5668, K 3991552->2902528, proxy delta=-5.576 bits
+
+==============================================================================
+1. SCENARIO F101_search_paper: T101 E/F101, P=(78,4) r=107, Q=[53]P; rank-2 search, B=17,d=6,k0=1,C=51,J=4
+==============================================================================
+curve: p=101, y^2=x^3+59x+6; ord(P)=107; rank=2
+params: B=17, g=1, Y=17, d=6, a_paper?; k0=1, C=51, J=4, ceil(sqrtJ)=2, M=107
+chain: steps b_j=[5, 85, 17]
+       endpoints A_j=[0, 5, 90, 107] (t=3, raw h0=2t-1=5)
+  term j=0: step=5, quotient factors (beta,shift)=[(5, 0)], h1=1, sum beta^2=25
+  term j=1: step=85, quotient factors (beta,shift)=[(5, 1), (17, 0)], h1=2, sum beta^2=314
+  term j=2: step=17, quotient factors (beta,shift)=[(17, 0)], h1=1, sum beta^2=289
+canonical columns (5): e1[0, 1, 2]+e2[0, 1]
+  e1 column count=3 Ls=[0, 1, 2], e2 count=2 Ss=[0, 1]
+  input base-B digit positions/c_digits: [(0, 0, 0), (1, 3, None)] (center C=51, k0=1)
+raw ordinary factor count per term: [5, 5, 5]; effective after W_e=1/Z1 constants: [3, 1, 3]
+constant-one factors removed: ['sq A=107', 'sq A=0', 'sq A=107', 'sq A=0']
+constant-Z1 factors removed: []
+symbolic old-index vector forms: 9 distinct among 13 factor records; repeated-form classes=5
+quotient factor types shared across chain terms: {(17, 0): [1, 2]}
+unshifted canonical column points: zero=0, distinct x=5/5, equal_point_pairs=0, negation_pairs=0, x-collision classes=[]
+baseline full shifted plan: shifts=[0, 0, 0, 0, 0], candidate tests=4, point adds=0, prev checks=10, recon_fail=0
+  shifted column classes: zero=0, distinct x=5/5, neg/equal pairs=0/0
+
+  Plans (subset search over all subsets containing mandatory columns):
+  plan                         s  br    H_W  H_C h0 h1           e0              K  log2proxy    delta        HJ shiftsum cand  ok
+  e1[0]+e2[0]                  2   4  10640  918  3  2    584238400   299130061312    158.658  +36.407 111074711        0    1 yes
+  e1[0, 1]+e2[0]               3   8    832   70  3  2      3574848     4118226048    135.927  +13.677    766439        0    2 yes
+  e1[0, 2]+e2[0]               3   8   1136   54  3  2      4777792     5504017536    137.601  +15.351    989318        0    2 yes
+  e1[0]+e2[0, 1]               3   8  10464  902  3  2    564661312   650489832576    165.141  +42.890 105626125        0    2 yes
+  e1[0, 1, 2]+e2[0]            4  16    304   22  3  2       443712      908724224    128.944   +6.694     91714        0    3 yes
+  e1[0, 1]+e2[0, 1]            4  16    656   54  3  2      2197312     4500097024    138.176  +15.926    407773        0    3 yes
+  e1[0, 2]+e2[0, 1]            4  16    960   54  3  2      3671104     7518423040    141.138  +18.888    570460        0    3 yes
+  e1[0, 1, 2]+e2[0, 1]         5  32    128    6  3  2        67648      216476800    122.250   +0.000      8572        0    4 yes
+
+  baseline full plan RAW metrics: s=5 H_W=128 H_C=6 h0=5 e0=102016 K=326454400 N_nom=979363201 W_nom=90 log2cost=124.621
+  baseline full plan EFF metrics: s=5 H_W=128 H_C=6 h0=3 e0=67648 K=216476800 N_nom=649430401 W_nom=90 log2cost=122.250
+  best EFF plan: e1[0, 1, 2]+e2[0, 1] s=5 delta=+0.000 bits (H_W=128, H_C=6, K=216476800)
+  worst EFF plan: e1[0]+e2[0, 1] s=3 delta=+42.890 bits (H_W=10464, H_C=902, K=650489832576)
+  rank-reducing plans: winners=0, losers=7 (vs full baseline, EFF factors)
+  LOSING-MERGE CONTROL: e1[0]+e2[0, 1] s=3 branches=8 H_W 128->10464, H_C 6->902, e0 67648->564661312, K 216476800->650489832576, proxy delta=+42.890 bits
+
+==============================================================================
+1. SCENARIO F1009_order_paper: E/F1009 y^2=x^3+x+1, P=(0,1) r=517; rank-1, B=17,d=7,k0=1,C=340,J=4
+==============================================================================
+curve: p=1009, y^2=x^3+1x+1; ord(P)=517; rank=1
+params: B=17, g=1, Y=17, d=7, a_paper?; k0=1, C=340, J=4, ceil(sqrtJ)=2, M=517
+chain: steps b_j=[7, 221, 289]
+       endpoints A_j=[0, 7, 228, 517] (t=3, raw h0=2t-1=5)
+  term j=0: step=7, quotient factors (beta,shift)=[(7, 0)], h1=1, sum beta^2=49
+  term j=1: step=221, quotient factors (beta,shift)=[(13, 1), (17, 0)], h1=2, sum beta^2=458
+  term j=2: step=289, quotient factors (beta,shift)=[(17, 0), (17, 1)], h1=2, sum beta^2=578
+canonical columns (5): e1[0, 1, 2, 3, 4]
+  e1 column count=5 Ls=[0, 1, 2, 3, 4], e2 count=0 Ss=[]
+  input base-B digit positions/c_digits: [(0, 0, 0), (1, 3, None), (2, 1, None)] (center C=340, k0=1)
+raw ordinary factor count per term: [5, 5, 5]; effective after W_e=1/Z1 constants: [3, 1, 3]
+constant-one factors removed: ['sq A=517', 'sq A=0', 'sq A=517', 'sq A=0']
+constant-Z1 factors removed: []
+symbolic old-index vector forms: 9 distinct among 14 factor records; repeated-form classes=6
+quotient factor types shared across chain terms: {(17, 0): [1, 2]}
+unshifted canonical column points: zero=0, distinct x=5/5, equal_point_pairs=0, negation_pairs=0, x-collision classes=[]
+baseline full shifted plan: shifts=[0, 0, 0, 0, 0], candidate tests=4, point adds=0, prev checks=10, recon_fail=0
+  shifted column classes: zero=0, distinct x=5/5, neg/equal pairs=0/0
+
+  Plans (subset search over all subsets containing mandatory columns):
+  plan                         s  br    H_W  H_C h0 h1           e0              K  log2proxy    delta        HJ shiftsum cand  ok
+  e1[0]                        1   2 254792 5814  3  2 214308234560 27431454023808    182.149  +56.703 64539878209        0    0 yes
+  e1[0, 1]                     2   4  15016  342  3  2    744838976   381357556224    160.059  +34.614 223532081        0    1 yes
+  e1[0, 2]                     2   4   1928   54  3  2     12964160     6637650432    136.682  +11.237   1288261        0    1 yes
+  e1[0, 3]                     2   4  16516  902  3  2   1290685616   660831035904    163.232  +37.787 264859139        0    1 yes
+  e1[0, 4]                     2   4  87752 5814  3  2  42652585280 21838123663872    183.418  +57.972 7570044031        0    1 yes
+  e1[0, 1, 2]                  3   8    968   22  3  2      3144000     3621889152    135.186   +9.741    859215        0    2 yes
+  e1[0, 1, 3]                  3   8   1012   54  3  2      4885040     5627567232    137.729  +12.284    941913        0    2 yes
+  e1[0, 1, 4]                  3   8   5192  342  3  2    149268800   171957658752    157.463  +32.018  26275631        0    2 yes
+  e1[0, 2, 3]                  3   8   1252   54  3  2      6515120     7505419392    139.391  +13.946    966256        0    2 yes
+  e1[0, 2, 4]                  3   8   1460   54  3  2      8207408     9454935168    140.724  +15.278   1089899        0    2 yes
+  e1[0, 3, 4]                  3   8  16516  902  3  2   1290685616  1486869830784    169.912  +44.466 264859139        0    2 yes
+  e1[0, 1, 2, 3]               4  16    184    6  3  2       138560      283772928    122.228   -3.218     20238        0    3 yes
+  e1[0, 1, 2, 4]               4  16    392   22  3  2       793920     1625950208    132.301   +6.856    120955        0    3 yes
+  e1[0, 1, 3, 4]               4  16   1012   54  3  2      4885040    10004563968    142.787  +17.341    941913        0    3 yes
+  e1[0, 2, 3, 4]               4  16   1252   54  3  2      6515120    13342967808    144.448  +19.003    966256        0    3 yes
+  e1[0, 1, 2, 3, 4]            5  32    164    6  3  2       117680      376579200    125.445   +0.000     12534        0    4 yes
+
+  baseline full plan RAW metrics: s=5 H_W=164 H_C=6 h0=5 e0=171472 K=548713600 N_nom=1646140801 W_nom=90 log2cost=127.618
+  baseline full plan EFF metrics: s=5 H_W=164 H_C=6 h0=3 e0=117680 K=376579200 N_nom=1129737601 W_nom=90 log2cost=125.445
+  best EFF plan: e1[0, 1, 2, 3] s=4 delta=-3.218 bits (H_W=184, H_C=6, K=283772928)
+  worst EFF plan: e1[0, 4] s=2 delta=+57.972 bits (H_W=87752, H_C=5814, K=21838123663872)
+  rank-reducing plans: winners=1, losers=14 (vs full baseline, EFF factors)
+  LOSING-MERGE CONTROL: e1[0, 4] s=2 branches=4 H_W 164->87752, H_C 6->5814, e0 117680->42652585280, K 376579200->21838123663872, proxy delta=+57.972 bits
+  WINNING-REDUCTION: e1[0, 1, 2, 3] s=4 branches=16 H_W 164->184, H_C 6->6, e0 117680->138560, K 376579200->283772928, proxy delta=-3.218 bits
+
+==============================================================================
+1. SCENARIO F1009_search_paper: E/F1009, P=(0,1) r=517, Q=[342]P; rank-2 search, B=17,d=7,k0=1,C=340,J=4
+==============================================================================
+curve: p=1009, y^2=x^3+1x+1; ord(P)=517; rank=2
+params: B=17, g=1, Y=17, d=7, a_paper?; k0=1, C=340, J=4, ceil(sqrtJ)=2, M=517
+chain: steps b_j=[7, 221, 289]
+       endpoints A_j=[0, 7, 228, 517] (t=3, raw h0=2t-1=5)
+  term j=0: step=7, quotient factors (beta,shift)=[(7, 0)], h1=1, sum beta^2=49
+  term j=1: step=221, quotient factors (beta,shift)=[(13, 1), (17, 0)], h1=2, sum beta^2=458
+  term j=2: step=289, quotient factors (beta,shift)=[(17, 0), (17, 1)], h1=2, sum beta^2=578
+canonical columns (8): e1[0, 1, 2, 3, 4]+e2[0, 1, 2]
+  e1 column count=5 Ls=[0, 1, 2, 3, 4], e2 count=3 Ss=[0, 1, 2]
+  input base-B digit positions/c_digits: [(0, 0, 0), (1, 3, None), (2, 1, None)] (center C=340, k0=1)
+raw ordinary factor count per term: [5, 5, 5]; effective after W_e=1/Z1 constants: [3, 1, 3]
+constant-one factors removed: ['sq A=517', 'sq A=0', 'sq A=517', 'sq A=0']
+constant-Z1 factors removed: []
+symbolic old-index vector forms: 9 distinct among 14 factor records; repeated-form classes=6
+quotient factor types shared across chain terms: {(17, 0): [1, 2]}
+unshifted canonical column points: zero=0, distinct x=8/8, equal_point_pairs=0, negation_pairs=0, x-collision classes=[]
+baseline full shifted plan: shifts=[0, 0, 0, 0, 0, 0, 0, 0], candidate tests=7, point adds=0, prev checks=28, recon_fail=0
+  shifted column classes: zero=0, distinct x=8/8, neg/equal pairs=0/0
+
+  Plans (subset search over all subsets containing mandatory columns):
+  plan                         s  br    H_W  H_C h0 h1           e0              K  log2proxy    delta        HJ shiftsum cand  ok
+  e1[0]+e2[0]                  2   4 255537 5831  3  2 215563282949 110368400870400    192.767  +55.998 65108228279        0    1 yes
+  e1[0, 1]+e2[0]               3   8  15761  359  3  2    820552901   945276943104    167.298  +30.528 257496631        0    2 yes
+  e1[0, 2]+e2[0]               3   8   2673   71  3  2     24514949    28241222400    147.038  +10.269   5545415        0    2 yes
+  e1[0, 3]+e2[0]               3   8  16751  919  3  2   1332071301  1534546139904    170.094  +33.324 276386359        0    2 yes
+  e1[0, 4]+e2[0]               3   8  88497 5831  3  2  43160964869 49721431530240    190.166  +53.396 7765056721        0    2 yes
+  e1[0]+e2[0, 1]               3   8 254849 5815  3  2 214402107045 246991227316992    199.416  +62.646 64583321689        0    2 yes
+  e1[0]+e2[0, 2]               3   8 254961 5831  3  2 214681142405 247312676051712    199.423  +62.654 64668707597        0    2 yes
+  e1[0, 1, 2]+e2[0]            4  16   1713   39  3  2      9774725    20018638848    146.789  +10.020   3419035        0    3 yes
+  e1[0, 1, 3]+e2[0]            4  16   1649   71  3  2     11237765    23014944768    147.594  +10.825   3018463        0    3 yes
+  e1[0, 1, 4]+e2[0]            4  16   5937  359  3  2    181069445   370830225408    163.635  +26.865  38280561        0    3 yes
+  e1[0, 1]+e2[0, 1]            4  16  15073  343  3  2    750382437  1536783233024    171.839  +35.070 226089689        0    3 yes
+  e1[0, 1]+e2[0, 2]            4  16  15185  359  3  2    767078213  1570976182272    171.966  +35.197 231138445        0    3 yes
+  e1[0, 2, 3]+e2[0]            4  16   1889   55  3  2     12582885    25769750528    148.247  +11.477   3465414        0    3 yes
+  e1[0, 2, 4]+e2[0]            4  16   2097   71  3  2     16272389    33325854720    149.731  +12.961   3900815        0    3 yes
+  e1[0, 2]+e2[0, 1]            4  16   1985   55  3  2     13698597    28054728704    148.737  +11.968   1508641        0    3 yes
+  e1[0, 2]+e2[0, 2]            4  16   2097   71  3  2     16272389    33325854720    149.731  +12.961   1980701        0    3 yes
+  e1[0, 3, 4]+e2[0]            4  16  16751  919  3  2   1332071301  2728082026496    175.151  +38.382 276386359        0    3 yes
+  e1[0, 3]+e2[0, 1]            4  16  16543  903  3  2   1294408997  2650949627904    174.985  +38.216 266177381        0    3 yes
+  e1[0, 3]+e2[0, 2]            4  16  16751  919  3  2   1332071301  2728082026496    175.151  +38.382 276386359        0    3 yes
+  e1[0, 4]+e2[0, 1]            4  16  87809 5815  3  2  42689330085 87427748016128    195.160  +58.390 7584923443        0    3 yes
+  e1[0, 4]+e2[0, 2]            4  16  87921 5831  3  2  42856114565 87769322631168    195.182  +58.413 7614183463        0    3 yes
+  e1[0]+e2[0, 1, 2]            4  16 254817 5815  3  2 214353179109 438995310817280    204.472  +67.702 64558931843        0    3 yes
+  e1[0, 1, 2, 3]+e2[0]         5  32    929   23  3  2      2950373     9441196800    144.037   +7.268    911070        0    4 yes
+  e1[0, 1, 2, 4]+e2[0]         5  32   1137   39  3  2      4849925    15519763200    146.905  +10.136   1454185        0    4 yes
+  e1[0, 1, 2]+e2[0, 1]         5  32   1025   23  3  2      3513125    11242003200    145.045   +8.275   1014045        0    4 yes
+  e1[0, 1, 2]+e2[0, 2]         5  32   1137   39  3  2      4849925    15519763200    146.905  +10.136   1341553        0    4 yes
+  e1[0, 1, 3, 4]+e2[0]         5  32   1617   71  3  2     10924229    34957536000    151.591  +14.822   2965641        0    4 yes
+  e1[0, 1, 3]+e2[0, 1]         5  32   1039   55  3  2      5116485    16372755200    147.214  +10.445   1020315        0    4 yes
+  e1[0, 1, 3]+e2[0, 2]         5  32   1247   71  3  2      7745189    24784608000    149.607  +12.837   1677933        0    4 yes
+  e1[0, 1, 4]+e2[0, 1]         5  32   5249  343  3  2    151452453   484647852800    166.764  +29.995  27153107        0    4 yes
+  e1[0, 1, 4]+e2[0, 2]         5  32   5361  359  3  2    161546501   516948806400    167.137  +30.367  28900551        0    4 yes
+  e1[0, 1]+e2[0, 1, 2]         5  32  15041  343  3  2    747491493  2391972780800    175.977  +39.208 224653315        0    4 yes
+  e1[0, 2, 3, 4]+e2[0]         5  32   1857   55  3  2     12223269    39114464000    152.240  +15.470   3410480        0    4 yes
+  e1[0, 2, 3]+e2[0, 1]         5  32   1279   55  3  2      6785445    21713427200    148.843  +12.074   1045252        0    4 yes
+  e1[0, 2, 3]+e2[0, 2]         5  32   1487   55  3  2      8511429    27236576000    150.151  +13.382   1707446        0    4 yes
+  e1[0, 2, 4]+e2[0, 1]         5  32   1487   55  3  2      8511429    27236576000    150.151  +13.382   1174511        0    4 yes
+  e1[0, 2, 4]+e2[0, 2]         5  32   1695   71  3  2     11699237    37437561600    151.987  +15.218   1879969        0    4 yes
+  e1[0, 2]+e2[0, 1, 2]         5  32   1953   55  3  2     13320549    42625760000    152.736  +15.967   1384395        0    4 yes
+  e1[0, 3, 4]+e2[0, 1]         5  32  16543  903  3  2   1294408997  4142108793600    179.146  +42.377 266177381        0    4 yes
+  e1[0, 3, 4]+e2[0, 2]         5  32  16751  919  3  2   1332071301  4262628166400    179.311  +42.542 276386359        0    4 yes
+  e1[0, 3]+e2[0, 1, 2]         5  32  16543  903  3  2   1294408997  4142108793600    179.146  +42.377 266177381        0    4 yes
+  e1[0, 4]+e2[0, 1, 2]         5  32  87777 5815  3  2  42672473829 136551916256000    199.318  +62.548 7576569565        0    4 yes
+  e1[0, 1, 2, 3, 4]+e2[0]      6  64    897   23  3  2      2775077    12787559424    147.273  +10.504    839268        0    5 yes
+  e1[0, 1, 2, 3]+e2[0, 1]      6  64    241    7  3  2       221061     1018653696    132.673   -4.096     33800        0    5 yes
+  e1[0, 1, 2, 3]+e2[0, 2]      6  64    399   23  3  2       838853     3865439232    140.369   +3.600    155404        0    5 yes
+  e1[0, 1, 2, 4]+e2[0, 1]      6  64    449   23  3  2       966053     4451576832    141.184   +4.415    177061        0    5 yes
+  e1[0, 1, 2, 4]+e2[0, 2]      6  64    607   39  3  2      2076965     9570659328    145.601   +8.832    373877        0    5 yes
+  e1[0, 1, 2]+e2[0, 1, 2]      6  64    993   23  3  2      3319397    15295785984    148.307  +11.538    926599        0    5 yes
+  e1[0, 1, 3, 4]+e2[0, 1]      6  64   1039   55  3  2      5116485    23576767488    150.804  +14.035   1020315        0    5 yes
+  e1[0, 1, 3, 4]+e2[0, 2]      6  64   1247   71  3  2      7745189    35689835520    153.196  +16.427   1677933        0    5 yes
+  e1[0, 1, 3]+e2[0, 1, 2]      6  64   1039   55  3  2      5116485    23576767488    150.804  +14.035   1020315        0    5 yes
+  e1[0, 1, 4]+e2[0, 1, 2]      6  64   5217  343  3  2    150447717   693263084544    170.316  +33.546  26659965        0    5 yes
+  e1[0, 2, 3, 4]+e2[0, 1]      6  64   1279   55  3  2      6785445    31267335168    152.433  +15.664   1045252        0    5 yes
+  e1[0, 2, 3, 4]+e2[0, 2]      6  64   1487   55  3  2      8511429    39220669440    153.741  +16.972   1707446        0    5 yes
+  e1[0, 2, 3]+e2[0, 1, 2]      6  64   1279   55  3  2      6785445    31267335168    152.433  +15.664   1045252        0    5 yes
+  e1[0, 2, 4]+e2[0, 1, 2]      6  64   1487   55  3  2      8511429    39220669440    153.741  +16.972   1174511        0    5 yes
+  e1[0, 3, 4]+e2[0, 1, 2]      6  64  16543  903  3  2   1294408997  5964636662784    182.736  +45.966 266177381        0    5 yes
+  e1[0, 1, 2, 3, 4]+e2[0, 1]   7 128    209    7  3  2       177861     1115550464    134.613   -2.157     27046        0    6 yes
+  e1[0, 1, 2, 3, 4]+e2[0, 2]   7 128    399   23  3  2       838853     5261292288    143.563   +6.794    155404        0    6 yes
+  e1[0, 1, 2, 3]+e2[0, 1, 2]   7 128    209    7  3  2       177861     1115550464    134.613   -2.157     24322        0    6 yes
+  e1[0, 1, 2, 4]+e2[0, 1, 2]   7 128    417   23  3  2       882917     5537661696    143.859   +7.090    145039        0    6 yes
+  e1[0, 1, 3, 4]+e2[0, 1, 2]   7 128   1039   55  3  2      5116485    32090600192    153.998  +17.229   1020315        0    6 yes
+  e1[0, 2, 3, 4]+e2[0, 1, 2]   7 128   1279   55  3  2      6785445    42558317312    155.627  +18.858   1045252        0    6 yes
+  e1[0, 1, 2, 3, 4]+e2[0, 1, 2] 8 256    191    7  3  2       156261     1280098304    136.769   +0.000     18938        0    7 yes
+
+  baseline full plan RAW metrics: s=8 H_W=191 H_C=7 h0=5 e0=229223 K=1877803008 N_nom=5633409025 W_nom=216 log2cost=138.980
+  baseline full plan EFF metrics: s=8 H_W=191 H_C=7 h0=3 e0=156261 K=1280098304 N_nom=3840294913 W_nom=216 log2cost=136.769
+  best EFF plan: e1[0, 1, 2, 3]+e2[0, 1] s=6 delta=-4.096 bits (H_W=241, H_C=7, K=1018653696)
+  worst EFF plan: e1[0]+e2[0, 1, 2] s=4 delta=+67.702 bits (H_W=254817, H_C=5815, K=438995310817280)
+  rank-reducing plans: winners=3, losers=60 (vs full baseline, EFF factors)
+  LOSING-MERGE CONTROL: e1[0]+e2[0, 1, 2] s=4 branches=16 H_W 191->254817, H_C 7->5815, e0 156261->214353179109, K 1280098304->438995310817280, proxy delta=+67.702 bits
+  WINNING-REDUCTION: e1[0, 1, 2, 3]+e2[0, 1] s=6 branches=64 H_W 191->241, H_C 7->7, e0 156261->221061, K 1280098304->1018653696, proxy delta=-4.096 bits
+
+==============================================================================
+2. EXACT CHANGE-OF-NET NORMALIZATION CHECKS (S_k(N), J_T, W_eps)
+==============================================================================
+Rank-2 exact checks on E/F13 Example 3.3 (P=(4,2), Q=2P=(8,1), order 9):
+  baseline_full  s=4 plan=e1[0, 1]+e2[0, 1] shifts=[0, 0, 0, 2] -> checks=23, fails=0, old W evaluations=46, J_T bases=10
+  winner         s=2 plan=e1[0]+e2[0] shifts=[0, 0] -> checks=12, fails=0, old W evaluations=14, J_T bases=3
+  loser          s=3 plan=e1[0]+e2[0, 1] shifts=[0, 0, 2] -> checks=17, fails=0, old W evaluations=31, J_T bases=6
+
+Rank-1 exact checks on F13_order_compact (p=13, r=9):
+  baseline_full  s=4 plan=e1[0, 1, 2, 3] shifts=[0, 0, 0, 4] -> checks=22, fails=0, max old index=258, J_T bases=10
+  winner         s=3 plan=e1[0, 1, 2] shifts=[0, 0, 0] -> checks=16, fails=0, max old index=57, J_T bases=6
+  loser          s=2 plan=e1[0, 3] shifts=[0, 3] -> checks=11, fails=0, max old index=256, J_T bases=3
+  min_s          s=1 plan=e1[0] shifts=[0] -> checks=7, fails=0, max old index=2, J_T bases=1
+
+Rank-1 exact checks on F101_order_paper_stress (p=101, r=107):
+  baseline_full  s=5 plan=e1[0, 1, 2, 3, 4] shifts=[0, 0, 0, 0, 0] -> checks=29, fails=0, max old index=172278, J_T bases=15
+  loser          s=1 plan=e1[0] shifts=[0] -> checks=7, fails=0, max old index=2, J_T bases=1
+
+==============================================================================
+3. COLLISION / COMPRESSION LAWS: RANDOM VS STRUCTURED PARAMETERS
+==============================================================================
+
+Deterministic negation law: in an odd-order cyclic group, x([t]P)=x([-t]P), so
+column points form x-classes {t,-t}; a column is inadmissible iff t=0 or its
+class was already used.  Column j tries 2j consecutive shifts; each of the at
+most 2j-1 forbidden classes excludes at most one c mod r, so success is
+guaranteed whenever r>2j-1.  Collisions among distinct columns therefore need
+a modular relation (e.g. r | B^m +/- 1 or a rank-2 cross relation involving log Q).
+
+3a. Rank-1 canonical-column collisions: structured vs random odd moduli
+    Params B=17,d=4,k0=4,C=0,J=1,g=1,Y=17, M=r (chain depends on r).
+  structured r=41761 (17^4 = -1 mod r): ncols=7, unshifted equal/neg pairs=0/3, greedy ok=True, columns shifted=3, shifts=[0, 0, 0, 0, 3, 1, 1]
+  random primes: 24 samples, ncols range=7..8, unshifted collisions total equal/neg=0/0, columns shifted total=0/, greedy failures=0
+  structured B=5, r=313 (5^4=-1): ncols=7, eq/neg pairs=0/3, shifted=3, ok=True, shifts=[0, 0, 0, 0, 3, 1, 1]
+
+3b. Rank-2 random target log x in cyclic group Z/rZ: shift behaviour on canonical columns
+  F13_search_compact: r=9, s_canon=4, fixture x=2 baseline shifts=[0, 0, 0, 2] (shifted cols=1); random 100 x: avg shifted cols=1.34, avg sum shifts=2.77, max sum=5, failures=0
+  F101_search_paper: r=107, s_canon=5, fixture x=53 baseline shifts=[0, 0, 0, 0, 0] (shifted cols=0); random 100 x: avg shifted cols=0.25, avg sum shifts=0.39, max sum=5, failures=0
+  F1009_search_paper: r=517, s_canon=8, fixture x=342 baseline shifts=[0, 0, 0, 0, 0, 0, 0, 0] (shifted cols=0); random 100 x: avg shifted cols=0.09, avg sum shifts=0.11, max sum=5, failures=0
+
+3d. Actual random small curves vs structured example: canonical rank-1 column collisions
+  sampled 12 random curves/point odd orders (p in 101,1009; B=5,k0=2,C=0):
+    total canonical columns=53, unshifted equal/neg pairs=0/3, columns shifted=2, failures=1
+    per-curve (p, r, d5, ncols, eq, neg, shifted): (101,51,3:4,0,0,0); (101,117,3:5,0,0,0); (101,9,2:3,0,0,0); (101,97,3:4,0,0,0); (101,15,2:3,0,1,1); (101,3,1:2,0,1,0); (1009,1005,5:6,0,0,0); (1009,529,4:6,0,0,0); (1009,73,3:4,0,0,0); (1009,65,3:4,0,1,1); (1009,1013,5:6,0,0,0); (1009,1037,5:6,0,0,0)
+
+3c. Required old-index equality/negation classes on actual curves (small digit sample)
+  F13_order_compact: k0=2, digit sample size=9, factor occurrences=153, zero-point occurrences=6, avg distinct x-classes per digit vector=3.22
+  F13_search_compact: k0=1, digit sample size=3, factor occurrences=51, zero-point occurrences=0, avg distinct x-classes per digit vector=3.67
+  F101_order_paper_stress: k0=2, digit sample size=9, factor occurrences=171, zero-point occurrences=5, avg distinct x-classes per digit vector=6.67
+  F101_search_paper: k0=1, digit sample size=3, factor occurrences=57, zero-point occurrences=0, avg distinct x-classes per digit vector=7.67
+  F1009_search_paper: k0=1, digit sample size=3, factor occurrences=60, zero-point occurrences=0, avg distinct x-classes per digit vector=7.67
+
+==============================================================================
+4. GENERIC LARGE-ORDER MERGE COST LAW AND COST ACCOUNTING
+==============================================================================
+
+Exact integer-vector identity for dropping a canonical e1 column B^l e_1:
+  B^l e_1 = B^{l-e} * (B^e e_1)  (e largest kept exponent <= l),
+so no discrete log is used.  The coefficient on the surviving column gains a
+factor B^{l-e}.  Dropping e2 shift Y^s e_2 into Y^t e_2 gives factor Y^{s-t}.
+If a generic coefficient contributing to H_W or H_C is nonzero at the dropped
+place, its l1 contribution grows by B^{l-e} (resp. Y^{s-t}); with B>=3 and
+s>1 the paper bound K=max(4Y^2,128 s^2(e0+1)) therefore grows by about
+B^{2(l-e)}*((s-1)/s)^2 >> 1 while branches only halve (2^s -> 2^{s-1}).
+
+Summary table across scenarios (baseline full EFF vs best EFF vs worst EFF):
+scenario                 s0 sbest  d_best ctrl_s  ctrl_d ctrl?
+F13_order_compact         4     3  -4.040      2 +10.548  LOSE
+F101_order_paper_stress   5     5  +0.000      1 +90.672  LOSE
+F13_search_compact        4     2  -5.576      3  +0.063  LOSE
+F101_search_paper         5     5  +0.000      3 +42.890  LOSE
+F1009_order_paper         5     4  -3.218      2 +57.972  LOSE
+F1009_search_paper        8     6  -4.096      4 +67.702  LOSE
+
+Cost ledger for baseline vs best per scenario (effective factors):
+scenario                 plan                    s   br    H_W  H_C           e0               K           N_nom W_nom   log2cost pt_cand   cmp
+F13_order_compact        base:e1[0, 1, 2, 3]     4   16     31    5         4108         8415232        25245697    60    101.925       7    18
+F13_order_compact        best:e1[0, 1, 2]        3    8     35    5         4900         5645952        16937857    36     97.885       2     3
+  search cost: plans_evaluated=8, ok=8, integer-representation forms checked=220, total candidate point tests=26, total point additions=14, total previous-point comparisons=47, window=[0, 1, 2, 3]x[], best proxy saving factor=16.45
+F101_order_paper_stress  base:e1[0, 1, 2, 3, 4]  5   32    275   13       291900       934083200      2802249601    90    130.688       4    10
+F101_order_paper_stress  best:e1[0, 1, 2, 3, 4]  5   32    275   13       291900       934083200      2802249601    90    130.688       4    10
+  search cost: plans_evaluated=16, ok=16, integer-representation forms checked=624, total candidate point tests=32, total point additions=0, total previous-point comparisons=56, window=[0, 1, 2, 3, 4]x[], best proxy saving factor=1
+F13_search_compact       base:e1[0, 1]+e2[0, 1]  4   16     21    3         1948         3991552        11974657    60     97.621       5    12
+F13_search_compact       best:e1[0]+e2[0]        2    4     41    3         5668         2902528         8707585    18     92.045       1     1
+  search cost: plans_evaluated=4, ok=4, integer-representation forms checked=132, total candidate point tests=12, total point additions=4, total previous-point comparisons=23, window=[0, 1]x[0, 1], best proxy saving factor=47.69
+F101_search_paper        base:e1[0, 1, 2]+e2[0, 1]  5   32    128    6        67648       216476800       649430401    90    122.250       4    10
+F101_search_paper        best:e1[0, 1, 2]+e2[0, 1]  5   32    128    6        67648       216476800       649430401    90    122.250       4    10
+  search cost: plans_evaluated=8, ok=8, integer-representation forms checked=364, total candidate point tests=20, total point additions=0, total previous-point comparisons=38, window=[0, 1, 2]x[0, 1], best proxy saving factor=1
+F1009_order_paper        base:e1[0, 1, 2, 3, 4]  5   32    164    6       117680       376579200      1129737601    90    125.445       4    10
+F1009_order_paper        best:e1[0, 1, 2, 3]     4   16    184    6       138560       283772928       851318785    60    122.228       3     6
+  search cost: plans_evaluated=16, ok=16, integer-representation forms checked=672, total candidate point tests=32, total point additions=0, total previous-point comparisons=56, window=[0, 1, 2, 3, 4]x[], best proxy saving factor=9.304
+F1009_search_paper       base:e1[0, 1, 2, 3, 4]+e2[0, 1, 2]  8  256    191    7       156261      1280098304      3840294913   216    136.769       7    28
+F1009_search_paper       best:e1[0, 1, 2, 3]+e2[0, 1]  6   64    241    7       221061      1018653696      3055961089   126    132.673       5    15
+  search cost: plans_evaluated=64, ok=64, integer-representation forms checked=4480, total candidate point tests=256, total point additions=0, total previous-point comparisons=688, window=[0, 1, 2, 3, 4]x[0, 1, 2], best proxy saving factor=17.1
+
+Hidden-factor accounting:
+  * All plans leave the displayed Y powers (Y^10,Y^6,Y^8,Y^4,Y^2), interval
+    exponent d/2, leading constant sqrt(12), and total form D_*(Y^10+Y^6 n^{d/2})
+    unchanged.  Only D_* = 2^{O(sqrt n)} factors move: branches 2^s, outer K^4/
+    NK/N^3, normalization bases s(s+1)/2, positivity slots s(s+1), and CRT
+    register/W terms via W_nom.  Hence no O(n^(1/3)) or ECDLP improvement.
+  * Point operations in column construction: baseline full plan candidate tests
+    and point additions are listed above; deterministic shift budget is at most
+    s(s+1)-2 candidate evaluations, <= s^2-1 exclusions per construction.  The
+    subset search evaluates <=2^{s-mand} plans in these toys (bounded; max 64),
+    all integer-form arithmetic, and in production is charged as O(s) single
+    drops / O(s^2) pair drops rather than an unbounded exponential search.
+  * Leading constant unchanged; possible hidden-factor wins are support-adaptive
+    (zero/digit-sparse columns, boundary columns carrying only small constants)
+    or small-order structured instances; generic large-order rank reduction
+    loses via B^2 (or Y^2) height growth.  No circular use of discrete logs: the
+    planner uses only integer lattice identities and point-coordinate equality
+    for admissibility.  In small rank-2 fixtures Q lies in <P>, so every column
+    point lies in the cyclic group and collisions/negations are abundant; that
+    is a fixture artifact (known small order 9/107/517), not a generic law.
+
+Runtime: 0.218 s

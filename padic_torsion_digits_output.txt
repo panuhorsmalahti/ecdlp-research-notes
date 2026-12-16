@@ -1,0 +1,306 @@
+p-adic torsion-section digit correlations toy (Idea 20, Input A-adjacent)
+Date: 2026-12-16
+Python 3.13.14 | platform: Windows-11-10.0.26300-SP0
+Deterministic fixtures; permutation RNG seeded by 20261216+p (Nperm=2000).
+Arithmetic exact over F_p and Z/p^m; floats only for statistics.
+
+Structural facts (charged in report):
+  - p does not divide n => reduction E(Q_p)[n] = E(F_p)[n]; unique
+    n-torsion section s: E(F_p) -> E(Q_p) is a group homomorphism.
+  - s(P) is computed publicly from P by Hensel/Newton lift; no k needed.
+  - Formal logarithm log_F is a homomorphism on E_1 (kernel of
+    reduction) to additive pZ_p and vanishes on prime-to-p torsion;
+    more generally any additive homomorphism from E(Q_p)[n] to Z_p
+    is zero since n is a unit in Z_p: n*phi(s(P))=phi([n]s(P))=0.
+
+==========================================================================
+Fixture C1_p11_n13_m2: E/F_11: y^2 = x^3 + 1x + 6; lift over Z/11^2 = Z/121
+  n=#E(F_p)=13 (prime, n!=p), G=(2, 4), 4a^3+27b^2 mod p = 8 (good reduction)
+  p^m=121; p-adic digit positions stored: 0..1; nonzero-variation digits: 1..1
+Torsion-section checks:
+  all lifts on curve, reduce to kG, psi_n(x(s(kG)))=0 mod p^m: True
+  s(kG) = [k]s(G) mod p^m for all k=0..12: True
+  [n]s(G)=O mod p^m (torsion-subgroup affine check): True
+  independent Jacobian [n]s(G)=O mod p^m: True
+  Hensel uniqueness: all p=11 starting x-lifts (x_P+p*alpha) converge to same s(G): True
+  formal-log check: gcd(n,p)=1 (n mod p=2), so n is a unit mod p^m; log_F(torsion)=0.
+Digit sequences for k=0..n-1 (k=0 is O -> all zeros; least significant digit first):
+   X0 = [0, 2, 5, 8, 10, 3, 7, 7, 3, 10, 8, 5, 2]
+   X1 = [0, 5, 8, 3, 9, 6, 3, 3, 6, 9, 3, 8, 5]
+   Y0 = [0, 4, 9, 8, 9, 5, 2, 9, 6, 2, 3, 2, 7]
+   Y1 = [0, 4, 9, 1, 0, 7, 9, 1, 3, 10, 9, 1, 6]
+   T0 = [0, 5, 8, 10, 5, 6, 2, 9, 5, 6, 1, 3, 6]
+   T1 = [0, 7, 5, 7, 7, 3, 0, 10, 7, 3, 3, 5, 3]
+First lifted points:
+  k=1: P=(2, 4) -> s(kG)=(57, 48) mod 121
+  k=2: P=(5, 9) -> s(kG)=(93, 108) mod 121
+  k=3: P=(8, 8) -> s(kG)=(41, 19) mod 121
+Exact fit tests mod n=13 (F_n scalar extraction attempts):
+  single-feature affine fits (degree 1, D_eff=2): 0/9 fit
+  multi-feature polynomial tests (non-vacuous D_eff<n):
+    test                 source deg D_eff rankA rankAug fit
+    high:linear          high    1     4     4      5 False  cols=[0, 1, 2]
+    all:linear           all     1     7     7      8 False  cols=[0, 1, 2, 3, 4, 5]
+    res:linear           res     1     4     4      5 False  cols=[0, 1, 2]
+    high[X]:deg1         high    1     2     2      3 False  cols=[0]
+    high[X]:deg2         high    2     3     3      4 False  cols=[0]
+    high[X]:deg3         high    3     4     4      5 False  cols=[0]
+    high[Y]:deg1         high    1     2     2      3 False  cols=[1]
+    high[Y]:deg2         high    2     3     3      4 False  cols=[1]
+    high[Y]:deg3         high    3     4     4      5 False  cols=[1]
+    high[T]:deg1         high    1     2     2      3 False  cols=[2]
+    high[T]:deg2         high    2     3     3      4 False  cols=[2]
+    high[T]:deg3         high    3     4     4      5 False  cols=[2]
+    high[first3]:deg2    high    2    10    10     11 False  cols=[0, 1, 2]
+    vacuous skipped (D_eff>=n; not counted as evidence): high[first3]:deg3(D_eff=20)
+  summary: non-vacuous executed=22, vacuous skipped=1, exact fits=0, rankA==D_eff: 22/22; rank-deficient non-vacuous tests: none
+  F_p diagnostic (target k mod p, mod p): executed=22, fits=0
+Digit-scalar Pearson correlations (k=1..12):
+  X0:+0.0000 X1:+0.0000 Y0:-0.3945 Y1:+0.1205 T0:-0.4140 T1:-0.3232
+  observed max |r|=0.4140 (T0); permutation max-stat p=0.6647 (Nperm=2000); null max|r| q95=0.7245, q99=0.8235; min single-feature p=0.1809 (T0)
+Digit-derived 2-cocycle defects delta_d(i,j)=d(i+j)-d(i)-d(j) mod n:
+  columns=6; all non-linear (nonzero defect pairs): 123..144 of 169; Lambda values=[0] (all split); defect ranks=11..11 (<=n-2=11: True); nonsplit derived cocycles=0
+Generator-change control (G'=[g]G; row permutation + scalar relabel k'=k*g^{-1} mod n):
+  g=2: fit-suite invariant=True; g=3: fit-suite invariant=True
+Changed-curve-lift control (same reduction mod p; a'=12, b'=28 mod 121):
+  n-torsion lifts exist; homomorphism=True; Jacobian [n]s'(G)=O=True; lifted points changed=12/12; digit columns changed=3/6; exact fits=0
+  elapsed lift=0.002107s fit=0.001686s corr=0.023669s
+
+==========================================================================
+Fixture C2_p17_n23_m3: E/F_17: y^2 = x^3 + 3x + 5; lift over Z/17^3 = Z/4913
+  n=#E(F_p)=23 (prime, n!=p), G=(1, 3), 4a^3+27b^2 mod p = 1 (good reduction)
+  p^m=4913; p-adic digit positions stored: 0..2; nonzero-variation digits: 1..2
+Torsion-section checks:
+  all lifts on curve, reduce to kG, psi_n(x(s(kG)))=0 mod p^m: True
+  s(kG) = [k]s(G) mod p^m for all k=0..22: True
+  [n]s(G)=O mod p^m (torsion-subgroup affine check): True
+  independent Jacobian [n]s(G)=O mod p^m: True
+  Hensel uniqueness: all p=17 starting x-lifts (x_P+p*alpha) converge to same s(G): True
+  m=2 lift == m=3 lift mod p^2 for all k: True
+  formal-log check: gcd(n,p)=1 (n mod p=6), so n is a unit mod p^m; log_F(torsion)=0.
+Digit sequences for k=0..n-1 (k=0 is O -> all zeros; least significant digit first):
+   X0 = [0, 1, 16, 4, 11, 5, 9, 15, 10, 2, 6, 12, 12, 6, 2, 10, 15, 9, 5, 11, 4, 16, 1]
+   X1 = [0, 10, 15, 12, 6, 0, 9, 6, 4, 14, 8, 9, 9, 8, 14, 4, 6, 9, 0, 6, 12, 15, 10]
+   X2 = [0, 3, 14, 15, 0, 4, 6, 10, 12, 15, 8, 6, 6, 8, 15, 12, 10, 6, 4, 0, 15, 14, 3]
+   Y0 = [0, 3, 16, 8, 3, 14, 9, 12, 7, 6, 16, 16, 1, 1, 11, 10, 5, 8, 3, 14, 9, 1, 14]
+   Y1 = [0, 10, 2, 16, 11, 9, 10, 4, 13, 16, 7, 4, 12, 9, 0, 3, 12, 6, 7, 5, 0, 14, 6]
+   Y2 = [0, 8, 12, 3, 4, 15, 13, 16, 6, 2, 5, 4, 12, 11, 14, 10, 0, 3, 1, 12, 13, 4, 8]
+   T0 = [0, 11, 16, 8, 2, 13, 16, 3, 1, 11, 6, 12, 5, 11, 6, 16, 14, 1, 4, 15, 9, 1, 6]
+   T1 = [0, 16, 12, 16, 13, 3, 1, 11, 12, 13, 5, 1, 15, 11, 3, 4, 5, 15, 13, 3, 0, 4, 0]
+   T2 = [0, 15, 7, 10, 5, 5, 6, 12, 1, 16, 13, 12, 4, 3, 0, 15, 4, 10, 11, 11, 6, 9, 1]
+First lifted points:
+  k=1: P=(1, 3) -> s(kG)=(1038, 2485) mod 4913
+  k=2: P=(16, 16) -> s(kG)=(4317, 3518) mod 4913
+  k=3: P=(4, 8) -> s(kG)=(4543, 1147) mod 4913
+Exact fit tests mod n=23 (F_n scalar extraction attempts):
+  single-feature affine fits (degree 1, D_eff=2): 0/12 fit
+  multi-feature polynomial tests (non-vacuous D_eff<n):
+    test                 source deg D_eff rankA rankAug fit
+    high:linear          high    1     7     7      8 False  cols=[0, 1, 2, 3, 4, 5]
+    all:linear           all     1    10    10     11 False  cols=[0, 1, 2, 3, 4, 5, 6, 7, 8]
+    res:linear           res     1     4     4      5 False  cols=[0, 1, 2]
+    high[X]:deg1         high    1     3     3      4 False  cols=[0, 1]
+    high[X]:deg2         high    2     6     6      7 False  cols=[0, 1]
+    high[X]:deg3         high    3    10    10     11 False  cols=[0, 1]
+    high[Y]:deg1         high    1     3     3      4 False  cols=[2, 3]
+    high[Y]:deg2         high    2     6     6      7 False  cols=[2, 3]
+    high[Y]:deg3         high    3    10    10     11 False  cols=[2, 3]
+    high[T]:deg1         high    1     3     3      4 False  cols=[4, 5]
+    high[T]:deg2         high    2     6     6      7 False  cols=[4, 5]
+    high[T]:deg3         high    3    10    10     11 False  cols=[4, 5]
+    high[first3]:deg2    high    2    10    10     11 False  cols=[0, 1, 2]
+    high[first3]:deg3    high    3    20    19     20 False  cols=[0, 1, 2]
+    vacuous skipped (D_eff>=n; not counted as evidence): high:deg2(D_eff=28)
+  summary: non-vacuous executed=26, vacuous skipped=1, exact fits=0, rankA==D_eff: 25/26; rank-deficient non-vacuous tests: high[first3]:deg3(rankA=19<D_eff=20)
+  F_p diagnostic (target k mod p, mod p): executed=26, fits=0
+Digit-scalar Pearson correlations (k=1..22):
+  X0:+0.0000 X1:+0.0000 X2:+0.0000 Y0:-0.0730 Y1:-0.2700 Y2:-0.1356 T0:-0.1896 T1:-0.4782 T2:-0.1545
+  observed max |r|=0.4782 (T1); permutation max-stat p=0.1989 (Nperm=2000); null max|r| q95=0.5740, q99=0.6725; min single-feature p=0.0245 (T1)
+Digit-derived 2-cocycle defects delta_d(i,j)=d(i+j)-d(i)-d(j) mod n:
+  columns=9; all non-linear (nonzero defect pairs): 444..478 of 529; Lambda values=[0] (all split); defect ranks=21..21 (<=n-2=21: True); nonsplit derived cocycles=0
+Generator-change control (G'=[g]G; row permutation + scalar relabel k'=k*g^{-1} mod n):
+  g=2: fit-suite invariant=True; g=3: fit-suite invariant=True
+Changed-curve-lift control (same reduction mod p; a'=20, b'=39 mod 4913):
+  n-torsion lifts exist; homomorphism=True; Jacobian [n]s'(G)=O=True; lifted points changed=22/22; digit columns changed=6/9; exact fits=0
+  elapsed lift=0.011562s fit=0.007120s corr=0.059730s
+
+==========================================================================
+Fixture C3_p19_n17_m3: E/F_19: y^2 = x^3 + 2x + 10; lift over Z/19^3 = Z/6859
+  n=#E(F_p)=17 (prime, n!=p), G=(3, 9), 4a^3+27b^2 mod p = 15 (good reduction)
+  p^m=6859; p-adic digit positions stored: 0..2; nonzero-variation digits: 1..2
+Torsion-section checks:
+  all lifts on curve, reduce to kG, psi_n(x(s(kG)))=0 mod p^m: True
+  s(kG) = [k]s(G) mod p^m for all k=0..16: True
+  [n]s(G)=O mod p^m (torsion-subgroup affine check): True
+  independent Jacobian [n]s(G)=O mod p^m: True
+  Hensel uniqueness: all p=19 starting x-lifts (x_P+p*alpha) converge to same s(G): True
+  m=2 lift == m=3 lift mod p^2 for all k: True
+  formal-log check: gcd(n,p)=1 (n mod p=17), so n is a unit mod p^m; log_F(torsion)=0.
+Digit sequences for k=0..n-1 (k=0 is O -> all zeros; least significant digit first):
+   X0 = [0, 3, 18, 4, 9, 8, 17, 10, 7, 7, 10, 17, 8, 9, 4, 18, 3]
+   X1 = [0, 0, 17, 17, 0, 13, 15, 2, 7, 7, 2, 15, 13, 0, 17, 17, 0]
+   X2 = [0, 2, 1, 9, 18, 12, 1, 12, 7, 7, 12, 1, 12, 18, 9, 1, 2]
+   Y0 = [0, 9, 8, 5, 15, 5, 6, 2, 14, 5, 17, 13, 14, 4, 14, 11, 10]
+   Y1 = [0, 2, 9, 15, 6, 6, 9, 3, 5, 13, 15, 9, 12, 12, 3, 9, 16]
+   Y2 = [0, 5, 2, 12, 10, 0, 11, 16, 9, 9, 2, 7, 18, 8, 6, 16, 13]
+   T0 = [0, 6, 12, 3, 7, 6, 13, 14, 9, 10, 5, 6, 13, 12, 16, 7, 13]
+   T1 = [0, 11, 5, 14, 12, 5, 12, 15, 8, 10, 3, 6, 13, 6, 4, 13, 7]
+   T2 = [0, 6, 2, 16, 5, 6, 10, 0, 16, 2, 18, 8, 12, 13, 2, 16, 12]
+First lifted points:
+  k=1: P=(3, 9) -> s(kG)=(725, 1852) mod 6859
+  k=2: P=(18, 8) -> s(kG)=(702, 901) mod 6859
+  k=3: P=(4, 5) -> s(kG)=(3576, 4622) mod 6859
+Exact fit tests mod n=17 (F_n scalar extraction attempts):
+  single-feature affine fits (degree 1, D_eff=2): 0/12 fit
+  multi-feature polynomial tests (non-vacuous D_eff<n):
+    test                 source deg D_eff rankA rankAug fit
+    high:linear          high    1     7     7      8 False  cols=[0, 1, 2, 3, 4, 5]
+    all:linear           all     1    10    10     11 False  cols=[0, 1, 2, 3, 4, 5, 6, 7, 8]
+    res:linear           res     1     4     4      5 False  cols=[0, 1, 2]
+    high[X]:deg1         high    1     3     3      4 False  cols=[0, 1]
+    high[X]:deg2         high    2     6     6      7 False  cols=[0, 1]
+    high[X]:deg3         high    3    10     8      9 False  cols=[0, 1]
+    high[Y]:deg1         high    1     3     3      4 False  cols=[2, 3]
+    high[Y]:deg2         high    2     6     6      7 False  cols=[2, 3]
+    high[Y]:deg3         high    3    10    10     11 False  cols=[2, 3]
+    high[T]:deg1         high    1     3     3      4 False  cols=[4, 5]
+    high[T]:deg2         high    2     6     6      7 False  cols=[4, 5]
+    high[T]:deg3         high    3    10    10     11 False  cols=[4, 5]
+    high[first3]:deg2    high    2    10    10     11 False  cols=[0, 1, 2]
+    vacuous skipped (D_eff>=n; not counted as evidence): high[first3]:deg3(D_eff=20), high:deg2(D_eff=28)
+  summary: non-vacuous executed=25, vacuous skipped=2, exact fits=0, rankA==D_eff: 24/25; rank-deficient non-vacuous tests: high[X]:deg3(rankA=8<D_eff=10)
+  F_p diagnostic (target k mod p, mod p): executed=25, fits=0
+Digit-scalar Pearson correlations (k=1..16):
+  X0:+0.0000 X1:+0.0000 X2:+0.0000 Y0:+0.2832 Y1:+0.3357 Y2:+0.3740 T0:+0.3913 T1:-0.2279 T2:+0.3098
+  observed max |r|=0.3913 (T0); permutation max-stat p=0.7451 (Nperm=2000); null max|r| q95=0.6628, q99=0.7502; min single-feature p=0.1359 (T0)
+Digit-derived 2-cocycle defects delta_d(i,j)=d(i+j)-d(i)-d(j) mod n:
+  columns=9; all non-linear (nonzero defect pairs): 194..250 of 289; Lambda values=[0] (all split); defect ranks=15..15 (<=n-2=15: True); nonsplit derived cocycles=0
+Generator-change control (G'=[g]G; row permutation + scalar relabel k'=k*g^{-1} mod n):
+  g=2: fit-suite invariant=True; g=3: fit-suite invariant=True
+Changed-curve-lift control (same reduction mod p; a'=21, b'=48 mod 6859):
+  n-torsion lifts exist; homomorphism=True; Jacobian [n]s'(G)=O=True; lifted points changed=16/16; digit columns changed=6/9; exact fits=0
+  elapsed lift=0.005761s fit=0.004049s corr=0.042688s
+
+==========================================================================
+Fixture C4_p31_n29_m3: E/F_31: y^2 = x^3 + 1x + 23; lift over Z/31^3 = Z/29791
+  n=#E(F_p)=29 (prime, n!=p), G=(1, 5), 4a^3+27b^2 mod p = 27 (good reduction)
+  p^m=29791; p-adic digit positions stored: 0..2; nonzero-variation digits: 1..2
+Torsion-section checks:
+  all lifts on curve, reduce to kG, psi_n(x(s(kG)))=0 mod p^m: True
+  s(kG) = [k]s(G) mod p^m for all k=0..28: True
+  [n]s(G)=O mod p^m (torsion-subgroup affine check): True
+  independent Jacobian [n]s(G)=O mod p^m: True
+  Hensel uniqueness: all p=31 starting x-lifts (x_P+p*alpha) converge to same s(G): True
+  m=2 lift == m=3 lift mod p^2 for all k: True
+  formal-log check: gcd(n,p)=1 (n mod p=29), so n is a unit mod p^m; log_F(torsion)=0.
+Digit sequences for k=0..n-1 (k=0 is O -> all zeros; least significant digit first):
+   X0 = [0, 1, 18, 6, 2, 11, 8, 10, 21, 19, 25, 13, 24, 7, 20, 20, 7, 24, 13, 25, 19, 21, 10, 8, 11, 2, 6, 18, 1]
+   X1 = [0, 13, 0, 19, 4, 14, 2, 8, 24, 18, 12, 8, 3, 8, 26, 26, 8, 3, 8, 12, 18, 24, 8, 2, 14, 4, 19, 0, 13]
+   X2 = [0, 20, 19, 4, 15, 2, 7, 28, 3, 28, 19, 22, 5, 15, 3, 3, 15, 5, 22, 19, 28, 3, 28, 7, 2, 15, 4, 19, 20]
+   Y0 = [0, 5, 13, 20, 23, 1, 4, 14, 6, 22, 24, 1, 13, 1, 18, 13, 30, 18, 30, 7, 9, 25, 17, 27, 30, 8, 11, 18, 26]
+   Y1 = [0, 30, 19, 16, 21, 28, 0, 15, 25, 5, 29, 22, 15, 9, 2, 28, 21, 15, 8, 1, 25, 5, 15, 30, 2, 9, 14, 11, 0]
+   Y2 = [0, 2, 10, 10, 19, 2, 12, 14, 30, 27, 1, 26, 25, 9, 1, 29, 21, 5, 4, 29, 3, 0, 16, 18, 28, 11, 20, 20, 28]
+   T0 = [0, 6, 1, 9, 8, 20, 29, 17, 12, 9, 8, 18, 22, 24, 23, 8, 7, 9, 13, 23, 22, 19, 14, 2, 11, 23, 22, 30, 25]
+   T1 = [0, 17, 8, 21, 30, 14, 14, 5, 23, 25, 27, 29, 7, 23, 9, 21, 7, 23, 1, 3, 5, 7, 25, 16, 16, 0, 9, 22, 13]
+   T2 = [0, 20, 12, 7, 14, 12, 27, 28, 22, 29, 18, 5, 3, 19, 4, 26, 11, 27, 25, 12, 1, 8, 2, 3, 18, 16, 23, 18, 10]
+First lifted points:
+  k=1: P=(1, 5) -> s(kG)=(19624, 2857) mod 29791
+  k=2: P=(18, 13) -> s(kG)=(18277, 10212) mod 29791
+  k=3: P=(6, 20) -> s(kG)=(4439, 10126) mod 29791
+Exact fit tests mod n=29 (F_n scalar extraction attempts):
+  single-feature affine fits (degree 1, D_eff=2): 0/12 fit
+  multi-feature polynomial tests (non-vacuous D_eff<n):
+    test                 source deg D_eff rankA rankAug fit
+    high:linear          high    1     7     7      8 False  cols=[0, 1, 2, 3, 4, 5]
+    all:linear           all     1    10    10     11 False  cols=[0, 1, 2, 3, 4, 5, 6, 7, 8]
+    res:linear           res     1     4     4      5 False  cols=[0, 1, 2]
+    high[X]:deg1         high    1     3     3      4 False  cols=[0, 1]
+    high[X]:deg2         high    2     6     6      7 False  cols=[0, 1]
+    high[X]:deg3         high    3    10    10     11 False  cols=[0, 1]
+    high[Y]:deg1         high    1     3     3      4 False  cols=[2, 3]
+    high[Y]:deg2         high    2     6     6      7 False  cols=[2, 3]
+    high[Y]:deg3         high    3    10    10     11 False  cols=[2, 3]
+    high[T]:deg1         high    1     3     3      4 False  cols=[4, 5]
+    high[T]:deg2         high    2     6     6      7 False  cols=[4, 5]
+    high[T]:deg3         high    3    10    10     11 False  cols=[4, 5]
+    high[first3]:deg2    high    2    10    10     11 False  cols=[0, 1, 2]
+    high[first3]:deg3    high    3    20    20     21 False  cols=[0, 1, 2]
+    high:deg2            high    2    28    27     28 False  cols=[0, 1, 2, 3, 4, 5]
+  summary: non-vacuous executed=27, vacuous skipped=0, exact fits=0, rankA==D_eff: 26/27; rank-deficient non-vacuous tests: high:deg2(rankA=27<D_eff=28)
+  F_p diagnostic (target k mod p, mod p): executed=27, fits=0
+Digit-scalar Pearson correlations (k=1..28):
+  X0:+0.0000 X1:+0.0000 X2:+0.0000 Y0:+0.3421 Y1:-0.3685 Y2:+0.2291 T0:+0.3823 T1:-0.2733 T2:-0.1731
+  observed max |r|=0.3823 (T0); permutation max-stat p=0.3598 (Nperm=2000); null max|r| q95=0.5165, q99=0.5973; min single-feature p=0.0565 (Y1)
+Digit-derived 2-cocycle defects delta_d(i,j)=d(i+j)-d(i)-d(j) mod n:
+  columns=9; all non-linear (nonzero defect pairs): 724..778 of 841; Lambda values=[0] (all split); defect ranks=27..27 (<=n-2=27: True); nonsplit derived cocycles=0
+Generator-change control (G'=[g]G; row permutation + scalar relabel k'=k*g^{-1} mod n):
+  g=2: fit-suite invariant=True; g=3: fit-suite invariant=True
+Changed-curve-lift control (same reduction mod p; a'=32, b'=85 mod 29791):
+  n-torsion lifts exist; homomorphism=True; Jacobian [n]s'(G)=O=True; lifted points changed=28/28; digit columns changed=6/9; exact fits=0
+  elapsed lift=0.017819s fit=0.008587s corr=0.057566s
+
+==========================================================================
+Planted constructive lift-map control
+Fixture reused: C3_p19_n17_m3 (p=19, n=17, m=3, M=6859, G=(3, 9))
+Plant: arbitrary Hensel lift x(P_k)=x(P_k)+p*k (k=0..n-1), y solved on curve mod p^m;
+       this is NOT the torsion section (no [n]s=O condition).
+  on curve mod p^m=True, reduces to P_k=True; [n]plant(G) != O via psi_n=True, via Jacobian=True; homomorphism s(2G)=2s(G) holds=False
+  single feature X1 affine fit to k mod n: consistent=True, solution [const,slope]=[0, 1] (expected [0,1])
+  full F_n fit suite exact fits on planted features: ['single[X1]', 'high:linear', 'all:linear', 'high[X]:deg1', 'high[X]:deg2', 'high[X]:deg3', 'high[first3]:deg2']
+  Pearson r(X1,k)=1.0000; permutation p-value for max|r|=0.000500 (Nperm=2000)
+  => pipeline detects a genuinely scalar-linear digit when planted;
+     the torsion condition uniquely removes this freedom.
+
+==========================================================================
+SUMMARY
+Fixtures: 4 prime-order ordinary curves (p,n) = (11,13), (17,23), (19,17), (31,29); precisions m = 2, 3, 3, 3
+All torsion-section checks passed: on-curve/psi root/homomorphism/Jacobian torsion/Hensel uniqueness/precision nesting (see above).
+F_n exact fit tests: non-vacuous executed=100, vacuous skipped=4, exact fits=0, full-rank tests=97/100 (3 higher-degree tests rank-deficient but D_eff<n and no target fit)
+F_p diagnostic fit tests: executed=100, fits=0
+Permutation correlation controls: Nperm=2000 per fixture; details above (no significant max-stat correlation).
+Single-digit cocycle defects: all split (Lambda=0), ranks<=n-2, nonsplit derived cocycles=0
+Generator-change controls: 8/8 fit-suite signatures invariant
+Changed-curve-lift controls: 78 alternative torsion lifts; homomorphism=4/4, torsion=4/4, exact fits=0
+Planted constructive lift control: exact X1 linear extractor detected; planted lift is non-torsion (as expected).
+
+Cost accounting:
+  - Public Hensel/Newton torsion lift of one point mod p^m:
+    in this toy via psi_n dual-number recurrence O(n) ring ops per
+    Newton step (O(log2 m) steps), O(n) per point; literatures
+    (Mascot 2019; Panny-Robert-Sferlazza 2026) give polylog-in-n,p
+    lift per fixed precision via [n]-Newton/formal group, memory
+    polynomial in m. Digit extraction O(m) base-p divisions.
+  - Computed digits of s(Q) directly from public Q: no k needed;
+    cost is one public lift (above). Direct calculation gives
+    digits of s(Q), not k; inverting k->digits is group DLP.
+  - Extractor-attempt cost (diagnostic, offline): building all n
+    lifts costs O(n) lifts (O(n^2) ring ops in this psi toy); fit
+    suite uses O(n * D_eff^2) field ops over F_n per test; data
+    matrix O(n*F) field elements. Permutation control O(Nperm*n*F).
+  - Memory: per lift O(m) residues; per fixture stored lifts+features
+    O(n*m); measured stored tables total ~124097 bytes
+    (sys.getsizeof, Python object overhead included).
+  - Timings inside process (seconds):
+      lift=0.037249, fit=0.051279, corr=0.183653, cocycle=0.030531, gen=0.051069, altlift=0.064137
+      total main runtime=0.563767s (deterministic results; timings vary slightly by run)
+
+Structural interpretation:
+  s(P) is a function of P alone (section of reduction), and
+  s(kG)=[k]s(G).  Digits of x(s(P)),y(s(P)),t(s(P)) are nonlinear
+  coordinate functions on the finite group E(Q_p)[n] ~= Z/n; they
+  depend on the chosen Z_p lift of the curve.  Additive invariants
+  (formal log on E_1, canonical heights) vanish on torsion since
+  n is a unit mod p; no homomorphic F_n-valued digit/cocycle exists.
+  All single-point digit cocycle defects are split coboundaries
+  (Lambda=0), unlike the nonsplit carry cocycle (Lambda=1) which
+  requires scalar labels.  No exact linear/low-degree fit over F_n
+  (or F_p diagnostic) exists in tested non-vacuous ranges; planted
+  linear digit is detected, generator changes leave test results
+  invariant, and curve-lift changes alter digits while removing no
+  obstruction.  Stopping rule triggered: only function-of-P,
+  torsion/log-killed digits observed; no public scalar extractor.
+  Robert 2022 polylog canonical lift is curve-level; audit-corrected
+  Input A obstruction remains point-level (no scalar invariant).
+Verdict: NEGATIVE for simple p-adic torsion-digit scalar extraction.
+No O(n^(1/3)), sub-rho, or practical ECDLP algorithm is claimed.
+OVERALL: ALL STRUCTURAL CHECKS PASSED; EXTRACTOR SEARCH NEGATIVE; STOP.

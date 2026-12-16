@@ -1,0 +1,383 @@
+RESIDUAL COLLISION ENERGY: SYSTEMATIC LOW-DEGREE FAMILY SEARCH
+seed=20261215
+R(P_k) = [k - tilde(f(P_k))]G; C = ordered collision pairs (sum bucket b*(b-1)).
+D = total pole degree over algebraic closure; all diagnostics use the full known-label orbit.
+Sweep-vs-brute-force self-test: PASS
+Validated fixtures: 3 primary + 6 control curves (prime p,n; nonsingular; #E(F_p)=n; ord(G)=n; Hasse).
+
+====================================================================================================
+PRIMARY T101: p=101 n=107 n-p=+6 n^(1/3)=4.75 floor=4 Q=2 (branch-count bound |C(h)|<=Q)
+====================================================================================================
+[A] Exhaustive / sampled rational and coordinate families
+L2: a*x+b              exhaustive a,b              bases=  100 funcs=   10100 D= 2 C=  148 C/n=1.383 C/(nD)=0.6916 maxC/nD=0.6916 maxb= 6 img=  63 N= 106 permMeanC/n=0.975 p_perm=0.0070 p_bonf=1.000 | a=29,c=28
+    bucket_hist(best)={1: 39, 2: 13, 3: 6, 4: 3, 5: 1, 6: 1}
+L3: a*x+b*y+c          exhaustive a,b,c            bases=10200 funcs= 1030200 D= 3 C=  208 C/n=1.944 C/(nD)=0.6480 maxC/nD=0.6916 maxb= 6 img=  52 N= 106 permMeanC/n=0.969 p_perm=0.0010 p_bonf=1.000 | a=50,b=87,c=81
+    bucket_hist(best)={1: 24, 2: 17, 3: 3, 4: 3, 5: 3, 6: 2}
+Mobius_x               exhaustive PGL2             bases=10100 funcs= 1020100 D= 2 C=  186 C/n=1.738 C/(nD)=0.8692 maxC/nD=0.8692 maxb= 7 img=  55 N= 105 permMeanC/n=0.952 p_perm=0.0010 p_bonf=1.000 | r=63,lam=19,c=94
+    bucket_hist(best)={1: 29, 2: 13, 3: 7, 4: 3, 5: 2, 7: 1}
+quot: y/(x-r)+c        exhaustive r,c              bases=  101 funcs=   10201 D= 3 C=  172 C/n=1.607 C/(nD)=0.5358 maxC/nD=0.5358 maxb= 6 img=  56 N= 106 permMeanC/n=0.972 p_perm=0.0010 p_bonf=1.000 | r=13,c=0
+    bucket_hist(best)={1: 28, 2: 14, 3: 10, 4: 2, 6: 2}
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=  250 funcs=   25250 D= 3 C=  162 C/n=1.514 C/(nD)=0.5047 maxC/nD=0.5047 maxb= 7 img=  58 N= 106 permMeanC/n=0.979 p_perm=0.0010 p_bonf=1.000 | a=50,b=90,c=30,c=6
+    bucket_hist(best)={1: 29, 2: 17, 3: 9, 4: 1, 5: 1, 7: 1}
+  [elapsed after A for T101: 1.13 s]
+[B] Random L(D[O]) coefficients, all constant terms swept
+L(4) random            sampled nonconst + all c    bases=  120 funcs=   12120 D= 4 C=  156 C/n=1.458 C/(nD)=0.3645 maxC/nD=0.3645 maxb= 7 img=  59 N= 106 permMeanC/n=0.973 p_perm=0.0010 p_bonf=1.000 | o2=94,o3=50,o4=44,c=60
+    bucket_hist(best)={1: 32, 2: 12, 3: 13, 4: 1, 7: 1}
+L(5) random            sampled nonconst + all c    bases=  120 funcs=   12120 D= 5 C=  158 C/n=1.477 C/(nD)=0.2953 maxC/nD=0.2953 maxb= 7 img=  60 N= 106 permMeanC/n=0.976 p_perm=0.0020 p_bonf=1.000 | o2=38,o3=50,o4=62,o5=66,c=79
+    bucket_hist(best)={1: 34, 2: 13, 3: 9, 4: 3, 7: 1}
+L(6) random            sampled nonconst + all c    bases=  120 funcs=   12120 D= 6 C=  164 C/n=1.533 C/(nD)=0.2555 maxC/nD=0.2555 maxb= 7 img=  60 N= 106 permMeanC/n=0.969 p_perm=0.0020 p_bonf=1.000 | o2=95,o3=81,o4=41,o5=22,o6=9,c=9
+    bucket_hist(best)={1: 33, 2: 17, 3: 6, 4: 1, 5: 2, 7: 1}
+L(8) random            sampled nonconst + all c    bases=  120 funcs=   12120 D= 8 C=  168 C/n=1.570 C/(nD)=0.1963 maxC/nD=0.1963 maxb= 6 img=  60 N= 106 permMeanC/n=0.970 p_perm=0.0010 p_bonf=1.000 | o2=63,o3=89,o4=24,o5=63,o6=74,o7=63,o8=62,c=43
+    bucket_hist(best)={1: 37, 2: 10, 3: 7, 4: 3, 5: 2, 6: 1}
+L(10) random           sampled nonconst + all c    bases=  120 funcs=   12120 D=10 C=  154 C/n=1.439 C/(nD)=0.1439 maxC/nD=0.1439 maxb= 6 img=  60 N= 106 permMeanC/n=0.971 p_perm=0.0050 p_bonf=1.000 | o2=60,o3=71,o4=99,o5=80,o6=33,o7=20,o8=99,o9=51,o10=33,c=71
+    bucket_hist(best)={1: 32, 2: 18, 3: 6, 4: 1, 5: 2, 6: 1}
+[C] Monomial powers lam*x^d+c and lam*y*x^i+c, exhaustive lam,c
+power lam*x^2+c        exhaustive lam,c            bases=  100 funcs=   10100 D= 4 C=  148 C/n=1.383 C/(nD)=0.3458 maxC/nD=0.3458 maxb= 5 img=  59 N= 106 permMeanC/n=0.969 p_perm=0.0030 p_bonf=1.000 | d=2,lam=30,c=14
+    bucket_hist(best)={1: 30, 2: 18, 3: 6, 4: 3, 5: 2}
+power lam*x^3+c        exhaustive lam,c            bases=  100 funcs=   10100 D= 6 C=  160 C/n=1.495 C/(nD)=0.2492 maxC/nD=0.2492 maxb= 7 img=  60 N= 106 permMeanC/n=0.970 p_perm=0.0020 p_bonf=1.000 | d=3,lam=22,c=13
+    bucket_hist(best)={1: 33, 2: 17, 3: 4, 4: 5, 7: 1}
+power lam*x^4+c        exhaustive lam,c            bases=  100 funcs=   10100 D= 8 C=  172 C/n=1.607 C/(nD)=0.2009 maxC/nD=0.2009 maxb= 7 img=  59 N= 106 permMeanC/n=0.939 p_perm=0.0010 p_bonf=1.000 | d=4,lam=24,c=9
+    bucket_hist(best)={1: 32, 2: 17, 3: 5, 4: 3, 6: 1, 7: 1}
+power lam*y*x^0+c      exhaustive lam,c            bases=  100 funcs=   10100 D= 3 C=  176 C/n=1.645 C/(nD)=0.5483 maxC/nD=0.5483 maxb= 7 img=  60 N= 106 permMeanC/n=0.979 p_perm=0.0010 p_bonf=1.000 | i=0,lam=17,c=50
+    bucket_hist(best)={1: 34, 2: 16, 3: 6, 4: 2, 7: 2}
+power lam*y*x^1+c      exhaustive lam,c            bases=  100 funcs=   10100 D= 5 C=  176 C/n=1.645 C/(nD)=0.3290 maxC/nD=0.3290 maxb= 7 img=  61 N= 106 permMeanC/n=0.974 p_perm=0.0010 p_bonf=1.000 | i=1,lam=93,c=0
+    bucket_hist(best)={1: 37, 2: 13, 3: 7, 4: 2, 7: 2}
+power lam*y*x^2+c      exhaustive lam,c            bases=  100 funcs=   10100 D= 7 C=  188 C/n=1.757 C/(nD)=0.2510 maxC/nD=0.2510 maxb=11 img=  62 N= 106 permMeanC/n=0.970 p_perm=0.0010 p_bonf=1.000 | i=2,lam=15,c=5
+    bucket_hist(best)={1: 32, 2: 24, 3: 5, 11: 1}
+power lam*y*x^3+c      exhaustive lam,c            bases=  100 funcs=   10100 D= 9 C=  188 C/n=1.757 C/(nD)=0.1952 maxC/nD=0.1952 maxb= 8 img=  59 N= 106 permMeanC/n=0.979 p_perm=0.0010 p_bonf=1.000 | i=3,lam=85,c=0
+    bucket_hist(best)={1: 32, 2: 18, 3: 5, 4: 2, 7: 1, 8: 1}
+[D] Multiplier-coordinate functions x([k]P), y([k]P)
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=  108 C/n=1.009 C/(nD)=0.5047 maxC/nD=0.5047 maxb= 4 img=  64 N= 106 permMeanC/n=0.971 p_perm=0.3890 p_bonf=0.389 | k=1,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C=  120 C/n=1.121 C/(nD)=0.3738 maxC/nD=0.3738 maxb= 5 img=  62 N= 106 permMeanC/n=0.966 p_perm=0.1290 p_bonf=0.129 | k=1,a=0,b=1
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=   86 C/n=0.804 C/(nD)=0.1005 maxC/nD=0.1005 maxb= 3 img=  70 N= 106 permMeanC/n=0.976 p_perm=0.9280 p_bonf=0.928 | k=2,a=1,b=0
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C=  108 C/n=1.009 C/(nD)=0.0841 maxC/nD=0.0841 maxb= 4 img=  63 N= 106 permMeanC/n=0.969 p_perm=0.3980 p_bonf=0.398 | k=2,a=0,b=1
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=   98 C/n=0.916 C/(nD)=0.0509 maxC/nD=0.0509 maxb= 4 img=  69 N= 106 permMeanC/n=0.974 p_perm=0.6750 p_bonf=0.675 | k=3,a=1,b=0
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=   80 C/n=0.748 C/(nD)=0.0277 maxC/nD=0.0277 maxb= 4 img=  74 N= 106 permMeanC/n=0.972 p_perm=0.9670 p_bonf=0.967 | k=3,a=0,b=1
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C=   90 C/n=0.841 C/(nD)=0.0263 maxC/nD=0.0263 maxb= 3 img=  69 N= 106 permMeanC/n=0.973 p_perm=0.8500 p_bonf=0.850 | k=4,a=1,b=0
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=   76 C/n=0.710 C/(nD)=0.0148 maxC/nD=0.0148 maxb= 3 img=  74 N= 106 permMeanC/n=0.971 p_perm=0.9920 p_bonf=0.992 | k=4,a=0,b=1
+x([5]P) pure           single function             bases=    1 funcs=       1 D=50 C=  108 C/n=1.009 C/(nD)=0.0202 maxC/nD=0.0202 maxb= 5 img=  67 N= 106 permMeanC/n=0.979 p_perm=0.4080 p_bonf=0.408 | k=5,a=1,b=0
+y([5]P) pure           single function             bases=    1 funcs=       1 D=75 C=  106 C/n=0.991 C/(nD)=0.0132 maxC/nD=0.0132 maxb= 4 img=  67 N= 106 permMeanC/n=0.970 p_perm=0.4370 p_bonf=0.437 | k=5,a=0,b=1
+x([6]P) pure           single function             bases=    1 funcs=       1 D=72 C=  122 C/n=1.140 C/(nD)=0.0158 maxC/nD=0.0158 maxb= 5 img=  64 N= 106 permMeanC/n=0.976 p_perm=0.1170 p_bonf=0.117 | k=6,a=1,b=0
+y([6]P) pure           single function             bases=    1 funcs=       1 D=108 C=  120 C/n=1.121 C/(nD)=0.0104 maxC/nD=0.0104 maxb= 4 img=  61 N= 106 permMeanC/n=0.976 p_perm=0.1630 p_bonf=0.163 | k=6,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases=  100 funcs=   10100 D= 8 C=  174 C/n=1.626 C/(nD)=0.2033 maxC/nD=0.2033 maxb= 6 img=  57 N= 106 permMeanC/n=0.978 p_perm=0.0010 p_bonf=1.000 | k=2,a=22,c=22
+a*x([3]P)+b            exhaustive a,b              bases=  100 funcs=   10100 D=18 C=  166 C/n=1.551 C/(nD)=0.0862 maxC/nD=0.0862 maxb= 6 img=  54 N= 106 permMeanC/n=0.971 p_perm=0.0010 p_bonf=1.000 | k=3,a=13,c=95
+a*x([4]P)+b            exhaustive a,b              bases=  100 funcs=   10100 D=32 C=  156 C/n=1.458 C/(nD)=0.0456 maxC/nD=0.0456 maxb= 5 img=  58 N= 106 permMeanC/n=0.980 p_perm=0.0020 p_bonf=1.000 | k=4,a=33,c=99
+a*x([5]P)+b            exhaustive a,b              bases=  100 funcs=   10100 D=50 C=  152 C/n=1.421 C/(nD)=0.0284 maxC/nD=0.0284 maxb= 5 img=  57 N= 106 permMeanC/n=0.972 p_perm=0.0020 p_bonf=1.000 | k=5,a=11,c=51
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   25 funcs=    2525 D=12 C=  148 C/n=1.383 C/(nD)=0.1153 maxC/nD=0.1153 maxb= 6 img=  61 N= 106 permMeanC/n=0.979 p_perm=0.0060 p_bonf=1.000 | k=2,a=54,b=19,c=55
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   25 funcs=    2525 D=27 C=  154 C/n=1.439 C/(nD)=0.0533 maxC/nD=0.0654 maxb= 7 img=  60 N= 106 permMeanC/n=0.974 p_perm=0.0010 p_bonf=1.000 | k=3,a=75,b=87,c=57
+a*x([4]P)+b*y([4]P)+c  sampled a,b + all c         bases=   25 funcs=    2525 D=48 C=  170 C/n=1.589 C/(nD)=0.0331 maxC/nD=0.0331 maxb= 7 img=  60 N= 106 permMeanC/n=0.977 p_perm=0.0010 p_bonf=1.000 | k=4,a=4,b=82,c=75
+  all-k pure scan (k=1..n-1): x max C/n=1.364 at k=44 (C=146,maxb=5,img=59); y max C/n=1.570 at k=45 (C=168,maxb=4,img=54, p_perm=0.0010, p_bonf_2(n-1)=0.212); y k=5 pure C=106
+  [total search elapsed for T101: 1.44 s]
+
+====================================================================================================
+PRIMARY T211: p=211 n=227 n-p=+16 n^(1/3)=6.10 floor=6 Q=2 (branch-count bound |C(h)|<=Q)
+====================================================================================================
+[A] Exhaustive / sampled rational and coordinate families
+L2: a*x+b              exhaustive a,b              bases=  210 funcs=   44310 D= 2 C=  310 C/n=1.366 C/(nD)=0.6828 maxC/nD=0.6828 maxb= 6 img= 132 N= 226 permMeanC/n=0.990 p_perm=0.0020 p_bonf=1.000 | a=31,c=5
+    bucket_hist(best)={1: 75, 2: 37, 3: 9, 4: 6, 5: 4, 6: 1}
+L3: a*x+b*y+c          exhaustive a,b,c            bases=44520 funcs= 9393720 D= 3 C=  352 C/n=1.551 C/(nD)=0.5169 maxC/nD=0.6828 maxb=10 img= 132 N= 226 permMeanC/n=0.986 p_perm=0.0010 p_bonf=1.000 | a=31,b=22,c=13
+    bucket_hist(best)={1: 79, 2: 30, 3: 13, 4: 7, 5: 2, 10: 1}
+Mobius_x               exhaustive PGL2             bases=44310 funcs= 9349410 D= 2 C=  342 C/n=1.507 C/(nD)=0.7533 maxC/nD=0.7533 maxb= 6 img= 129 N= 227 permMeanC/n=0.998 p_perm=0.0010 p_bonf=1.000 | r=65,lam=46,c=139
+    bucket_hist(best)={1: 74, 2: 31, 3: 13, 4: 6, 5: 2, 6: 3}
+quot: y/(x-r)+c        exhaustive r,c              bases=  211 funcs=   44521 D= 3 C=  324 C/n=1.427 C/(nD)=0.4758 maxC/nD=0.4758 maxb= 6 img= 123 N= 224 permMeanC/n=0.969 p_perm=0.0010 p_bonf=1.000 | r=54,c=83
+    bucket_hist(best)={1: 61, 2: 39, 3: 12, 4: 7, 5: 3, 6: 1}
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=  250 funcs=   52750 D= 3 C=  306 C/n=1.348 C/(nD)=0.4493 maxC/nD=0.4493 maxb= 6 img= 127 N= 224 permMeanC/n=0.969 p_perm=0.0010 p_bonf=1.000 | a=0,b=26,c=48,c=1
+    bucket_hist(best)={1: 65, 2: 39, 3: 17, 4: 3, 6: 3}
+  [elapsed after A for T211: 9.25 s]
+[B] Random L(D[O]) coefficients, all constant terms swept
+L(4) random            sampled nonconst + all c    bases=  120 funcs=   25320 D= 4 C=  346 C/n=1.524 C/(nD)=0.3811 maxC/nD=0.3811 maxb= 6 img= 127 N= 226 permMeanC/n=0.986 p_perm=0.0010 p_bonf=1.000 | o2=42,o3=162,o4=88,c=194
+    bucket_hist(best)={1: 70, 2: 35, 3: 11, 4: 5, 5: 3, 6: 3}
+L(5) random            sampled nonconst + all c    bases=  120 funcs=   25320 D= 5 C=  308 C/n=1.357 C/(nD)=0.2714 maxC/nD=0.2714 maxb= 6 img= 133 N= 226 permMeanC/n=0.987 p_perm=0.0010 p_bonf=1.000 | o2=58,o3=64,o4=84,o5=96,c=16
+    bucket_hist(best)={1: 80, 2: 28, 3: 15, 4: 6, 5: 3, 6: 1}
+L(6) random            sampled nonconst + all c    bases=  120 funcs=   25320 D= 6 C=  308 C/n=1.357 C/(nD)=0.2261 maxC/nD=0.2261 maxb= 5 img= 129 N= 226 permMeanC/n=0.985 p_perm=0.0010 p_bonf=1.000 | o2=83,o3=29,o4=96,o5=38,o6=165,c=73
+    bucket_hist(best)={1: 73, 2: 29, 3: 15, 4: 10, 5: 2}
+L(8) random            sampled nonconst + all c    bases=  120 funcs=   25320 D= 8 C=  304 C/n=1.339 C/(nD)=0.1674 maxC/nD=0.1674 maxb= 6 img= 137 N= 226 permMeanC/n=0.985 p_perm=0.0020 p_bonf=1.000 | o2=36,o3=38,o4=90,o5=88,o6=169,o7=72,o8=201,c=56
+    bucket_hist(best)={1: 86, 2: 29, 3: 13, 4: 4, 5: 3, 6: 2}
+L(10) random           sampled nonconst + all c    bases=  120 funcs=   25320 D=10 C=  312 C/n=1.374 C/(nD)=0.1374 maxC/nD=0.1374 maxb= 9 img= 134 N= 226 permMeanC/n=0.992 p_perm=0.0010 p_bonf=1.000 | o2=111,o3=8,o4=155,o5=81,o6=14,o7=92,o8=49,o9=22,o10=140,c=86
+    bucket_hist(best)={1: 77, 2: 34, 3: 18, 4: 2, 5: 2, 9: 1}
+[C] Monomial powers lam*x^d+c and lam*y*x^i+c, exhaustive lam,c
+power lam*x^2+c        exhaustive lam,c            bases=  210 funcs=   44310 D= 4 C=  306 C/n=1.348 C/(nD)=0.3370 maxC/nD=0.3370 maxb= 6 img= 132 N= 226 permMeanC/n=0.982 p_perm=0.0030 p_bonf=1.000 | d=2,lam=67,c=78
+    bucket_hist(best)={1: 76, 2: 33, 3: 13, 4: 6, 5: 3, 6: 1}
+power lam*x^3+c        exhaustive lam,c            bases=  210 funcs=   44310 D= 6 C=  290 C/n=1.278 C/(nD)=0.2129 maxC/nD=0.2129 maxb= 5 img= 130 N= 226 permMeanC/n=0.980 p_perm=0.0040 p_bonf=1.000 | d=3,lam=47,c=54
+    bucket_hist(best)={1: 69, 2: 37, 3: 16, 4: 5, 5: 3}
+power lam*x^4+c        exhaustive lam,c            bases=  210 funcs=   44310 D= 8 C=  296 C/n=1.304 C/(nD)=0.1630 maxC/nD=0.1630 maxb= 6 img= 134 N= 226 permMeanC/n=0.983 p_perm=0.0020 p_bonf=1.000 | d=4,lam=63,c=123
+    bucket_hist(best)={1: 76, 2: 38, 3: 12, 4: 4, 5: 2, 6: 2}
+power lam*x^5+c        exhaustive lam,c            bases=  210 funcs=   44310 D=10 C=  286 C/n=1.260 C/(nD)=0.1260 maxC/nD=0.1260 maxb= 5 img= 129 N= 226 permMeanC/n=0.965 p_perm=0.0030 p_bonf=1.000 | d=5,lam=3,c=112
+    bucket_hist(best)={1: 64, 2: 44, 3: 13, 4: 5, 5: 3}
+power lam*x^6+c        exhaustive lam,c            bases=  210 funcs=   44310 D=12 C=  304 C/n=1.339 C/(nD)=0.1116 maxC/nD=0.1116 maxb= 9 img= 134 N= 226 permMeanC/n=0.968 p_perm=0.0010 p_bonf=1.000 | d=6,lam=6,c=32
+    bucket_hist(best)={1: 75, 2: 37, 3: 17, 4: 3, 5: 1, 9: 1}
+power lam*y*x^0+c      exhaustive lam,c            bases=  210 funcs=   44310 D= 3 C=  348 C/n=1.533 C/(nD)=0.5110 maxC/nD=0.5110 maxb= 6 img= 127 N= 226 permMeanC/n=0.987 p_perm=0.0010 p_bonf=1.000 | i=0,lam=167,c=1
+    bucket_hist(best)={1: 75, 2: 24, 3: 16, 4: 7, 5: 3, 6: 2}
+power lam*y*x^1+c      exhaustive lam,c            bases=  210 funcs=   44310 D= 5 C=  326 C/n=1.436 C/(nD)=0.2872 maxC/nD=0.2872 maxb= 6 img= 120 N= 226 permMeanC/n=0.986 p_perm=0.0010 p_bonf=1.000 | i=1,lam=180,c=101
+    bucket_hist(best)={1: 51, 2: 44, 3: 19, 4: 2, 5: 2, 6: 2}
+power lam*y*x^2+c      exhaustive lam,c            bases=  210 funcs=   44310 D= 7 C=  324 C/n=1.427 C/(nD)=0.2039 maxC/nD=0.2039 maxb= 6 img= 133 N= 226 permMeanC/n=0.985 p_perm=0.0010 p_bonf=1.000 | i=2,lam=139,c=40
+    bucket_hist(best)={1: 81, 2: 29, 3: 13, 4: 4, 5: 4, 6: 2}
+power lam*y*x^3+c      exhaustive lam,c            bases=  210 funcs=   44310 D= 9 C=  332 C/n=1.463 C/(nD)=0.1625 maxC/nD=0.1625 maxb= 6 img= 130 N= 226 permMeanC/n=0.980 p_perm=0.0010 p_bonf=1.000 | i=3,lam=37,c=27
+    bucket_hist(best)={1: 75, 2: 32, 3: 13, 4: 5, 5: 2, 6: 3}
+[D] Multiplier-coordinate functions x([k]P), y([k]P)
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=  226 C/n=0.996 C/(nD)=0.4978 maxC/nD=0.4978 maxb= 4 img= 145 N= 226 permMeanC/n=0.992 p_perm=0.4860 p_bonf=0.486 | k=1,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C=  188 C/n=0.828 C/(nD)=0.2761 maxC/nD=0.2761 maxb= 4 img= 152 N= 226 permMeanC/n=0.986 p_perm=0.9720 p_bonf=0.972 | k=1,a=0,b=1
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=  184 C/n=0.811 C/(nD)=0.1013 maxC/nD=0.1013 maxb= 4 img= 153 N= 226 permMeanC/n=0.988 p_perm=0.9810 p_bonf=0.981 | k=2,a=1,b=0
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C=  208 C/n=0.916 C/(nD)=0.0764 maxC/nD=0.0764 maxb= 4 img= 144 N= 226 permMeanC/n=0.992 p_perm=0.8100 p_bonf=0.810 | k=2,a=0,b=1
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=  216 C/n=0.952 C/(nD)=0.0529 maxC/nD=0.0529 maxb= 4 img= 141 N= 226 permMeanC/n=0.990 p_perm=0.6690 p_bonf=0.669 | k=3,a=1,b=0
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=  196 C/n=0.863 C/(nD)=0.0320 maxC/nD=0.0320 maxb= 4 img= 156 N= 226 permMeanC/n=0.991 p_perm=0.9390 p_bonf=0.939 | k=3,a=0,b=1
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C=  228 C/n=1.004 C/(nD)=0.0314 maxC/nD=0.0314 maxb= 4 img= 141 N= 226 permMeanC/n=0.984 p_perm=0.4020 p_bonf=0.402 | k=4,a=1,b=0
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=  166 C/n=0.731 C/(nD)=0.0152 maxC/nD=0.0152 maxb= 3 img= 157 N= 226 permMeanC/n=0.984 p_perm=1.0000 p_bonf=1.000 | k=4,a=0,b=1
+x([5]P) pure           single function             bases=    1 funcs=       1 D=50 C=  230 C/n=1.013 C/(nD)=0.0203 maxC/nD=0.0203 maxb= 6 img= 143 N= 226 permMeanC/n=0.982 p_perm=0.3590 p_bonf=0.359 | k=5,a=1,b=0
+y([5]P) pure           single function             bases=    1 funcs=       1 D=75 C=  222 C/n=0.978 C/(nD)=0.0130 maxC/nD=0.0130 maxb= 4 img= 139 N= 226 permMeanC/n=0.984 p_perm=0.5210 p_bonf=0.521 | k=5,a=0,b=1
+x([6]P) pure           single function             bases=    1 funcs=       1 D=72 C=  230 C/n=1.013 C/(nD)=0.0141 maxC/nD=0.0141 maxb= 4 img= 139 N= 226 permMeanC/n=0.987 p_perm=0.3800 p_bonf=0.380 | k=6,a=1,b=0
+y([6]P) pure           single function             bases=    1 funcs=       1 D=108 C=  176 C/n=0.775 C/(nD)=0.0072 maxC/nD=0.0072 maxb= 4 img= 154 N= 226 permMeanC/n=0.987 p_perm=0.9940 p_bonf=0.994 | k=6,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases=  210 funcs=   44310 D= 8 C=  306 C/n=1.348 C/(nD)=0.1685 maxC/nD=0.1685 maxb= 5 img= 134 N= 226 permMeanC/n=0.988 p_perm=0.0010 p_bonf=1.000 | k=2,a=14,c=111
+a*x([3]P)+b            exhaustive a,b              bases=  210 funcs=   44310 D=18 C=  288 C/n=1.269 C/(nD)=0.0705 maxC/nD=0.0705 maxb= 5 img= 134 N= 226 permMeanC/n=0.983 p_perm=0.0030 p_bonf=1.000 | k=3,a=33,c=123
+a*x([4]P)+b            exhaustive a,b              bases=  210 funcs=   44310 D=32 C=  316 C/n=1.392 C/(nD)=0.0435 maxC/nD=0.0435 maxb= 6 img= 131 N= 226 permMeanC/n=0.990 p_perm=0.0010 p_bonf=1.000 | k=4,a=22,c=168
+a*x([5]P)+b            exhaustive a,b              bases=  210 funcs=   44310 D=50 C=  306 C/n=1.348 C/(nD)=0.0270 maxC/nD=0.0270 maxb= 7 img= 129 N= 226 permMeanC/n=0.985 p_perm=0.0030 p_bonf=1.000 | k=5,a=84,c=28
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   25 funcs=    5275 D=12 C=  290 C/n=1.278 C/(nD)=0.1065 maxC/nD=0.1065 maxb= 7 img= 137 N= 226 permMeanC/n=0.983 p_perm=0.0050 p_bonf=1.000 | k=2,a=139,b=86,c=108
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   25 funcs=    5275 D=27 C=  296 C/n=1.304 C/(nD)=0.0483 maxC/nD=0.0483 maxb= 7 img= 129 N= 226 permMeanC/n=0.994 p_perm=0.0040 p_bonf=1.000 | k=3,a=196,b=44,c=107
+a*x([4]P)+b*y([4]P)+c  sampled a,b + all c         bases=   25 funcs=    5275 D=48 C=  280 C/n=1.233 C/(nD)=0.0257 maxC/nD=0.0257 maxb= 5 img= 132 N= 226 permMeanC/n=0.988 p_perm=0.0080 p_bonf=1.000 | k=4,a=0,b=91,c=28
+  all-k pure scan (k=1..n-1): x max C/n=1.286 at k=11 (C=292,maxb=6,img=136); y max C/n=1.392 at k=195 (C=316,maxb=6,img=132, p_perm=0.0010, p_bonf_2(n-1)=0.452); y k=5 pure C=222
+  [total search elapsed for T211: 10.14 s]
+
+====================================================================================================
+PRIMARY T1009: p=1009 n=1013 n-p=+4 n^(1/3)=10.04 floor=10 Q=2 (branch-count bound |C(h)|<=Q)
+====================================================================================================
+[A] Exhaustive / sampled rational and coordinate families
+L2: a*x+b              exhaustive a,b              bases= 1008 funcs= 1017072 D= 2 C= 1176 C/n=1.161 C/(nD)=0.5805 maxC/nD=0.5805 maxb= 6 img= 613 N=1012 permMeanC/n=1.001 p_perm=0.0020 p_bonf=1.000 | a=254,c=1
+    bucket_hist(best)={1: 354, 2: 159, 3: 68, 4: 25, 5: 6, 6: 1}
+L3: a*x+b*y+c          sampled a,b + all c         bases= 2500 funcs= 2522500 D= 3 C= 1210 C/n=1.194 C/(nD)=0.3982 maxC/nD=0.5805 maxb= 6 img= 609 N=1012 permMeanC/n=0.996 p_perm=0.0010 p_bonf=1.000 | a=343,b=2,c=45
+    bucket_hist(best)={1: 346, 2: 171, 3: 56, 4: 26, 5: 8, 6: 2}
+Mobius_x               sampled r,lam + all c       bases= 1500 funcs= 1513500 D= 2 C= 1218 C/n=1.202 C/(nD)=0.6012 maxC/nD=0.6012 maxb= 6 img= 605 N=1013 permMeanC/n=0.999 p_perm=0.0010 p_bonf=1.000 | r=416,lam=638,c=150
+    bucket_hist(best)={1: 337, 2: 172, 3: 66, 4: 19, 5: 8, 6: 3}
+quot: y/(x-r)+c        exhaustive r,c              bases= 1009 funcs= 1018081 D= 3 C= 1258 C/n=1.242 C/(nD)=0.4140 maxC/nD=0.4140 maxb= 6 img= 596 N=1010 permMeanC/n=0.996 p_perm=0.0010 p_bonf=1.000 | r=971,c=499
+    bucket_hist(best)={1: 326, 2: 177, 3: 58, 4: 23, 5: 8, 6: 4}
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=  400 funcs=  403600 D= 3 C= 1172 C/n=1.157 C/(nD)=0.3857 maxC/nD=0.3857 maxb= 6 img= 610 N=1012 permMeanC/n=0.996 p_perm=0.0010 p_bonf=1.000 | a=256,b=406,c=61,c=785
+    bucket_hist(best)={1: 342, 2: 172, 3: 68, 4: 20, 5: 6, 6: 2}
+  [elapsed after A for T1009: 4.31 s]
+[B] Random L(D[O]) coefficients, all constant terms swept
+L(4) random            sampled nonconst + all c    bases=  100 funcs=  100900 D= 4 C= 1202 C/n=1.187 C/(nD)=0.2966 maxC/nD=0.2966 maxb= 7 img= 601 N=1012 permMeanC/n=0.997 p_perm=0.0010 p_bonf=1.000 | o2=272,o3=894,o4=862,c=23
+    bucket_hist(best)={1: 325, 2: 178, 3: 74, 4: 15, 5: 6, 6: 2, 7: 1}
+L(5) random            sampled nonconst + all c    bases=  100 funcs=  100900 D= 5 C= 1170 C/n=1.155 C/(nD)=0.2310 maxC/nD=0.2310 maxb= 6 img= 610 N=1012 permMeanC/n=0.997 p_perm=0.0020 p_bonf=1.000 | o2=598,o3=222,o4=981,o5=765,c=461
+    bucket_hist(best)={1: 338, 2: 182, 3: 61, 4: 20, 5: 7, 6: 2}
+L(6) random            sampled nonconst + all c    bases=  100 funcs=  100900 D= 6 C= 1144 C/n=1.129 C/(nD)=0.1882 maxC/nD=0.1882 maxb= 6 img= 616 N=1012 permMeanC/n=0.998 p_perm=0.0020 p_bonf=1.000 | o2=13,o3=946,o4=634,o5=478,o6=749,c=637
+    bucket_hist(best)={1: 350, 2: 172, 3: 67, 4: 19, 5: 7, 6: 1}
+L(8) random            sampled nonconst + all c    bases=  100 funcs=  100900 D= 8 C= 1168 C/n=1.153 C/(nD)=0.1441 maxC/nD=0.1441 maxb= 8 img= 626 N=1012 permMeanC/n=0.999 p_perm=0.0010 p_bonf=1.000 | o2=31,o3=913,o4=905,o5=760,o6=524,o7=754,o8=941,c=582
+    bucket_hist(best)={1: 376, 2: 155, 3: 67, 4: 20, 5: 5, 6: 2, 8: 1}
+L(10) random           sampled nonconst + all c    bases=  100 funcs=  100900 D=10 C= 1194 C/n=1.179 C/(nD)=0.1179 maxC/nD=0.1179 maxb= 7 img= 617 N=1012 permMeanC/n=0.995 p_perm=0.0020 p_bonf=1.000 | o2=618,o3=95,o4=906,o5=218,o6=879,o7=688,o8=303,o9=642,o10=317,c=289
+    bucket_hist(best)={1: 360, 2: 164, 3: 61, 4: 24, 5: 4, 6: 3, 7: 1}
+[C] Monomial powers lam*x^d+c and lam*y*x^i+c, exhaustive lam,c
+power lam*x^2+c        exhaustive lam,c            bases= 1008 funcs= 1017072 D= 4 C= 1204 C/n=1.189 C/(nD)=0.2971 maxC/nD=0.2971 maxb= 6 img= 615 N=1012 permMeanC/n=0.996 p_perm=0.0010 p_bonf=1.000 | d=2,lam=329,c=66
+    bucket_hist(best)={1: 360, 2: 163, 3: 53, 4: 30, 5: 7, 6: 2}
+power lam*x^3+c        exhaustive lam,c            bases= 1008 funcs= 1017072 D= 6 C= 1200 C/n=1.185 C/(nD)=0.1974 maxC/nD=0.1974 maxb= 6 img= 604 N=1012 permMeanC/n=0.994 p_perm=0.0010 p_bonf=1.000 | d=3,lam=249,c=261
+    bucket_hist(best)={1: 328, 2: 191, 3: 48, 4: 30, 5: 4, 6: 3}
+power lam*x^4+c        exhaustive lam,c            bases= 1008 funcs= 1017072 D= 8 C= 1206 C/n=1.191 C/(nD)=0.1488 maxC/nD=0.1488 maxb= 7 img= 618 N=1012 permMeanC/n=0.994 p_perm=0.0010 p_bonf=1.000 | d=4,lam=249,c=66
+    bucket_hist(best)={1: 366, 2: 158, 3: 60, 4: 24, 5: 7, 6: 2, 7: 1}
+power lam*x^5+c        exhaustive lam,c            bases= 1008 funcs= 1017072 D=10 C= 1242 C/n=1.226 C/(nD)=0.1226 maxC/nD=0.1226 maxb= 7 img= 596 N=1012 permMeanC/n=0.998 p_perm=0.0010 p_bonf=1.000 | d=5,lam=423,c=154
+    bucket_hist(best)={1: 324, 2: 169, 3: 76, 4: 18, 5: 5, 6: 3, 7: 1}
+power lam*x^6+c        exhaustive lam,c            bases= 1008 funcs= 1017072 D=12 C= 1206 C/n=1.191 C/(nD)=0.0992 maxC/nD=0.0992 maxb= 6 img= 607 N=1012 permMeanC/n=0.993 p_perm=0.0010 p_bonf=1.000 | d=6,lam=348,c=247
+    bucket_hist(best)={1: 343, 2: 164, 3: 72, 4: 18, 5: 7, 6: 3}
+power lam*x^7+c        exhaustive lam,c            bases= 1008 funcs= 1017072 D=14 C= 1180 C/n=1.165 C/(nD)=0.0832 maxC/nD=0.0832 maxb= 5 img= 615 N=1012 permMeanC/n=0.993 p_perm=0.0010 p_bonf=1.000 | d=7,lam=134,c=805
+    bucket_hist(best)={1: 359, 2: 158, 3: 64, 4: 25, 5: 9}
+power lam*x^8+c        exhaustive lam,c            bases= 1008 funcs= 1017072 D=16 C= 1170 C/n=1.155 C/(nD)=0.0722 maxC/nD=0.0722 maxb= 7 img= 605 N=1012 permMeanC/n=0.989 p_perm=0.0010 p_bonf=1.000 | d=8,lam=451,c=746
+    bucket_hist(best)={1: 327, 2: 183, 3: 72, 4: 15, 5: 6, 6: 1, 7: 1}
+power lam*x^9+c        exhaustive lam,c            bases= 1008 funcs= 1017072 D=18 C= 1182 C/n=1.167 C/(nD)=0.0648 maxC/nD=0.0648 maxb= 6 img= 611 N=1012 permMeanC/n=0.989 p_perm=0.0010 p_bonf=1.000 | d=9,lam=75,c=413
+    bucket_hist(best)={1: 348, 2: 165, 3: 68, 4: 22, 5: 6, 6: 2}
+power lam*x^10+c       exhaustive lam,c            bases= 1008 funcs= 1017072 D=20 C= 1174 C/n=1.159 C/(nD)=0.0579 maxC/nD=0.0579 maxb= 6 img= 609 N=1012 permMeanC/n=0.997 p_perm=0.0010 p_bonf=1.000 | d=10,lam=186,c=319
+    bucket_hist(best)={1: 341, 2: 169, 3: 74, 4: 16, 5: 7, 6: 2}
+power lam*y*x^0+c      exhaustive lam,c            bases= 1008 funcs= 1017072 D= 3 C= 1224 C/n=1.208 C/(nD)=0.4028 maxC/nD=0.4028 maxb= 7 img= 615 N=1012 permMeanC/n=0.997 p_perm=0.0010 p_bonf=1.000 | i=0,lam=84,c=490
+    bucket_hist(best)={1: 360, 2: 159, 3: 65, 4: 24, 5: 3, 7: 4}
+power lam*y*x^1+c      exhaustive lam,c            bases= 1008 funcs= 1017072 D= 5 C= 1230 C/n=1.214 C/(nD)=0.2428 maxC/nD=0.2428 maxb= 6 img= 591 N=1012 permMeanC/n=0.997 p_perm=0.0010 p_bonf=1.000 | i=1,lam=861,c=457
+    bucket_hist(best)={1: 314, 2: 173, 3: 71, 4: 29, 5: 1, 6: 3}
+power lam*y*x^2+c      exhaustive lam,c            bases= 1008 funcs= 1017072 D= 7 C= 1272 C/n=1.256 C/(nD)=0.1794 maxC/nD=0.1794 maxb= 7 img= 608 N=1012 permMeanC/n=0.997 p_perm=0.0010 p_bonf=1.000 | i=2,lam=734,c=62
+    bucket_hist(best)={1: 355, 2: 156, 3: 61, 4: 25, 5: 6, 6: 3, 7: 2}
+power lam*y*x^3+c      exhaustive lam,c            bases= 1008 funcs= 1017072 D= 9 C= 1284 C/n=1.268 C/(nD)=0.1408 maxC/nD=0.1408 maxb= 8 img= 607 N=1012 permMeanC/n=0.996 p_perm=0.0010 p_bonf=1.000 | i=3,lam=453,c=42
+    bucket_hist(best)={1: 355, 2: 152, 3: 64, 4: 27, 5: 5, 6: 2, 8: 2}
+[D] Multiplier-coordinate functions x([k]P), y([k]P)
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=  966 C/n=0.954 C/(nD)=0.4768 maxC/nD=0.4768 maxb= 6 img= 652 N=1012 permMeanC/n=0.994 p_perm=0.8230 p_bonf=0.823 | k=1,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C= 1018 C/n=1.005 C/(nD)=0.3350 maxC/nD=0.3350 maxb= 5 img= 625 N=1012 permMeanC/n=0.999 p_perm=0.4390 p_bonf=0.439 | k=1,a=0,b=1
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=  984 C/n=0.971 C/(nD)=0.1214 maxC/nD=0.1214 maxb= 5 img= 646 N=1012 permMeanC/n=0.995 p_perm=0.7080 p_bonf=0.708 | k=2,a=1,b=0
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C= 1028 C/n=1.015 C/(nD)=0.0846 maxC/nD=0.0846 maxb= 5 img= 639 N=1012 permMeanC/n=0.997 p_perm=0.3400 p_bonf=0.340 | k=2,a=0,b=1
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=  956 C/n=0.944 C/(nD)=0.0524 maxC/nD=0.0524 maxb= 5 img= 648 N=1012 permMeanC/n=0.997 p_perm=0.8960 p_bonf=0.896 | k=3,a=1,b=0
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=  926 C/n=0.914 C/(nD)=0.0339 maxC/nD=0.0339 maxb= 5 img= 657 N=1012 permMeanC/n=0.996 p_perm=0.9770 p_bonf=0.977 | k=3,a=0,b=1
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C= 1006 C/n=0.993 C/(nD)=0.0310 maxC/nD=0.0310 maxb= 6 img= 644 N=1012 permMeanC/n=0.998 p_perm=0.5560 p_bonf=0.556 | k=4,a=1,b=0
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=  992 C/n=0.979 C/(nD)=0.0204 maxC/nD=0.0204 maxb= 5 img= 642 N=1012 permMeanC/n=1.000 p_perm=0.6870 p_bonf=0.687 | k=4,a=0,b=1
+x([5]P) pure           single function             bases=    1 funcs=       1 D=50 C= 1042 C/n=1.029 C/(nD)=0.0206 maxC/nD=0.0206 maxb= 5 img= 635 N=1012 permMeanC/n=0.998 p_perm=0.2480 p_bonf=0.248 | k=5,a=1,b=0
+y([5]P) pure           single function             bases=    1 funcs=       1 D=75 C= 1148 C/n=1.133 C/(nD)=0.0151 maxC/nD=0.0151 maxb= 5 img= 608 N=1012 permMeanC/n=0.996 p_perm=0.0040 p_bonf=0.004 | k=5,a=0,b=1
+x([6]P) pure           single function             bases=    1 funcs=       1 D=72 C= 1042 C/n=1.029 C/(nD)=0.0143 maxC/nD=0.0143 maxb= 7 img= 647 N=1012 permMeanC/n=0.999 p_perm=0.2760 p_bonf=0.276 | k=6,a=1,b=0
+y([6]P) pure           single function             bases=    1 funcs=       1 D=108 C= 1034 C/n=1.021 C/(nD)=0.0095 maxC/nD=0.0095 maxb= 5 img= 629 N=1012 permMeanC/n=0.998 p_perm=0.3200 p_bonf=0.320 | k=6,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases= 1008 funcs= 1017072 D= 8 C= 1174 C/n=1.159 C/(nD)=0.1449 maxC/nD=0.1449 maxb= 7 img= 614 N=1012 permMeanC/n=0.998 p_perm=0.0010 p_bonf=1.000 | k=2,a=446,c=1
+a*x([3]P)+b            exhaustive a,b              bases= 1008 funcs= 1017072 D=18 C= 1236 C/n=1.220 C/(nD)=0.0678 maxC/nD=0.0678 maxb= 7 img= 613 N=1012 permMeanC/n=0.996 p_perm=0.0010 p_bonf=1.000 | k=3,a=75,c=656
+a*x([4]P)+b            exhaustive a,b              bases= 1008 funcs= 1017072 D=32 C= 1184 C/n=1.169 C/(nD)=0.0365 maxC/nD=0.0365 maxb= 7 img= 630 N=1012 permMeanC/n=0.999 p_perm=0.0010 p_bonf=1.000 | k=4,a=166,c=510
+a*x([5]P)+b            exhaustive a,b              bases= 1008 funcs= 1017072 D=50 C= 1190 C/n=1.175 C/(nD)=0.0235 maxC/nD=0.0235 maxb= 6 img= 614 N=1012 permMeanC/n=0.998 p_perm=0.0010 p_bonf=1.000 | k=5,a=363,c=8
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   25 funcs=   25225 D=12 C= 1152 C/n=1.137 C/(nD)=0.0948 maxC/nD=0.0948 maxb= 5 img= 606 N=1012 permMeanC/n=0.997 p_perm=0.0030 p_bonf=1.000 | k=2,a=622,b=81,c=877
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   25 funcs=   25225 D=27 C= 1136 C/n=1.121 C/(nD)=0.0415 maxC/nD=0.0415 maxb= 6 img= 611 N=1012 permMeanC/n=0.999 p_perm=0.0080 p_bonf=1.000 | k=3,a=182,b=748,c=164
+a*x([4]P)+b*y([4]P)+c  sampled a,b + all c         bases=   25 funcs=   25225 D=48 C= 1120 C/n=1.106 C/(nD)=0.0230 maxC/nD=0.0230 maxb= 6 img= 619 N=1012 permMeanC/n=0.996 p_perm=0.0170 p_bonf=1.000 | k=4,a=992,b=985,c=710
+  all-k pure scan (k=1..n-1): x max C/n=1.131 at k=159 (C=1146,maxb=5,img=609); y max C/n=1.256 at k=1009 (C=1272,maxb=6,img=592, p_perm=0.0010, p_bonf_2(n-1)=1.000); y k=5 pure C=1148
+  [total search elapsed for T1009: 17.07 s]
+
+====================================================================================================
+ORBIT-POLE LOGARITHMIC-DERIVATIVE CONTROLS (f=y H'(x)/H(x), M=max(2,floor(n^(1/3))))
+====================================================================================================
+curve    p     n     M   m   D    N    C    C/n    C/(nD)  maxb  image
+T101      101   107   4   2   5  102   106 0.991  0.1981    4    65
+T211      211   227   6   3   7  220   208 0.916  0.1309    4   142
+T1009    1009  1013  10   5  11 1002   932 0.920  0.0836    5   660
+
+====================================================================================================
+INDEPENDENT SMALL CONTROL CURVES (exhaustive low-degree + samples)
+====================================================================================================
+
+  E11_13: p=11 n=13 (n-p=+2); elapsed=0.02s
+L2: a*x+b              exhaustive a,b              bases=   10 funcs=     110 D= 2 C=   18 C/n=1.385 C/(nD)=0.6923 maxC/nD=0.6923 maxb= 4 img=   7 N=  12 permMeanC/n=0.778 p_perm=0.0775 p_bonf=1.000 | a=3,c=3
+L3: a*x+b*y+c          exhaustive a,b,c            bases=  120 funcs=    1320 D= 3 C=   28 C/n=2.154 C/(nD)=0.7179 maxC/nD=0.7179 maxb= 5 img=   5 N=  12 permMeanC/n=0.765 p_perm=0.0075 p_bonf=1.000 | a=1,b=3,c=0
+Mobius_x               exhaustive PGL2             bases=  110 funcs=    1210 D= 2 C=   26 C/n=2.000 C/(nD)=1.0000 maxC/nD=1.0000 maxb= 4 img=   6 N=  13 permMeanC/n=0.940 p_perm=0.0200 p_bonf=1.000 | r=9,lam=4,c=3
+quot: y/(x-r)+c        exhaustive r,c              bases=   11 funcs=     121 D= 3 C=   24 C/n=1.846 C/(nD)=0.6154 maxC/nD=0.6154 maxb= 4 img=   6 N=  12 permMeanC/n=0.812 p_perm=0.0175 p_bonf=1.000 | r=1,c=2
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=   60 funcs=     660 D= 3 C=   26 C/n=2.000 C/(nD)=0.6667 maxC/nD=0.6667 maxb= 5 img=   6 N=  12 permMeanC/n=0.755 p_perm=0.0125 p_bonf=1.000 | a=8,b=3,c=8,c=5
+L(5) random            sampled nonconst + all c    bases=   60 funcs=     660 D= 5 C=   32 C/n=2.462 C/(nD)=0.4923 maxC/nD=0.4923 maxb= 6 img=   6 N=  12 permMeanC/n=0.760 p_perm=0.0025 p_bonf=1.000 | o2=4,o3=10,o4=6,o5=5,c=0
+power lam*x^2+c        exhaustive lam,c            bases=   10 funcs=     110 D= 4 C=   14 C/n=1.077 C/(nD)=0.2692 maxC/nD=0.2692 maxb= 3 img=   7 N=  12 permMeanC/n=0.737 p_perm=0.1725 p_bonf=1.000 | d=2,lam=1,c=6
+power lam*y*x^0+c      exhaustive lam,c            bases=   10 funcs=     110 D= 3 C=   18 C/n=1.385 C/(nD)=0.4615 maxC/nD=0.4615 maxb= 4 img=   7 N=  12 permMeanC/n=0.737 p_perm=0.0450 p_bonf=1.000 | i=0,lam=3,c=1
+power lam*y*x^1+c      exhaustive lam,c            bases=   10 funcs=     110 D= 5 C=   26 C/n=2.000 C/(nD)=0.4000 maxC/nD=0.4000 maxb= 4 img=   5 N=  12 permMeanC/n=0.790 p_perm=0.0025 p_bonf=0.275 | i=1,lam=6,c=4
+power lam*y*x^2+c      exhaustive lam,c            bases=   10 funcs=     110 D= 7 C=   30 C/n=2.308 C/(nD)=0.3297 maxC/nD=0.3297 maxb= 6 img=   7 N=  12 permMeanC/n=0.742 p_perm=0.0025 p_bonf=0.275 | i=2,lam=4,c=0
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=   10 C/n=0.769 C/(nD)=0.3846 maxC/nD=0.3846 maxb= 3 img=   8 N=  12 permMeanC/n=0.807 p_perm=0.5900 p_bonf=0.590 | k=1,a=1,b=0
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=    6 C/n=0.462 C/(nD)=0.0577 maxC/nD=0.0577 maxb= 2 img=   9 N=  12 permMeanC/n=0.782 p_perm=0.9375 p_bonf=0.938 | k=2,a=1,b=0
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=   12 C/n=0.923 C/(nD)=0.0513 maxC/nD=0.0513 maxb= 3 img=   7 N=  12 permMeanC/n=0.813 p_perm=0.3850 p_bonf=0.385 | k=3,a=1,b=0
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C=   16 C/n=1.231 C/(nD)=0.0385 maxC/nD=0.0385 maxb= 4 img=   7 N=  12 permMeanC/n=0.785 p_perm=0.1300 p_bonf=0.130 | k=4,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C=    4 C/n=0.308 C/(nD)=0.1026 maxC/nD=0.1026 maxb= 2 img=  10 N=  12 permMeanC/n=0.773 p_perm=0.9925 p_bonf=0.993 | k=1,a=0,b=1
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C=    2 C/n=0.154 C/(nD)=0.0128 maxC/nD=0.0128 maxb= 2 img=  11 N=  12 permMeanC/n=0.762 p_perm=1.0000 p_bonf=1.000 | k=2,a=0,b=1
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=   16 C/n=1.231 C/(nD)=0.0456 maxC/nD=0.0456 maxb= 4 img=   7 N=  12 permMeanC/n=0.759 p_perm=0.1100 p_bonf=0.110 | k=3,a=0,b=1
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=   24 C/n=1.846 C/(nD)=0.0385 maxC/nD=0.0385 maxb= 4 img=   6 N=  12 permMeanC/n=0.795 p_perm=0.0100 p_bonf=0.010 | k=4,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases=   10 funcs=     110 D= 8 C=   20 C/n=1.538 C/(nD)=0.1923 maxC/nD=0.1923 maxb= 4 img=   6 N=  12 permMeanC/n=0.773 p_perm=0.0275 p_bonf=1.000 | k=2,a=2,c=2
+a*x([3]P)+b            exhaustive a,b              bases=   10 funcs=     110 D=18 C=   18 C/n=1.385 C/(nD)=0.0769 maxC/nD=0.0769 maxb= 4 img=   6 N=  12 permMeanC/n=0.762 p_perm=0.0525 p_bonf=1.000 | k=3,a=1,c=8
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   12 funcs=     132 D= 8 C=   20 C/n=1.538 C/(nD)=0.1923 maxC/nD=0.1923 maxb= 4 img=   6 N=  12 permMeanC/n=0.765 p_perm=0.0325 p_bonf=1.000 | k=2,a=9,b=0,c=6
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   12 funcs=     132 D=27 C=   24 C/n=1.846 C/(nD)=0.0684 maxC/nD=0.0684 maxb= 5 img=   6 N=  12 permMeanC/n=0.702 p_perm=0.0075 p_bonf=0.990 | k=3,a=8,b=4,c=3
+
+  E13_19: p=13 n=19 (n-p=+6); elapsed=0.03s
+L2: a*x+b              exhaustive a,b              bases=   12 funcs=     156 D= 2 C=   30 C/n=1.579 C/(nD)=0.7895 maxC/nD=0.7895 maxb= 5 img=  10 N=  18 permMeanC/n=0.859 p_perm=0.0400 p_bonf=1.000 | a=5,c=3
+L3: a*x+b*y+c          exhaustive a,b,c            bases=  168 funcs=    2184 D= 3 C=   34 C/n=1.789 C/(nD)=0.5965 maxC/nD=0.7895 maxb= 5 img=  10 N=  18 permMeanC/n=0.834 p_perm=0.0100 p_bonf=1.000 | a=1,b=2,c=0
+Mobius_x               exhaustive PGL2             bases=  156 funcs=    2028 D= 2 C=   36 C/n=1.895 C/(nD)=0.9474 maxC/nD=0.9474 maxb= 4 img=   8 N=  17 permMeanC/n=0.747 p_perm=0.0025 p_bonf=1.000 | r=3,lam=5,c=0
+quot: y/(x-r)+c        exhaustive r,c              bases=   13 funcs=     169 D= 3 C=   26 C/n=1.368 C/(nD)=0.4561 maxC/nD=0.4561 maxb= 4 img=   9 N=  16 permMeanC/n=0.648 p_perm=0.0225 p_bonf=1.000 | r=2,c=0
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=   60 funcs=     780 D= 3 C=   42 C/n=2.211 C/(nD)=0.7368 maxC/nD=0.7368 maxb= 7 img=  13 N=  19 permMeanC/n=0.920 p_perm=0.0025 p_bonf=1.000 | a=0,b=4,c=0,c=5
+L(5) random            sampled nonconst + all c    bases=   60 funcs=     780 D= 5 C=   40 C/n=2.105 C/(nD)=0.4211 maxC/nD=0.4211 maxb= 6 img=   9 N=  18 permMeanC/n=0.820 p_perm=0.0025 p_bonf=1.000 | o2=0,o3=3,o4=1,o5=5,c=3
+power lam*x^2+c        exhaustive lam,c            bases=   12 funcs=     156 D= 4 C=   24 C/n=1.263 C/(nD)=0.3158 maxC/nD=0.3158 maxb= 4 img=  10 N=  18 permMeanC/n=0.779 p_perm=0.0650 p_bonf=1.000 | d=2,lam=2,c=6
+power lam*y*x^0+c      exhaustive lam,c            bases=   12 funcs=     156 D= 3 C=   22 C/n=1.158 C/(nD)=0.3860 maxC/nD=0.3860 maxb= 3 img=   9 N=  18 permMeanC/n=0.788 p_perm=0.0975 p_bonf=1.000 | i=0,lam=2,c=0
+power lam*y*x^1+c      exhaustive lam,c            bases=   12 funcs=     156 D= 5 C=   28 C/n=1.474 C/(nD)=0.2947 maxC/nD=0.2947 maxb= 3 img=   8 N=  18 permMeanC/n=0.772 p_perm=0.0075 p_bonf=1.000 | i=1,lam=2,c=0
+power lam*y*x^2+c      exhaustive lam,c            bases=   12 funcs=     156 D= 7 C=   38 C/n=2.000 C/(nD)=0.2857 maxC/nD=0.2857 maxb= 6 img=   9 N=  18 permMeanC/n=0.860 p_perm=0.0075 p_bonf=1.000 | i=2,lam=6,c=4
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=   18 C/n=0.947 C/(nD)=0.4737 maxC/nD=0.4737 maxb= 3 img=  11 N=  18 permMeanC/n=0.821 p_perm=0.3375 p_bonf=0.338 | k=1,a=1,b=0
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=   18 C/n=0.947 C/(nD)=0.1184 maxC/nD=0.1184 maxb= 3 img=  11 N=  18 permMeanC/n=0.839 p_perm=0.3525 p_bonf=0.352 | k=2,a=1,b=0
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=   20 C/n=1.053 C/(nD)=0.0585 maxC/nD=0.0585 maxb= 3 img=  10 N=  18 permMeanC/n=0.857 p_perm=0.2700 p_bonf=0.270 | k=3,a=1,b=0
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C=   18 C/n=0.947 C/(nD)=0.0296 maxC/nD=0.0296 maxb= 3 img=  11 N=  18 permMeanC/n=0.851 p_perm=0.3900 p_bonf=0.390 | k=4,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C=   16 C/n=0.842 C/(nD)=0.2807 maxC/nD=0.2807 maxb= 4 img=  13 N=  18 permMeanC/n=0.771 p_perm=0.3850 p_bonf=0.385 | k=1,a=0,b=1
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C=   12 C/n=0.632 C/(nD)=0.0526 maxC/nD=0.0526 maxb= 2 img=  12 N=  18 permMeanC/n=0.801 p_perm=0.7850 p_bonf=0.785 | k=2,a=0,b=1
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=   12 C/n=0.632 C/(nD)=0.0234 maxC/nD=0.0234 maxb= 2 img=  12 N=  18 permMeanC/n=0.801 p_perm=0.7850 p_bonf=0.785 | k=3,a=0,b=1
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=   18 C/n=0.947 C/(nD)=0.0197 maxC/nD=0.0197 maxb= 3 img=  11 N=  18 permMeanC/n=0.776 p_perm=0.2675 p_bonf=0.268 | k=4,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases=   12 funcs=     156 D= 8 C=   26 C/n=1.368 C/(nD)=0.1711 maxC/nD=0.1711 maxb= 4 img=  10 N=  18 permMeanC/n=0.853 p_perm=0.0650 p_bonf=1.000 | k=2,a=4,c=1
+a*x([3]P)+b            exhaustive a,b              bases=   12 funcs=     156 D=18 C=   26 C/n=1.368 C/(nD)=0.0760 maxC/nD=0.0760 maxb= 4 img=  10 N=  18 permMeanC/n=0.836 p_perm=0.0725 p_bonf=1.000 | k=3,a=3,c=11
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   12 funcs=     156 D=12 C=   34 C/n=1.789 C/(nD)=0.1491 maxC/nD=0.1491 maxb= 5 img=   9 N=  18 permMeanC/n=0.838 p_perm=0.0075 p_bonf=1.000 | k=2,a=9,b=9,c=9
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   12 funcs=     156 D=27 C=   36 C/n=1.895 C/(nD)=0.0702 maxC/nD=0.0702 maxb= 5 img=   9 N=  18 permMeanC/n=0.846 p_perm=0.0075 p_bonf=1.000 | k=3,a=8,b=2,c=1
+
+  E17_11: p=17 n=11 (n-p=-6); elapsed=0.02s
+L2: a*x+b              exhaustive a,b              bases=   16 funcs=     272 D= 2 C=   14 C/n=1.273 C/(nD)=0.6364 maxC/nD=0.6364 maxb= 4 img=   6 N=  10 permMeanC/n=0.718 p_perm=0.1100 p_bonf=1.000 | a=2,c=5
+L3: a*x+b*y+c          exhaustive a,b,c            bases=  288 funcs=    4896 D= 3 C=   26 C/n=2.364 C/(nD)=0.7879 maxC/nD=0.7879 maxb= 5 img=   4 N=  10 permMeanC/n=0.749 p_perm=0.0025 p_bonf=1.000 | a=7,b=16,c=12
+Mobius_x               exhaustive PGL2             bases=  272 funcs=    4624 D= 2 C=   22 C/n=2.000 C/(nD)=1.0000 maxC/nD=1.0000 maxb= 5 img=   6 N=  11 permMeanC/n=0.925 p_perm=0.0350 p_bonf=1.000 | r=3,lam=5,c=0
+quot: y/(x-r)+c        exhaustive r,c              bases=   17 funcs=     289 D= 3 C=   24 C/n=2.182 C/(nD)=0.7273 maxC/nD=0.7273 maxb= 4 img=   3 N=  10 permMeanC/n=0.714 p_perm=0.0050 p_bonf=1.000 | r=8,c=8
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=   60 funcs=    1020 D= 3 C=   26 C/n=2.364 C/(nD)=0.7879 maxC/nD=0.7879 maxb= 5 img=   4 N=  10 permMeanC/n=0.746 p_perm=0.0025 p_bonf=1.000 | a=8,b=11,c=1,c=0
+L(6) random            sampled nonconst + all c    bases=   60 funcs=    1020 D= 6 C=   36 C/n=3.273 C/(nD)=0.5455 maxC/nD=0.5455 maxb= 6 img=   3 N=  10 permMeanC/n=0.798 p_perm=0.0025 p_bonf=1.000 | o2=7,o3=10,o4=11,o5=0,o6=4,c=15
+power lam*x^2+c        exhaustive lam,c            bases=   16 funcs=     272 D= 4 C=   14 C/n=1.273 C/(nD)=0.3182 maxC/nD=0.3182 maxb= 3 img=   5 N=  10 permMeanC/n=0.643 p_perm=0.0500 p_bonf=1.000 | d=2,lam=1,c=15
+power lam*y*x^0+c      exhaustive lam,c            bases=   16 funcs=     272 D= 3 C=   18 C/n=1.636 C/(nD)=0.5455 maxC/nD=0.5455 maxb= 4 img=   5 N=  10 permMeanC/n=0.769 p_perm=0.0300 p_bonf=1.000 | i=0,lam=13,c=2
+power lam*y*x^1+c      exhaustive lam,c            bases=   16 funcs=     272 D= 5 C=   18 C/n=1.636 C/(nD)=0.3273 maxC/nD=0.3273 maxb= 4 img=   5 N=  10 permMeanC/n=0.684 p_perm=0.0125 p_bonf=1.000 | i=1,lam=9,c=1
+power lam*y*x^2+c      exhaustive lam,c            bases=   16 funcs=     272 D= 7 C=   28 C/n=2.545 C/(nD)=0.3636 maxC/nD=0.3636 maxb= 5 img=   3 N=  10 permMeanC/n=0.766 p_perm=0.0025 p_bonf=0.680 | i=2,lam=8,c=2
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=    8 C/n=0.727 C/(nD)=0.3636 maxC/nD=0.3636 maxb= 3 img=   7 N=  10 permMeanC/n=0.671 p_perm=0.5125 p_bonf=0.512 | k=1,a=1,b=0
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=   10 C/n=0.909 C/(nD)=0.1136 maxC/nD=0.1136 maxb= 3 img=   6 N=  10 permMeanC/n=0.653 p_perm=0.2575 p_bonf=0.258 | k=2,a=1,b=0
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=    8 C/n=0.727 C/(nD)=0.0404 maxC/nD=0.0404 maxb= 3 img=   7 N=  10 permMeanC/n=0.653 p_perm=0.4375 p_bonf=0.438 | k=3,a=1,b=0
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C=    4 C/n=0.364 C/(nD)=0.0114 maxC/nD=0.0114 maxb= 2 img=   8 N=  10 permMeanC/n=0.640 p_perm=0.9425 p_bonf=0.943 | k=4,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C=   10 C/n=0.909 C/(nD)=0.3030 maxC/nD=0.3030 maxb= 2 img=   5 N=  10 permMeanC/n=0.781 p_perm=0.3975 p_bonf=0.398 | k=1,a=0,b=1
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C=    4 C/n=0.364 C/(nD)=0.0303 maxC/nD=0.0303 maxb= 2 img=   8 N=  10 permMeanC/n=0.794 p_perm=0.9625 p_bonf=0.963 | k=2,a=0,b=1
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=    8 C/n=0.727 C/(nD)=0.0269 maxC/nD=0.0269 maxb= 2 img=   6 N=  10 permMeanC/n=0.787 p_perm=0.6075 p_bonf=0.608 | k=3,a=0,b=1
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=    4 C/n=0.364 C/(nD)=0.0076 maxC/nD=0.0076 maxb= 2 img=   8 N=  10 permMeanC/n=0.797 p_perm=0.9750 p_bonf=0.975 | k=4,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases=   16 funcs=     272 D= 8 C=   14 C/n=1.273 C/(nD)=0.1591 maxC/nD=0.1591 maxb= 4 img=   6 N=  10 permMeanC/n=0.733 p_perm=0.1150 p_bonf=1.000 | k=2,a=1,c=6
+a*x([3]P)+b            exhaustive a,b              bases=   16 funcs=     272 D=18 C=   16 C/n=1.455 C/(nD)=0.0808 maxC/nD=0.0808 maxb= 4 img=   5 N=  10 permMeanC/n=0.645 p_perm=0.0150 p_bonf=1.000 | k=3,a=5,c=7
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   12 funcs=     204 D=12 C=   20 C/n=1.818 C/(nD)=0.1515 maxC/nD=0.1515 maxb= 4 img=   4 N=  10 permMeanC/n=0.762 p_perm=0.0275 p_bonf=1.000 | k=2,a=10,b=9,c=9
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   12 funcs=     204 D=27 C=   14 C/n=1.273 C/(nD)=0.0471 maxC/nD=0.0471 maxb= 3 img=   5 N=  10 permMeanC/n=0.711 p_perm=0.0925 p_bonf=1.000 | k=3,a=3,b=7,c=1
+
+  E17_23: p=17 n=23 (n-p=+6); elapsed=0.03s
+L2: a*x+b              exhaustive a,b              bases=   16 funcs=     272 D= 2 C=   30 C/n=1.304 C/(nD)=0.6522 maxC/nD=0.6522 maxb= 4 img=  12 N=  22 permMeanC/n=0.882 p_perm=0.0875 p_bonf=1.000 | a=4,c=8
+L3: a*x+b*y+c          exhaustive a,b,c            bases=  288 funcs=    4896 D= 3 C=   50 C/n=2.174 C/(nD)=0.7246 maxC/nD=0.7246 maxb= 6 img=   9 N=  22 permMeanC/n=0.858 p_perm=0.0025 p_bonf=1.000 | a=0,b=6,c=0
+Mobius_x               exhaustive PGL2             bases=  272 funcs=    4624 D= 2 C=   52 C/n=2.261 C/(nD)=1.1304 maxC/nD=1.1304 maxb= 7 img=  12 N=  23 permMeanC/n=0.933 p_perm=0.0025 p_bonf=1.000 | r=13,lam=2,c=3
+quot: y/(x-r)+c        exhaustive r,c              bases=   17 funcs=     289 D= 3 C=   36 C/n=1.565 C/(nD)=0.5217 maxC/nD=0.5217 maxb= 4 img=  10 N=  20 permMeanC/n=0.694 p_perm=0.0050 p_bonf=1.000 | r=5,c=0
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=   60 funcs=    1020 D= 3 C=   44 C/n=1.913 C/(nD)=0.6377 maxC/nD=0.6377 maxb= 4 img=  11 N=  23 permMeanC/n=0.911 p_perm=0.0075 p_bonf=1.000 | a=6,b=15,c=0,c=0
+L(4) random            sampled nonconst + all c    bases=   60 funcs=    1020 D= 4 C=   50 C/n=2.174 C/(nD)=0.5435 maxC/nD=0.5435 maxb= 5 img=  10 N=  22 permMeanC/n=0.878 p_perm=0.0025 p_bonf=1.000 | o2=4,o3=6,o4=14,c=3
+power lam*x^2+c        exhaustive lam,c            bases=   16 funcs=     272 D= 4 C=   32 C/n=1.391 C/(nD)=0.3478 maxC/nD=0.3478 maxb= 5 img=  12 N=  22 permMeanC/n=0.820 p_perm=0.0200 p_bonf=1.000 | d=2,lam=3,c=11
+power lam*y*x^0+c      exhaustive lam,c            bases=   16 funcs=     272 D= 3 C=   50 C/n=2.174 C/(nD)=0.7246 maxC/nD=0.7246 maxb= 6 img=   9 N=  22 permMeanC/n=0.839 p_perm=0.0025 p_bonf=0.680 | i=0,lam=6,c=0
+power lam*y*x^1+c      exhaustive lam,c            bases=   16 funcs=     272 D= 5 C=   38 C/n=1.652 C/(nD)=0.3304 maxC/nD=0.3304 maxb= 4 img=  11 N=  22 permMeanC/n=0.856 p_perm=0.0100 p_bonf=1.000 | i=1,lam=14,c=0
+power lam*y*x^2+c      exhaustive lam,c            bases=   16 funcs=     272 D= 7 C=   34 C/n=1.478 C/(nD)=0.2112 maxC/nD=0.2112 maxb= 4 img=  12 N=  22 permMeanC/n=0.878 p_perm=0.0250 p_bonf=1.000 | i=2,lam=11,c=3
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=   18 C/n=0.783 C/(nD)=0.3913 maxC/nD=0.3913 maxb= 3 img=  14 N=  22 permMeanC/n=0.868 p_perm=0.6175 p_bonf=0.618 | k=1,a=1,b=0
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=   22 C/n=0.957 C/(nD)=0.1196 maxC/nD=0.1196 maxb= 3 img=  13 N=  22 permMeanC/n=0.888 p_perm=0.4000 p_bonf=0.400 | k=2,a=1,b=0
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=   22 C/n=0.957 C/(nD)=0.0531 maxC/nD=0.0531 maxb= 4 img=  14 N=  22 permMeanC/n=0.860 p_perm=0.3875 p_bonf=0.388 | k=3,a=1,b=0
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C=   16 C/n=0.696 C/(nD)=0.0217 maxC/nD=0.0217 maxb= 3 img=  15 N=  22 permMeanC/n=0.890 p_perm=0.7975 p_bonf=0.797 | k=4,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C=   22 C/n=0.957 C/(nD)=0.3188 maxC/nD=0.3188 maxb= 3 img=  13 N=  22 permMeanC/n=0.862 p_perm=0.3850 p_bonf=0.385 | k=1,a=0,b=1
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C=   14 C/n=0.609 C/(nD)=0.0507 maxC/nD=0.0507 maxb= 2 img=  15 N=  22 permMeanC/n=0.865 p_perm=0.8775 p_bonf=0.877 | k=2,a=0,b=1
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=   24 C/n=1.043 C/(nD)=0.0386 maxC/nD=0.0386 maxb= 4 img=  13 N=  22 permMeanC/n=0.868 p_perm=0.2600 p_bonf=0.260 | k=3,a=0,b=1
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=   22 C/n=0.957 C/(nD)=0.0199 maxC/nD=0.0199 maxb= 3 img=  13 N=  22 permMeanC/n=0.841 p_perm=0.3425 p_bonf=0.343 | k=4,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases=   16 funcs=     272 D= 8 C=   30 C/n=1.304 C/(nD)=0.1630 maxC/nD=0.1630 maxb= 4 img=  12 N=  22 permMeanC/n=0.844 p_perm=0.0775 p_bonf=1.000 | k=2,a=1,c=2
+a*x([3]P)+b            exhaustive a,b              bases=   16 funcs=     272 D=18 C=   34 C/n=1.478 C/(nD)=0.0821 maxC/nD=0.0821 maxb= 5 img=  12 N=  22 permMeanC/n=0.871 p_perm=0.0325 p_bonf=1.000 | k=3,a=5,c=1
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   12 funcs=     204 D=12 C=   38 C/n=1.652 C/(nD)=0.1377 maxC/nD=0.1377 maxb= 5 img=  11 N=  22 permMeanC/n=0.889 p_perm=0.0150 p_bonf=1.000 | k=2,a=15,b=14,c=14
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   12 funcs=     204 D=27 C=   36 C/n=1.565 C/(nD)=0.0580 maxC/nD=0.0580 maxb= 4 img=  11 N=  22 permMeanC/n=0.890 p_perm=0.0250 p_bonf=1.000 | k=3,a=14,b=4,c=11
+
+  E19_23: p=19 n=23 (n-p=+4); elapsed=0.05s
+L2: a*x+b              exhaustive a,b              bases=   18 funcs=     342 D= 2 C=   36 C/n=1.565 C/(nD)=0.7826 maxC/nD=0.7826 maxb= 5 img=  12 N=  22 permMeanC/n=0.881 p_perm=0.0275 p_bonf=1.000 | a=1,c=5
+L3: a*x+b*y+c          exhaustive a,b,c            bases=  360 funcs=    6840 D= 3 C=   52 C/n=2.261 C/(nD)=0.7536 maxC/nD=0.7826 maxb= 6 img=  10 N=  22 permMeanC/n=0.862 p_perm=0.0025 p_bonf=1.000 | a=1,b=13,c=4
+Mobius_x               exhaustive PGL2             bases=  342 funcs=    6498 D= 2 C=   52 C/n=2.261 C/(nD)=1.1304 maxC/nD=1.1304 maxb= 6 img=  11 N=  23 permMeanC/n=0.938 p_perm=0.0025 p_bonf=1.000 | r=12,lam=1,c=8
+quot: y/(x-r)+c        exhaustive r,c              bases=   19 funcs=     361 D= 3 C=   52 C/n=2.261 C/(nD)=0.7536 maxC/nD=0.7536 maxb= 5 img=   8 N=  20 permMeanC/n=0.688 p_perm=0.0025 p_bonf=0.902 | r=8,c=9
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=   60 funcs=    1140 D= 3 C=   54 C/n=2.348 C/(nD)=0.7826 maxC/nD=0.7826 maxb= 5 img=  10 N=  23 permMeanC/n=0.964 p_perm=0.0075 p_bonf=1.000 | a=5,b=14,c=6,c=0
+L(8) random            sampled nonconst + all c    bases=   60 funcs=    1140 D= 8 C=   62 C/n=2.696 C/(nD)=0.3370 maxC/nD=0.3370 maxb= 7 img=  10 N=  22 permMeanC/n=0.868 p_perm=0.0025 p_bonf=1.000 | o2=17,o3=5,o4=18,o5=6,o6=11,o7=6,o8=15,c=7
+power lam*x^2+c        exhaustive lam,c            bases=   18 funcs=     342 D= 4 C=   34 C/n=1.478 C/(nD)=0.3696 maxC/nD=0.3696 maxb= 5 img=  13 N=  22 permMeanC/n=0.835 p_perm=0.0200 p_bonf=1.000 | d=2,lam=6,c=12
+power lam*y*x^0+c      exhaustive lam,c            bases=   18 funcs=     342 D= 3 C=   34 C/n=1.478 C/(nD)=0.4928 maxC/nD=0.4928 maxb= 5 img=  13 N=  22 permMeanC/n=0.875 p_perm=0.0325 p_bonf=1.000 | i=0,lam=17,c=5
+power lam*y*x^1+c      exhaustive lam,c            bases=   18 funcs=     342 D= 5 C=   46 C/n=2.000 C/(nD)=0.4000 maxC/nD=0.4000 maxb= 4 img=   9 N=  22 permMeanC/n=0.860 p_perm=0.0100 p_bonf=1.000 | i=1,lam=2,c=0
+power lam*y*x^2+c      exhaustive lam,c            bases=   18 funcs=     342 D= 7 C=   52 C/n=2.261 C/(nD)=0.3230 maxC/nD=0.3230 maxb= 5 img=  11 N=  22 permMeanC/n=0.871 p_perm=0.0025 p_bonf=0.855 | i=2,lam=11,c=0
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=   28 C/n=1.217 C/(nD)=0.6087 maxC/nD=0.6087 maxb= 5 img=  14 N=  22 permMeanC/n=0.859 p_perm=0.1100 p_bonf=0.110 | k=1,a=1,b=0
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=   24 C/n=1.043 C/(nD)=0.1304 maxC/nD=0.1304 maxb= 4 img=  13 N=  22 permMeanC/n=0.865 p_perm=0.2950 p_bonf=0.295 | k=2,a=1,b=0
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=   20 C/n=0.870 C/(nD)=0.0483 maxC/nD=0.0483 maxb= 3 img=  14 N=  22 permMeanC/n=0.876 p_perm=0.5400 p_bonf=0.540 | k=3,a=1,b=0
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C=   18 C/n=0.783 C/(nD)=0.0245 maxC/nD=0.0245 maxb= 3 img=  14 N=  22 permMeanC/n=0.875 p_perm=0.6475 p_bonf=0.647 | k=4,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C=   14 C/n=0.609 C/(nD)=0.2029 maxC/nD=0.2029 maxb= 3 img=  17 N=  22 permMeanC/n=0.881 p_perm=0.8950 p_bonf=0.895 | k=1,a=0,b=1
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C=    4 C/n=0.174 C/(nD)=0.0145 maxC/nD=0.0145 maxb= 2 img=  20 N=  22 permMeanC/n=0.873 p_perm=1.0000 p_bonf=1.000 | k=2,a=0,b=1
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=   12 C/n=0.522 C/(nD)=0.0193 maxC/nD=0.0193 maxb= 3 img=  18 N=  22 permMeanC/n=0.862 p_perm=0.9625 p_bonf=0.963 | k=3,a=0,b=1
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=   24 C/n=1.043 C/(nD)=0.0217 maxC/nD=0.0217 maxb= 4 img=  15 N=  22 permMeanC/n=0.874 p_perm=0.3225 p_bonf=0.323 | k=4,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases=   18 funcs=     342 D= 8 C=   32 C/n=1.391 C/(nD)=0.1739 maxC/nD=0.1739 maxb= 4 img=  13 N=  22 permMeanC/n=0.874 p_perm=0.0600 p_bonf=1.000 | k=2,a=4,c=1
+a*x([3]P)+b            exhaustive a,b              bases=   18 funcs=     342 D=18 C=   48 C/n=2.087 C/(nD)=0.1159 maxC/nD=0.1159 maxb= 5 img=   9 N=  22 permMeanC/n=0.852 p_perm=0.0025 p_bonf=0.855 | k=3,a=5,c=11
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   12 funcs=     228 D=12 C=   36 C/n=1.565 C/(nD)=0.1304 maxC/nD=0.1522 maxb= 5 img=  12 N=  22 permMeanC/n=0.896 p_perm=0.0300 p_bonf=1.000 | k=2,a=9,b=2,c=1
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   12 funcs=     228 D=27 C=   42 C/n=1.826 C/(nD)=0.0676 maxC/nD=0.0676 maxb= 5 img=  11 N=  22 permMeanC/n=0.867 p_perm=0.0050 p_bonf=1.000 | k=3,a=2,b=10,c=14
+
+  E23_31: p=23 n=31 (n-p=+8); elapsed=0.05s
+L2: a*x+b              exhaustive a,b              bases=   22 funcs=     506 D= 2 C=   52 C/n=1.677 C/(nD)=0.8387 maxC/nD=0.8387 maxb= 5 img=  16 N=  30 permMeanC/n=0.922 p_perm=0.0075 p_bonf=1.000 | a=3,c=6
+L3: a*x+b*y+c          exhaustive a,b,c            bases=  528 funcs=   12144 D= 3 C=   68 C/n=2.194 C/(nD)=0.7312 maxC/nD=0.8387 maxb= 7 img=  15 N=  30 permMeanC/n=0.888 p_perm=0.0050 p_bonf=1.000 | a=0,b=1,c=4
+Mobius_x               exhaustive PGL2             bases=  506 funcs=   11638 D= 2 C=   60 C/n=1.935 C/(nD)=0.9677 maxC/nD=0.9677 maxb= 5 img=  14 N=  31 permMeanC/n=0.962 p_perm=0.0025 p_bonf=1.000 | r=20,lam=11,c=12
+quot: y/(x-r)+c        exhaustive r,c              bases=   23 funcs=     529 D= 3 C=   60 C/n=1.935 C/(nD)=0.6452 maxC/nD=0.6452 maxb= 5 img=  13 N=  28 permMeanC/n=0.806 p_perm=0.0025 p_bonf=1.000 | r=16,c=10
+ratio (a*x+b)/(y-c)+c0 sampled a,b,c + all c0      bases=   60 funcs=    1380 D= 3 C=   68 C/n=2.194 C/(nD)=0.7312 maxC/nD=0.7312 maxb= 6 img=  14 N=  30 permMeanC/n=0.920 p_perm=0.0025 p_bonf=1.000 | a=13,b=10,c=5,c=20
+L(8) random            sampled nonconst + all c    bases=   60 funcs=    1380 D= 8 C=   66 C/n=2.129 C/(nD)=0.2661 maxC/nD=0.2661 maxb= 6 img=  14 N=  30 permMeanC/n=0.871 p_perm=0.0025 p_bonf=1.000 | o2=14,o3=0,o4=7,o5=13,o6=5,o7=14,o8=9,c=1
+power lam*x^2+c        exhaustive lam,c            bases=   22 funcs=     506 D= 4 C=   44 C/n=1.419 C/(nD)=0.3548 maxC/nD=0.3548 maxb= 5 img=  17 N=  30 permMeanC/n=0.858 p_perm=0.0175 p_bonf=1.000 | d=2,lam=11,c=13
+power lam*x^3+c        exhaustive lam,c            bases=   22 funcs=     506 D= 6 C=   50 C/n=1.613 C/(nD)=0.2688 maxC/nD=0.2688 maxb= 6 img=  16 N=  30 permMeanC/n=0.912 p_perm=0.0175 p_bonf=1.000 | d=3,lam=4,c=9
+power lam*y*x^0+c      exhaustive lam,c            bases=   22 funcs=     506 D= 3 C=   68 C/n=2.194 C/(nD)=0.7312 maxC/nD=0.7312 maxb= 7 img=  15 N=  30 permMeanC/n=0.892 p_perm=0.0025 p_bonf=1.000 | i=0,lam=1,c=4
+power lam*y*x^1+c      exhaustive lam,c            bases=   22 funcs=     506 D= 5 C=   62 C/n=2.000 C/(nD)=0.4000 maxC/nD=0.4000 maxb= 5 img=  13 N=  30 permMeanC/n=0.911 p_perm=0.0025 p_bonf=1.000 | i=1,lam=13,c=0
+power lam*y*x^2+c      exhaustive lam,c            bases=   22 funcs=     506 D= 7 C=   68 C/n=2.194 C/(nD)=0.3134 maxC/nD=0.3134 maxb= 5 img=  14 N=  30 permMeanC/n=0.854 p_perm=0.0025 p_bonf=1.000 | i=2,lam=1,c=0
+x([1]P) pure           single function             bases=    1 funcs=       1 D= 2 C=   22 C/n=0.710 C/(nD)=0.3548 maxC/nD=0.3548 maxb= 3 img=  20 N=  30 permMeanC/n=0.889 p_perm=0.8400 p_bonf=0.840 | k=1,a=1,b=0
+x([2]P) pure           single function             bases=    1 funcs=       1 D= 8 C=   30 C/n=0.968 C/(nD)=0.1210 maxC/nD=0.1210 maxb= 3 img=  17 N=  30 permMeanC/n=0.900 p_perm=0.4275 p_bonf=0.427 | k=2,a=1,b=0
+x([3]P) pure           single function             bases=    1 funcs=       1 D=18 C=   34 C/n=1.097 C/(nD)=0.0609 maxC/nD=0.0609 maxb= 4 img=  17 N=  30 permMeanC/n=0.917 p_perm=0.2575 p_bonf=0.258 | k=3,a=1,b=0
+x([4]P) pure           single function             bases=    1 funcs=       1 D=32 C=   36 C/n=1.161 C/(nD)=0.0363 maxC/nD=0.0363 maxb= 5 img=  19 N=  30 permMeanC/n=0.898 p_perm=0.1575 p_bonf=0.158 | k=4,a=1,b=0
+y([1]P) pure           single function             bases=    1 funcs=       1 D= 3 C=   54 C/n=1.742 C/(nD)=0.5806 maxC/nD=0.5806 maxb= 6 img=  19 N=  30 permMeanC/n=0.891 p_perm=0.0100 p_bonf=0.010 | k=1,a=0,b=1
+y([2]P) pure           single function             bases=    1 funcs=       1 D=12 C=   16 C/n=0.516 C/(nD)=0.0430 maxC/nD=0.0430 maxb= 2 img=  22 N=  30 permMeanC/n=0.919 p_perm=0.9875 p_bonf=0.988 | k=2,a=0,b=1
+y([3]P) pure           single function             bases=    1 funcs=       1 D=27 C=   36 C/n=1.161 C/(nD)=0.0430 maxC/nD=0.0430 maxb= 4 img=  18 N=  30 permMeanC/n=0.893 p_perm=0.1275 p_bonf=0.128 | k=3,a=0,b=1
+y([4]P) pure           single function             bases=    1 funcs=       1 D=48 C=   30 C/n=0.968 C/(nD)=0.0202 maxC/nD=0.0202 maxb= 3 img=  19 N=  30 permMeanC/n=0.887 p_perm=0.3650 p_bonf=0.365 | k=4,a=0,b=1
+a*x([2]P)+b            exhaustive a,b              bases=   22 funcs=     506 D= 8 C=   58 C/n=1.871 C/(nD)=0.2339 maxC/nD=0.2339 maxb= 5 img=  15 N=  30 permMeanC/n=0.898 p_perm=0.0075 p_bonf=1.000 | k=2,a=3,c=18
+a*x([3]P)+b            exhaustive a,b              bases=   22 funcs=     506 D=18 C=   42 C/n=1.355 C/(nD)=0.0753 maxC/nD=0.0753 maxb= 4 img=  17 N=  30 permMeanC/n=0.899 p_perm=0.0550 p_bonf=1.000 | k=3,a=9,c=6
+a*x([2]P)+b*y([2]P)+c  sampled a,b + all c         bases=   12 funcs=     276 D=12 C=   52 C/n=1.677 C/(nD)=0.1398 maxC/nD=0.1398 maxb= 6 img=  16 N=  30 permMeanC/n=0.904 p_perm=0.0075 p_bonf=1.000 | k=2,a=17,b=1,c=11
+a*x([3]P)+b*y([3]P)+c  sampled a,b + all c         bases=   12 funcs=     276 D=27 C=   54 C/n=1.742 C/(nD)=0.0645 maxC/nD=0.0645 maxb= 6 img=  16 N=  30 permMeanC/n=0.900 p_perm=0.0025 p_bonf=0.690 | k=3,a=14,b=10,c=18
+
+====================================================================================================
+SUMMARY / STOPPING VERDICT
+====================================================================================================
+Primary curves: best C/n, tracked family-max C/(nD), and multiple-testing adjusted permutation controls.
+Note: raw p_perm has resolution floor 1/(B+1)=0.001; exhaustive families search 1e6+ functions, so raw p_perm is not comparable across rows; p_bonf multiplies by evaluated function count.
+  T101: rows=36; Q=2, proved C/(nD)<=3.963 ceiling; max C/n=1.944 (L3: a*x+b*y+c, D=3, p_perm=0.0010, p_bonf=1.000); max C/(nD)=0.8692 (Mobius_x, D=2, r=63,lam=19,c=94); raw p_perm<=0.01 rows=24; p_bonf<=0.01 rows=0
+  T211: rows=38; Q=2, proved C/(nD)<=3.982 ceiling; max C/n=1.551 (L3: a*x+b*y+c, D=3, p_perm=0.0010, p_bonf=1.000); max C/(nD)=0.7533 (Mobius_x, D=2, r=65,lam=46,c=139); raw p_perm<=0.01 rows=26; p_bonf<=0.01 rows=0
+  T1009: rows=42; Q=2, proved C/(nD)<=3.996 ceiling; max C/n=1.268 (power lam*y*x^3+c, D=9, p_perm=0.0010, p_bonf=1.000); max C/(nD)=0.6012 (Mobius_x, D=2, r=416,lam=638,c=150); raw p_perm<=0.01 rows=30; p_bonf<=0.01 rows=1 [y([5]P) pure]
+Nominal single-function hits are calibrated by the all-k pure multiplier scan: e.g. T1009 y([5]P) C/n=1.133 is below the all-k max y([1009]P) C/n=1.256 (p_bonf over 2(n-1) = 1.000).
+STOPPING VERDICT: no low-degree family shows subpower collision excess or material image compression; all C/n are constant-scale extreme values matching random-map/permutation tails, C/(nD) tracks ~1/D, and observed rows stay far below the proved C/(nD)<=O(1) ceiling. No O(n^(1/3)) or ECDLP claim.
+Total runtime: 28.89 s

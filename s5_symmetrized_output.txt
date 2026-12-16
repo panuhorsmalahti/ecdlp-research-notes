@@ -1,0 +1,30 @@
+S5 (m=4) Semaev symmetrization check on T101 (p=101, n=107)
+S5=Res_V(Res_U(S3(x1,x2,U),S3(x3,V,U)), S3(x4,T,V)).
+
+--- trial 1: S=[85, 73, 81, 94, 40] T=65 witness=[94, 81, 85, 40] ---
+  build=652.087s sym=3.693s
+  direct S5 terms=6477, total_deg=32
+  symmetrized terms=490, total_deg=8, rem_zero=True
+  witness x-values=[94, 81, 85, 40], e-values=[300, 32889, 1546750, 25887600]
+  direct_S5(witness)=0, sym_S5(e(witness))=0, remainder_vals=[0, 0, 0, 0]
+  checks_ok=True
+
+--- trial 2: S=[28, 23, 20, 55, 51] T=32 witness=[20, 51, 23, 55] ---
+  build=615.747s sym=4.907s
+  direct S5 terms=6513, total_deg=32
+  symmetrized terms=491, total_deg=8, rem_zero=True
+  witness x-values=[20, 51, 23, 55], e-values=[149, 7823, 169375, 1290300]
+  direct_S5(witness)=0, sym_S5(e(witness))=0, remainder_vals=[0, 0, 0, 0]
+  checks_ok=True
+
+--- trial 3: S=[99, 44, 73, 39, 84] T=6 witness=[44, 84, 99, 39] ---
+  build=697.742s sym=9.237s
+  direct S5 terms=6472, total_deg=32
+  symmetrized terms=487, total_deg=8, rem_zero=True
+  witness x-values=[44, 84, 99, 39], e-values=[266, 25221, 1004256, 14270256]
+  direct_S5(witness)=0, sym_S5(e(witness))=0, remainder_vals=[0, 0, 0, 0]
+  checks_ok=True
+
+No solver/asymptotic claim: exact support/representation check only;
+m=4 S5 symmetrization completeness was left open in old toy.
+Practical non-Bernstein prime-field O(n^(1/3)) objective remains unmet.

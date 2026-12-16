@@ -1,0 +1,69 @@
+TENSOR_SLICE_RANK_OPTION toy: exact tiny slice ranks + support counts
+Exact 3-tensor slice rank = Tao-Sawin subspace-enumeration value over GF(q).
+
+A. Full-group addition tensors T(x,y,z)=1[x+y+z=0] (tiny)
+  cyclic Z/2, GF(2): exact sr=2 (|G|=2)
+  cyclic Z/3, GF(2): exact sr=3 (|G|=3)
+  cyclic Z/2, GF(3): exact sr=2 (|G|=2)
+  cyclic Z/3, GF(3): exact sr=3 (|G|=3)
+  cyclic Z/4, GF(2) [char divides order]: exact sr=4 (|G|=4)
+  elementary abelian Z/2 x Z/2, GF(2) [defining char]: exact sr=3 (|G|=4)
+  Controls: diagonal tensors diag(1,...,1) on n=3 over GF(2),GF(3) give sr=3;
+    recheck: 3, 3; single-edge sr=1
+
+B. Interval S={0,...,B-1} inside Z/N (N=101, no wrap), target R
+  B=3, GF(2), R= 0: #solutions= 1, exact sr=1
+  B=3, GF(2), R= 2: #solutions= 6, exact sr=3
+  B=3, GF(2), R= 3: #solutions= 7, exact sr=3
+  B=3, GF(2), R= 4: #solutions= 6, exact sr=3
+  B=3, GF(2), R= 6: #solutions= 1, exact sr=1
+  B=4, GF(2), R= 0: #solutions= 1, exact sr=1
+  B=4, GF(2), R= 3: #solutions=10, exact sr=4
+  B=4, GF(2), R= 4: #solutions=12, exact sr=4
+  B=4, GF(2), R= 5: #solutions=12, exact sr=4
+  B=4, GF(2), R= 6: #solutions=10, exact sr=4
+  B=4, GF(2), R= 7: #solutions= 6, exact sr=3
+  B=4, GF(2), R= 9: #solutions= 1, exact sr=1
+  B=4, GF(2), R=12: #solutions= 0, exact sr=0
+  (central targets have dense triangular families; exact sr reaches B; edge R gives 1 or 0)
+
+C. Random S subset Z/N, B=3, GF(3), 4 seeded trials per N
+  N= 7 (critical N~B^3=27): (#solutions, exact sr) = [(4, 3), (1, 1), (3, 2), (1, 1)]
+  N=11 (critical N~B^3=27): (#solutions, exact sr) = [(0, 0), (0, 0), (1, 1), (0, 0)]
+  N=13 (critical N~B^3=27): (#solutions, exact sr) = [(3, 2), (3, 2), (3, 2), (3, 2)]
+  N=17 (critical N~B^3=27): (#solutions, exact sr) = [(3, 2), (1, 1), (6, 3), (0, 0)]
+  N=23 (critical N~B^3=27): (#solutions, exact sr) = [(6, 3), (0, 0), (0, 0), (1, 1)]
+  N=29 (critical N~B^3=27): (#solutions, exact sr) = [(0, 0), (0, 0), (0, 0), (0, 0)]
+
+D. Random S subset Z/N, B=4, GF(2), seeded trials per N
+  N=13 (dense): (#solutions, exact sr) = [(1, 1), (6, 3), (1, 1)]
+  N=67 (~B^3 critical): (#solutions, exact sr) = [(0, 0), (0, 0), (0, 0), (0, 0), (1, 1)]
+
+E. Subgroup / coset controls in Z/9, B=3, GF(2) and GF(3)
+  GF(2) H={0,3,6}, R=0: #solutions=9, exact sr=3
+  GF(2) H={0,3,6}, R=1 (unreachable): #solutions=0, exact sr=0
+  GF(2) coset {1,4,7}, R=3 (1+1+1): #solutions=9, exact sr=3
+  GF(3) H={0,3,6}, R=0: #solutions=9, exact sr=3
+  GF(3) H={0,3,6}, R=1 (unreachable): #solutions=0, exact sr=0
+  GF(3) coset {1,4,7}, R=3 (1+1+1): #solutions=9, exact sr=3
+
+F. 6SUM fixed-target support counts, small random controls (upper bound pr,sr <= min(B,M))
+  S=[437, 681, 2701, 3221], N=4099; 3|3 flatten rank=#paired triple sums
+  reachable targets |6S|=84/4099 (coverage 0.0205); sum of ordered multiplicities=4096
+  uniform random target 1: M=0, 3|3 flatten rank=0, trivial sr/pr upper=min(B,M)=0
+  uniform random target 2: M=0, 3|3 flatten rank=0, trivial sr/pr upper=min(B,M)=0
+  uniform random target 3: M=0, 3|3 flatten rank=0, trivial sr/pr upper=min(B,M)=0
+  uniform random target 4: M=0, 3|3 flatten rank=0, trivial sr/pr upper=min(B,M)=0
+  uniform random target 5: M=0, 3|3 flatten rank=0, trivial sr/pr upper=min(B,M)=0
+  uniform random target 6: M=0, 3|3 flatten rank=0, trivial sr/pr upper=min(B,M)=0
+  uniform random target 7: M=0, 3|3 flatten rank=0, trivial sr/pr upper=min(B,M)=0
+  uniform random target 8: M=0, 3|3 flatten rank=0, trivial sr/pr upper=min(B,M)=0
+  uniform random targets nonzero: 0/8 (expected 0.16 at tiny B)
+  constructed target 1: R=sum of 6 sampled elements: M=120, 3|3 flatten rank=34, sr/pr upper=min(B,M)=4
+  constructed target 2: R=sum of 6 sampled elements: M=120, 3|3 flatten rank=34, sr/pr upper=min(B,M)=4
+  constructed target 3: R=sum of 6 sampled elements: M=120, 3|3 flatten rank=34, sr/pr upper=min(B,M)=4
+
+G. Runtime and scope
+  total wall time ~ 2.37 s
+  Exact values are for the indicated small GF(2)/GF(3) tensors only.
+  No exact slice/partition rank for 6-tensors or cryptographic sizes was computed.

@@ -1,0 +1,172 @@
+c10 binary solve/verify toy diagnostics (deterministic seeded, stdlib only)
+master seed = 20261216; Python runtime measurement active
+
+==============================================================================
+PART 1 (Idea 11): exact norm-fiber circles and additive WHT transform
+==============================================================================
+Field convention: k=F_q (q=2^m), k2=F_q[w]/(w^2+w+delta), Tr_{k/F2}(delta)=1.
+Norm N(u+v w)=u^2+u*v+delta*v^2, relative trace Tr_{k2/k}(u+v w)=v.
+Circle equation from TeX: for e!=0,
+  e X^{q+1}+lam X+lambar X^q+f=0  <=>  N_{k2/k}(X-a)=r,
+  a=lambar/e, r=N(lam)/e^2+f/e.  r!=0: q+1 distinct roots (norm fiber);
+  r=0: tangent form, sole root a of multiplicity q+1.  e=0,lam!=0: trace
+  affine k-line (q finite roots) + infinity; e=lam=0: infinity mult q+1.
+Current vector p(x) has x in P^1(k2): finite x in k2 (q^2 entries) plus infinity.
+C_r(a)=sum_{x: N(x-a)=r} p(x)=sum_z g_r(z)p(a+z) (char 2: +=-).
+
+q    m   mod   N=q^2   max|direct-WHT|  translation      singular r=0
+4    2   15    16      0                PASS             PASS
+4    2   45    16      0                PASS             PASS
+8    3   15    64      0                PASS             PASS
+8    3   45    64      0                PASS             PASS
+16   4   15    256     0                PASS             PASS
+16   4   45    256     0                PASS             PASS
+32   5   15    1024    0                PASS             PASS
+32   5   45    1024    0                PASS             PASS
+
+Field/norm structural checks: 60 fiber-size checks PASS; direct-vs-WHT entries compared=74880 (max diff 0: PASS);
+translation-shift entries checked=74880; singular r=0 weighted entries checked=2720 (unweighted-vs-weighted differing entries=2598);
+explicit quartic circle-form normalization: 210 forms, 50880 finite evaluations, 75 tangent forms checked.
+Trace-pairing character diagonalization q=4 mod 15: 4160 character/convolution checks PASS.
+
+Trace-line exceptional circles (q(q+1) affine k-lines + infinity), direct tabulation:
+q    mod   lines      incidences     dir_ids    ring_adds
+4    15    20         80             5          100
+8    15    72         576            9          648
+16   15    272        4352           17         4624
+32   15    1056       33792          33         34848
+Trace-line totals over q=4,8,16,32: lines=1420, finite incidences=38800, direct ring additions=40220.
+
+All-radii cost: exact ring-op formulas and measured toy timings (single run)
+q    N=q^2   direct_add   direct_mul   wht_add      wht_mul      direct_ms  wht_ms     stream_mem
+4    16      192          16           448          80           0.016      0.060      O(48) [live=3N]
+8    64      3584         64           5760         576          0.170      0.498      O(192) [live=3N]
+16   256     61440        256          63488        4352         1.619      2.747      O(768) [live=3N]
+32   1024    1015808      1024         645120       33792        24.243     36.174     O(3072) [live=3N]
+Asymptotics: fixed nonzero radius direct N(q+1)=q^2(q+1) adds vs WHT
+O(N log N)=O(q^2 log q); all q radii direct ~q^4 vs WHT O(q^3 log q).
+All-circuits output count if materialized: q * N = q^3 ring values; streaming one
+radius at a time keeps O(q^2) live ring elements (plus O(q^3) only if all outputs stored).
+Distinct finite circles: q^2(q-1) nonsingular norm + q^2 tangent + q(q+1) trace-incidence
+families = q^3+q^2+q total norm/trace rows before tangent/infinity bookkeeping (O(q^3)).
+Small-q crossover: exact addition counts favor direct at q=4,8,16 (e.g. 61440 vs 63488 at q=16)
+and favor WHT additions by q=32 (645120 vs 1015808); asymptotically q^3 log q < q^4.
+Python constant overhead is larger for WHT at these toy sizes (timings shown, not asymptotic).
+
+==============================================================================
+PART 2 (Idea 20): randomized batched verification in cyclic order D
+==============================================================================
+Residual setup from preprint adaptive.tex eq.(adapt-test):
+  V_z=G_z^{M/D}; test V_w^{beta_z}=V_z^{beta_w} for every z;
+  E_z=V_w^{beta_z} V_z^{-beta_w}; all E_z=1 iff candidate matches.
+Batched check: prod_z E_z^{r_z}=V_w^{sum r_z beta_z} (prod V_z^{r_z})^{-beta_w}=1.
+Exact acceptance probability in cyclic order D: 1/|H| where H=<E_z>, <=1/l_min(D).
+
+2A. Uniform random coefficient bound on cyclic Z/N
+    Exponents a_i encode residuals E_i = g^{a_i} in cyclic group of order N.
+    Aggregate check: sum r_i a_i == 0 mod N, r_i uniform in Z/N.
+    N     case                                         |H|     exact    bound   trials  accepts  emp      stat
+    9     single nonunit exponent order 3              3       0.333333 0.333333 20000   6645     0.332250 PASS
+          exhaustive tuples=9 accepts=3 exact=3/9 PASS
+    9     two dependent order-3 residuals              3       0.333333 0.333333 20000   6723     0.336150 PASS
+    25    single nonunit exponent order 5              5       0.200000 0.200000 20000   4086     0.204300 PASS
+          exhaustive tuples=25 accepts=5 exact=5/25 PASS
+    25    orders 5 and 25                              25      0.040000 0.200000 20000   790      0.039500 PASS
+    45    single nonunit order 3 (smallest prime)      3       0.333333 0.333333 20000   6727     0.336350 PASS
+    45    single nonunit order 5                       5       0.200000 0.333333 20000   3943     0.197150 PASS
+    45    two residuals orders 3,5                     15      0.066667 0.333333 20000   1374     0.068700 PASS
+          exhaustive tuples=2025 accepts=135 exact=135/2025 PASS
+    45    two dependent nonunit residuals gen order 3  3       0.333333 0.333333 20000   6663     0.333150 PASS
+          exhaustive tuples=2025 accepts=675 exact=675/2025 PASS
+    45    unit/primitive residual order 45             45      0.022222 0.333333 20000   475      0.023750 PASS
+    45    all trivial control                          1       1.000000 0.333333 2000    2000     1.000000 PASS
+    75    nonunit residual order 3 (N=3*5^2)           3       0.333333 0.333333 20000   6654     0.332700 PASS
+          exhaustive tuples=75 accepts=25 exact=25/75 PASS
+    75    nonunit residuals orders 5 and 25            25      0.040000 0.333333 20000   787      0.039350 PASS
+          exhaustive tuples=5625 accepts=225 exact=225/5625 PASS
+    105   nonunit residuals orders 3 and 5             15      0.066667 0.333333 20000   1301     0.065050 PASS
+    105   primitive residual order 105                 105     0.009524 0.333333 20000   170      0.008500 PASS
+          exhaustive tuples=105 accepts=1 exact=1/105 PASS
+    105   all trivial control                          1       1.000000 0.333333 2000    2000     1.000000 PASS
+    225   nonunit residuals orders 3,5,9,25            225     0.004444 0.333333 20000   85       0.004250 PASS
+    225   two dependent nonunit order-3 residuals      3       0.333333 0.333333 20000   6616     0.330800 PASS
+    225   all trivial control                          1       1.000000 0.333333 2000    2000     1.000000 PASS
+    Summary: 18 probability cases, 300000 nontrivial trials (53039 accepts), 6000 trivial control trials (0 false rejects), total trials=306000.
+    Empirical-to-exact checks: PASS; exhaustive exact-count checks: 7 cases, 9889 tuples, PASS.
+
+2B. Paper residual E_z = V_w^{beta_z} V_z^{-beta_w} in cyclic Z/45
+    case                                               residual                                      |H|  exact    bound    trials  acc/emp
+    candidate = 7*beta* (correct up to unit, control)  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] 1        1.000000 0.333333 2000     2000/1.000000 PASS
+    error delta=15 at z=3 (nonunit residual)           [0, 0, 0, 15, 0, 0, 0, 0, 0, 0] 3        0.333333 0.333333 20000    6711/0.335550 PASS
+    error delta=9 at z=2,6 (nonunit residual)          [0, 0, 9, 0, 0, 0, 9, 0, 0, 0] 5        0.200000 0.333333 20000    3927/0.196350 PASS
+    error delta=1 at z=5 (unit residual)               [0, 0, 0, 0, 0, 1, 0, 0, 0, 0] 45       0.022222 0.333333 20000    451/0.022550 PASS
+    Summary: 4 residual cases, 62000 trials, PASS.
+
+2C. Binary-splitting failure localization (fresh random coefficients)
+    N=45 len=16 nonzero=[(0, 15), (5, 9), (11, 3)] trials=300 lmin=3 bound=1/3 | root_false_acc=14 node_retries=282 total_false_child_acc=426 | tests total=2300 avg=7.667 max=19 | correct=300 wrong=0
+    N=105 len=32 nonzero=[(7, 35), (19, 21), (28, 3)] trials=200 lmin=3 bound=1/3 | root_false_acc=1 node_retries=326 total_false_child_acc=409 | tests total=2453 avg=12.265 max=27 | correct=200 wrong=0
+    N=225 len=8 nonzero=[(1, 75), (6, 45)] trials=200 lmin=3 bound=1/3 | root_false_acc=9 node_retries=194 total_false_child_acc=271 | tests total=1444 avg=7.220 max=21 | correct=200 wrong=0
+    N=25 len=8 nonzero=[(4, 5)] trials=200 lmin=5 bound=1/5 | root_false_acc=37 node_retries=160 total_false_child_acc=197 | tests total=1357 avg=6.785 max=15 | correct=200 wrong=0
+    All-trivial control: N=45 len=16 trials=1000 passes=1000 false_rejects=0
+    Summary: 900 localization trials, 900 correct, 0 wrong, 7554 total aggregate tests (avg 8.393), root false accepts=61, both-child-pass retries=962, observed false child accepts=1303.
+    All returned locations exact: PASS. Recovery after false accepts: PASS (61 root misses, 962 node retries).
+    Deterministic sample event logs (trial, tests_so_far, root_misses, node_retries, located_index, event_head):
+      (0, 12, 1, 3, 0, [('root_false_accept', 1, 1), ('child_pass_but_nontrivial', 'L', 2, 5)])
+      (1, 9, 0, 2, 0, [('child_pass_but_nontrivial', 'L', 2, 4), ('both_children_pass_retry', 4, 5)])
+      (0, 9, 0, 0, 19, [('child_pass_but_nontrivial', 'L', 16, 2)])
+      (1, 11, 0, 1, 7, [('child_pass_but_nontrivial', 'R', 4, 5), ('both_children_pass_retry', 8, 5)])
+      (2, 7, 0, 1, 1, [('child_pass_but_nontrivial', 'R', 1, 5), ('both_children_pass_retry', 2, 5)])
+      (3, 11, 0, 3, 1, [('child_pass_but_nontrivial', 'R', 1, 5), ('both_children_pass_retry', 2, 5)])
+      (0, 7, 0, 1, 4, [('child_pass_but_nontrivial', 'L', 2, 4), ('both_children_pass_retry', 4, 5)])
+      (1, 7, 0, 1, 4, [('child_pass_but_nontrivial', 'R', 4, 3), ('both_children_pass_retry', 8, 3)])
+
+2D. Pippenger bucket multi-exponentiation correctness and exact toy op counts
+    m=32  ell=12 w=3 windows=4: Pippenger adds=166 (dbl=9 bucket=107 accum=55) naive_separate=477   ok=True
+    m=64  ell=16 w=4 windows=4: Pippenger adds=360 (dbl=12 bucket=238 accum=118) naive_separate=1323  ok=True
+    m=128 ell=24 w=5 windows=5: Pippenger adds=897 (dbl=20 bucket=615 accum=277) naive_separate=4164  ok=True
+    m=256 ell=32 w=6 windows=6: Pippenger adds=2099 (dbl=30 bucket=1462 accum=631) naive_separate=11458 ok=True
+    Summary: 4 Pippenger correctness configs, PASS.
+
+2E. Verification cost comparison (operation-count model; not a runtime claim)
+    Reference: existing adaptive per-z exact test costs ~2 exponentiations per z:
+    expected group mults ~ 3*m*ell (1.5*ell each), reads m, random bits 0.
+    Existing randomized.tex Bezout check is also ~3*m*ell (build v + q checks).
+
+    Small/medium parameter model (expected binary-exponentiation cost):
+    m        ell   existing_gmults  batch_naive_g    batch_pipp_w     w_best       read_mult   
+    64       32    6144             3168             880              w=4          8.00
+    256      64    49152            24768            4391             w=5          13.00
+    1024     128   393216           196992           24799            w=7          19.00
+
+    Paper-scale parameter arithmetic illustration (v1.3 basic n=256 params):
+    d=512, s=16384, q=s^2=2^28, |Omega_C|~q/2 => m~2^27 bases, ell<=256 bits.
+    (Only arithmetic on stated parameters; no end-to-end claim.)
+    existing pair test: group_mults~103079215104 (1.031e+11), reads=134217728 (1.342e+08), random_bits=0
+    batch naive:        group_mults~51539608320 (5.154e+10), reads=134217728, random_bits=34359738368 (34.36 Gbit), scalar_mod_mults=134217728
+    batch Pippenger:    w_best=22 windows=12, group_mults~1711277040 (1.711e+09), speedup_vs_existing=60.2x
+                        reads_stream=1610612736 (12.00x existing), reads_allw=134217728, bucket_memory_stream=4194304 elements
+                        bucket_memory_allw=50331648 elements (~1610.6 MB at 32 B/elem), random_bits=34359738368, scalar_mod_mults=134217728
+    localization one failing batch (expected one-test-left/possible-right model, geometric subset sizes):
+      extra group_mults~2.831e+09 (1.7x one full Pippenger batch; 0.03x existing test)
+      extra reads~2.672e+09, extra random_bits~5.154e+10, levels=27
+    On a failing candidate: batch + localization group_mults~4.542e+09 = 0.04x existing pair test.
+    On a passing candidate: must still pay exact per-z/Bezout check for a
+    deterministic or Las Vegas certificate (batch check is extra overhead);
+    alternatively accept Monte Carlo error <=1/l_min per test and repeat t times
+    (adds factor t) if intermediate false acceptance is to be controlled.
+    Note: table reads are one full table scan per window in the one-window-at-a-time
+    implementation; storing all window buckets reads each base once but costs
+    windows*2^w field elements of temporary memory (shown above).
+    Cache/reuse: V_z depends on current modulus D, so every split/recompute V_z
+    invalidates both the existing and batched checks; fresh random r_z cannot be
+    precomputed or shared across candidates. Final exact verification is still needed
+    for deterministic/Las Vegas certificates.
+
+==============================================================================
+FINAL SUMMARY
+==============================================================================
+Idea 11 exact finite-field tests: entries direct-vs-WHT=74880 (all zero diff=True), translation entries=74880, singular r=0 entries=2720, explicit circle forms=210 (50880 evaluations, 75 tangent), trace-character checks=4160, trace lines=1420.
+Idea 20 probability tests: 18 cyclic Z/N cases, nontrivial trials=300000 (accepts=53039), trivial control trials=6000 (false rejects=0), total trials=306000; empirical PASS=True; exhaustive exact-count checks=7 (9889 tuples) PASS=True; adaptive residual toy cases=4 trials=62000 PASS=True.
+Idea 20 localization: 900 nontrivial trials, correct=900, wrong=0, aggregate tests=7554 (avg=8.393), root false accepts=61, both-child-pass retries=962, observed false child accepts=1303; all-trivial control trials=1000 false rejects=0.
+Idea 20 cost model: Pippenger correctness configs=4 PASS=True; paper-scale illustration m=2^27, ell=256: existing group_mults~1.031e+11 vs Pippenger~1.711e+09 (60.2x, w=22), one-window reads=12.0x, batch+localization/ existing=0.04x.
+Total internal runtime: 0.935 s

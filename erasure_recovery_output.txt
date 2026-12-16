@@ -1,0 +1,257 @@
+ERASURE RECOVERY / PEELING THROUGH REDUNDANT ELLIPTIC COMPUTATION NETWORKS
+Priority 3 of CODEX_NEXT_IDEAS_5.md; accounting standard Sec. 3; exact tiny toys only.
+Command: python erasure_recovery_toy.py
+No O(n^(1/3)) or ECDLP claim.  All arithmetic exact; deterministic seeds; fixed fixtures.
+
+=== FIXTURES ===
+Elliptic curves y^2=x^3+a*x+B over F_p, G generator of prime order n; b=ceil(log2 n).
+name  p    a   B   n    b  b/3     G         checks
+E17   11   2   4   17   5  1.6667  (0, 2)     disc!=0:True #E=n:True G_on:True [n]G=O:True ALL:True
+E31   23   5   1   31   5  1.6667  (0, 1)     disc!=0:True #E=n:True G_on:True [n]G=O:True ALL:True
+E67   53   2   22  67   7  2.3333  (1, 5)     disc!=0:True #E=n:True G_on:True [n]G=O:True ALL:True
+E127  107  1   25  127  7  2.3333  (0, 5)     disc!=0:True #E=n:True G_on:True [n]G=O:True ALL:True
+T101  101  59  6   107  7  2.3333  (78, 4)    disc!=0:True #E=n:True G_on:True [n]G=O:True ALL:True
+
+Multiplicative-group control fixtures <g> <= F_p^*, ord(g)=n (same orders):
+  M17: p=103 g=64 n=17 b=5 ord(g)=n verified
+  M31: p=311 g=91 n=31 b=5 ord(g)=n verified
+  M67: p=269 g=16 n=67 b=7 ord(g)=n verified
+  M127: p=509 g=16 n=127 b=7 ord(g)=n verified
+  M107: p=643 g=64 n=107 b=7 ord(g)=n verified
+
+=== NETWORK DEFINITIONS ===
+net1: ordinary binary multiplication: R_0=O, R_{i+1}=2R_i+s_i G, R_b=Q; rules F/B/D.
+net2: forward chain R plus reverse chain T anchored at Q: T_b=Q, T_{i+1}=2T_i+s_i G;
+      TF/TB/TD rules and explicit equality rules R_i=T_i (net2nc = same without equality).
+net3: two addition chains joined at shared intermediates: MSB binary chain plus base-4
+      window chain T_j=R_{t_j}, T_{j+1}=4T_j+(2s_a+s_b)G on 2-bit blocks; WF/WB/WE rules.
+net4: redundant doubling/addition/subtraction/block-sum network: MSB chain R, LSB
+      accumulation chain P (P_{j+1}=P_j+s_{b-1-j}2^jG), and Q=P_h+2^hR_{b-h} for h=1..b-1.
+
+=== FUNCTIONALITY CHECK (every rule evaluated on true witness for every k in [0,n)) ===
+fixture network vars unknown active_rules rule_evals mismatches undef Q_checks Q_ok bit_ok
+E17     net1    11   9       13           255        0          0     17       True True
+E17     net2    17   13      34           646        0          0     34       True True
+E17     net2nc  17   13      26           510        0          0     34       True True
+E17     net3    11   9       20           391        0          0     17       True True
+E17     net4    17   13      34           646        0          0     34       True True
+E31     net1    11   9       13           465        0          0     31       True True
+E31     net2    17   13      34           1178       0          0     62       True True
+E31     net2nc  17   13      26           930        0          0     62       True True
+E31     net3    11   9       20           713        0          0     31       True True
+E31     net4    17   13      34           1178       0          0     62       True True
+E67     net1    15   13      19           1407       0          0     67       True True
+E67     net2    23   19      50           3618       0          0     134      True True
+E67     net2nc  23   19      38           2814       0          0     134      True True
+E67     net3    15   13      30           2211       0          0     67       True True
+E67     net4    23   19      50           3618       0          0     134      True True
+E127    net1    15   13      19           2667       0          0     127      True True
+E127    net2    23   19      50           6858       0          0     254      True True
+E127    net2nc  23   19      38           5334       0          0     254      True True
+E127    net3    15   13      30           4191       0          0     127      True True
+E127    net4    23   19      50           6858       0          0     254      True True
+T101    net1    15   13      19           2247       0          0     107      True True
+T101    net2    23   19      50           5778       0          0     214      True True
+T101    net2nc  23   19      38           4494       0          0     214      True True
+T101    net3    15   13      30           3531       0          0     107      True True
+T101    net4    23   19      50           5778       0          0     214      True True
+M17     net1    11   9       13           255        0          0     17       True True
+M17     net2    17   13      34           646        0          0     34       True True
+M17     net2nc  17   13      26           510        0          0     34       True True
+M17     net3    11   9       20           391        0          0     17       True True
+M17     net4    17   13      34           646        0          0     34       True True
+M31     net1    11   9       13           465        0          0     31       True True
+M31     net2    17   13      34           1178       0          0     62       True True
+M31     net2nc  17   13      26           930        0          0     62       True True
+M31     net3    11   9       20           713        0          0     31       True True
+M31     net4    17   13      34           1178       0          0     62       True True
+M67     net1    15   13      19           1407       0          0     67       True True
+M67     net2    23   19      50           3618       0          0     134      True True
+M67     net2nc  23   19      38           2814       0          0     134      True True
+M67     net3    15   13      30           2211       0          0     67       True True
+M67     net4    23   19      50           3618       0          0     134      True True
+M127    net1    15   13      19           2667       0          0     127      True True
+M127    net2    23   19      50           6858       0          0     254      True True
+M127    net2nc  23   19      38           5334       0          0     254      True True
+M127    net3    15   13      30           4191       0          0     127      True True
+M127    net4    23   19      50           6858       0          0     254      True True
+M107    net1    15   13      19           2247       0          0     107      True True
+M107    net2    23   19      50           5778       0          0     214      True True
+M107    net2nc  23   19      38           4494       0          0     214      True True
+M107    net3    15   13      30           3531       0          0     107      True True
+M107    net4    23   19      50           5778       0          0     214      True True
+TOTAL functionality rule evaluations: 136632; mismatches: 0
+
+=== EXACT r_peel RESULTS (topology depends only on b; fixtures share b in {5,7}) ===
+r_bits = min seed entropy in bits (Boolean=1, group word=ceil(log2 n)=b).
+r_var  = min number of seeded variables (group words counted 1; uncharged-word diagnostic).
+Since a bit-only seed set of size b-1 always exists and b-1 < b, no minimum-bit-cost
+seed set can contain a group word; bit-subset enumeration is therefore exact for r_bits.
+(b is the bit-length charge for an n-element word; exact entropy log2 n > b-1 also holds
+ for every fixture since n > 2^(b-1), so the same sentence holds under log2 n charging.)
+b    network  U  active_rules incidences r_bits b/3      r_bits/(b/3) verdict  r_var  #min_bit_sets min_bit_seed_example          closure(K)_bits
+5    net1     9  13           26          4      1.6667   2.4000       FAIL     4      5             ['s0', 's1', 's2', 's3']            0
+5    net2     13 34           60          4      1.6667   2.4000       FAIL     4      5             ['s0', 's1', 's2', 's3']            0
+5    net2nc   13 26           52          4      1.6667   2.4000       FAIL     4      5             ['s0', 's1', 's2', 's3']            0
+5    net3     9  20           43          3      1.6667   1.8000       FAIL     2      2             ['s0', 's1', 's4']                  0
+5    net4     13 34           68          4      1.6667   2.4000       FAIL     4      5             ['s0', 's1', 's2', 's3']            0
+7    net1     13 19           38          6      2.3333   2.5714       FAIL     6      7             ['s0', 's1', 's2', 's3', 's4', 's5'] 0
+7    net2     19 50           88          6      2.3333   2.5714       FAIL     6      7             ['s0', 's1', 's2', 's3', 's4', 's5'] 0
+7    net2nc   19 38           76          6      2.3333   2.5714       FAIL     6      7             ['s0', 's1', 's2', 's3', 's4', 's5'] 0
+7    net3     13 30           65          5      2.3333   2.1429       FAIL     3      3             ['s0', 's1', 's2', 's3', 's6']      0
+7    net4     19 50           100         6      2.3333   2.5714       FAIL     6      7             ['s0', 's1', 's2', 's3', 's4', 's5'] 0
+Diagnostic: for all rows above closure(K) alone recovers 0 scalar bits; threshold b/3
+is missed in every network and both bit-widths (minimum overshoot is net3 at b=5: 3 vs 5/3).
+
+=== IRREDUCIBLE (INCLUSION-MINIMAL) NONEMPTY STOPPING SETS ===
+T is stopping iff every rule with head in T has an unknown input in T; every seed set
+must hit every stopping set (and the residual of a failed closure is a stopping set).
+b   network  #minimal  size_histogram           max_disjoint_packing  example_minimal
+5   net1     10        {3: 4, 4: 3, 5: 2, 6: 1} 2                     ['s0', 's1', 'R1']
+5   net2     10        {4: 4, 6: 3, 8: 2, 10: 1} 2                     ['s0', 's1', 'R1', 'T1']
+5   net3     8         {3: 2, 4: 3, 5: 2, 6: 1} 2                     ['s1', 's2', 'R2']
+5   net4     10        {4: 4, 6: 3, 8: 2, 10: 1} 2                     ['s3', 's4', 'R4', 'P1']
+7   net1     21        {3: 6, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1} 3                     ['s0', 's1', 'R1']
+7   net2     21        {4: 6, 6: 5, 8: 4, 10: 3, 12: 2, 14: 1} 3                     ['s0', 's1', 'R1', 'T1']
+7   net3     18        {3: 3, 4: 5, 5: 4, 6: 3, 7: 2, 8: 1} 3                     ['s1', 's2', 'R2']
+7   net4     21        {4: 6, 6: 5, 8: 4, 10: 3, 12: 2, 14: 1} 3                     ['s5', 's6', 'R6', 'P1']
+Exhaustive subsets over unknown variables (u<=19) for b=5 and b=7; exact counts.
+The packing column is the exact maximum number of pairwise disjoint minimal stopping
+sets, giving the theorem-instance lower bound r_var >= packing (weaker than exact r_var).
+
+=== CROSS-CHAIN INFERENCE AND WITNESS-DEPENDENCE DIAGNOSTICS ===
+Value-based closure on all 5 elliptic fixtures x 4 networks x all k (n total per fixture):
+  empty-seed scalar bits recovered: min=0 max=0
+  value-closure checks with exact min bit seed example: 1396; failures: 0
+  (structural closure(K) gives 0 bits for net2nc too; value closure matches structural.)
+Minimum bit-seed sets where cross-chain rules recover unseeded scalar bits:
+  b=5 net2: min_bit_seed_sets=5 synergy_sets=0 example=none (MSB-only already recovers all b bits)
+  b=5 net3: min_bit_seed_sets=2 synergy_sets=2 example=(['s0', 's1', 's4'], 3, 5)
+  b=5 net4: min_bit_seed_sets=5 synergy_sets=0 example=none (MSB-only already recovers all b bits)
+  b=7 net2: min_bit_seed_sets=7 synergy_sets=0 example=none (MSB-only already recovers all b bits)
+  b=7 net3: min_bit_seed_sets=3 synergy_sets=3 example=(['s0', 's1', 's2', 's3', 's6'], 5, 7)
+  b=7 net4: min_bit_seed_sets=7 synergy_sets=0 example=none (MSB-only already recovers all b bits)
+Interpretation: net3 window constraints genuinely recover 2 unseeded bits at once
+(e.g. b=7 seeds s0,s1,s2,s3,s6: MSB-only recovers 5 bits, window endpoints R4,R6
+recover s4,s5), but total r_bits is only b-2 and still far above b/3. net2/net4
+redundancy gives zero reduction in r_bits relative to net1.
+Witness-oracle fake tests:
+  (A) witness-oracle reveals all unknown group words free of charge: 20 fixture/network
+      cases, scalar bits recovered with 0 bit seeds: all_b=True; e.g. E17/net1: 4 free words -> 5 bits, E17/net2: 8 free words -> 5 bits, E17/net3: 4 free words -> 5 bits, E17/net4: 8 free words -> 5 bits
+      Rejected accounting: those free words are unknown intermediate coordinates; each
+      must be guessed (b bits each) or derived, so this is not a zero-seed recovery.
+  (B) net1 b=7: public seeds ['s0', 's1', 's2', 's3', 's4'] -> honest closure recovers 5/7 bits;
+      injecting witness R6 free recovers 7/7 bits (fake r=5). Charging R6 at
+      log2(n)=7 bits gives cost 5+7=12 > honest r_bits=6. Every guessed intermediate counts.
+  (C) Witness independence: rules are total on all valid witnesses, so structural closure
+      and value closure coincide for every target k; the exact min bit-seed families and
+      r_bits are identical for all k in [0,n) and all fixtures sharing b (verified above).
+
+=== CONTROLS: PLANTED REDUCIBLE NETWORK POSITIVE CONTROLS ===
+All-Boolean XOR/copy hypergraphs with known small seed sets; exact exhaustive solver.
+name       b  hidden  scalar_bits  rules  r_exact  #min_sets  example  r/(b/3)  verdict
+planted_7  7  2       7           19     2        11         ['s0', 's1']         0.8571   PASS
+planted_5  5  1       5           10     1        6          ['s0']               0.6000   PASS
+Planted controls confirm the exact solver discovers sub-b/3 seed sets when present.
+
+=== CONTROLS: ORDINARY MODULAR MULTIPLICATION (non-elliptic) ===
+Networks identical on <g> <= F_p^* (R_{i+1}=R_i^2*g^{s_i}); functionality verified for
+every k in the fixture table above (M17..M107 rows).  Exact r_peel values equal the
+elliptic values for the same b because dependency hypergraphs are identical.
+n    b  r_bits(net1..4)             r_var(net1..4)              all_functionality_mismatches=0
+17   5  [4, 4, 3, 4]                [4, 4, 2, 4]                yes
+31   5  [4, 4, 3, 4]                [4, 4, 2, 4]                yes
+67   7  [6, 6, 5, 6]                [6, 6, 3, 6]                yes
+127  7  [6, 6, 5, 6]                [6, 6, 3, 6]                yes
+107  7  [6, 6, 5, 6]                [6, 6, 3, 6]                yes
+
+=== CONTROLS: GENERIC OPAQUE CYCLIC GROUP (random relabelings) ===
+Operation implemented through random hidden label permutation pi on Z_n; rules use only
+equality and group operations.  Three relabeling seeds per order; all 4 networks.
+n     seeds  instances  rule_evals  mismatches  undef  r_bits_equal_elliptic
+17    3      204        5814        0           0      True
+31    3      372        10602       0           0      True
+67    3      804        32562       0           0      True
+127   3      1524       61722       0           0      True
+107   3      1284       52002       0           0      True
+Opaque-group totals: rule_evals=162702, mismatches=0; r_peel unchanged.
+
+=== CONTROLS: RANDOM REVERSIBLE PERMUTATION CHAINS ===
+For each step i and bit s, random bijection P_{i,s} on states {0..n-1} with
+P_{i,0}(x)!=P_{i,1}(x) for every x; transition x->P_{i,s}(x) is reversible and
+2-of-3 deterministic exactly as a triangle chain.  Same closure hypergraph as net1.
+n     seed  bijections_ok  pointwise_distinct_checks  violations  r_bits  r_var
+17    7     True           85                          0           4       4
+17    19    True           85                          0           4       4
+17    31    True           85                          0           4       4
+31    7     True           155                         0           4       4
+31    19    True           155                         0           4       4
+31    31    True           155                         0           4       4
+67    7     True           469                         0           6       6
+67    19    True           469                         0           6       6
+67    31    True           469                         0           6       6
+127   7     True           889                         0           6       6
+127   19    True           889                         0           6       6
+127   31    True           889                         0           6       6
+107   7     True           749                         0           6       6
+107   19    True           749                         0           6       6
+107   31    True           749                         0           6       6
+Random-chain totals: pointwise checks=7041, violations=0;
+r_peel equals net1 for every order (topology is the same triangle chain).
+
+=== CONTROLS: GENERATOR AND TARGET CHANGES ===
+For each elliptic fixture replace G by 2G and 5G and rerun full functionality check for
+all k and all 4 networks; exact r_peel is unchanged because the hypergraph topology is
+identical (only public values change).  Target k ranges over all of [0,n) above.
+fixture  alt_gens  k_checked  rule_evals  mismatches  r_bits_unchanged  target_range
+E17      2G,5G   17         3876        0           True              0..16
+E31      2G,5G   31         7068        0           True              0..30
+E67      2G,5G   67         21708       0           True              0..66
+E127     2G,5G   127        41148       0           True              0..126
+T101     2G,5G   107        34668       0           True              0..106
+Alternate-generator total rule evaluations: 108468; mismatches 0.
+
+=== COST ACCOUNTING (Priority 3 formula; toy exact counts and scaling obstruction) ===
+T = C_net + C_rule + C_seed + O(2^{r_bits} * A); memory O(S_net + A) sequential.
+A = total hyperedge incidences; C_net/C_rule ~ variables+rules with O(b) public constants;
+C_seed = bit-discovery closure evaluations here (exact diagnostic count; variable-count
+discovery uses more); verification = one scalar multiplication O(b) group ops per candidate.
+b   network  S_net(vars)  active_rules  A_inc  max_table  r_bits  2^r       2^r*A     C_seed_bit_evals  memory_proxy  discovery_evals/2^(b/3)
+5   net1     11            13           26     2         4        16          416       31            37            9.76
+5   net2     17            34           60     2         4        16          960       31            77            9.76
+5   net3     11            20           43     4         3        8           344       26            54            8.19
+5   net4     17            34           68     2         4        16          1088      31            85            9.76
+7   net1     15            19           38     2         6        64          2432      127           53            25.20
+7   net2     23            50           88     2         6        64          5632      127           111           25.20
+7   net3     15            30           65     4         5        32          2080      120           80            23.81
+7   net4     23            50           100    2         6        64          6400      127           123           25.20
+Table-size charge: all local rules in these toys use O(1) candidates (max 4) or O(b)
+group operations, not 2^w tables.  A general base-2^w window chain would seed about b-w
+bits and need a 2^w endpoint/digit table: max(b-w,w) >= b/2 (at w=b/2), so 2^{b/3+o(b)}
+is unreachable by this family; w>=2b/3 would make the table 2^{2b/3} itself unaffordable.
+
+Stopping rules: all fail:
+  (1) r_peel > b/3: exact r_bits in {b-2,b-1} > b/3 for every network, b=5,7.
+  (2) Exponential rule tables: none used here (max_table=4); generalized window table
+      tradeoff still forces exponent >= b/2.
+  (3) Generic/random controls: r_peel identical to elliptic (no elliptic advantage), so
+      no advantage survives generic control (there is no advantage to survive).
+  (4) Seed discovery exceeds budget: even the count of exhaustive bit-discovery closure
+      evaluations (127 for net1 b=7) exceeds 2^(b/3)=5.04 before per-closure work; asymptotically r_peel=b-O(1) makes
+      2^r_peel=Omega(n) >> n^(1/3).
+
+OVERALL VERDICT: negative for Priority 3 in all tested exact toys.
+Even exact cross-chain recovery (net3 saves one bit: b-2 instead of b-1) leaves
+r_peel > b/3; reverse/equality and block-sum redundancy (net2/net4) save zero bits.
+No O(n^(1/3)) algorithm or ECDLP claim is made; scope is finite exact toys.
+
+=== RUN SUMMARY ===
+Command: python erasure_recovery_toy.py
+Fixtures: 5 elliptic curves (orders 17,31,67,127,107) + 5 modular-multiplication controls; 4 main networks + net2nc diagnostic.
+Functionality rule evaluations (elliptic+mult all k all nets): 136632; mismatches 0.
+Opaque-group rule evaluations: 162702; mismatches 0.
+Alternate-generator rule evaluations: 108468; mismatches 0.
+Random reversible chain pointwise checks: 7041; violations 0.
+Value-closure target checks: 1396; failures 0.
+Deterministic: fixed fixtures, fixed integer random seeds, no timing-dependent branches.
+Runtime: 9.026 s

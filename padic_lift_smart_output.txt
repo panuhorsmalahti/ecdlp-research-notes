@@ -1,0 +1,46 @@
+p-adic lift / formal-group linearization toy: anomalous vs non-anomalous
+Lift trick: E(Z/p^2), [n]P~ in formal group, t=-XZ/Y, B=(t/p) mod p.
+
+--- A101 p=101 a=1 b=69 n=101 (ANOMALOUS n=p) G=(1, 24) k=37 Q=(25, 8) ---
+  lift perturbations (alpha_G, alpha_Q) = [(1, 3), (2, 1), (3, 2), (34, 92), (44, 46)]
+  recovered k ratios = [37, 37, 37, 37, 37] (B_G list=[57, 57, 57, 57, 57], nonzero=True)
+  exact recovery on all lifts (B_G nonzero): True
+
+--- A211 p=211 a=53 b=155 n=211 (ANOMALOUS n=p) G=(1, 93) k=89 Q=(4, 3) ---
+  lift perturbations (alpha_G, alpha_Q) = [(1, 3), (2, 1), (3, 2), (47, 142), (72, 202)]
+  recovered k ratios = [89, 89, 89, 89, 89] (B_G list=[192, 192, 192, 192, 192], nonzero=True)
+  exact recovery on all lifts (B_G nonzero): True
+
+--- A1009 p=1009 a=92 b=667 n=1009 (ANOMALOUS n=p) G=(2, 394) k=333 Q=(316, 416) ---
+  lift perturbations (alpha_G, alpha_Q) = [(1, 3), (2, 1), (3, 2), (247, 819), (199, 145)]
+  recovered k ratios = [333, 333, 333, 333, 333] (B_G list=[426, 426, 426, 426, 426], nonzero=True)
+  exact recovery on all lifts (B_G nonzero): True
+
+--- T101 p=101 a=59 b=6 n=107 (non-anomalous n!=p) G=(78, 4) k=53 Q=(16, 20) ---
+  lift perturbations (alpha_G, alpha_Q) = [(1, 3), (2, 1), (3, 2), (34, 92), (44, 46)]
+  [n]-ratios = [42, 49, 13, 55, 95]; true k=53 (B_G list=[82, 7, 33, 31, 89], nonzero=True)
+  matches true k: 0/5
+  distinct ratios among non-None: 5
+
+--- T211 p=211 a=166 b=158 n=227 (non-anomalous n!=p) G=(155, 121) k=89 Q=(77, 93) ---
+  lift perturbations (alpha_G, alpha_Q) = [(1, 3), (2, 1), (3, 2), (47, 142), (72, 202)]
+  [n]-ratios = [172, 41, 68, 161, 121]; true k=89 (B_G list=[56, 145, 23, 141, 45], nonzero=True)
+  matches true k: 0/5
+  distinct ratios among non-None: 5
+
+--- T1009 p=1009 a=1 b=14 n=1013 (non-anomalous n!=p) G=(0, 425) k=333 Q=(231, 195) ---
+  lift perturbations (alpha_G, alpha_Q) = [(1, 3), (2, 1), (3, 2), (247, 819), (199, 145)]
+  [n]-ratios = [532, 30, 343, 389, 249]; true k=333 (B_G list=[145, 494, 843, 234, 635], nonzero=True)
+  matches true k: 0/5
+  distinct ratios among non-None: 5
+
+Derivation:
+  Q~ = k G~ + R, R in E_1; [n]Q~=k[n]G~+[n]R;
+  L_Q = k L_G + n log_F(R) mod p^2, with log_F(R)=p c:
+  B_Q = k B_G + n c mod p (c depends on arbitrary lifts).
+  Anomalous n=p => n c=0 mod p => exact k when B_G!=0 (Smart;
+    rare B_G=0 gives 0/0 mod p^2 and needs higher precision).
+  Non-anomalous prime n!=p => k+n c/B_G varies with lift; c=0 only
+    for compatible lifts Q~=kG~, and B_G=0 gives undefined ratio.
+  Cost O(log n) group ops mod p^2 per target; only special n=p works.
+  No generic sub-rho/n^(1/3) algorithm; practical objective unmet.

@@ -1,0 +1,124 @@
+Pairing / extension-field obstruction toy (prime-order E/F_p)
+All arithmetic explicit; fixtures deliberately have small k to make F_{p^k} manageable.
+Exhaustive E[n] enumeration is done for n^2 up to 197^2.
+
+=== Fixture K2: E: y^2=x^3+0x+6 over F_13 ===
+  #E(F_p)=n=7 (prime), trace t=7, Hasse ok; G=(2, 1), order n verified
+  embedding degree k=ord_n(p)=2; irreducible f(z) over F_p: [2, 0, 1] (z^2+... low->high)
+  #E(F_{p^k})=147 = n^2 * 3 (v_n=2); T found after 1 random-point trials
+  T in H=ker(pi-p): Frobenius(T)=[p]T yes; T not rational yes; x(T) degree over F_p = 1
+  exhaustive E[n] (n^2=49) subfield check: every independent point has field of definition F_{p^2} (no point fixed by pi^d, d<k); fixed counts <G> only = 7
+  Weil  e_n(G,T) = (4, 5)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 2 (= k)
+        e_n(G,aG)=1 for 0 Miller-defined rational a!=1 (5 hit divisor support): True
+        e_n([x]G,T)=e_n(G,T)^x verified for x=2,3,5,7,11,n-1; e_n(T,G)=inverse
+  Tate  t_n(G,T) = (10, 10)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 2 (= k)
+        t_n(G,aG)=1 for all 0 Miller-defined rational a (skipped 5 divisor-support); t_n([x]G,T)=t_n(G,T)^x verified
+        t_n(G,T) = e_n(G,T)^4 with rel_c=4
+  proper subfields d<k: n does not divide p^d-1 (no mu_n); E(F_{p^d})[n]=<G> (no new n-torsion)
+  size: log2(p^k)=7.4 bits vs rho log2(sqrt(n))=1.4 bits; ratio 2^6.0; fixture runtime 0.011s
+
+=== Fixture K3: E: y^2=x^3+1x+43 over F_47 ===
+  #E(F_p)=n=37 (prime), trace t=11, Hasse ok; G=(2, 10), order n verified
+  embedding degree k=ord_n(p)=3; irreducible f(z) over F_p: [4, 1, 0, 1] (z^3+... low->high)
+  #E(F_{p^k})=104044 = n^2 * 76 (v_n=2); T found after 4 random-point trials
+  T in H=ker(pi-p): Frobenius(T)=[p]T yes; T not rational yes; x(T) degree over F_p = 3
+  exhaustive E[n] (n^2=1369) subfield check: every independent point has field of definition F_{p^3} (no point fixed by pi^d, d<k); fixed counts <G> only = 37
+  Weil  e_n(G,T) = (0, 10, 11)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 3 (= k)
+        e_n(G,aG)=1 for 22 Miller-defined rational a!=1 (13 hit divisor support): True
+        e_n([x]G,T)=e_n(G,T)^x verified for x=2,3,5,7,11,n-1; e_n(T,G)=inverse
+  Tate  t_n(G,T) = (46, 2, 3)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 3 (= k)
+        t_n(G,aG)=1 for all 24 Miller-defined rational a (skipped 11 divisor-support); t_n([x]G,T)=t_n(G,T)^x verified
+        t_n(G,T) = e_n(G,T)^6 with rel_c=6
+  proper subfields d<k: n does not divide p^d-1 (no mu_n); E(F_{p^d})[n]=<G> (no new n-torsion)
+  size: log2(p^k)=16.7 bits vs rho log2(sqrt(n))=2.6 bits; ratio 2^14.1; fixture runtime 0.272s
+
+=== Fixture K4: E: y^2=x^3+1x+5 over F_43 ===
+  #E(F_p)=n=37 (prime), trace t=7, Hasse ok; G=(2, 12), order n verified
+  embedding degree k=ord_n(p)=4; irreducible f(z) over F_p: [3, 1, 0, 0, 1] (z^4+... low->high)
+  #E(F_{p^k})=3421131 = n^2 * 2499 (v_n=2); T found after 9 random-point trials
+  T in H=ker(pi-p): Frobenius(T)=[p]T yes; T not rational yes; x(T) degree over F_p = 2
+  exhaustive E[n] (n^2=1369) subfield check: every independent point has field of definition F_{p^4} (no point fixed by pi^d, d<k); fixed counts <G> only = 37
+  Weil  e_n(G,T) = (18, 34, 11, 13)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 4 (= k)
+        e_n(G,aG)=1 for 22 Miller-defined rational a!=1 (13 hit divisor support): True
+        e_n([x]G,T)=e_n(G,T)^x verified for x=2,3,5,7,11,n-1; e_n(T,G)=inverse
+  Tate  t_n(G,T) = (25, 41, 11, 10)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 4 (= k)
+        t_n(G,aG)=1 for all 24 Miller-defined rational a (skipped 11 divisor-support); t_n([x]G,T)=t_n(G,T)^x verified
+        t_n(G,T) = e_n(G,T)^25 with rel_c=25
+  proper subfields d<k: n does not divide p^d-1 (no mu_n); E(F_{p^d})[n]=<G> (no new n-torsion)
+  size: log2(p^k)=21.7 bits vs rho log2(sqrt(n))=2.6 bits; ratio 2^19.1; fixture runtime 0.366s
+
+=== Fixture K6: E: y^2=x^3+2x+8 over F_37 ===
+  #E(F_p)=n=31 (prime), trace t=7, Hasse ok; G=(1, 14), order n verified
+  embedding degree k=ord_n(p)=6; irreducible f(z) over F_p: [2, 0, 0, 0, 0, 0, 1] (z^6+... low->high)
+  #E(F_{p^k})=2565639360 = n^2 * 2669760 (v_n=2); T found after 2 random-point trials
+  T in H=ker(pi-p): Frobenius(T)=[p]T yes; T not rational yes; x(T) degree over F_p = 3
+  exhaustive E[n] (n^2=961) subfield check: every independent point has field of definition F_{p^6} (no point fixed by pi^d, d<k); fixed counts <G> only = 31
+  Weil  e_n(G,T) = (23, 30, 27, 11, 9, 6)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 6 (= k)
+        e_n(G,aG)=1 for 8 Miller-defined rational a!=1 (21 hit divisor support): True
+        e_n([x]G,T)=e_n(G,T)^x verified for x=2,3,5,7,11,n-1; e_n(T,G)=inverse
+  Tate  t_n(G,T) = (34, 23, 22, 19, 16, 13)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 6 (= k)
+        t_n(G,aG)=1 for all 16 Miller-defined rational a (skipped 13 divisor-support); t_n([x]G,T)=t_n(G,T)^x verified
+        t_n(G,T) = e_n(G,T)^23 with rel_c=23
+  proper subfields d<k: n does not divide p^d-1 (no mu_n); E(F_{p^d})[n]=<G> (no new n-torsion)
+  size: log2(p^k)=31.3 bits vs rho log2(sqrt(n))=2.5 bits; ratio 2^28.8; fixture runtime 0.494s
+
+=== Fixture K4b: E: y^2=x^3+1x+148 over F_211 ===
+  #E(F_p)=n=197 (prime), trace t=15, Hasse ok; G=(0, 88), order n verified
+  embedding degree k=ord_n(p)=4; irreducible f(z) over F_p: [1, 1, 0, 0, 1] (z^4+... low->high)
+  #E(F_{p^k})=1982169675 = n^2 * 51075 (v_n=2); T found after 1 random-point trials
+  T in H=ker(pi-p): Frobenius(T)=[p]T yes; T not rational yes; x(T) degree over F_p = 2
+  exhaustive E[n] (n^2=38809) subfield check: every independent point has field of definition F_{p^4} (no point fixed by pi^d, d<k); fixed counts <G> only = 197
+  Weil  e_n(G,T) = (149, 90, 9, 13)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 4 (= k)
+        e_n(G,aG)=1 for 166 Miller-defined rational a!=1 (29 hit divisor support): True
+        e_n([x]G,T)=e_n(G,T)^x verified for x=2,3,5,7,11,n-1; e_n(T,G)=inverse
+  Tate  t_n(G,T) = (146, 145, 88, 176)
+        primitive n-th root: yes; minimal-polynomial degree over F_p = 4 (= k)
+        t_n(G,aG)=1 for all 178 Miller-defined rational a (skipped 17 divisor-support); t_n([x]G,T)=t_n(G,T)^x verified
+        t_n(G,T) = e_n(G,T)^169 with rel_c=169
+  proper subfields d<k: n does not divide p^d-1 (no mu_n); E(F_{p^d})[n]=<G> (no new n-torsion)
+  size: log2(p^k)=30.9 bits vs rho log2(sqrt(n))=3.8 bits; ratio 2^27.1; fixture runtime 9.667s
+
+=== Generic prime-order prime-field curves (from RESEARCH_LOG section 61) ===
+  p      n      k=ord_n(p)   log2(p^k)     log2(sqrt(n))   ratio bits
+  101    107    53           352.9         3.4             349.5
+  211    227    226          1745.0        3.9             1741.1
+  1009   1013   23           229.5         5.0             224.5
+  2003   2039   2038         22352.7       5.5             22347.2
+  3001   3019   1509         17430.8       5.8             17425.0
+  4001   3917   3916         46859.4       6.0             46853.5
+  crypto illustration B=256: generic k~n~2^256 gives log2(p^k)~2^256*256 = 2^264 bits; rho log2(sqrt n)=128 bits
+  (storing one F_{p^k} element needs ~2^264 bits = 2^261 bytes; comparison: rho ~2^128 group ops)
+
+=== Prevalence of small embedding degree among prime-order curves p<500 ===
+  total prime-order prime-field traces with p<500: 845
+    k <= 2: 3 (0.4%)
+    k <= 3: 8 (0.9%)
+    k <= 4: 15 (1.8%)
+    k <= 6: 27 (3.2%)
+    k <= 8: 44 (5.2%)
+  k == 1 or 2 only tiny p (exceptions); small k<=8 are rare special curves; typical k is a large divisor of n-1.
+  min k=1, max k=522, median k=126
+
+=== Summary ===
+  fixture  p    n    k   log2(p^k)  log2 sqrt(n)  Weil deg  Tate deg  x(T) deg  rational pairings
+  K2      13   7    2   7.4        1.4          2         2         1         Weil rational(0)=True,Tate rational(0)=1
+  K3      47   37   3   16.7       2.6          3         3         3         Weil rational(22)=True,Tate rational(24)=1
+  K4      43   37   4   21.7       2.6          4         4         2         Weil rational(22)=True,Tate rational(24)=1
+  K6      37   31   6   31.3       2.5          6         6         3         Weil rational(8)=True,Tate rational(16)=1
+  K4b     211  197  4   30.9       3.8          4         4         2         Weil rational(166)=True,Tate rational(178)=1
+
+  all checks passed; total runtime 10.83s
+  Verdict: any nontrivial pairing with G yields a primitive n-th root
+  of unity in F_{p^k}; its minimal polynomial over F_p has degree k;
+  for generic prime-order curves k=ord_n(p) is huge (often ~n), so
+  F_{p^k} cannot be constructed/represented cheaply. Small-k fixtures
+  above are special curves (and are the known MOV-attacked family).

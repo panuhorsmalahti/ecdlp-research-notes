@@ -1,0 +1,456 @@
+LOCAL-LEMMA TOY: exact falsification of constructive local-lemma inversion under redundant encodings
+command: python local_lemma_toy.py
+python: 3.13.14  numpy: 2.5.5
+model: generic prime-order cyclic group of order n (scalar model); target scalar k represents Q=[k]G. Exhaustive enumeration is diagnostic only.
+cost unit: one seed draw OR one constraint check/spec/graph entry = 1 toy unit. No O(n^(1/3))/ECDLP claim.
+
+SECTION 0: formal objects used below
+  variables: independent uniform seeds; event A_i is a bad constraint
+  Gamma(i): events sharing a seed variable with A_i (variable-sharing
+            graph Gamma_var; this is the graph for the variable-
+            resampling work bound, so resampling var(A_i) changes only
+            events in Gamma(i) union {i}).
+  asymmetric LL criterion: Pr(A_i) <= x_i prod_{j in Gamma(i)}(1-x_j).
+  y_i=x_i/(1-x_i): least fixed point maximizes prod(1-x_i) and
+  minimizes sum y_i; expected resampling count of event i <= y_i.
+  resampling oracle (explicit, public, unconditional): when A_i is
+  violated, draw fresh iid uniform values for every variable in
+  var(A_i) and overwrite; cost C_repair,i=|var(A_i)| seed draws.
+  conditional repair (NOT used generically): sampling var(A_i)|A_i^c
+  or sampling a globally valid witness requires k (inversion) in the
+  direct/share/Horner target events; public rejection costs ~Omega/|W|.
+  cost formula: T = C_encoding + C_dependency + C_initial +
+                 sum_i y_i C_repair,i + C_verify (+ memory/preproc).
+
+==============================================================================
+SECTION 1: direct uniform scalar seed + target pin
+==============================================================================
+[direct] direct(n=3,k=2)
+  V=1 M=1 Omega=3 |W|=1 Pr_exact=0.3333333333 (|W|/Omega) 1/n=0.3333333333 Pr<=1/n:True
+  p_i(exact)=2/3=0.66666667
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=3 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=1 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.66666667 x_max=0.66666667 sum_y=2 LB=prod(1-x)=0.3333333333 LB*n=1 LB<=Pr:True repair_draw_bound=2
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=2 C_dep=1 C_init=1 sum y_i C_repair,i=2 C_verify=1 TOTAL=7 (draws+checks=4) memory=1+1 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=2 E[repair_draws]=2 (states=3, bad=2, linear_residual=1.11e-16)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[direct] direct(n=5,k=3)
+  V=1 M=1 Omega=5 |W|=1 Pr_exact=0.2 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=4/5=0.8
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=5 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=1 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.8 x_max=0.8 sum_y=4 LB=prod(1-x)=0.2 LB*n=1 LB<=Pr:True repair_draw_bound=4
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=2 C_dep=1 C_init=1 sum y_i C_repair,i=4 C_verify=1 TOTAL=9 (draws+checks=6) memory=1+1 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=4 E[repair_draws]=4 (states=5, bad=4, linear_residual=4.44e-16)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[direct] direct(n=7,k=4)
+  V=1 M=1 Omega=7 |W|=1 Pr_exact=0.1428571429 (|W|/Omega) 1/n=0.1428571429 Pr<=1/n:True
+  p_i(exact)=6/7=0.85714286
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=7 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=1 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.85714286 x_max=0.85714286 sum_y=6 LB=prod(1-x)=0.1428571429 LB*n=1 LB<=Pr:True repair_draw_bound=6
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=2 C_dep=1 C_init=1 sum y_i C_repair,i=6 C_verify=1 TOTAL=11 (draws+checks=8) memory=1+1 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=6 E[repair_draws]=6 (states=7, bad=6, linear_residual=1.33e-15)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[direct] direct(n=11,k=6)
+  V=1 M=1 Omega=11 |W|=1 Pr_exact=0.09090909091 (|W|/Omega) 1/n=0.09090909091 Pr<=1/n:True
+  p_i(exact)=10/11=0.90909091
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=11 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=1 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.90909091 x_max=0.90909091 sum_y=10 LB=prod(1-x)=0.09090909091 LB*n=1 LB<=Pr:True repair_draw_bound=10
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=2 C_dep=1 C_init=1 sum y_i C_repair,i=10 C_verify=1 TOTAL=15 (draws+checks=12) memory=1+1 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=10 E[repair_draws]=10 (states=11, bad=10, linear_residual=2.22e-15)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[direct] direct(n=13,k=7)
+  V=1 M=1 Omega=13 |W|=1 Pr_exact=0.07692307692 (|W|/Omega) 1/n=0.07692307692 Pr<=1/n:True
+  p_i(exact)=12/13=0.92307692
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=13 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=1 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.92307692 x_max=0.92307692 sum_y=12 LB=prod(1-x)=0.07692307692 LB*n=1 LB<=Pr:True repair_draw_bound=12
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=2 C_dep=1 C_init=1 sum y_i C_repair,i=12 C_verify=1 TOTAL=17 (draws+checks=14) memory=1+1 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=12 E[repair_draws]=12 (states=13, bad=12, linear_residual=3.55e-15)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+==============================================================================
+SECTION 2: additive-share redundant scalar (derived sum; target pin)
+==============================================================================
+[shares] shares(n=5,t=2,k=3)
+  V=2 M=1 Omega=25 |W|=5 Pr_exact=0.2 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=4/5=0.8
+  aux multiplicity: M_full(k)=5, M_full(other)=[0], M_nopin min/avg/max=5/5/5 |W_gate|=25 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=2 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.8 x_max=0.8 sum_y=4 LB=prod(1-x)=0.2 LB*n=1 LB<=Pr:True repair_draw_bound=8
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=3 C_dep=2 C_init=2 sum y_i C_repair,i=8 C_verify=1 TOTAL=16 (draws+checks=11) memory=2+2 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=4 E[repair_draws]=8 (states=25, bad=20, linear_residual=4.44e-15)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[shares] shares(n=5,t=3,k=4)
+  V=3 M=1 Omega=125 |W|=25 Pr_exact=0.2 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=4/5=0.8
+  aux multiplicity: M_full(k)=25, M_full(other)=[0], M_nopin min/avg/max=25/25/25 |W_gate|=125 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=3 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.8 x_max=0.8 sum_y=4 LB=prod(1-x)=0.2 LB*n=1 LB<=Pr:True repair_draw_bound=12
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=4 C_dep=3 C_init=3 sum y_i C_repair,i=12 C_verify=1 TOTAL=23 (draws+checks=16) memory=3+3 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=4 E[repair_draws]=12 (states=125, bad=100, linear_residual=2.13e-14)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[shares] shares(n=7,t=2,k=4)
+  V=2 M=1 Omega=49 |W|=7 Pr_exact=0.1428571429 (|W|/Omega) 1/n=0.1428571429 Pr<=1/n:True
+  p_i(exact)=6/7=0.85714286
+  aux multiplicity: M_full(k)=7, M_full(other)=[0], M_nopin min/avg/max=7/7/7 |W_gate|=49 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=2 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.85714286 x_max=0.85714286 sum_y=6 LB=prod(1-x)=0.1428571429 LB*n=1 LB<=Pr:True repair_draw_bound=12
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=3 C_dep=2 C_init=2 sum y_i C_repair,i=12 C_verify=1 TOTAL=20 (draws+checks=15) memory=2+2 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=6 E[repair_draws]=12 (states=49, bad=42, linear_residual=1.07e-14)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[shares] shares(n=7,t=3,k=5)
+  V=3 M=1 Omega=343 |W|=49 Pr_exact=0.1428571429 (|W|/Omega) 1/n=0.1428571429 Pr<=1/n:True
+  p_i(exact)=6/7=0.85714286
+  aux multiplicity: M_full(k)=49, M_full(other)=[0], M_nopin min/avg/max=49/49/49 |W_gate|=343 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=3 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.85714286 x_max=0.85714286 sum_y=6 LB=prod(1-x)=0.1428571429 LB*n=1 LB<=Pr:True repair_draw_bound=18
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=4 C_dep=3 C_init=3 sum y_i C_repair,i=18 C_verify=1 TOTAL=29 (draws+checks=22) memory=3+3 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=6 E[repair_draws]=18 (states=343, bad=294, linear_residual=6.39e-14)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[shares] shares(n=11,t=2,k=6)
+  V=2 M=1 Omega=121 |W|=11 Pr_exact=0.09090909091 (|W|/Omega) 1/n=0.09090909091 Pr<=1/n:True
+  p_i(exact)=10/11=0.90909091
+  aux multiplicity: M_full(k)=11, M_full(other)=[0], M_nopin min/avg/max=11/11/11 |W_gate|=121 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=2 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.90909091 x_max=0.90909091 sum_y=10 LB=prod(1-x)=0.09090909091 LB*n=1 LB<=Pr:True repair_draw_bound=20
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=3 C_dep=2 C_init=2 sum y_i C_repair,i=20 C_verify=1 TOTAL=28 (draws+checks=23) memory=2+2 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=10 E[repair_draws]=20 (states=121, bad=110, linear_residual=4.64e-14)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+[shares] shares(n=13,t=2,k=7)
+  V=2 M=1 Omega=169 |W|=13 Pr_exact=0.07692307692 (|W|/Omega) 1/n=0.07692307692 Pr<=1/n:True
+  p_i(exact)=12/13=0.92307692
+  aux multiplicity: M_full(k)=13, M_full(other)=[0], M_nopin min/avg/max=13/13/13 |W_gate|=169 Pr_gate=1
+  graph: E=0 maxdeg=0 type=empty incidences=2 edges=[]
+  LL: FEASIBLE [exact (independent events: y_i=p_i/(1-p_i))] x_min=0.92307692 x_max=0.92307692 sum_y=12 LB=prod(1-x)=0.07692307692 LB*n=1 LB<=Pr:True repair_draw_bound=24
+      exact check: LB == Pr_exact? True
+  cost(LL toy units): C_enc=3 C_dep=2 C_init=2 sum y_i C_repair,i=24 C_verify=1 TOTAL=32 (draws+checks=27) memory=2+2 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=12 E[repair_draws]=24 (states=169, bad=156, linear_residual=3.73e-14)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+
+==============================================================================
+SECTION 3: additive shares WITH explicit uniform partial-sum tokens + local gates + target pin
+==============================================================================
+[partials] partials(n=3,t=2,k=2)
+  V=3 M=2 Omega=27 |W|=3 Pr_exact=0.1111111111 (|W|/Omega) 1/n=0.3333333333 Pr<=1/n:True
+  p_i(exact)=2/3=0.66666667
+  aux multiplicity: M_full(k)=3, M_full(other)=[0], M_nopin min/avg/max=3/3/3 |W_gate|=9 Pr_gate=0.3333333333
+  graph: E=1 maxdeg=1 type=clique incidences=4 edges=[(0, 1)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=2/3=0.66666667 p_j=2/3=0.66666667 p_i*p_j=4/9=0.44444444 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=5 C_dep=4 C_init=3 C_verify=2 memory=3+4; uniform-restart diagnostic Omega/|W|=9, restart~45 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=8 E[repair_draws]=16 (states=27, bad=24, linear_residual=7.11e-15)
+
+[partials] partials(n=3,t=3,k=2)
+  V=5 M=3 Omega=243 |W|=9 Pr_exact=0.03703703704 (|W|/Omega) 1/n=0.3333333333 Pr<=1/n:True
+  p_i(exact)=2/3=0.66666667
+  aux multiplicity: M_full(k)=9, M_full(other)=[0], M_nopin min/avg/max=9/9/9 |W_gate|=27 Pr_gate=0.1111111111
+  graph: E=2 maxdeg=2 type=other incidences=7 edges=[(0, 1), (1, 2)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=2/3=0.66666667 p_j=2/3=0.66666667 p_i*p_j=4/9=0.44444444 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=5 C_verify=3 memory=5+7; uniform-restart diagnostic Omega/|W|=27, restart~216 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=22 E[repair_draws]=50 (states=243, bad=234, linear_residual=9.95e-14)
+
+[partials] partials(n=5,t=2,k=3)
+  V=3 M=2 Omega=125 |W|=5 Pr_exact=0.04 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=4/5=0.8
+  aux multiplicity: M_full(k)=5, M_full(other)=[0], M_nopin min/avg/max=5/5/5 |W_gate|=25 Pr_gate=0.2
+  graph: E=1 maxdeg=1 type=clique incidences=4 edges=[(0, 1)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=4/5=0.8 p_j=4/5=0.8 p_i*p_j=16/25=0.64 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=5 C_dep=4 C_init=3 C_verify=2 memory=3+4; uniform-restart diagnostic Omega/|W|=25, restart~125 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=24 E[repair_draws]=48 (states=125, bad=120, linear_residual=3.20e-14)
+
+[partials] partials(n=5,t=3,k=4)
+  V=5 M=3 Omega=3125 |W|=25 Pr_exact=0.008 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=4/5=0.8
+  aux multiplicity: M_full(k)=25, M_full(other)=[0], M_nopin min/avg/max=25/25/25 |W_gate|=125 Pr_gate=0.04
+  graph: E=2 maxdeg=2 type=other incidences=7 edges=[(0, 1), (1, 2)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=4/5=0.8 p_j=4/5=0.8 p_i*p_j=16/25=0.64 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=5 C_verify=3 memory=5+7; uniform-restart diagnostic Omega/|W|=125, restart~1000 units
+
+[partials] partials(n=7,t=2,k=4)
+  V=3 M=2 Omega=343 |W|=7 Pr_exact=0.02040816327 (|W|/Omega) 1/n=0.1428571429 Pr<=1/n:True
+  p_i(exact)=6/7=0.85714286
+  aux multiplicity: M_full(k)=7, M_full(other)=[0], M_nopin min/avg/max=7/7/7 |W_gate|=49 Pr_gate=0.1428571429
+  graph: E=1 maxdeg=1 type=clique incidences=4 edges=[(0, 1)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=6/7=0.85714286 p_j=6/7=0.85714286 p_i*p_j=36/49=0.73469388 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=5 C_dep=4 C_init=3 C_verify=2 memory=3+4; uniform-restart diagnostic Omega/|W|=49, restart~245 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=48 E[repair_draws]=96 (states=343, bad=336, linear_residual=9.24e-14)
+
+[partials] partials(n=7,t=3,k=5)
+  V=5 M=3 Omega=16807 |W|=49 Pr_exact=0.002915451895 (|W|/Omega) 1/n=0.1428571429 Pr<=1/n:True
+  p_i(exact)=6/7=0.85714286
+  aux multiplicity: M_full(k)=49, M_full(other)=[0], M_nopin min/avg/max=49/49/49 |W_gate|=343 Pr_gate=0.02040816327
+  graph: E=2 maxdeg=2 type=other incidences=7 edges=[(0, 1), (1, 2)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=6/7=0.85714286 p_j=6/7=0.85714286 p_i*p_j=36/49=0.73469388 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=5 C_verify=3 memory=5+7; uniform-restart diagnostic Omega/|W|=343, restart~2744 units
+
+[partials] partials(n=5,t=4,k=3)
+  V=7 M=4 Omega=78125 |W|=125 Pr_exact=0.0016 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=4/5=0.8
+  aux multiplicity: M_full(k)=125, M_full(other)=[0], M_nopin min/avg/max=125/125/125 |W_gate|=625 Pr_gate=0.008
+  graph: E=3 maxdeg=2 type=other incidences=10 edges=[(0, 1), (1, 2), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=4/5=0.8 p_j=4/5=0.8 p_i*p_j=16/25=0.64 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=11 C_dep=10 C_init=7 C_verify=4 memory=7+10; uniform-restart diagnostic Omega/|W|=625, restart~6875 units
+
+==============================================================================
+SECTION 4: Horner binary witness with uniform token seeds + gates + target pin
+==============================================================================
+[horner] horner(n=3,b=2,k=2)
+  V=3 M=2 Omega=12 |W|=1 Pr_exact=0.08333333333 (|W|/Omega) 1/n=0.3333333333 Pr<=1/n:True
+  p_i(exact)=2/3=0.66666667
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1.333/2 |W_gate|=4 Pr_gate=0.3333333333
+  graph: E=1 maxdeg=1 type=clique incidences=4 edges=[(0, 1)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=2/3=0.66666667 p_j=2/3=0.66666667 p_i*p_j=4/9=0.44444444 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=5 C_dep=4 C_init=3 C_verify=2 memory=3+4; uniform-restart diagnostic Omega/|W|=12, restart~60 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=12.5 E[repair_draws]=25 (states=12, bad=11, linear_residual=7.11e-15)
+
+[horner] horner(n=5,b=3,k=3)
+  V=5 M=3 Omega=200 |W|=1 Pr_exact=0.005 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=4/5=0.8
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1.6/2 |W_gate|=8 Pr_gate=0.04
+  graph: E=2 maxdeg=2 type=other incidences=7 edges=[(0, 1), (1, 2)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=4/5=0.8 p_j=4/5=0.8 p_i*p_j=16/25=0.64 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=5 C_verify=3 memory=5+7; uniform-restart diagnostic Omega/|W|=200, restart~1600 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=188.0625 E[repair_draws]=411.375 (states=200, bad=199, linear_residual=2.27e-13)
+
+[horner] horner(n=7,b=3,k=4)
+  V=5 M=3 Omega=392 |W|=1 Pr_exact=0.002551020408 (|W|/Omega) 1/n=0.1428571429 Pr<=1/n:True
+  p_i(exact)=6/7=0.85714286
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1.143/2 |W_gate|=8 Pr_gate=0.02040816327
+  graph: E=2 maxdeg=2 type=other incidences=7 edges=[(0, 1), (1, 2)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=6/7=0.85714286 p_j=6/7=0.85714286 p_i*p_j=36/49=0.73469388 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=5 C_verify=3 memory=5+7; uniform-restart diagnostic Omega/|W|=392, restart~3136 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=371.69444 E[repair_draws]=794.55556 (states=392, bad=391, linear_residual=1.93e-12)
+
+[horner] horner(n=11,b=4,k=6)
+  V=7 M=4 Omega=21296 |W|=1 Pr_exact=4.695717506e-05 (|W|/Omega) 1/n=0.09090909091 Pr<=1/n:True
+  p_i(exact)=10/11=0.90909091
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1.455/2 |W_gate|=16 Pr_gate=0.0007513148009
+  graph: E=3 maxdeg=2 type=other incidences=10 edges=[(0, 1), (1, 2), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=10/11=0.90909091 p_j=10/11=0.90909091 p_i*p_j=100/121=0.82644628 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=11 C_dep=10 C_init=7 C_verify=4 memory=7+10; uniform-restart diagnostic Omega/|W|=21296, restart~234256 units
+
+[horner] horner(n=13,b=4,k=7)
+  V=7 M=4 Omega=35152 |W|=1 Pr_exact=2.844788348e-05 (|W|/Omega) 1/n=0.07692307692 Pr<=1/n:True
+  p_i(exact)=12/13=0.92307692
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1.231/2 |W_gate|=16 Pr_gate=0.0004551661356
+  graph: E=3 maxdeg=2 type=other incidences=10 edges=[(0, 1), (1, 2), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=12/13=0.92307692 p_j=12/13=0.92307692 p_i*p_j=144/169=0.85207101 > 1/16 pair_prob_dependent=False (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=11 C_dep=10 C_init=7 C_verify=4 memory=7+10; uniform-restart diagnostic Omega/|W|=35152, restart~386672 units
+
+==============================================================================
+SECTION 5: conditional-auxiliary redundant encoding (local implication failures + target pin)
+==============================================================================
+[condaux] condaux(n=5,k=3,q=4,m=3,c=2)
+  V=4 M=4 Omega=320 |W|=36 Pr_exact=0.1125 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=1/10=0.1,4/5=0.8
+  aux multiplicity: M_full(k)=36, M_full(other)=[0], M_nopin min/avg/max=36/46.4/64 |W_gate|=232 Pr_gate=0.725
+  graph: E=6 maxdeg=3 type=clique incidences=7 edges=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,3): p_i=1/10=0.1 p_j=4/5=0.8 p_i*p_j=2/25=0.08 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=4 C_verify=4 memory=4+7; uniform-restart diagnostic Omega/|W|=8.8888889, restart~71.111111 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=8.0883876 E[repair_draws]=9.6015546 (states=320, bad=284, linear_residual=6.66e-15)
+
+[condaux] condaux(n=7,k=4,q=4,m=3,c=3)
+  V=4 M=4 Omega=448 |W|=48 Pr_exact=0.1071428571 (|W|/Omega) 1/n=0.1428571429 Pr<=1/n:True
+  p_i(exact)=3/28=0.10714286,6/7=0.85714286
+  aux multiplicity: M_full(k)=48, M_full(other)=[0], M_nopin min/avg/max=27/46.14/64 |W_gate|=323 Pr_gate=0.7209821429
+  graph: E=6 maxdeg=3 type=clique incidences=7 edges=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,3): p_i=3/28=0.10714286 p_j=6/7=0.85714286 p_i*p_j=9/98=0.091836735 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=4 C_verify=4 memory=4+7; uniform-restart diagnostic Omega/|W|=9.3333333, restart~74.666667 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=9.1810173 E[repair_draws]=11.459262 (states=448, bad=400, linear_residual=1.35e-14)
+
+[condaux] condaux(n=11,k=6,q=4,m=3,c=5)
+  V=4 M=4 Omega=704 |W|=48 Pr_exact=0.06818181818 (|W|/Omega) 1/n=0.09090909091 Pr<=1/n:True
+  p_i(exact)=5/44=0.11363636,10/11=0.90909091
+  aux multiplicity: M_full(k)=48, M_full(other)=[0], M_nopin min/avg/max=27/44.64/64 |W_gate|=491 Pr_gate=0.6974431818
+  graph: E=6 maxdeg=3 type=clique incidences=7 edges=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,3): p_i=5/44=0.11363636 p_j=10/11=0.90909091 p_i*p_j=25/242=0.10330579 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=4 C_verify=4 memory=4+7; uniform-restart diagnostic Omega/|W|=14.666667, restart~117.33333 units
+
+[condaux] condaux(n=13,k=7,q=4,m=3,c=6)
+  V=4 M=4 Omega=832 |W|=36 Pr_exact=0.04326923077 (|W|/Omega) 1/n=0.07692307692 Pr<=1/n:True
+  p_i(exact)=3/26=0.11538462,12/13=0.92307692
+  aux multiplicity: M_full(k)=36, M_full(other)=[0], M_nopin min/avg/max=36/43.69/64 |W_gate|=568 Pr_gate=0.6826923077
+  graph: E=6 maxdeg=3 type=clique incidences=7 edges=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,3): p_i=3/26=0.11538462 p_j=12/13=0.92307692 p_i*p_j=18/169=0.10650888 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=8 C_dep=7 C_init=4 C_verify=4 memory=4+7; uniform-restart diagnostic Omega/|W|=23.111111, restart~184.88889 units
+
+  --- condaux WITHOUT target pin (local constraints only; positive local-LL baseline) ---
+[condaux_local] condaux_local_only(n=5,q=4,m=3)
+  V=4 M=3 Omega=320 |W|=232 Pr_exact=0.725 (|W|/Omega) scalar-pin 1/n bound: n/a
+  p_i(exact)=1/10=0.1
+  multiplicity (per designated variable value, illustrative; no scalar pin): min/avg/max=36/46.4/64 |W|=232
+  graph: E=3 maxdeg=2 type=clique incidences=6 edges=[(0, 1), (0, 2), (1, 2)]
+  LL: FEASIBLE [numeric: least fixed point (monotone iteration)] x_min=0.13304868 x_max=0.13304868 sum_y=0.46040192 LB=prod(1-x)=0.6516045871 LB*n=n/a LB<=Pr:True repair_draw_bound=0.92080383
+      numeric residuals: criterion=7.772e-15 fixedpoint=1.374e-14 iters=25
+  cost(LL toy units): C_enc=7 C_dep=6 C_init=4 sum y_i C_repair,i=0.92080383 C_verify=3 TOTAL=20.920804 (draws+checks=7.9208038) memory=4+6 entries
+
+[condaux_local] condaux_local_only(n=7,q=4,m=3)
+  V=4 M=3 Omega=448 |W|=323 Pr_exact=0.7209821429 (|W|/Omega) scalar-pin 1/n bound: n/a
+  p_i(exact)=3/28=0.10714286
+  multiplicity (per designated variable value, illustrative; no scalar pin): min/avg/max=27/46.14/64 |W|=323
+  graph: E=3 maxdeg=2 type=clique incidences=6 edges=[(0, 1), (0, 2), (1, 2)]
+  LL: FEASIBLE [numeric: least fixed point (monotone iteration)] x_min=0.14738707 x_max=0.14738707 sum_y=0.5185955 LB=prod(1-x)=0.6198059433 LB*n=n/a LB<=Pr:True repair_draw_bound=1.037191
+      numeric residuals: criterion=1.754e-14 fixedpoint=3.314e-14 iters=27
+  cost(LL toy units): C_enc=7 C_dep=6 C_init=4 sum y_i C_repair,i=1.037191 C_verify=3 TOTAL=21.037191 (draws+checks=8.037191) memory=4+6 entries
+
+[condaux_local] condaux_local_only(n=11,q=4,m=3)
+  V=4 M=3 Omega=704 |W|=491 Pr_exact=0.6974431818 (|W|/Omega) scalar-pin 1/n bound: n/a
+  p_i(exact)=5/44=0.11363636
+  multiplicity (per designated variable value, illustrative; no scalar pin): min/avg/max=27/44.64/64 |W|=491
+  graph: E=3 maxdeg=2 type=clique incidences=6 edges=[(0, 1), (0, 2), (1, 2)]
+  LL: FEASIBLE [numeric: least fixed point (monotone iteration)] x_min=0.16170508 x_max=0.16170508 sum_y=0.57869279 LB=prod(1-x)=0.5891020138 LB*n=n/a LB<=Pr:True repair_draw_bound=1.1573856
+      numeric residuals: criterion=1.835e-14 fixedpoint=3.719e-14 iters=30
+  cost(LL toy units): C_enc=7 C_dep=6 C_init=4 sum y_i C_repair,i=1.1573856 C_verify=3 TOTAL=21.157386 (draws+checks=8.1573856) memory=4+6 entries
+
+[condaux_local] condaux_local_only(n=13,q=4,m=3)
+  V=4 M=3 Omega=832 |W|=568 Pr_exact=0.6826923077 (|W|/Omega) scalar-pin 1/n bound: n/a
+  p_i(exact)=3/26=0.11538462
+  multiplicity (per designated variable value, illustrative; no scalar pin): min/avg/max=36/43.69/64 |W|=568
+  graph: E=3 maxdeg=2 type=clique incidences=6 edges=[(0, 1), (0, 2), (1, 2)]
+  LL: FEASIBLE [numeric: least fixed point (monotone iteration)] x_min=0.16581458 x_max=0.16581458 sum_y=0.59632275 LB=prod(1-x)=0.5804806978 LB*n=n/a LB<=Pr:True repair_draw_bound=1.1926455
+      numeric residuals: criterion=1.761e-14 fixedpoint=3.633e-14 iters=31
+  cost(LL toy units): C_enc=7 C_dep=6 C_init=4 sum y_i C_repair,i=1.1926455 C_verify=3 TOTAL=21.192646 (draws+checks=8.1926455) memory=4+6 entries
+
+==============================================================================
+SECTION 6: split global target into public output-bit checks (all events share scalar Z)
+==============================================================================
+[outputbits] outputbits(n=5,k=3,m=3)
+  V=1 M=3 Omega=5 |W|=1 Pr_exact=0.2 (|W|/Omega) 1/n=0.2 Pr<=1/n:True
+  p_i(exact)=1/5=0.2,3/5=0.6
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=5 Pr_gate=1
+  graph: E=3 maxdeg=2 type=clique incidences=3 edges=[(0, 1), (0, 2), (1, 2)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=1/5=0.2 p_j=3/5=0.6 p_i*p_j=3/25=0.12 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=4 C_dep=3 C_init=1 C_verify=3 memory=1+3; uniform-restart diagnostic Omega/|W|=5, restart~20 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=4 E[repair_draws]=4 (states=5, bad=4, linear_residual=4.44e-16)
+
+[outputbits] outputbits(n=7,k=4,m=3)
+  V=1 M=3 Omega=7 |W|=1 Pr_exact=0.1428571429 (|W|/Omega) 1/n=0.1428571429 Pr<=1/n:True
+  p_i(exact)=3/7=0.42857143,4/7=0.57142857
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=7 Pr_gate=1
+  graph: E=3 maxdeg=2 type=clique incidences=3 edges=[(0, 1), (0, 2), (1, 2)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=4/7=0.57142857 p_j=3/7=0.42857143 p_i*p_j=12/49=0.24489796 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=4 C_dep=3 C_init=1 C_verify=3 memory=1+3; uniform-restart diagnostic Omega/|W|=7, restart~28 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=6 E[repair_draws]=6 (states=7, bad=6, linear_residual=1.33e-15)
+
+[outputbits] outputbits(n=11,k=6,m=4)
+  V=1 M=4 Omega=11 |W|=1 Pr_exact=0.09090909091 (|W|/Omega) 1/n=0.09090909091 Pr<=1/n:True
+  p_i(exact)=3/11=0.27272727,5/11=0.45454545,6/11=0.54545455,7/11=0.63636364
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=11 Pr_gate=1
+  graph: E=6 maxdeg=3 type=clique incidences=4 edges=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=3/11=0.27272727 p_j=7/11=0.63636364 p_i*p_j=21/121=0.17355372 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=5 C_dep=4 C_init=1 C_verify=4 memory=1+4; uniform-restart diagnostic Omega/|W|=11, restart~55 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=10 E[repair_draws]=10 (states=11, bad=10, linear_residual=2.22e-15)
+
+[outputbits] outputbits(n=13,k=7,m=4)
+  V=1 M=4 Omega=13 |W|=1 Pr_exact=0.07692307692 (|W|/Omega) 1/n=0.07692307692 Pr<=1/n:True
+  p_i(exact)=5/13=0.38461538,7/13=0.53846154,8/13=0.61538462
+  aux multiplicity: M_full(k)=1, M_full(other)=[0], M_nopin min/avg/max=1/1/1 |W_gate|=13 Pr_gate=1
+  graph: E=6 maxdeg=3 type=clique incidences=4 edges=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+  LL: INFEASIBLE [exact edge certificate p_i*p_j>1/16]
+      exact certificate edge (0,1): p_i=5/13=0.38461538 p_j=8/13=0.61538462 p_i*p_j=40/169=0.23668639 > 1/16 pair_prob_dependent=True (informational; edge is variable-sharing Gamma_var)
+  cost(LL toy units): NO LL CERTIFICATE; C_enc=5 C_dep=4 C_init=1 C_verify=4 memory=1+4; uniform-restart diagnostic Omega/|W|=13, restart~65 units
+  ACTUAL-MT(lowest-index rule): E[resamplings]=12 E[repair_draws]=12 (states=13, bad=12, linear_residual=3.55e-15)
+
+==============================================================================
+SECTION 7: positive LL controls (satisfiable redundant formula, planted all-good state, exact probability)
+==============================================================================
+[control_positive] P1single
+  V=4 M=3 Omega=256 |W|=216 Pr_exact=0.84375 (|W|/Omega) scalar-pin 1/n bound: n/a
+  p_i(exact)=1/16=0.0625
+  multiplicity (per designated variable value, illustrative; no scalar pin): min/avg/max=45/54/57 |W|=216
+  graph: E=2 maxdeg=2 type=other incidences=6 edges=[(0, 1), (1, 2)]
+  LL: FEASIBLE [numeric: least fixed point (monotone iteration)] x_min=0.067338313 x_max=0.071850823 sum_y=0.22181331 LB=prod(1-x)=0.807357822 LB*n=n/a LB<=Pr:True repair_draw_bound=0.44362662
+      numeric residuals: criterion=1.117e-15 fixedpoint=1.457e-15 iters=14
+  cost(LL toy units): C_enc=7 C_dep=6 C_init=4 sum y_i C_repair,i=0.44362662 C_verify=3 TOTAL=20.443627 (draws+checks=7.4436266) memory=4+6 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=0.176 E[repair_draws]=0.352 (states=256, bad=40, linear_residual=0.00e+00)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+  MC-SIM(SplitMix64, 300 trials): all_within_cap=True mean_resamplings=0.17 max=4 mean_draws=0.34 max_draws=8
+
+[control_positive] P1duplicated
+  V=4 M=6 Omega=256 |W|=216 Pr_exact=0.84375 (|W|/Omega) scalar-pin 1/n bound: n/a
+  p_i(exact)=1/16=0.0625
+  multiplicity (per designated variable value, illustrative; no scalar pin): min/avg/max=45/54/57 |W|=216
+  graph: E=11 maxdeg=5 type=other incidences=12 edges=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (4, 5)]
+  LL: FEASIBLE [numeric: least fixed point (monotone iteration)] x_min=0.083940543 x_max=0.098444867 sum_y=0.58491781 LB=prod(1-x)=0.5723731212 LB*n=n/a LB<=Pr:True repair_draw_bound=1.1698356
+      numeric residuals: criterion=1.028e-14 fixedpoint=1.986e-14 iters=30
+  cost(LL toy units): C_enc=10 C_dep=12 C_init=4 sum y_i C_repair,i=1.1698356 C_verify=6 TOTAL=33.169836 (draws+checks=11.169836) memory=4+12 entries
+  ACTUAL-MT(lowest-index rule): E[resamplings]=0.176 E[repair_draws]=0.352 (states=256, bad=40, linear_residual=0.00e+00)
+      LL bound check: E[resamp]<=sum_y:True E[draws]<=bound:True
+  MC-SIM(SplitMix64, 300 trials): all_within_cap=True mean_resamplings=0.17 max=4 mean_draws=0.34 max_draws=8
+
+==============================================================================
+SECTION 8: random constraint-system controls (q=4, r=4 vars, m=5 pair-forbidden constraints)
+==============================================================================
+  format: id planted seed s p |W| Pr_exact graphE LL_status [method] sum_y LB LB<=Pr LB/Pr
+  R01 planted=0 seed=201 s=1 p=0.0625 |W|=192 Pr=0.75 E=8 FEASIBLE [numeric] sum_y=0.449319 LB=0.650351 LB<=Pr:True LB/Pr=0.867134
+  R02 planted=0 seed=202 s=2 p=0.1250 |W|=122 Pr=0.476562 E=10 INFEASIBLE [numeric: monotone fixed point diverged]
+  R03 planted=0 seed=203 s=3 p=0.1875 |W|=88 Pr=0.34375 E=10 INFEASIBLE [numeric: monotone fixed point diverged]
+  R04 planted=0 seed=204 s=1 p=0.0625 |W|=195 Pr=0.761719 E=8 FEASIBLE [numeric] sum_y=0.452133 LB=0.648704 LB<=Pr:True LB/Pr=0.851632
+  R05 planted=0 seed=205 s=2 p=0.1250 |W|=120 Pr=0.46875 E=10 INFEASIBLE [numeric: monotone fixed point diverged]
+  R06 planted=0 seed=206 s=3 p=0.1875 |W|=70 Pr=0.273438 E=8 INFEASIBLE [numeric: monotone fixed point diverged]
+  R07 planted=1 seed=201 s=2 p=0.1250 |W|=120 Pr=0.46875 E=9 INFEASIBLE [numeric: monotone fixed point diverged]
+  R08 planted=1 seed=202 s=3 p=0.1875 |W|=91 Pr=0.355469 E=9 INFEASIBLE [numeric: monotone fixed point diverged]
+  R09 planted=1 seed=203 s=1 p=0.0625 |W|=185 Pr=0.722656 E=9 FEASIBLE [numeric] sum_y=0.476117 LB=0.634601 LB<=Pr:True LB/Pr=0.878151
+  R10 planted=1 seed=204 s=2 p=0.1250 |W|=132 Pr=0.515625 E=8 INFEASIBLE [numeric: monotone fixed point diverged]
+  R11 planted=1 seed=205 s=3 p=0.1875 |W|=89 Pr=0.347656 E=8 INFEASIBLE [numeric: monotone fixed point diverged]
+  R12 planted=1 seed=206 s=1 p=0.0625 |W|=185 Pr=0.722656 E=9 FEASIBLE [numeric] sum_y=0.476117 LB=0.634601 LB<=Pr:True LB/Pr=0.878151
+  random summary: total=12 feasible=4 (planted 2) infeasible=8 (planted 4)
+  random feasible controls: LB/Pr range [0.851632, 0.878151] (<=1 verified), max criterion residual 1.65e-14
+
+==============================================================================
+SECTION 9: exact probability-bound / certificate-ceiling checks
+==============================================================================
+  all 31 inversion-family fixtures: Pr_exact<=1/n: True
+  maximum feasible-LL LB*n over all inversion fixtures: 1 (must be <=1)
+  Note: single global target event gives exact y=n-1, LB=1/n=Pr; under the variable-sharing graph Gamma_var all multi-event local encodings have an exact edge certificate (p_i*p_j>1/16) and no feasible variable-resampling LL certificate; split-bit encodings are infeasible the same way.
+  Partials probability-independence check: all-bad product equality for all partials fixtures=True; these events are mutually independent, so the probability-only empty graph gives y_i=n-1, LB=Pr=1/n^t, but its count bound sum_y=t(n-1) is NOT a valid variable-resampling work bound (n=5,t=2: sum_y=8 vs exact actual E[resamplings]=24). Gamma_var is the work-bound graph.
+  Positive/random controls: every feasible LL LB <= exact Pr (Section 7/8 assertions passed).
+
+  wishful-certificate test on direct n=11 (target must be hit): Pr=1/11=0.090909; candidate x=1/2 gives LB=0.5>Pr, criterion p=10/11<=0.5? False -> impossible as claimed.
+
+==============================================================================
+SECTION 10: summary of runtime / determinism
+==============================================================================
+deterministic PRNG: SplitMix64 (fixed seeds); no result depends on runtime or wall-clock.
+runtime_s=8.094  output_lines=deterministic_non_timing
+No existing file modified. Files delivered: LOCAL_LEMMA_OPTION.md, local_lemma_toy.py, local_lemma_output.txt

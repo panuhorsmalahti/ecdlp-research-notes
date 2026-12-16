@@ -1,0 +1,580 @@
+
+====================================================================================================
+C11-20 staged certified precision / rejection toy: setup
+====================================================================================================
+Python: 3.13.14
+mpmath: 1.3.0  interval arithmetic: mpmath.iv (outward rounding)
+Accounting scalar context: mp.mp.dps = 140
+Precision ladder (level: (interval decimal digits, truncation radius R)):
+  level 0: dps=10 (~ 33.22 bits), R=1
+  level 1: dps=18 (~ 59.79 bits), R=2
+  level 2: dps=32 (~106.30 bits), R=3
+  level 3: dps=56 (~186.03 bits), R=4
+  level 4: dps=90 (~298.97 bits), R=5
+Stage-1 geometric-bound precision (interval dps): 60
+Reference enclosure precision/radius: dps=70, R_diag=14, R_corr=7
+Mode R: evaluation budget E=1/4 (C11-04 residue-rounding scale),
+        final certificate = nearest-integer rounding cell containment.
+Mode P: P=32 bits, evaluation budget E=2^{-(P+1)}, final rounding to P bits.
+
+Certified 1-D geometric factor (Stage 1), for lambda>0, |s|<=1/2:
+  f(lambda,s) = exp(-pi lambda s^2)
+              + 2 exp(-pi lambda (1-|s|)^2) / (1 - exp(-2 pi lambda)),
+  sum_{k in Z} exp(-pi lambda (k-s)^2) <= f(lambda,s).
+Child geometric bound: product of f over coordinates with lambda=4 a_j
+(diagonal) or lambda=1/max_i sum_j |(A_child^{-1})_ij| (correlated).
+Child interval enclosure: finite box floor(c-R)..ceil(c+R) plus explicit
+tail 2 exp(-pi lambda R^2)/(1-exp(-pi lambda(2R+1))), added as a symmetric
+rectangle radius to real and imaginary parts.
+
+
+====================================================================================================
+Threshold tuning: leading/all children geometric bound at fair share
+====================================================================================================
+Symmetric controls c_j=1/2 all j, phase 0, equal metric a_j=a all j;
+all J0=2^s child bounds equal B(a)=f(4a,1/4)^s.  Fair share sigma=E/J0.
+Rational grid denominator 10^6; B_low<=B<=B_up certified at dps=60.
+  mode=R s=2: J0=  4 E=0.25 sigma=0.0625 a_below=441281/250000 (gap 5.54e-7) a_above=1765123/1000000 (gap 1.02e-6)
+  mode=R s=3: J0=  8 E=0.25 sigma=0.03125 a_below=1471151/1000000 (gap 1.61e-6) a_above=29423/20000 (gap 7.48e-7)
+  mode=R s=4: J0= 16 E=0.25 sigma=0.015625 a_below=1324433/1000000 (gap 8.34e-7) a_above=82777/62500 (gap 2.32e-6)
+  mode=R s=5: J0= 32 E=0.25 sigma=0.0078125 a_below=247327/200000 (gap 3.7e-6) a_above=618317/500000 (gap 2.51e-7)
+  mode=R s=6: J0= 64 E=0.25 sigma=0.00390625 a_below=589137/500000 (gap 1.65e-6) a_above=1178273/1000000 (gap 3.1e-6)
+  mode=R s=7: J0=128 E=0.25 sigma=0.00195313 a_below=1136711/1000000 (gap 4.73e-6) a_above=113671/100000 (gap 8.37e-7)
+  mode=R s=8: J0=256 E=0.25 sigma=0.000976563 a_below=1769/1600 (gap 3.12e-6) a_above=138203/125000 (gap 3.26e-6)
+  mode=P s=2: J0=  4 E=1.16415e-10 sigma=2.91038e-11 a_below=15444493/1000000 (gap 1.55e-6) a_above=3861123/250000 (gap 1.68e-8)
+  mode=P s=3: J0=  8 E=1.16415e-10 sigma=1.45519e-11 a_below=10590509/1000000 (gap 4.54e-7) a_above=2647627/250000 (gap 1.9e-6)
+  mode=P s=4: J0= 16 E=1.16415e-10 sigma=7.27596e-12 a_below=4081759/500000 (gap 2.5e-6) a_above=8163517/1000000 (gap 6.46e-7)
+  mode=P s=5: J0= 32 E=1.16415e-10 sigma=3.63798e-12 a_below=6707323/1000000 (gap 2.97e-6) a_above=3353661/500000 (gap 9.61e-7)
+  mode=P s=6: J0= 64 E=1.16415e-10 sigma=1.81899e-12 a_below=2868263/500000 (gap 1.87e-6) a_above=229461/40000 (gap 2.85e-6)
+  mode=P s=7: J0=128 E=1.16415e-10 sigma=9.09495e-13 a_below=50431/10000 (gap 3.12e-6) a_above=5043099/1000000 (gap 2.38e-6)
+  mode=P s=8: J0=256 E=1.16415e-10 sigma=4.54747e-13 a_below=452303/100000 (gap 1.24e-6) a_above=4523029/1000000 (gap 5.05e-6)
+
+Asymmetric leading-contribution threshold controls: c_j=3/10 all j,
+phase 0, equal a_j=a; child coordinate distances are 3/20 (eps_j=0,
+leading mask 0) and 7/20 (eps_j=1).  Stage-1 fair-share simulation over
+all 2^s bounds; leading bound B_lead is tuned across its decision share.
+  mode=R s=2: a_below=517219/200000 (gap 2.57e-7) a_above=1293047/500000 (gap 4.54e-7) leading_B_below=0.231679 share_below=0.231679 leading_B_above=0.231679 share_above=0.231679
+  mode=R s=3: a_below=1933301/1000000 (gap 9.4e-7) a_above=19333/10000 (gap 5.48e-7) leading_B_below=0.194003 share_below=0.194003 leading_B_above=0.194003 share_above=0.194003
+  mode=R s=4: a_below=329503/200000 (gap 6.43e-7) a_above=823757/500000 (gap 2.1e-6) leading_B_below=0.155161 share_below=0.155161 leading_B_above=0.155161 share_above=0.155161
+  mode=R s=5: a_below=59597/40000 (gap 1.25e-6) a_above=372481/250000 (gap 3.42e-6) leading_B_below=0.121686 share_below=0.121686 leading_B_above=0.121686 share_above=0.121686
+  mode=R s=6: a_below=347671/250000 (gap 3.24e-6) a_above=1390683/1000000 (gap 4.33e-6) leading_B_below=0.0944975 share_below=0.0944979 leading_B_above=0.0944977 share_above=0.0944973
+  mode=R s=7: a_below=1322649/1000000 (gap 6.48e-6) a_above=165331/125000 (gap 5.37e-6) leading_B_below=0.0729729 share_below=0.0729734 leading_B_above=0.072973 share_above=0.0729726
+  mode=R s=8: a_below=1273183/1000000 (gap 3.38e-7) a_above=636591/500000 (gap 1.77e-5) leading_B_below=0.0561542 share_below=0.0561543 leading_B_above=0.0561544 share_above=0.0561534
+  mode=P s=2: a_below=40449861/1000000 (gap 5.5e-7) a_above=2022493/50000 (gap 1.58e-8) leading_B_below=1.16415e-10 share_below=1.16415e-10 leading_B_above=1.16415e-10 share_above=1.16415e-10
+  mode=P s=3: a_below=13483287/500000 (gap 5.5e-7) a_above=26966573/1000000 (gap 2.99e-7) leading_B_below=1.16415e-10 share_below=1.16415e-10 leading_B_above=1.16415e-10 share_above=1.16415e-10
+  mode=P s=4: a_below=20224931/1000000 (gap 1.12e-6) a_above=2022493/100000 (gap 1.59e-8) leading_B_below=1.16415e-10 share_below=1.16415e-10 leading_B_above=1.16415e-10 share_above=1.16415e-10
+  mode=P s=5: a_below=3235989/200000 (gap 1.39e-6) a_above=2022493/125000 (gap 2.32e-8) leading_B_below=1.16415e-10 share_below=1.16415e-10 leading_B_above=1.16415e-10 share_above=1.16415e-10
+  mode=P s=6: a_below=13483287/1000000 (gap 2.87e-7) a_above=6741643/500000 (gap 1.41e-6) leading_B_below=1.16415e-10 share_below=1.16415e-10 leading_B_above=1.16415e-10 share_above=1.16415e-10
+  mode=P s=7: a_below=2311421/200000 (gap 7.75e-7) a_above=722319/62500 (gap 1.2e-6) leading_B_below=1.16415e-10 share_below=1.16415e-10 leading_B_above=1.16415e-10 share_above=1.16415e-10
+  mode=P s=8: a_below=2528119/250000 (gap 6.44e-7) a_above=404499/40000 (gap 1.62e-6) leading_B_below=1.16412e-10 share_below=1.16413e-10 leading_B_above=1.16413e-10 share_above=1.16413e-10
+
+====================================================================================================
+Building and running cases
+====================================================================================================
+Exact rational parity-split identity verification over all cases/masks: True (failed at None None )
+Ran 130 cases in 59.009 s
+Certified/auxiliary assertions so far: 7003 passed, 0 failed
+
+====================================================================================================
+Mode R (E=1/4, nearest-integer rounding cell) per-case results
+====================================================================================================
+case                s family       kU dpsU/RU U.calls S.rej S.act S.calls refine failed0 saveCalls saveTerms   U.charge   S.charge S.budget%  certU  certS round
+G_s2_R              2 generic       0 10/1         4     2     2       2      0   False       0.5       0.5 1.41085e-5  0.0281506 11.260254    435    515  True
+N_s2_R              2 narrow        0 10/1         4     3     1       1      0   False      0.75    0.7857 5.09317e-11 1.23901e-10 4.9560417e-8    428    539  True
+C_exact_s2_R        2 cancel_exact  0 10/1         4     2     2       2      0   False       0.5       0.5 8.20197e-6   0.106035 42.413896    443    494  True
+C_near_s2_R         2 cancel_near   0 10/1         4     2     2       2      0   False       0.5       0.5 8.20208e-6   0.106036 42.414467    443    521  True
+W_s2_R              2 wide          1 18/2         4     0     4       8      4    True      -1.0   -0.6667  0.0305563  0.0305563 12.222506    419    736  True
+T_below_s2_R        2 thresh_below  0 10/1         4     4     0       0      0   False       1.0       1.0 1.32968e-9       0.25 99.999945    401    496  True
+T_above_s2_R        2 thresh_above  0 10/1         4     0     4       4      0   False       0.0       0.0 1.32969e-9 1.32969e-9 5.3187638e-7    402    455  True
+TL_below_s2_R       2 lead_below    0 10/1         4     4     0       0      0   False       1.0       1.0 2.31655e-11       0.25 99.999976    401    497  True
+TL_above_s2_R       2 lead_above    0 10/1         4     3     1       1      0   False      0.75      0.75 2.54552e-11  0.0183209 7.3283696    403    506  True
+G_s3_R              3 generic       0 10/1         8     4     4       4      0   False       0.5       0.5 0.00766325  0.0487253 19.490109    683    864  True
+N_s3_R              3 narrow        0 10/1         8     7     1       1      0   False     0.875    0.8929 7.63976e-11 1.85852e-10 7.4340626e-8    686    933  True
+C_exact_s3_R        3 cancel_exact  0 10/1         8     2     6       6      0   False      0.25      0.25 1.66465e-5  0.0270548 10.821923    710    852  True
+C_near_s3_R         3 cancel_near   0 10/1         8     2     6       6      0   False      0.25      0.25 1.66468e-5  0.0270552 10.822069    709    851  True
+W_s3_R              3 wide          2 32/3         8     0     8      16      8    True      -1.0     -0.25 2.32436e-5  0.0598983 23.959331    701   1317  True
+T_below_s3_R        3 thresh_below  0 10/1         8     8     0       0      0   False       1.0       1.0 6.30354e-8       0.25 99.999839    654    880  True
+T_above_s3_R        3 thresh_above  0 10/1         8     0     8       8      0   False       0.0       0.0 6.30396e-8 6.30396e-8 2.521585e-5    654    767  True
+TL_below_s3_R       3 lead_below    0 10/1         8     8     0       0      0   False       1.0       1.0 2.16652e-10       0.25 99.999927    663    883  True
+TL_above_s3_R       3 lead_above    0 10/1         8     7     1       1      0   False     0.875     0.875 2.15877e-10  0.0559973 22.398935    663    892  True
+G_s4_R              4 generic       0 10/1        16    10     6       6      0   False     0.625     0.625 0.00557592  0.0660402 26.416096   1218   1618  True
+N_s4_R              4 narrow        0 10/1        16    15     1       1      0   False    0.9375    0.9464 1.01863e-10 2.47802e-10 9.9120835e-8   1211   1723  True
+C_exact_s4_R        4 cancel_exact  0 10/1        16     8     8       8      0   False       0.5       0.5 2.52395e-5  0.0641592 25.663698   1250   1605  True
+C_near_s4_R         4 cancel_near   0 10/1        16     8     8       8      0   False       0.5       0.5 2.52399e-5  0.0641601 25.664043   1249   1603  True
+W_s4_R              4 wide          2 32/3        16     0    16      32     16    True      -1.0     -0.25 3.99651e-5   0.102994 41.197578   1246   2485  True
+T_below_s4_R        4 thresh_below  0 10/1        16    16     0       0      0   False       1.0       1.0 4.72825e-7       0.25 99.999917   1174   1654  True
+T_above_s4_R        4 thresh_above  0 10/1        16     0    16      16      0   False       0.0       0.0  4.7284e-7  4.7284e-7 0.00018913589   1176   1409  True
+TL_below_s4_R       4 lead_below    0 10/1        16    16     0       0      0   False       1.0       1.0 8.19105e-9       0.25 99.99996   1185   1668  True
+TL_above_s4_R       4 lead_above    0 10/1        16    15     1       1      0   False    0.9375    0.9375  8.1926e-9  0.0948391 37.935631   1187   1677  True
+G_s5_R              5 generic       0 10/1        32    21    11      11      0   False    0.6563    0.6563 0.00565778  0.0753974 30.15896   2288   3109  True
+N_s5_R              5 narrow        0 10/1        32    31     1       1      0   False    0.9688    0.9732 1.34605e-10 3.17029e-10 1.2681143e-7   2268   3251  True
+C_exact_s5_R        5 cancel_exact  0 10/1        32    22    10      10      0   False    0.6875    0.6875 3.38968e-5   0.102036 40.814541   2358   3152  True
+C_near_s5_R         5 cancel_near   0 10/1        32    22    10      10      0   False    0.6875    0.6875 3.38972e-5   0.102038 40.815091   2357   3153  True
+W_s5_R              5 wide          2 32/3        32     0    32      64     32    True      -1.0     -0.25 6.47832e-5   0.166964 66.785437   2336   4836  True
+T_below_s5_R        5 thresh_below  0 10/1        32    32     0       0      0   False       1.0       1.0 1.66047e-6   0.249999 99.99963   2215   3270  True
+T_above_s5_R        5 thresh_above  0 10/1        32     0    32      32      0   False       0.0       0.0 1.66049e-6 1.66049e-6 0.00066419797   2204   2677  True
+TL_below_s5_R       5 lead_below    0 10/1        32    32     0       0      0   False       1.0       1.0 6.88717e-8       0.25 99.999939   2227   3260  True
+TL_above_s5_R       5 lead_above    0 10/1        32    31     1       1      0   False    0.9688    0.9688 6.88679e-8   0.128314 51.325715   2220   3267  True
+G_s6_R              6 generic       0 10/1        64    60     4       4      0   False    0.9375    0.9375 0.00287532   0.170707 68.282669   4459   6423  True
+N_s6_R              6 narrow        0 10/1        64    63     1       1      0   False    0.9844    0.9866 1.60071e-10 3.78979e-10 1.5159164e-7   4376   6428  True
+C_exact_s6_R        6 cancel_exact  0 10/1        64    52    12      12      0   False    0.8125    0.8125 4.25436e-5   0.136036 54.414293   4545   6306  True
+C_near_s6_R         6 cancel_near   0 10/1        64    52    12      12      0   False    0.8125    0.8125 4.25442e-5   0.136038 54.415025   4556   6285  True
+W_s6_R              6 wide          2 32/3        64     0    64     131     67    True    -1.047   -0.2969 0.000101271   0.246948 98.779191   4506   9757  True
+T_below_s6_R        6 thresh_below  0 10/1        64    64     0       0      0   False       1.0       1.0 3.95602e-6       0.25 99.999835   4291   6429  True
+T_above_s6_R        6 thresh_above  0 10/1        64     0    64      64      0   False       0.0       0.0 3.95608e-6 3.95608e-6 0.0015824309   4277   5230  True
+TL_below_s6_R       6 lead_below    0 10/1        64    64     0       0      0   False       1.0       1.0  2.7397e-7       0.25 99.999878   4301   6459  True
+TL_above_s6_R       6 lead_above    0 10/1        64    63     1       1      0   False    0.9844    0.9844 2.73973e-7   0.155503 62.201106   4314   6432  True
+G_s7_R              7 generic       1 18/2       128   102    26      26      0   False    0.7969    0.8646 5.03588e-11   0.105326 42.130415   8618  12452  True
+N_s7_R              7 narrow        0 10/1       128   127     1       1      0   False    0.9922    0.9933 1.85537e-10 4.4093e-10 1.7637184e-7   8618  12795  True
+C_exact_s7_R        7 cancel_exact  0 10/1       128   114    14      14      0   False    0.8906    0.8906 5.11152e-5   0.164216 65.68648   8941  12668  True
+C_near_s7_R         7 cancel_near   0 10/1       128   114    14      14      0   False    0.8906    0.8906 5.11159e-5   0.164218 65.687364   8944  12645  True
+W_s7_R              7 wide          2 32/3       128     0   128     347    219    True    -1.711   -0.9609 0.000154503   0.104558 41.823354   8886  25659  True
+T_below_s7_R        7 thresh_below  0 10/1       128   128     0       0      0   False       1.0       1.0 7.51559e-6   0.249999 99.999527   8458  12657  True
+T_above_s7_R        7 thresh_above  0 10/1       128     0   128     128      0   False       0.0       0.0 7.51573e-6 7.51573e-6 0.0030062903   8479  10392  True
+TL_below_s7_R       7 lead_below    0 10/1       128   128     0       0      0   False       1.0       1.0 7.25174e-7       0.25 99.999811   8548  12939  True
+TL_above_s7_R       7 lead_above    0 10/1       128   127     1       1      0   False    0.9922    0.9922 7.25174e-7   0.177027 70.810997   8549  12911  True
+G_s8_R              8 generic       1 18/2       256   238    18      18      0   False    0.9297    0.9531 4.80747e-11   0.149886 59.954286  17182  25633  True
+N_s8_R              8 narrow        0 10/1       256   255     1       1      0   False    0.9961    0.9967 2.18279e-10 5.10156e-10 2.0406244e-7  17180  25648  True
+C_exact_s8_R        8 cancel_exact  0 10/1       256   240    16      16      0   False    0.9375    0.9375 5.95574e-5   0.186152 74.46092  17546  25394  True
+C_near_s8_R         8 cancel_near   0 10/1       256   240    16      16      0   False    0.9375    0.9375 5.95582e-5   0.186155 74.461922  17549  25586  True
+W_s8_R              8 wide          2 32/3       256     0   256     723    467    True    -1.824    -1.074 0.000231989  0.0924497 36.979897  17918  53910  True
+T_below_s8_R        8 thresh_below  0 10/1       256   256     0       0      0   False       1.0       1.0 1.23595e-5   0.249999 99.999688  16893  26089  True
+T_above_s8_R        8 thresh_above  0 10/1       256     0   256     256      0   False       0.0       0.0 1.23597e-5 1.23597e-5 0.0049438734  16930  20763  True
+TL_below_s8_R       8 lead_below    0 10/1       256   256     0       0      0   False       1.0       1.0 1.50055e-6       0.25 99.999992  17023  25982  True
+TL_above_s8_R       8 lead_above    0 10/1       256   255     1       1      0   False    0.9961    0.9961 1.50056e-6   0.193847 77.538736  16994  25999  True
+X2_corr_R           2 correlated    0 10/1         4     0     4       4      0   False       0.0       0.0 2.38762e-5 2.38762e-5 0.0095504764    437    490  True
+X3_corr_R           3 correlated    0 10/1         8     0     8       8      0   False       0.0       0.0 0.000265191 0.000265191 0.10607655    698    811  True
+
+====================================================================================================
+Mode P (P=32 bits, E_eval=2^{-33}) per-case results
+====================================================================================================
+case                s family       kU dpsU/RU U.calls S.rej S.act S.calls refine failed0 saveCalls saveTerms   U.charge   S.charge S.budget%  certU  certS round
+G_s2_P              2 generic       1 18/2         4     0     4       8      4    True      -1.0   -0.6667 9.59925e-19 9.59925e-19 8.2456925e-7    426    747  True
+N_s2_P              2 narrow        1 18/2         4     3     1       2      1    True       0.5    0.6364 9.21572e-19 7.29693e-11 62.680187    429    634  True
+C_exact_s2_P        2 cancel_exact  1 18/2         4     0     4       8      4    True      -1.0   -0.6667 5.55378e-19 5.55378e-19 4.7706625e-7    431    751  True
+C_near_s2_P         2 cancel_near   1 18/2         4     0     4       8      4    True      -1.0   -0.6667 6.47752e-19 6.47752e-19 5.5641443e-7    431    751  True
+W_s2_P              2 wide          4 90/5         4     0     4      18     14    True      -3.5    -1.833 1.44205e-16 9.72174e-11 83.509128    424   1418  True
+T_below_s2_P        2 thresh_below  0 10/1         4     4     0       0      0   False       1.0       1.0 4.75397e-20 1.16415e-10 99.999845    405    539  True
+T_above_s2_P        2 thresh_above  0 10/1         4     0     4       4      0   False       0.0       0.0 4.80691e-20 4.80691e-20 4.1291059e-8    406    459  True
+TL_below_s2_P       2 lead_below    0 10/1         4     4     0       0      0   False       1.0       1.0 6.14099e-20 1.16415e-10 99.999945    406    539  True
+TL_above_s2_P       2 lead_above    0 10/1         4     3     1       1      0   False      0.75      0.75 6.18334e-20 6.18334e-20 5.3114491e-8    404    543  True
+G_s3_P              3 generic       2 32/3         8     0     8      16      8    True      -1.0     -0.25 1.13037e-24 4.97721e-11 42.753891    688   1337  True
+N_s3_P              3 narrow        1 18/2         8     4     4       4      0   False       0.5    0.7045 1.40946e-18 7.63976e-11   65.625    685    905  True
+C_exact_s3_P        3 cancel_exact  1 18/2         8     0     8      16      8    True      -1.0   -0.6667 8.4255e-19 8.4255e-19 7.2374526e-7    686   1329  True
+C_near_s3_P         3 cancel_near   1 18/2         8     0     8      16      8    True      -1.0   -0.6667 9.3483e-19 9.3483e-19 8.0301299e-7    689   1334  True
+W_s3_P              3 wide          4 90/5         8     0     8      38     30    True     -3.75    -2.083 2.82674e-16 9.3689e-11 80.478217    686   2817  True
+T_below_s3_P        3 thresh_below  0 10/1         8     8     0       0      0   False       1.0       1.0 6.88214e-20 1.16415e-10 99.999955    664    939  True
+T_above_s3_P        3 thresh_above  0 10/1         8     0     8       8      0   False       0.0       0.0 7.66565e-20 7.66565e-20 6.5847416e-8    666    779  True
+TL_below_s3_P       3 lead_below    0 10/1         8     8     0       0      0   False       1.0       1.0 6.94567e-20 1.16415e-10 99.999945    664    937  True
+TL_above_s3_P       3 lead_above    0 10/1         8     7     1       1      0   False     0.875     0.875 7.7927e-20 7.79277e-20 6.6939386e-8    666    938  True
+G_s4_P              4 generic       2 32/3        16     0    16      32     16    True      -1.0     -0.25 8.22475e-25 3.62148e-11 31.108307   1208   2516  True
+N_s4_P              4 narrow        1 18/2        16    11     5       5      0   False    0.6875    0.8182 1.84314e-18 1.01863e-10     87.5   1214   1693  True
+C_exact_s4_P        4 cancel_exact  1 18/2        16     0    16      32     16    True      -1.0   -0.6667 1.1156e-18 1.1156e-18 9.5829133e-7   1217   2527  True
+C_near_s4_P         4 cancel_near   1 18/2        16     0    16      32     16    True      -1.0   -0.6667 1.20459e-18 1.20459e-18 1.0347329e-6   1215   2523  True
+W_s4_P              4 wide          4 90/5        16     0    16      77     61    True    -3.813    -2.146 4.8603e-16 1.15439e-10 99.161287   1210   5561  True
+T_below_s4_P        4 thresh_below  0 10/1        16    16     0       0      0   False       1.0       1.0 5.20925e-20 1.16415e-10 99.99975   1192   1742  True
+T_above_s4_P        4 thresh_above  0 10/1        16     0    16      16      0   False       0.0       0.0 5.33101e-20 5.33101e-20 4.5793058e-8   1192   1425  True
+TL_below_s4_P       4 lead_below    0 10/1        16    16     0       0      0   False       1.0       1.0 8.25857e-20 1.16415e-10 99.999888   1192   1744  True
+TL_above_s4_P       4 lead_above    0 10/1        16    15     1       1      0   False    0.9375    0.9375 6.86097e-20 7.28784e-20 6.260211e-8   1192   1741  True
+G_s5_P              5 generic       2 32/3        32     0    32      64     32    True      -1.0     -0.25 8.32471e-25 3.66549e-11 31.486355   2263   4905  True
+N_s5_P              5 narrow        1 18/2        32    26     6       7      1    True    0.7813    0.8636 2.43945e-18 2.4801e-18 2.1303904e-6   2268   3355  True
+C_exact_s5_P        5 cancel_exact  1 18/2        32     0    32      64     32    True      -1.0   -0.6667 1.38678e-18 1.38678e-18 1.1912379e-6   2271   4908  True
+C_near_s5_P         5 cancel_near   1 18/2        32     0    32      64     32    True      -1.0   -0.6667 1.47226e-18 1.47226e-18 1.2646638e-6   2274   4912  True
+W_s5_P              5 wide          4 90/5        32     0    32     157    125    True    -3.906     -2.24 7.87851e-16 9.05241e-11 77.759606   2270  11228  True
+T_below_s5_P        5 thresh_below  0 10/1        32    32     0       0      0   False       1.0       1.0 7.08728e-20 1.16415e-10 99.999703   2243   3354  True
+T_above_s5_P        5 thresh_above  0 10/1        32     0    32      32      0   False       0.0       0.0 7.16802e-20 7.16802e-20 6.1572791e-8   2246   2719  True
+TL_below_s5_P       5 lead_below    0 10/1        32    32     0       0      0   False       1.0       1.0 1.04609e-19 1.16415e-10 99.999861   2245   3357  True
+TL_above_s5_P       5 lead_above    0 10/1        32    31     1       1      0   False    0.9688    0.9688 9.23266e-20 9.52858e-19 8.1849918e-7   2239   3360  True
+G_s6_P              6 generic       2 32/3        64     0    64     128     64    True      -1.0     -0.25 4.23066e-25 1.86282e-11 16.001544   4375   9663  True
+N_s6_P              6 narrow        1 18/2        64    57     7       8      1    True     0.875    0.9233 2.92735e-18 2.98094e-18 2.5606066e-6   4378   6559  True
+C_exact_s6_P        6 cancel_exact  1 18/2        64     0    64     128     64    True      -1.0   -0.6667 1.64693e-18 1.64693e-18 1.4147022e-6   4379   9667  True
+C_near_s6_P         6 cancel_near   1 18/2        64     0    64     128     64    True      -1.0   -0.6667 1.72594e-18 1.72594e-18 1.4825749e-6   4381   9669  True
+W_s6_P              6 wide          4 90/5        64     0    64     316    252    True    -3.938    -2.271 1.23159e-15 9.2525e-11 79.478377   4374  22469  True
+T_below_s6_P        6 thresh_below  0 10/1        64    64     0       0      0   False       1.0       1.0 6.19922e-20 1.16415e-10 99.999813   4354   6587  True
+T_above_s6_P        6 thresh_above  0 10/1        64     0    64      64      0   False       0.0       0.0 6.30113e-20 6.30113e-20 5.4126303e-8   4337   5290  True
+TL_below_s6_P       6 lead_below    0 10/1        64    64     0       0      0   False       1.0       1.0 8.42798e-20 1.16415e-10 99.999971   4339   6575  True
+TL_above_s6_P       6 lead_above    0 10/1        64    63     1       1      0   False    0.9844    0.9844 7.45389e-20 3.06696e-17 2.6344984e-5   4357   6584  True
+G_s7_P              7 generic       2 32/3       128     0   128     256    128    True      -1.0     -0.25 1.1437e-24 5.03588e-11 43.257861   8622  19239  True
+N_s7_P              7 narrow        1 18/2       128   120     8       9      1    True    0.9297    0.9574 3.36103e-18 3.43093e-18 2.9471462e-6   8624  13026  True
+C_exact_s7_P        7 cancel_exact  1 18/2       128     0   128     256    128    True      -1.0   -0.6667 1.90369e-18 1.90369e-18 1.6352614e-6   8609  19215  True
+C_near_s7_P         7 cancel_near   1 18/2       128     0   128     256    128    True      -1.0   -0.6667 1.98322e-18 1.98322e-18 1.7035704e-6   8625  19246  True
+W_s7_P              7 wide          4 90/5       128     0   128     634    506    True    -3.953    -2.286 1.87896e-15 1.03457e-10 88.868984   8616  45087  True
+T_below_s7_P        7 thresh_below  0 10/1       128   128     0       0      0   False       1.0       1.0 7.8923e-20 1.16415e-10 99.999688   8601  13071  True
+T_above_s7_P        7 thresh_above  0 10/1       128     0   128     128      0   False       0.0       0.0 7.35264e-20 7.35264e-20 6.3158723e-8   8526  10439  True
+TL_below_s7_P       7 lead_below    0 10/1       128   128     0       0      0   False       1.0       1.0 9.10565e-20 1.16415e-10 99.999922   8582  13076  True
+TL_above_s7_P       7 lead_above    0 10/1       128   127     1       1      0   False    0.9922    0.9922 9.99504e-20 4.01717e-16 0.00034507223   8601  13041  True
+G_s8_P              8 generic       2 32/3       256     0   256     512    256    True      -1.0     -0.25 1.09182e-24 4.80747e-11 41.295811  17180  38543  True
+N_s8_P              8 narrow        1 18/2       256   247     9      10      1    True    0.9609    0.9766 3.95734e-18 4.04762e-18 3.4768758e-6  17183  26048  True
+C_exact_s8_P        8 cancel_exact  1 18/2       256     0   256     512    256    True      -1.0   -0.6667 2.15267e-18 2.15267e-18 1.8491284e-6  17174  38521  True
+C_near_s8_P         8 cancel_near   1 18/2       256     0   256     512    256    True      -1.0   -0.6667 2.2304e-18 2.2304e-18 1.9159021e-6  17189  38550  True
+W_s8_P              8 wide          4 90/5       256     0   256    1271   1015    True    -3.965    -2.298 2.8213e-15 1.13053e-10 97.11157  17172  90998  True
+T_below_s8_P        8 thresh_below  0 10/1       256   256     0       0      0   False       1.0       1.0 8.00248e-20 1.16415e-10 99.999876  17118  26120  True
+T_above_s8_P        8 thresh_above  0 10/1       256     0   256     256      0   False       0.0       0.0 8.12093e-20 8.12093e-20 6.9758244e-8  17163  20996  True
+TL_below_s8_P       8 lead_below    0 10/1       256   256     0       0      0   False       1.0       1.0 9.23296e-20 1.16415e-10 99.999936  17151  26086  True
+TL_above_s8_P       8 lead_above    0 10/1       256   255     1       1      0   False    0.9961    0.9961 9.65649e-20 2.81982e-15 0.0024222052  17172  26065  True
+X2_corr_P           2 correlated    1 18/2         4     0     4       8      4    True      -1.0   -0.4444 1.09787e-18 1.09787e-18 9.4305969e-7    428    749  True
+X3_corr_P           3 correlated    1 18/2         8     0     8      16      8    True      -1.0   -0.2963 3.24079e-18 3.24079e-18 2.7838157e-6    690   1339  True
+
+====================================================================================================
+Staged accepted-level distribution and failed low-precision passes
+====================================================================================================
+case               kU  levels accepted (level:count)      att-before-accept>1  refine  failed0  mean_dps(U) mean_dps(S)
+G_s2_R              0  0:2                                                     0       0    False          10        10.0
+N_s2_R              0  0:1                                                     0       0    False          10        10.0
+C_exact_s2_R        0  0:2                                                     0       0    False          10        10.0
+C_near_s2_R         0  0:2                                                     0       0    False          10        10.0
+W_s2_R              1  1:4                                                     4       4     True          18        14.8
+T_below_s2_R        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s2_R        0  0:4                                                     0       0    False          10        10.0
+TL_below_s2_R       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s2_R       0  0:1                                                     0       0    False          10        10.0
+G_s3_R              0  0:4                                                     0       0    False          10        10.0
+N_s3_R              0  0:1                                                     0       0    False          10        10.0
+C_exact_s3_R        0  0:6                                                     0       0    False          10        10.0
+C_near_s3_R         0  0:6                                                     0       0    False          10        10.0
+W_s3_R              2  1:8                                                     8       8     True          32        14.8
+T_below_s3_R        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s3_R        0  0:8                                                     0       0    False          10        10.0
+TL_below_s3_R       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s3_R       0  0:1                                                     0       0    False          10        10.0
+G_s4_R              0  0:6                                                     0       0    False          10        10.0
+N_s4_R              0  0:1                                                     0       0    False          10        10.0
+C_exact_s4_R        0  0:8                                                     0       0    False          10        10.0
+C_near_s4_R         0  0:8                                                     0       0    False          10        10.0
+W_s4_R              2  1:16                                                   16      16     True          32        14.8
+T_below_s4_R        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s4_R        0  0:16                                                    0       0    False          10        10.0
+TL_below_s4_R       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s4_R       0  0:1                                                     0       0    False          10        10.0
+G_s5_R              0  0:11                                                    0       0    False          10        10.0
+N_s5_R              0  0:1                                                     0       0    False          10        10.0
+C_exact_s5_R        0  0:10                                                    0       0    False          10        10.0
+C_near_s5_R         0  0:10                                                    0       0    False          10        10.0
+W_s5_R              2  1:32                                                   32      32     True          32        14.8
+T_below_s5_R        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s5_R        0  0:32                                                    0       0    False          10        10.0
+TL_below_s5_R       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s5_R       0  0:1                                                     0       0    False          10        10.0
+G_s6_R              0  0:4                                                     0       0    False          10        10.0
+N_s6_R              0  0:1                                                     0       0    False          10        10.0
+C_exact_s6_R        0  0:12                                                    0       0    False          10        10.0
+C_near_s6_R         0  0:12                                                    0       0    False          10        10.0
+W_s6_R              2  1:61,2:3                                               64      67     True          32       15.42
+T_below_s6_R        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s6_R        0  0:64                                                    0       0    False          10        10.0
+TL_below_s6_R       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s6_R       0  0:1                                                     0       0    False          10        10.0
+G_s7_R              1  0:26                                                    0       0    False          18        10.0
+N_s7_R              0  0:1                                                     0       0    False          10        10.0
+C_exact_s7_R        0  0:14                                                    0       0    False          10        10.0
+C_near_s7_R         0  0:14                                                    0       0    False          10        10.0
+W_s7_R              2  1:37,2:91                                             128     219     True          32       21.04
+T_below_s7_R        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s7_R        0  0:128                                                   0       0    False          10        10.0
+TL_below_s7_R       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s7_R       0  0:1                                                     0       0    False          10        10.0
+G_s8_R              1  0:18                                                    0       0    False          18        10.0
+N_s8_R              0  0:1                                                     0       0    False          10        10.0
+C_exact_s8_R        0  0:16                                                    0       0    False          10        10.0
+C_near_s8_R         0  0:16                                                    0       0    False          10        10.0
+W_s8_R              2  1:45,2:211                                            256     467     True          32       21.63
+T_below_s8_R        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s8_R        0  0:256                                                   0       0    False          10        10.0
+TL_below_s8_R       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s8_R       0  0:1                                                     0       0    False          10        10.0
+G_s2_P              1  1:4                                                     4       4     True          18        14.8
+N_s2_P              1  1:1                                                     1       1     True          18        15.0
+C_exact_s2_P        1  1:4                                                     4       4     True          18        14.8
+C_near_s2_P         1  1:4                                                     4       4     True          18        14.8
+W_s2_P              4  3:2,4:2                                                 4      14     True          90       44.24
+T_below_s2_P        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s2_P        0  0:4                                                     0       0    False          10        10.0
+TL_below_s2_P       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s2_P       0  0:1                                                     0       0    False          10        10.0
+G_s3_P              2  1:8                                                     8       8     True          32        14.8
+N_s3_P              1  0:4                                                     0       0    False          18        10.0
+C_exact_s3_P        1  1:8                                                     8       8     True          18        14.8
+C_near_s3_P         1  1:8                                                     8       8     True          18        14.8
+W_s3_P              4  3:2,4:6                                                 8      30     True          90       47.95
+T_below_s3_P        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s3_P        0  0:8                                                     0       0    False          10        10.0
+TL_below_s3_P       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s3_P       0  0:1                                                     0       0    False          10        10.0
+G_s4_P              2  1:16                                                   16      16     True          32        14.8
+N_s4_P              1  0:5                                                     0       0    False          18        10.0
+C_exact_s4_P        1  1:16                                                   16      16     True          18        14.8
+C_near_s4_P         1  1:16                                                   16      16     True          18        14.8
+W_s4_P              4  3:3,4:13                                               16      61     True          90       48.78
+T_below_s4_P        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s4_P        0  0:16                                                    0       0    False          10        10.0
+TL_below_s4_P       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s4_P       0  0:1                                                     0       0    False          10        10.0
+G_s5_P              2  1:32                                                   32      32     True          32        14.8
+N_s5_P              1  0:5,1:1                                                 1       1     True          18       11.67
+C_exact_s5_P        1  1:32                                                   32      32     True          18        14.8
+C_near_s5_P         1  1:32                                                   32      32     True          18        14.8
+W_s5_P              4  3:3,4:29                                               32     125     True          90       49.97
+T_below_s5_P        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s5_P        0  0:32                                                    0       0    False          10        10.0
+TL_below_s5_P       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s5_P       0  0:1                                                     0       0    False          10        10.0
+G_s6_P              2  1:64                                                   64      64     True          32        14.8
+N_s6_P              1  0:6,1:1                                                 1       1     True          18       11.48
+C_exact_s6_P        1  1:64                                                   64      64     True          18        14.8
+C_near_s6_P         1  1:64                                                   64      64     True          18        14.8
+W_s6_P              4  3:4,4:60                                               64     252     True          90       50.36
+T_below_s6_P        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s6_P        0  0:64                                                    0       0    False          10        10.0
+TL_below_s6_P       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s6_P       0  0:1                                                     0       0    False          10        10.0
+G_s7_P              2  1:128                                                 128     128     True          32        14.8
+N_s7_P              1  0:7,1:1                                                 1       1     True          18       11.33
+C_exact_s7_P        1  1:128                                                 128     128     True          18        14.8
+C_near_s7_P         1  1:128                                                 128     128     True          18        14.8
+W_s7_P              4  3:6,4:122                                             128     506     True          90       50.55
+T_below_s7_P        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s7_P        0  0:128                                                   0       0    False          10        10.0
+TL_below_s7_P       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s7_P       0  0:1                                                     0       0    False          10        10.0
+G_s8_P              2  1:256                                                 256     256     True          32        14.8
+N_s8_P              1  0:8,1:1                                                 1       1     True          18       11.21
+C_exact_s8_P        1  1:256                                                 256     256     True          18        14.8
+C_near_s8_P         1  1:256                                                 256     256     True          18        14.8
+W_s8_P              4  3:9,4:247                                             256    1015     True          90       50.69
+T_below_s8_P        0  none (all rejected)                                     0       0    False          10         0.0
+T_above_s8_P        0  0:256                                                   0       0    False          10        10.0
+TL_below_s8_P       0  none (all rejected)                                     0       0    False          10         0.0
+TL_above_s8_P       0  0:1                                                     0       0    False          10        10.0
+X2_corr_R           0  0:4                                                     0       0    False          10        10.0
+X3_corr_R           0  0:8                                                     0       0    False          10        10.0
+X2_corr_P           1  1:4                                                     4       4     True          18       15.54
+X3_corr_P           1  1:8                                                     8       8     True          18       16.17
+
+====================================================================================================
+Threshold controls: geometric bound vs evolving global fair share
+====================================================================================================
+Below-threshold case: all children rejected at zero evaluations.
+Above-threshold case: no child rejected; all children evaluated.
+case               leading-status  B_lead(charge)  initial_share   calls  rejected  charge        rounding
+T_below_s2_R       rejected        0.062499965     0.0625              0        4  0.24999986    True
+T_above_s2_R       active          0.062500064     0.0625              4        0  1.3296909e-9  True
+TL_below_s2_R      rejected        0.23167905      0.0625              0        4  0.24999994    True
+TL_above_s2_R      active          0.23167918      0.0625              1        3  0.018320924   True
+T_below_s3_R       rejected        0.03124995      0.03125             0        8  0.2499996     True
+T_above_s3_R       active          0.031250023     0.03125             8        0  6.3039624e-8  True
+TL_below_s3_R      rejected        0.1940026       0.03125             0        8  0.24999982    True
+TL_above_s3_R      active          0.19400277      0.03125             1        7  0.055997337   True
+T_below_s4_R       rejected        0.015624987     0.015625            0       16  0.24999979    True
+T_above_s4_R       active          0.015625036     0.015625           16        0  4.7283972e-7  True
+TL_below_s4_R      rejected        0.15516108      0.015625            0       16  0.2499999     True
+TL_above_s4_R      active          0.15516125      0.015625            1       15  0.094839077   True
+T_below_s5_R       rejected        0.0078124711    0.0078125           0       32  0.24999907    True
+T_above_s5_R       active          0.007812502     0.0078125          32        0  1.6604949e-6  True
+TL_below_s5_R      rejected        0.12168598      0.0078125           0       32  0.24999985    True
+TL_above_s5_R      active          0.12168615      0.0078125           1       31  0.12831429    True
+T_below_s6_R       rejected        0.0039062435    0.00390625          0       64  0.24999959    True
+T_above_s6_R       active          0.0039062621    0.00390625         64        0  3.9560773e-6  True
+TL_below_s6_R      rejected        0.094497545     0.00390625          0       64  0.24999969    True
+TL_above_s6_R      active          0.094497705     0.00390625          1       63  0.15550277    True
+T_below_s7_R       rejected        0.0019531158    0.001953125         0      128  0.24999882    True
+T_above_s7_R       active          0.0019531266    0.001953125       128        0  7.5157256e-6  True
+TL_below_s7_R      rejected        0.072972881     0.001953125         0      128  0.24999953    True
+TL_above_s7_R      active          0.072973025     0.001953125         1      127  0.17702749    True
+T_below_s8_R       rejected        0.00097655945   0.0009765625        0      256  0.24999922    True
+T_above_s8_R       active          0.00097656568   0.0009765625      256        0  1.2359683e-5  True
+TL_below_s8_R      rejected        0.056154233     0.0009765625        0      256  0.24999998    True
+TL_above_s8_R      active          0.056154361     0.0009765625        1      255  0.19384684    True
+T_below_s2_P       rejected        2.9103785e-11   2.910383e-11        0        4  1.1641514e-10 True
+T_above_s2_P       active          2.9103831e-11   2.910383e-11        4        0  4.806912e-20  True
+TL_below_s2_P      rejected        1.1641526e-10   2.910383e-11        0        4  1.1641526e-10 True
+TL_above_s2_P      active          1.1641532e-10   2.910383e-11        1        3  6.1833405e-20 True
+T_below_s3_P       rejected        1.4551909e-11   1.4551915e-11       0        8  1.1641527e-10 True
+T_above_s3_P       active          1.4551943e-11   1.4551915e-11       8        0  7.6656482e-20 True
+TL_below_s3_P      rejected        1.1641526e-10   1.4551915e-11       0        8  1.1641526e-10 True
+TL_above_s3_P      active          1.1641536e-10   1.4551915e-11       1        7  7.7927701e-20 True
+T_below_s4_P       rejected        7.2759395e-12   7.2759576e-12       0       16  1.1641503e-10 True
+T_above_s4_P       active          7.2759623e-12   7.2759576e-12      16        0  5.3310136e-20 True
+TL_below_s4_P      rejected        1.1641519e-10   7.2759576e-12       0       16  1.1641519e-10 True
+TL_above_s4_P      active          1.1641532e-10   7.2759576e-12       1       15  7.2878447e-20 True
+T_below_s5_P       rejected        3.637968e-12    3.6379788e-12       0       32  1.1641498e-10 True
+T_above_s5_P       active          3.6379823e-12   3.6379788e-12      32        0  7.1680163e-20 True
+TL_below_s5_P      rejected        1.1641516e-10   3.6379788e-12       0       32  1.1641516e-10 True
+TL_above_s5_P      active          1.1641532e-10   3.6379788e-12       1       31  9.5285845e-19 True
+T_below_s6_P       rejected        1.818986e-12    1.8189894e-12       0       64  1.164151e-10  True
+T_above_s6_P       active          1.8189946e-12   1.8189894e-12      64        0  6.301131e-20  True
+TL_below_s6_P      rejected        1.1641526e-10   1.8189894e-12       0       64  1.1641529e-10 True
+TL_above_s6_P      active          1.1641546e-10   1.8189894e-12       1       63  3.0669598e-17 True
+T_below_s7_P       rejected        9.0949186e-13   9.094947e-13        0      128  1.1641496e-10 True
+T_above_s7_P       active          9.0949686e-13   9.094947e-13      128        0  7.352643e-20  True
+TL_below_s7_P      rejected        1.1641483e-10   9.094947e-13        0      128  1.1641523e-10 True
+TL_above_s7_P      active          1.1641506e-10   9.094947e-13        1      127  4.0171695e-16 True
+T_below_s8_P       rejected        4.5474679e-13   4.5474735e-13       0      256  1.1641518e-10 True
+T_above_s8_P       active          4.5474965e-13   4.5474735e-13     256        0  8.1209284e-20 True
+TL_below_s8_P      rejected        1.1641243e-10   4.5474735e-13       0      256  1.1641525e-10 True
+TL_above_s8_P      active          1.1641269e-10   4.5474735e-13       1      255  2.819818e-15  True
+
+====================================================================================================
+Cost accounting aggregates by mode and family
+====================================================================================================
+Charged work model: 1 child call = 1 recursive child evaluation; terms =
+lattice term evaluations (separable: sum of 1-D box lengths per child call;
+correlated: product of box lengths); term_dps = terms * interval dps.
+
+mode family         n  U.calls  S.calls  U.terms  S.terms saveCalls saveTerms    saveTD   U.charge   S.charge     certU     certS  certSmin
+P    cancel_exact   7      508     1016    21504    35840      -1.0   -0.6667   -0.3704 9.6036e-18 9.6036e-18     34767     76918     42338
+P    cancel_near    7      508     1016    21504    35840      -1.0   -0.6667   -0.3704 1.0199e-17 1.0199e-17     34804     76985     42375
+P    correlated     2       12       24     1872     2448      -1.0   -0.3077   -0.1709 4.3387e-18 4.3387e-18      1118      2088      1284
+P    generic        7      508     1016    28656    35840      -1.0   -0.2507    0.4211 9.5993e-19  2.397e-10     34762     76950     42335
+P    lead_above     7      508        7    14336      140    0.9862    0.9902    0.9902 5.7175e-19 3.2534e-15     34631     52272     32287
+P    lead_below     7      508        0    14336        0       1.0       1.0       1.0 5.8573e-19 8.1491e-10     34579     52314     32049
+P    narrow         7      508       45    19712      875    0.9114    0.9556    0.9722 1.6859e-17 2.5123e-10     34781     52220     33213
+P    thresh_above   7      508      508    14336    14336       0.0       0.0       0.0 4.6746e-19 4.6746e-19     34536     42107     42107
+P    thresh_below   7      508        0    14336        0       1.0       1.0       1.0 4.6027e-19 8.1491e-10     34577     52352     32081
+P    wide           7      508     2511    43008   141260    -3.943    -2.285   -0.8438 7.6326e-15  7.059e-10     34752    179578     42324
+R    cancel_exact   7      508       68    14336     1608    0.8661    0.8878    0.8878  0.0002372    0.78569     35793     50471     33507
+R    cancel_near    7      508       68    14336     1608    0.8661    0.8878    0.8878  0.0002372     0.7857     35807     50644     33681
+R    correlated     2       12       12      576      576       0.0       0.0       0.0 0.00028907 0.00028907      1135      1301      1301
+R    generic        7      508       71    20224     1780    0.8602     0.912    0.9482   0.021786    0.64423     34883     50614     33786
+R    lead_above     7      508        7    14336      140    0.9862    0.9902    0.9902   2.577e-6    0.82385     34330     51684     32434
+R    lead_below     7      508        0    14336        0       1.0       1.0       1.0   2.577e-6       1.75     34348     51688     32178
+R    narrow         7      508        7    12544      105    0.9862    0.9916    0.9916 9.2768e-10  2.2046e-9     34767     51317     32564
+R    thresh_above   7      508      508    14336    14336       0.0       0.0       0.0  2.6029e-5  2.6029e-5     34122     41693     41693
+R    thresh_below   7      508        0    14336        0       1.0       1.0       1.0  2.6029e-5       1.75     34086     51475     31633
+R    wide           7      508     1321    28656    54584      -1.6   -0.9048   -0.2335   0.031172    0.80437     36012     98700     42909
+
+Aggregates by mode and dimension s (all families):
+mode  s   n U.calls S.calls saveCalls saveTerms    saveTD    rejects  certRatio
+R     2  10      40      24       0.4    0.3462    0.3131         20       1.04
+R     3  10      80      50     0.375    0.2733    0.3752         38      1.059
+R     4   9     144      72       0.5    0.4953    0.5668         88      1.026
+R     5   9     288     129    0.5521    0.5419    0.5991        191      1.012
+R     6   9     576     225    0.6094     0.589    0.6172        418     0.9921
+R     7   9    1152     531    0.5391    0.4836    0.3937        840     0.9968
+R     8   9    2304    1031    0.5525    0.4843    0.3629       1740     0.9991
+P     2  10      40      57    -0.425   -0.3957    -0.224         14      1.072
+P     3  10      80     115   -0.4375   -0.3264   -0.2194         27      1.095
+P     4   9     144     195   -0.3542   -0.3645    -0.291         58       1.09
+P     5   9     288     389   -0.3507   -0.3785   -0.3455        121      1.094
+P     6   9     576     773    -0.342   -0.3782   -0.3617        248      1.094
+P     7   9    1152    1540   -0.3368   -0.3776   -0.3696        503      1.093
+P     8   9    2304    3074   -0.3342    -0.378   -0.3758       1014      1.093
+
+Totals per mode (all families, all dimensions):
+  mode R: cases=65  calls U=4584 S=2062 (saved 0.5502)  terms U=148016 S=74737 (saved 0.4951)  term_dps U=2251232 S=1331770 (saved 0.4084)
+          staged Stage-1 rejected=3335  recomputations=813  cert bytes U=315283 S_trace=499587 (ratio 1.585) S_final=315686 (ratio 1.001)  failed coarse passes=7
+  mode P: cases=65  calls U=4584 S=6143 (saved -0.3401)  terms U=193600 S=266579 (saved -0.377)  term_dps U=6523136 S=8922078 (saved -0.3678)
+          staged Stage-1 rejected=1985  recomputations=3544  cert bytes U=313307 S_trace=663784 (ratio 2.119) S_final=342393 (ratio 1.093)  failed coarse passes=35
+
+====================================================================================================
+Stopping-rule assessment by family and mode
+====================================================================================================
+mode family         n   minSaveC   maxSaveC   minSaveT   maxSaveT
+P    cancel_exact   7       -1.0       -1.0    -0.6667    -0.6667
+P    cancel_near    7       -1.0       -1.0    -0.6667    -0.6667
+P    correlated     2       -1.0       -1.0    -0.4444    -0.2963
+P    generic        7       -1.0       -1.0    -0.6667      -0.25
+P    lead_above     7       0.75     0.9961       0.75     0.9961
+P    lead_below     7        1.0        1.0        1.0        1.0
+P    narrow         7        0.5     0.9609     0.6364     0.9766
+P    thresh_above   7        0.0        0.0        0.0        0.0
+P    thresh_below   7        1.0        1.0        1.0        1.0
+P    wide           7     -3.965       -3.5     -2.298     -1.833
+R    cancel_exact   7       0.25     0.9375       0.25     0.9375
+R    cancel_near    7       0.25     0.9375       0.25     0.9375
+R    correlated     2        0.0        0.0        0.0        0.0
+R    generic        7        0.5     0.9375        0.5     0.9531
+R    lead_above     7       0.75     0.9961       0.75     0.9961
+R    lead_below     7        1.0        1.0        1.0        1.0
+R    narrow         7       0.75     0.9961     0.7857     0.9967
+R    thresh_above   7        0.0        0.0        0.0        0.0
+R    thresh_below   7        1.0        1.0        1.0        1.0
+R    wide           7     -1.824       -1.0     -1.074      -0.25
+
+Verdict logic:
+  EASY/rejection-heavy criterion: mean saved calls >= 20% and no case worse than uniform.
+  DIFFICULT criterion: any family where staged calls > uniform calls on at least one dim.
+  mode=R family=generic     : better=7 equal=0 worse=0 mean_saved_calls=0.7065
+  mode=R family=narrow      : better=7 equal=0 worse=0 mean_saved_calls=0.9291
+  mode=R family=cancel_exact: better=7 equal=0 worse=0 mean_saved_calls=0.654
+  mode=R family=cancel_near : better=7 equal=0 worse=0 mean_saved_calls=0.654
+  mode=R family=wide        : better=0 equal=0 worse=7 mean_saved_calls=-1.226
+  mode=R family=correlated  : better=0 equal=2 worse=0 mean_saved_calls=0.0
+  mode=R family=thresh_below: better=7 equal=0 worse=0 mean_saved_calls=1.0
+  mode=R family=thresh_above: better=0 equal=7 worse=0 mean_saved_calls=0.0
+  mode=R family=lead_below  : better=7 equal=0 worse=0 mean_saved_calls=1.0
+  mode=R family=lead_above  : better=7 equal=0 worse=0 mean_saved_calls=0.9291
+  mode=P family=generic     : better=0 equal=0 worse=7 mean_saved_calls=-1.0
+  mode=P family=narrow      : better=7 equal=0 worse=0 mean_saved_calls=0.7478
+  mode=P family=cancel_exact: better=0 equal=0 worse=7 mean_saved_calls=-1.0
+  mode=P family=cancel_near : better=0 equal=0 worse=7 mean_saved_calls=-1.0
+  mode=P family=wide        : better=0 equal=0 worse=7 mean_saved_calls=-3.832
+  mode=P family=correlated  : better=0 equal=0 worse=2 mean_saved_calls=-1.0
+  mode=P family=thresh_below: better=7 equal=0 worse=0 mean_saved_calls=1.0
+  mode=P family=thresh_above: better=0 equal=7 worse=0 mean_saved_calls=0.0
+  mode=P family=lead_below  : better=7 equal=0 worse=0 mean_saved_calls=1.0
+  mode=P family=lead_above  : better=7 equal=0 worse=0 mean_saved_calls=0.9291
+
+Difficult control set (wide + exact/near cancel, both modes): n=42, cases with staged calls > uniform calls = 28/42, mean saved calls = -0.9583
+Stopping rule: stop using staged refinement on difficult controls where coarse
+bounds stay large / repeated work exceeds uniform; retain only certified Stage-1
+geometric rejection (zero-eval drops) and global-budget acceptance when cheap.
+
+====================================================================================================
+Final ledger, rounding and reference containment summary
+====================================================================================================
+Uniform final-rounding certificates: 130/130
+Staged  final-rounding certificates: 130/130
+max uniform charge / E_target = 0.1222250643
+max staged  charge / E_target = 0.9999999242
+Exact-cancel mode R/P cases reference residual max |mid| (auxiliary): 2.72901e-72
+
+====================================================================================================
+Selected certificate transcript examples
+====================================================================================================
+
+[T_below_s8_R] E_target=0.25 J0=256 k_uni=0
+  uniform: calls=256 terms=8192 charge=1.235945561e-5 cert_bytes=16893 rounding={cell_ok=True, rounded_re=0, cell_left_margin=0.74807367, cell_right_margin=0.25190161, total_ok=True}
+  staged : rejected=256 active=0 calls=0 terms=0 refine=0 charge=0.2499992191 cert_bytes=26089 cert_final=15895
+           final_levels={} rounding={cell_ok=True, rounded_re=0, cell_left_margin=0.25000078, cell_right_margin=0.25000078, total_ok=True}
+           first rejected mask=0: B_charge=0.0009765594496 <= share_at_decision=0.0009765625
+
+[T_above_s8_R] E_target=0.25 J0=256 k_uni=0
+  uniform: calls=256 terms=8192 charge=1.235968346e-5 cert_bytes=16930 rounding={cell_ok=True, rounded_re=0, cell_left_margin=0.74807524, cell_right_margin=0.25190004, total_ok=True}
+  staged : rejected=0 active=256 calls=256 terms=8192 refine=0 charge=1.235968346e-5 cert_bytes=20763 cert_final=20763
+           final_levels={0: 256} rounding={cell_ok=True, rounded_re=0, cell_left_margin=0.74807524, cell_right_margin=0.25190004, total_ok=True}
+           first active mask=0: accepted level=0, radius=4.828002408e-8, mid=(0.00096909219, 0.0)
+
+[N_s8_P] E_target=1.1641532e-10 J0=256 k_uni=1
+  uniform: calls=256 terms=11264 charge=3.95733793e-18 cert_bytes=17183 rounding={rounded_re=1.0, rounded_im=0.0, final_error_bound=1.1641533e-10, final_ok=True, total_ok=True}
+  staged : rejected=247 active=9 calls=10 terms=264 refine=1 charge=4.047616113e-18 cert_bytes=26048 cert_final=16127
+           final_levels={1: 1, 0: 8} rounding={rounded_re=1.0, rounded_im=0.0, final_error_bound=1.1641533e-10, final_ok=True, total_ok=True}
+           first rejected mask=255: B_charge=3.13966558e-84 <= share_at_decision=4.547473509e-13
+           first active mask=0: accepted level=1, radius=3.95733793e-18, mid=(1.0, 2.4308653e-63)
+
+[W_s8_P] E_target=1.1641532e-10 J0=256 k_uni=4
+  uniform: calls=256 terms=24576 charge=2.821298095e-15 cert_bytes=17172 rounding={rounded_re=0.406947012757882475852966308594, rounded_im=-1.25245412136428058147430419922, final_error_bound=1.1641814e-10, final_ok=True, total_ok=True}
+  staged : rejected=0 active=256 calls=1271 terms=81056 refine=1015 charge=1.130527469e-10 cert_bytes=90998 cert_final=21007
+           final_levels={3: 9, 4: 247} rounding={rounded_re=0.406947012757882475852966308594, rounded_im=-1.25245412136428058147430419922, final_error_bound=2.2946807e-10, final_ok=True, total_ok=True}
+           first active mask=0: accepted level=3, radius=1.237079767e-11, mid=(-0.0066381441, 0.0022973284)
+
+[C_exact_s8_P] E_target=1.1641532e-10 J0=256 k_uni=1
+  uniform: calls=256 terms=12288 charge=2.152668752e-18 cert_bytes=17174 rounding={rounded_re=0.0, rounded_im=0.0, final_error_bound=1.1641532e-10, final_ok=True, total_ok=True}
+  staged : rejected=0 active=256 calls=512 terms=20480 refine=256 charge=2.152668752e-18 cert_bytes=38521 cert_final=21007
+           final_levels={1: 256} rounding={rounded_re=0.0, rounded_im=0.0, final_error_bound=1.1641532e-10, final_ok=True, total_ok=True}
+           first active mask=0: accepted level=1, radius=9.65619306e-20, mid=(0.018032909, 1.706187e-5)
+
+====================================================================================================
+Runtime and assertion summary
+====================================================================================================
+Total deterministic script runtime: 78.607 s
+Peak traced Python memory: 74.793 MiB
+Assertions: 7050 passed, 0 failed
+
+Scope / non-claims:
+  - Certified proof rests on mpmath.iv outward-rounded interval arithmetic,
+    explicit geometric tail bounds, exact rational Stage-1 bounds, and the
+    asserted global ledger inequalities; reference enclosures are an
+    independent auxiliary check (empirical), not part of the proof.
+  - Separable instances are a feasible scaled surrogate for s=2..8 recursive
+    child calls; correlated controls s=2,3 test the non-separable box bound.
+  - No O(n^(1/3)), ECDLP, or asymptotic/leading-constant claim is made.

@@ -1,0 +1,173 @@
+==============================================================================
+Ratio-energy diagnostic: H = sum_s b_s^2, b_s = #{k in D: k=s X_k mod n}
+==============================================================================
+Definitions:
+  X_k = lift(x([k]G)) mod n in {0,...,n-1}; canonical lift in {0,...,p-1}.
+  k=0 (point at infinity) omitted; all k with X_k=0 omitted.
+  D = {k in {1,...,n-1}: X_k != 0}; N=|D|; omitted total (from n) = n-N.
+  b_s = #{k in D: k == s X_k mod n}; b_0=0; H = sum_{s in F_n} b_s^2.
+  Deterministic control trials B=99; base seed=20261216.
+  This is an exhaustive-orbit diagnostic, not solver preprocessing.
+
+------------------------------------------------------------------------------
+1. Six Codex fixtures: inferred b, exact verification, energy
+------------------------------------------------------------------------------
+F1: p=2089 n=2153 a=1 b=6 (p<n) | G=(2088, 2087)
+    checks: p prime=True, n prime=True, G on curve=True, #E=n exact=True, [n]G=O closure=True, every point on curve=True
+    N=2150  omitted_total(n-N)=3 (k=0:1 + X_k=0 count:2)  multiples of n that are x-lifts=[0]
+    H=4246  H/n=1.972132  maxb=6  M=ceil(n^(2/3))=167  topM=539  topM/n=0.250348  topM/sqrt(MH)=0.640089
+    perm-control(B=99): mean H/n=2.004654 sd H=79.54 z(H)=-0.880 mean maxb=5.646 (range 4..8)
+F2: p=8209 n=8111 a=1 b=38 (p>n) | G=(8208, 8203)
+    checks: p prime=True, n prime=True, G on curve=True, #E=n exact=True, [n]G=O closure=True, every point on curve=True
+    N=8108  omitted_total(n-N)=3 (k=0:1 + X_k=0 count:2)  multiples of n that are x-lifts=[0]
+    H=15956  H/n=1.967205  maxb=6  M=ceil(n^(2/3))=404  topM=1366  topM/n=0.168413  topM/sqrt(MH)=0.538019
+    perm-control(B=99): mean H/n=2.001123 sd H=210.42 z(H)=-1.307 mean maxb=6.263 (range 5..8)
+F3: p=32803 n=32533 a=1 b=1 (p>n) | G=(32799, 26739)
+    checks: p prime=True, n prime=True, G on curve=True, #E=n exact=True, [n]G=O closure=True, every point on curve=True
+    N=32528  omitted_total(n-N)=5 (k=0:1 + X_k=0 count:4)  multiples of n that are x-lifts=[0, 32533]
+    H=65256  H/n=2.005840  maxb=8  M=ceil(n^(2/3))=1020  topM=3848  topM/n=0.118280  topM/sqrt(MH)=0.471655
+    perm-control(B=99): mean H/n=2.000458 sd H=302.63 z(H)=+0.579 mean maxb=6.899 (range 6..9)
+F4: p=2089 n=2143 a=0 b=7 (p<n) | G=(2088, 1779)
+    checks: p prime=True, n prime=True, G on curve=True, #E=n exact=True, [n]G=O closure=True, every point on curve=True
+    N=2142  omitted_total(n-N)=1 (k=0:1 + X_k=0 count:0)  multiples of n that are x-lifts=[]
+    H=4022  H/n=1.876808  maxb=5  M=ceil(n^(2/3))=167  topM=504  topM/n=0.235184  topM/sqrt(MH)=0.614966
+    perm-control(B=99): mean H/n=2.001735 sd H=94.17 z(H)=-2.843 mean maxb=5.535 (range 4..7)
+F5: p=8209 n=8293 a=0 b=7 (p<n) | G=(8208, 5341)
+    checks: p prime=True, n prime=True, G on curve=True, #E=n exact=True, [n]G=O closure=True, every point on curve=True
+    N=8292  omitted_total(n-N)=1 (k=0:1 + X_k=0 count:0)  multiples of n that are x-lifts=[]
+    H=16756  H/n=2.020499  maxb=6  M=ceil(n^(2/3))=410  topM=1440  topM/n=0.173640  topM/sqrt(MH)=0.549396
+    perm-control(B=99): mean H/n=2.001488 sd H=171.30 z(H)=+0.920 mean maxb=6.263 (range 5..8)
+F6: p=32803 n=32497 a=0 b=7 (p>n) | G=(32802, 22454)
+    checks: p prime=True, n prime=True, G on curve=True, #E=n exact=True, [n]G=O closure=True, every point on curve=True
+    N=32494  omitted_total(n-N)=3 (k=0:1 + X_k=0 count:2)  multiples of n that are x-lifts=[32497]
+    H=65106  H/n=2.003446  maxb=6  M=ceil(n^(2/3))=1019  topM=3805  topM/n=0.117088  topM/sqrt(MH)=0.467151
+    perm-control(B=99): mean H/n=1.999595 sd H=346.66 z(H)=+0.361 mean maxb=6.929 (range 6..10)
+
+Fixture summary table (exact values):
+lbl      p      n rel  a   b      N omit X0       H      H/n max    M  topM   topM/n  ctrlH/n      zH ctrlMax
+ F1   2089   2153 p<n  1   6   2150    3  2    4246   1.9721   6  167   539   0.2503   2.0047  -0.880   5.646
+ F2   8209   8111 p>n  1  38   8108    3  2   15956   1.9672   6  404  1366   0.1684   2.0011  -1.307   6.263
+ F3  32803  32533 p>n  1   1  32528    5  4   65256   2.0058   8 1020  3848   0.1183   2.0005  +0.579   6.899
+ F4   2089   2143 p<n  0   7   2142    1  0    4022   1.8768   5  167   504   0.2352   2.0017  -2.843   5.535
+ F5   8209   8293 p<n  0   7   8292    1  0   16756   2.0205   6  410  1440   0.1736   2.0015  +0.920   6.263
+ F6  32803  32497 p>n  0   7  32494    3  2   65106   2.0034   6 1019  3805   0.1171   1.9996  +0.361   6.929
+
+Codex table reproduction check:
+  F1: exact H/n=1.972132 (3dp 1.972) vs Codex 1.972 (diff=+0.000132); maxb=6 vs 6 (equal=True)
+  F2: exact H/n=1.967205 (3dp 1.967) vs Codex 1.967 (diff=+0.000205); maxb=6 vs 6 (equal=True)
+  F3: exact H/n=2.005840 (3dp 2.006) vs Codex 2.006 (diff=-0.000160); maxb=8 vs 8 (equal=True)
+  F4: exact H/n=1.876808 (3dp 1.877) vs Codex 1.877 (diff=-0.000192); maxb=5 vs 5 (equal=True)
+  F5: exact H/n=2.020499 (3dp 2.020) vs Codex 2.021 (diff=-0.000501); maxb=6 vs 6 (equal=True)
+  F6: exact H/n=2.003446 (3dp 2.003) vs Codex 2.003 (diff=+0.000446); maxb=6 vs 6 (equal=True)
+  F5 note: exact 16756/8293=2.020499... rounds to 2.020 at 3 dp; 
+  Codex's displayed 2.021 is consistent with double rounding via 2.0205.
+  All other H/n entries match at the displayed 3-dp precision; all maxb match.
+
+Note on b inference: for each fixture G=(x,y), b = y^2 - x^3 - a x mod p
+is unique.  Independently, the exact order count #E(F_p)=n is verified
+for that b, and G is on the curve with order n; no search ambiguity remains.
+  inferred b values: [6, 38, 1, 7, 7, 7]
+
+------------------------------------------------------------------------------
+2. Control: generator changes G'=[u]G
+   Slopes satisfy r'_k = u^{-1} r_{u k}, hence b'_s = b_{u s};
+   H, max bucket, top-M mass, omitted count and sorted buckets invariant.
+------------------------------------------------------------------------------
+  F1: u in {2,3,5} -> b'_s=b_(us), sorted buckets, H=4246, maxb=6, topM=539 all identical
+  F2: u in {2,3,5} -> b'_s=b_(us), sorted buckets, H=15956, maxb=6, topM=1366 all identical
+  F3: u in {2,3,5} -> b'_s=b_(us), sorted buckets, H=65256, maxb=8, topM=3848 all identical
+  F4: u in {2,3,5} -> b'_s=b_(us), sorted buckets, H=4022, maxb=5, topM=504 all identical
+  F5: u in {2,3,5} -> b'_s=b_(us), sorted buckets, H=16756, maxb=6, topM=1440 all identical
+  F6: u in {2,3,5} -> b'_s=b_(us), sorted buckets, H=65106, maxb=6, topM=3805 all identical
+
+------------------------------------------------------------------------------
+3. Control: planted X_k=k (k=1..n-1) -> one slope s=1, H=(n-1)^2
+------------------------------------------------------------------------------
+  F1_n: n=2153 N=2152 H=4631104 H=(n-1)^2=True H/n=2151.0005 maxb=2152 topM=2152 topM/sqrt(MH)=0.077382 topM^2<=MH=True
+  F6_n: n=32497 N=32496 H=1055990016 H=(n-1)^2=True H/n=32495.0000 maxb=32496 topM=32496 topM/sqrt(MH)=0.031327 topM^2<=MH=True
+  A5_n: n=249607 N=249606 H=62303155236 H=(n-1)^2=True H/n=249605.0000 maxb=249606 topM=249606 topM/sqrt(MH)=0.015881 topM^2<=MH=True
+
+------------------------------------------------------------------------------
+4. Additional structured ordinary prime-order curves (a=1 and j=0)
+------------------------------------------------------------------------------
+A1: p=40009 n=39901 a=1 b=12 (p>n) G=(0, 12023) | H=79568 H/n=1.994135 maxb=6 M=1168 topM=4416 topM/n=0.110674 ctrlH/n=1.9979 zH=-0.403 ctrlMax=6.909
+A2: p=40009 n=40111 a=1 b=46 (p<n) G=(0, 39519) | H=81016 H/n=2.019795 maxb=7 M=1172 topM=4504 topM/n=0.112288 ctrlH/n=1.9987 zH=+2.223 ctrlMax=6.929
+A3: p=100003 n=99707 a=1 b=5 (p>n) G=(2, 86328) | H=199336 H/n=1.999218 maxb=7 M=2151 topM=8741 topM/n=0.087667 ctrlH/n=2.0010 zH=-0.258 ctrlMax=7.475
+A4: p=100003 n=100363 a=1 b=25 (p<n) G=(0, 99998) | H=201940 H/n=2.012096 maxb=7 M=2160 topM=9022 topM/n=0.089894 ctrlH/n=1.9996 zH=+2.017 ctrlMax=7.525
+A5: p=250007 n=249607 a=1 b=49 (p>n) G=(0, 250000) | H=500972 H/n=2.007043 maxb=8 M=3965 topM=16928 topM/n=0.067819 ctrlH/n=1.9997 zH=+1.569 ctrlMax=7.889
+A6: p=250007 n=250091 a=1 b=90 (p<n) G=(1, 206383) | H=499626 H/n=1.997777 maxb=8 M=3970 topM=16982 topM/n=0.067903 ctrlH/n=1.9999 zH=-0.529 ctrlMax=7.970
+J1: p=55009 n=54541 a=0 b=7 (p>n) G=(1, 19488) | H=108344 H/n=1.986469 maxb=7 M=1439 topM=5525 topM/n=0.101300 ctrlH/n=1.9998 zH=-1.704 ctrlMax=7.172
+J2: p=55057 n=55243 a=0 b=10 (p<n) G=(2, 9841) | H=110694 H/n=2.003765 maxb=8 M=1451 topM=5665 topM/n=0.102547 ctrlH/n=1.9993 zH=+0.571 ctrlMax=7.101
+J3: p=140053 n=139939 a=0 b=5 (p>n) G=(2, 127203) | H=279836 H/n=1.999700 maxb=7 M=2696 topM=11358 topM/n=0.081164 ctrlH/n=2.0005 zH=-0.137 ctrlMax=7.566
+J4: p=140197 n=140893 a=0 b=6 (p<n) G=(1, 126460) | H=281436 H/n=1.997516 maxb=8 M=2708 topM=11406 topM/n=0.080955 ctrlH/n=2.0007 zH=-0.585 ctrlMax=7.556
+
+Additional structured summary table:
+lbl      p      n rel  a   b      N omit X0        H      H/n max    M   topM   topM/n  ctrlH/n      zH ctrlMax
+ A1  40009  39901 p>n  1  12  39896    5  4    79568   1.9941   6 1168   4416   0.1107   1.9979  -0.403   6.909
+ A2  40009  40111 p<n  1  46  40108    3  2    81016   2.0198   7 1172   4504   0.1123   1.9987  +2.223   6.929
+ A3 100003  99707 p>n  1   5  99704    3  2   199336   1.9992   7 2151   8741   0.0877   2.0010  -0.258   7.475
+ A4 100003 100363 p<n  1  25 100360    3  2   201940   2.0121   7 2160   9022   0.0899   1.9996  +2.017   7.525
+ A5 250007 249607 p>n  1  49 249604    3  2   500972   2.0070   8 3965  16928   0.0678   1.9997  +1.569   7.889
+ A6 250007 250091 p<n  1  90 250090    1  0   499626   1.9978   8 3970  16982   0.0679   1.9999  -0.529   7.970
+ J1  55009  54541 p>n  0   7  54540    1  0   108344   1.9865   7 1439   5525   0.1013   1.9998  -1.704   7.172
+ J2  55057  55243 p<n  0  10  55242    1  0   110694   2.0038   8 1451   5665   0.1025   1.9993  +0.571   7.101
+ J3 140053 139939 p>n  0   5 139936    3  2   279836   1.9997   7 2696  11358   0.0812   2.0005  -0.137   7.566
+ J4 140197 140893 p<n  0   6 140892    1  0   281436   1.9975   8 2708  11406   0.0810   2.0007  -0.585   7.556
+
+------------------------------------------------------------------------------
+5. Seeded random small ordinary prime-order curves
+------------------------------------------------------------------------------
+R01: p=5197 n=5171 a=5114 b=975 (p>n) G=(0, 1300) | N=5168 omit=3 H=10388 H/n=2.0089 maxb=6 M=300 topM=1016 topM/n=0.1965 ctrlH/n=2.0042 zH=+0.17 ctrlMax=6.11
+R02: p=2801 n=2837 a=1572 b=849 (p<n) G=(0, 2437) | N=2834 omit=3 H=5538 H/n=1.9521 maxb=6 M=201 topM=645 topM/n=0.2274 ctrlH/n=2.0007 zH=-1.24 ctrlMax=5.79
+R03: p=4937 n=5039 a=2220 b=1087 (p<n) G=(0, 2875) | N=5036 omit=3 H=9884 H/n=1.9615 maxb=6 M=294 topM=990 topM/n=0.1965 ctrlH/n=2.0008 zH=-1.55 ctrlMax=6.01
+R04: p=4831 n=4801 a=2892 b=564 (p>n) G=(0, 2062) | N=4796 omit=5 H=9648 H/n=2.0096 maxb=6 M=285 topM=963 topM/n=0.2006 ctrlH/n=1.9949 zH=+0.58 ctrlMax=5.93
+R05: p=4793 n=4831 a=1649 b=4075 (p<n) G=(1, 3994) | N=4830 omit=1 H=9766 H/n=2.0215 maxb=6 M=286 topM=996 topM/n=0.2062 ctrlH/n=1.9985 zH=+0.84 ctrlMax=5.92
+R06: p=3299 n=3259 a=3215 b=2387 (p>n) G=(1, 48) | N=3258 omit=1 H=6462 H/n=1.9828 maxb=6 M=220 topM=730 topM/n=0.2240 ctrlH/n=2.0074 zH=-0.76 ctrlMax=5.81
+R07: p=1493 n=1523 a=604 b=609 (p<n) G=(0, 547) | N=1520 omit=3 H=3076 H/n=2.0197 maxb=7 M=133 topM=430 topM/n=0.2823 ctrlH/n=2.0025 zH=+0.32 ctrlMax=5.30
+R08: p=1693 n=1723 a=316 b=1285 (p<n) G=(0, 970) | N=1720 omit=3 H=3328 H/n=1.9315 maxb=5 M=144 topM=454 topM/n=0.2635 ctrlH/n=1.9921 zH=-1.24 ctrlMax=5.48
+R09: p=5623 n=5639 a=5312 b=1243 (p<n) G=(1, 1464) | N=5638 omit=1 H=11110 H/n=1.9702 maxb=7 M=317 topM=1075 topM/n=0.1906 ctrlH/n=1.9948 zH=-1.00 ctrlMax=6.09
+R10: p=5647 n=5591 a=5056 b=4831 (p>n) G=(2, 2340) | N=5588 omit=3 H=11324 H/n=2.0254 maxb=6 M=316 topM=1078 topM/n=0.1928 ctrlH/n=2.0005 zH=+0.93 ctrlMax=6.01
+R11: p=751 n=743 a=290 b=593 (p>n) G=(0, 311) | N=740 omit=3 H=1404 H/n=1.8896 maxb=5 M=83 topM=232 topM/n=0.3122 ctrlH/n=1.9876 zH=-1.39 ctrlMax=5.03
+R12: p=937 n=919 a=814 b=103 (p>n) G=(1, 203) | N=918 omit=1 H=1838 H/n=2.0000 maxb=5 M=95 topM=286 topM/n=0.3112 ctrlH/n=1.9951 zH=+0.08 ctrlMax=5.06
+
+Random small ensemble summary (m=12): H/n min=1.8896 mean=1.9811 max=2.0254; zH mean=-0.355 range [-1.55,+0.93]; maxb range 5..7; topM/n range 0.1906..0.3122
+
+------------------------------------------------------------------------------
+6. p>n canonical-lift reduction diagnostics (structured rows)
+------------------------------------------------------------------------------
+lbl      p      n  p-n omit X0              multLifts halfRed extraXdup      H/n  ctrlH/n      zH
+ F2   8209   8111   98    3  2                    [0]      47        19   1.9672   2.0011  -1.307
+ F3  32803  32533  270    5  4             [0, 32533]     152        86   2.0058   2.0005  +0.579
+ F6  32803  32497  306    3  2                [32497]     129        59   2.0034   1.9996  +0.361
+ A1  40009  39901  108    5  4             [0, 39901]      57        28   1.9941   1.9979  -0.403
+ A3 100003  99707  296    3  2                [99707]     148        74   1.9992   2.0010  -0.258
+ A5 250007 249607  400    3  2                    [0]     202        96   2.0070   1.9997  +1.569
+ J1  55009  54541  468    1  0                     []     240       111   1.9865   1.9998  -1.704
+ J3 140053 139939  114    3  2               [139939]      53        28   1.9997   2.0005  -0.137
+
+Structured p<n rows=8, extraXdup all zero=True, mean H/n=1.9875, mean zH=+0.112
+Structured p>n rows=8, mean extraXdup=62.62, mean H/n=1.9954, mean zH=-0.163
+
+------------------------------------------------------------------------------
+7. Scaling summaries (descriptive finite-sample fits only)
+------------------------------------------------------------------------------
+Structured rows (fixtures+additional, m=16, n=2143..250091):
+  log(H/n) vs log(n): slope=+0.0071, R^2=0.3734 (expected ~0 if H~2n)
+  log(H)   vs log(n): slope=+1.0071, R^2=0.9999 (expected ~1 if H~2n)
+  log(topM/n) vs log(n): slope=-0.2656, R^2=0.9981
+  all structured H/n: min=1.8768 mean=1.9915 max=2.0205
+  all structured zH: mean=-0.026, range [-2.84,+2.22]
+  all structured observed H below control mean: 9/16
+  all structured maxb: range 5..8; control mean range 5.54..7.97
+  all structured topM/n: range 0.0678..0.2503; all topM^2<=M*H: True
+  Observed H/n straddles 2 with no visible excess over the marginal-preserving
+  permutation controls; this is finite-sample evidence only, not a proof.
+
+All measured rows incl. random small (m=28): log(H/n) vs log(n) slope=+0.0049, R^2=0.2113; mean H/n=1.9870, range 1.8768..2.0254
+All measured mean zH=-0.167; observed H below ctrl mean 15/28
+
+------------------------------------------------------------------------------
+Runtime (internal): 26.35 s; rows measured=28; control trials per row B=99; seed=20261216
+Diagnostic cost: exhaustive orbit n-1 group additions + histogram, O(p+n log n) time / O(p+n) space; excluded as solver preprocessing.
+No O(n^(1/3)) or ECDLP algorithm claim is made.
+------------------------------------------------------------------------------

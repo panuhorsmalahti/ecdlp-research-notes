@@ -1,0 +1,87 @@
+==============================================================================
+ZERO-MINOR / SIGNATURE ATTACK TOY  (arXiv:2607.09814v2)
+==============================================================================
+Curve E: y^2 = x^3 + 0x + 2 over F_13;  #E(F_13) = 19 (prime p)
+Generator P = (1, 4); target Q = 7P = (9, 4)
+n' = 2, l = 3n' = 6, l' = 3, 2l = 12 points, degree monomials = 6
+field q=13, group order p=19, q != p:  linear algebra mod 13, point sums mod 19
+
+[A] Inspected instance with NO zero entry in the dense part A
+    nP = [4, 13, 17, 18, 7, 14]
+    nQ = [12, 1, 10, 6, 5, 2]
+    points (P_i then Q_j) = [(10, 1), (4, 12), (2, 6), (1, 9), (9, 4), (5, 7), (3, 4), (9, 9), (4, 1), (10, 12), (6, 7), (5, 6)]
+    rank(M) = 6 (expected l = 6 )
+    K = [A | I_l], A =
+        [3, 7, 6, 12, 2, 8]
+        [3, 8, 12, 3, 6, 6]
+        [8, 12, 7, 10, 2, 12]
+        [8, 5, 5, 12, 9, 12]
+        [6, 10, 3, 7, 4, 8]
+        [5, 8, 4, 12, 1, 8]
+    K[:, l:] = I_l verified; dense entries all nonzero: True
+    Exact all-minors check (C(12,6)=924 subsets S):
+      zero minors = 50  mismatches vs sum(support)=O: 0
+      zero minors by dense-part size k: {2: 12, 3: 26, 4: 11, 5: 1}
+      zero-minor supports by (#P,#Q): {(1, 5): 1, (2, 4): 11, (3, 3): 26, (4, 2): 12}
+      DLP recovered from all informative supports: 46  failed: 0  no-info (sum Q = 0): 4
+      example zero minor S=(0, 1, 2, 3, 6, 11) (k_P=4), support T=(4, 5, 7, 8, 9, 10),
+        sum q-point exponents mod p = 0, sum n_P=2, sum n_Q=3, recovered m=7
+      example zero minor S=(0, 1, 2, 4, 7, 9) (k_P=4), support T=(3, 5, 6, 8, 10, 11),
+        sum q-point exponents mod p = 0, sum n_P=13, sum n_Q=10, recovered m=7
+    Anti-diagonal format (last l columns reversed) verified: True
+
+[B] First reduction + signature/determine on all C(6,3)=20 choices of a
+    d=2: zero-minor successes=16/20; algorithm==(reduction shortcut OR covered-sum-zero) for 20/20 a's; methods={'sig_duplicate': 14, 'block_singular': 2}
+    d=3: zero-minor successes=16/20; algorithm==(reduction shortcut OR covered-sum-zero) for 20/20 a's; methods={'sig_duplicate': 14, 'block_singular': 2}
+
+[C] Randomized 600 instances x all 20 choices of a (both d=2 and d=3)
+    runtime stats pass = 5.85s
+    sampled instances=600, total resample draws=17556, with >=1 zero in dense A: 579 (0.965), zero entries total=1188, avg=1.98
+    lowest-rank reduction shortcuts encountered: {'block_singular': 1312}
+    all-minor checks on 25 instances: sum-zero-minor mismatches=0, recovered=1152, failed=0, no-info=69
+
+    --- defect d=2 ---
+      a-tests=12000, zero-minor successes=9194 (0.7662), informative DLP successes=8715 (0.7262), uninformative=479, mismatches vs covered/shortcut=0
+      reduction shortcut a's (B rank drop or last m-cols singular): 656 (0.0547); red-ok a's=11344, signature-route successes=8538 (0.7526), covered-sum-zero=8538 (0.7526)
+      red-ok clean (no dense zero entry): 266/402 = 0.6617
+      all a's clean (no dense zero entry): 284/420 = 0.6762
+      methods={'sig_duplicate': 8538, 'block_singular': 656}
+      avg # sum-zero Rbig per a (total) = 1.0514 (expect C(2m,m)/p = 1.0526)
+      avg # covered sum-zero Rbig per a = 0.9968 (distinct count D/p = 19/19 = 1.0000)
+      distinct candidates D=19, covered_total check=19 (expect 19)
+      signature-route red-ok empirical=0.7526 vs Poisson distinct-candidate 1-exp(-D/p)=0.6321 vs paper pair-count 1-exp(-Npairs/p)=0.7938
+      Npairs=C(m,d)C(m+d,d)=30; table entries per a=C(m,d)C(m+d,d-1)=15
+
+    --- defect d=3 ---
+      a-tests=12000, zero-minor successes=9194 (0.7662), informative DLP successes=8715 (0.7262), uninformative=479, mismatches vs covered/shortcut=0
+      reduction shortcut a's (B rank drop or last m-cols singular): 656 (0.0547); red-ok a's=11344, signature-route successes=8538 (0.7526), covered-sum-zero=8538 (0.7526)
+      red-ok clean (no dense zero entry): 266/402 = 0.6617
+      all a's clean (no dense zero entry): 284/420 = 0.6762
+      methods={'sig_duplicate': 8538, 'block_singular': 656}
+      avg # sum-zero Rbig per a (total) = 1.0514 (expect C(2m,m)/p = 1.0526)
+      avg # covered sum-zero Rbig per a = 1.0514 (distinct count D/p = 20/19 = 1.0526)
+      distinct candidates D=20, covered_total check=20 (expect 20)
+      signature-route red-ok empirical=0.7526 vs Poisson distinct-candidate 1-exp(-D/p)=0.6510 vs paper pair-count 1-exp(-Npairs/p)=0.6510
+      Npairs=C(m,d)C(m+d,d)=20; table entries per a=C(m,d)C(m+d,d-1)=15
+
+[D] Worked d=2 signature-duplicate example (first clean instance/a with that method)
+    a=(0, 2, 4), C=[[3, 5, 8], [0, 11, 5], [1, 8, 1]], b=(0,)
+    M=C[:,b]=[[3, 0, 1]]; T (left-kernel basis)=[[0, 1, 0], [4, 0, 1]]
+    signature matrix rows (normalized):
+      dense col 1: [1, 12]
+      dense col 2: [1, 4]
+      sparse col 3: [0, 1]
+      sparse col 4: [1, 0]
+      sparse col 5: [0, 1]
+    duplicated kernels at row-index sets (2,) and (4,), kernel vector=(1, 0), union size=2
+    Gamma=(2, 4), Rbig=(0, 3, 5), zero max minor columns S=[0, 2, 4, 7, 8, 10]
+    det K0[:,S]=0, recovered m=7 (true 7)
+
+TOTAL runtime = 5.91s
+VERDICT: exact toy validates the reduction/signature/duplicate machinery and
+         DLP recovery.  The mean number of covered sum-zero minors matches the
+         DISTINCT count D=19 (0.997/a), not the pair count 30 (paper eq. 4).
+         At p=19 small-prime correlations make both Poisson formulas inaccurate;
+         measured all-a zero-minor success is 0.766 (red-ok 0.753), not a proof.
+         The attack remains far worse than rho/BSGS; no breakthrough claim.
+==============================================================================

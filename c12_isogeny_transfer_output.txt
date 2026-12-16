@@ -1,0 +1,250 @@
+
+==============================================================================
+C12-09  RATIONAL-ISOGENY TRANSFER OF THE VERIFIED sqrt(6) CM GATE
+==============================================================================
+Standard-library deterministic toy.  Conditional theorem vs finite toy are separated.
+
+==============================================================================
+SECTION 0: CONDITIONAL STATEMENT AND TRANSPORT LEMMA (NO NEW COVARIANCE)
+==============================================================================
+
+Conditional source theorem (published NOTE.md, conditional on Zhang's framework):
+  For p>3 prime, ordinary E/F_p in one of the two verified families
+    (j0)    p=1 mod 3, E: y^2=x^3+b, b!=0, End(E)=Z[zeta_3], phi(x,y)=(beta x,y);
+    (j1728) p=1 mod 4, E: y^2=x^3+a x, a!=0, End(E)=Z[i], phi(x,y)=(-x,i y),
+  with odd-block and admissibility hypotheses, ECDLP in an order-r subgroup
+  is solvable in T <= L_p[1/2, sqrt(6)], under Zhang's Theorem 1.2 pipeline.
+  The gate uses the matrix annihilator T=pi_p-1=(A-1)I+B J on paired columns
+  and h1 <= d/2+O(1); the theorem is NOT re-proved or extended here.
+
+Transport lemma (elementary; uses NO covariance formula on E'):
+  Let f:E->E' be a separable F_p-rational isogeny of degree ell with gcd(ell,r)=1.
+  Then f|_E[r]:E[r]->E'[r] is injective (ker f has order ell), hence an
+  isomorphism E[r]~E'[r].  If Q=[x]P with ord(P)=r, then f(Q)=[x]f(P) and
+  log_{f(P)} f(Q)=log_P Q=x.  The dual isogeny f_hat:E'->E is F_p-rational of
+  degree ell and satisfies f_hat o f=[ell]_E, f o f_hat=[ell]_{E'}; since
+  gcd(ell,r)=1, [ell] is an automorphism of E[r] and f_hat is injective on
+  E'[r].  For any P',Q' in E'(F_p)[r] with Q'=[x]P', the points
+  P1=f_hat(P'), Q1=f_hat(Q') on E satisfy ord(P1)=r and Q1=[x]P1; therefore
+  the source theorem applied on E to (P1,Q1) returns x for (P',Q') on E'.
+  Only group homomorphism + injectivity on the r-torsion are used.
+
+
+==============================================================================
+SECTION 1: MAIN DESCENDING EXAMPLES FROM BOTH VERIFIED FAMILIES
+==============================================================================
+
+-- Example A: j=0 family, p=43, E:y^2=x^3+2, ell=2, r=13 --
+  p=43, E/F_43: y^2 = x^3 + (0)x + (2), #E(F_p)=52, j(E)=0 (family j=0), ordinary trace t=-8
+  phi(x,y)=(6x,y), beta=6; beta/i orientation verified
+  Frobenius pi = (-7) + (-6)*phi; T=pi-1=(-8) + (-6)*phi, T differential=42 (=-1 mod 43), det(T)=52
+  source checks: p prime, ordinary, family congruence, phi automorphism, orientation, T kills all 52 rational points: PASS
+  r=13, #E=52=2^2*13 (odd part), x=2, P=(4,18), Q=(32,2)
+  columns [P,phi(P),Q,phi(Q)] = ['(4,18)', '(24,18)', '(32,2)', '(20,2)']
+  distinct x=True, nonzero y=True, 2P!=O=True, [odd]P=O=True
+  W_t (4 fixed bases) = [1, 42, 1, 42], all nonzero=True
+  W_pair (6 bases) = [42, 1, 23, 23, 28, 42], all nonzero=True
+  kernel K=['(9,0)'] + {O} (generator (9,0), #K=1 + O = 2); degree ell=2, gcd(ell,r)=1
+  Velu map terms (x_Q,t_Q,u_Q)=[(9, 28, 0)]; T=sum t_Q=28, W=sum(u_Q+x_Q t_Q)=37
+  target E'/F_43: y^2 = x^3 + (32)x + (1), j(E')=35, #E'(F_p)=52 (different j: 35 != 0)
+  Velu exhaustive on all 52 points: images on E' bad=0, f^-1(O)=K, kernel size 2, hom pairs 2704 bad=0: PASS
+  subgroup <P> order 13: all 13 elements mapped; f(O)=O; nonzero images nonzero and pairwise distinct; forward collision count=0
+  log preserved: f(P)=(7,3), f(Q)=(22,1), Q=[2]P; exhaustive target log table on all 12 nonzero x: PASS
+  dual kernel f(E[2])=['(25,0)'] + {O}; g target E'': y^2=x^3+(0)x+(42), j''=0
+  F_p-isomorphism E''->E: c^6 = B/B'' with c=22 (candidates [3, 18, 21, 22, 25, 40]); unique branch exact dual: PASS
+  dual/return: dual(f(P))=(32,2)=[2]P, dual(f(Q))=(15,25)=[2]Q; dual o f=[2] on all 52 points and f o dual=[2] on all 52 points: PASS
+  returned log on E: log_(32,2) (15,25) = 2 (brute table on all 12 nonzero x: PASS); [ell^{-1} mod r=7] dual(f(P))=P, dual(f(Q))=Q: PASS
+  wrong twist control: d=2 nonsquare; target twist y^2=x^3+(42)x+(8), j=35 same, #twist=36 vs #E'=52; source twist y^2=x^3+(0)x+(16), #twist=36
+    r=13 divides twist orders? target False, source False; f(P)/f(Q) on twist? False/False; nonzero subgroup images on twist=0/12; E' cap twist (non-2tor)=['(38,19)', '(38,24)']
+    trace t=-8 vs twist trace 8: no F_p-isogeny E->E'^tw; twist iso uses sqrt(2) not in F_p => rational path unavailable, STOP.
+  all rational ell=2 subgroups on E: target j multiset [(35, 3)] (CM conductor-2 descending check)
+
+-- Example B: j=1728 family, p=229, E:y^2=x^3+7x, ell=3, r=13 --
+  p=229, E/F_229: y^2 = x^3 + (7)x + (0), #E(F_p)=234, j(E)=125 (family j=1728 mod 229 = 125), ordinary trace t=-4
+  phi(x,y)=(-x,107y), i=107; beta/i orientation verified
+  Frobenius pi = (-2) + (15)*phi; T=pi-1=(-3) + (15)*phi, T differential=228 (=-1 mod 229), det(T)=234
+  source checks: p prime, ordinary, family congruence, phi automorphism, orientation, T kills all 234 rational points: PASS
+  r=13, #E=234=2^1*117 (odd part), x=2, P=(3,55), Q=(167,90)
+  columns [P,phi(P),Q,phi(Q)] = ['(3,55)', '(226,160)', '(167,90)', '(62,12)']
+  distinct x=True, nonzero y=True, 2P!=O=True, [odd]P=O=True
+  W_t (4 fixed bases) = [1, 228, 1, 228], all nonzero=True
+  W_pair (6 bases) = [6, 1, 170, 170, 228, 105], all nonzero=True
+  kernel K=['(14,95)', '(14,134)'] + {O} (generator (14,95), #K=2 + O = 3); degree ell=3, gcd(ell,r)=1
+  Velu map terms (x_Q,t_Q,u_Q)=[(14, 137, 188), (14, 137, 188)]; T=sum t_Q=45, W=sum(u_Q+x_Q t_Q)=90
+  target E'/F_229: y^2 = x^3 + (11)x + (57), j(E')=38, #E'(F_p)=234 (different j: 38 != 125)
+  Velu exhaustive on all 234 points: images on E' bad=0, f^-1(O)=K, kernel size 3, hom pairs 54756 bad=0: PASS
+  subgroup <P> order 13: all 13 elements mapped; f(O)=O; nonzero images nonzero and pairwise distinct; forward collision count=0
+  log preserved: f(P)=(108,147), f(Q)=(22,111), Q=[2]P; exhaustive target log table on all 12 nonzero x: PASS
+  dual kernel f(E[3])=['(187,42)', '(187,187)'] + {O}; g target E'': y^2=x^3+(109)x+(0), j''=125
+  F_p-isomorphism E''->E: c^4 = A/A'' with c=153 (candidates [76, 112, 117, 153]); unique branch exact dual: PASS
+  dual/return: dual(f(P))=(62,12)=[3]P, dual(f(Q))=(209,44)=[3]Q; dual o f=[3] on all 234 points and f o dual=[3] on all 234 points: PASS
+  returned log on E: log_(62,12) (209,44) = 2 (brute table on all 12 nonzero x: PASS); [ell^{-1} mod r=9] dual(f(P))=P, dual(f(Q))=Q: PASS
+  wrong twist control: d=2 nonsquare; target twist y^2=x^3+(44)x+(227), j=38 same, #twist=226 vs #E'=234; source twist y^2=x^3+(28)x+(0), #twist=226
+    r=13 divides twist orders? target False, source False; f(P)/f(Q) on twist? False/False; nonzero subgroup images on twist=0/12; E' cap twist (non-2tor)=['(92,87)', '(92,142)']
+    trace t=-4 vs twist trace 4: no F_p-isogeny E->E'^tw; twist iso uses sqrt(2) not in F_p => rational path unavailable, STOP.
+  all rational ell=3 subgroups on E: target j multiset [(38, 2), (226, 2)] (CM conductor-3 descending check)
+
+==============================================================================
+SECTION 2: KERNEL-COLLISION / SHARED-DEGREE FAILURE CONTROL
+==============================================================================
+
+-- Kernel-collision control: deg f shares subgroup order r (p=13, r=ell=3) --
+  p=13, E/F_13: y^2=x^3+(7)x, #E=18, j(E)=1728 mod 13, i=5, trace t=-4
+  r=ell=3, P=(3,3), Q=[2]P=(3,10), gcd(ell,r)=3 (NOT coprime)
+  Case 1 kernel K1=<P>=['(3,3)', '(3,10)']+{O}, E1': y^2=x^3+(5)x+(10), j'=10
+    f1(subgroup) = ['O', 'O', 'O'] -> all equal O: collision f1(O)=f1(P)=f1(Q)=O, forward information destroyed
+    (dual kernel f1(E[3])=['(4,4)', '(4,9)'] + {O}; forward already fails)
+  Case 2 kernel K2=<(4,1)>=['(4,1)', '(4,12)']+{O}, E2': y^2=x^3+(3)x+(12), j'=7
+    f2(subgroup) = ['O', '(1,9)', '(1,4)']: f2 injective forward on <P> (O, nonzero distinct); forward collision count=0
+    dual kernel f2(E[3])=['(1,4)', '(1,9)']+{O}; E2'': y^2=x^3+(8)x+(0), j''=12=1728 mod 13
+    dual map on target subgroup: g2(f2(P))=O, g2(f2(Q))=O; both = O because f2(<P>)=ker(g2) and [3]P=O
+
+==============================================================================
+SECTION 3: VELU FORMULA VALIDATION FOR ell=5 AND ell=7
+==============================================================================
+
+-- Velu formula validation at ell=5: E/F_31: y^2=x^3+11 --
+  #E=25=ell^2, j=0, p=1 mod 3, E[5] full rational: 24 nonzero points, 6 subgroups
+  K0: gen=(2,9), E': y^2=x^3+22x+29, j'=6, all 25 points + 625 hom pairs + kernel: PASS
+  K1: gen=(3,10), E': y^2=x^3+10x+24, j'=25, all 25 points + 625 hom pairs + kernel: PASS
+  K2: gen=(6,14), E': y^2=x^3+19x+24, j'=25, all 25 points + 625 hom pairs + kernel: PASS
+  K3: gen=(10,9), E': y^2=x^3+23x+29, j'=6, all 25 points + 625 hom pairs + kernel: PASS
+  K4: gen=(11,3), E': y^2=x^3+17x+29, j'=6, all 25 points + 625 hom pairs + kernel: PASS
+  K5: gen=(15,10), E': y^2=x^3+2x+24, j'=25, all 25 points + 625 hom pairs + kernel: PASS
+  target j multiset over all 6 kernels = [(6, 3), (25, 3)]
+  interpretation: p=31, #E=25 so ell=5 divides #E (no coprime-r transfer);
+  5 is inert in Z[zeta_3], all 6 lines give conductor-5 CM order (class number 2: j in {6,25}, each x3): PASS
+
+-- Velu formula validation at ell=7: E/F_43: y^2=x^3+3 --
+  #E=49=ell^2, j=0, p=1 mod 3, E[7] full rational: 48 nonzero points, 8 subgroups
+  K0: gen=(1,2), E': y^2=x^3+33x+35, j'=5, all 49 points + 2401 hom pairs + kernel: PASS
+  K1: gen=(2,21), E': y^2=x^3+26x+35, j'=5, all 49 points + 2401 hom pairs + kernel: PASS
+  K2: gen=(4,14), E': y^2=x^3+27x+1, j'=3, all 49 points + 2401 hom pairs + kernel: PASS
+  K3: gen=(6,2), E': y^2=x^3+27x+35, j'=5, all 49 points + 2401 hom pairs + kernel: PASS
+  K4: gen=(10,10), E': y^2=x^3+26x+1, j'=3, all 49 points + 2401 hom pairs + kernel: PASS
+  K5: gen=(14,9), E': y^2=x^3+0x+12, j'=0, all 49 points + 2401 hom pairs + kernel: PASS
+  K6: gen=(15,14), E': y^2=x^3+33x+1, j'=3, all 49 points + 2401 hom pairs + kernel: PASS
+  K7: gen=(19,5), E': y^2=x^3+0x+33, j'=0, all 49 points + 2401 hom pairs + kernel: PASS
+  target j multiset over all 8 kernels = [(0, 2), (3, 3), (5, 3)]
+  interpretation: p=43, #E=49 so ell=7 divides #E (no coprime-r transfer);
+  7 splits in Z[zeta_3]: 2 O_K-stable lines give j=0 (endomorphisms), 6 non-stable give conductor-7 order (class number 2: j in {3,5}, each x3): PASS
+
+==============================================================================
+SECTION 4: TESTS SUMMARY (EXPLICIT ISOGENIES / FAMILIES / CONTROLS)
+==============================================================================
+Example A (j=0):    E/F_43: y^2=x^3+2, #E=52=4*13, j=0, beta=6
+  pi=(-7)+(-6)phi, T=(-8)+(-6)phi; isogeny: E/F_43 -> E'/F_43: y^2=x^3+32x+1, j'=35 != 0,1728 mod 43; ell=2, r=13
+  kernel gen (9,0); P=(4,18) x=2 Q=(32,2); f(P)=(7,3), f(Q)=(22,1)
+  dual target E'': y^2=x^3+0x+42 (j=0), iso c=22; hat(f(P))=(32,2), hat(f(Q))=(15,25)
+  test counts: N=52, hom pairs=2704, subgroup r=13 all elements forward+return PASS; twist N_tw=36, N_source_tw=36, subgroup images on twist=0
+Example B (j=1728): E/F_229: y^2=x^3+7x, #E=234=2*3^2*13, j=1728 mod 229
+  pi=(-2)+(15)phi, T=(-3)+(15)phi; isogeny: E/F_229 -> E'/F_229: y^2=x^3+11x+57, j'=38 != 1728,0 mod 229; ell=3, r=13
+  kernel gen (14,95); P=(3,55) x=2 Q=(167,90); f(P)=(108,147), f(Q)=(22,111)
+  dual target E'': y^2=x^3+109x+0 (j=125), iso c=153; hat(f(P))=(62,12), hat(f(Q))=(209,44)
+  test counts: N=234, hom pairs=54756, subgroup r=13 all elements forward+return PASS; twist N_tw=226, N_source_tw=226, subgroup images on twist=0
+Collision control: p=13, E:y^2=x^3+7x, #E=18, r=ell=3;
+  K1=<P> maps P,Q,O all to O (forward collapse);
+  K2!=<P> gives E2': y^2=x^3+3x+12, forward f2(P),f2(Q) nonzero distinct,
+  but dual g2(f2(P))=g2(f2(Q))=O because f2(<P>)=ker(g2) and [3]P=O.
+Velu fixtures: ell=5 p=31: 6 kernels, j multiset [(6, 3), (25, 3)]; ell=7 p=43: 8 kernels, j multiset [(0, 2), (3, 3), (5, 3)]
+
+==============================================================================
+SECTION 5: COST ACCOUNTING, PREPROCESSING, AND STOPPING RULES
+==============================================================================
+
+Charged stage ledger (fixed small ell; all entries are overhead before the
+source theorem's T <= D_*(Y^10 + Y^6 n^(d/4)) clock; no exponent change):
+
+1. Path/isogeny discovery
+   - Toy observed: x-scan over p values builds E(F_p); exact counts:
+       Example A p=43, N=52, ell=2;
+       Example B p=229, N=234, ell=3;
+       fixture ell=5 p=31 N=25; fixture ell=7 p=43 N=49.
+     Kernel found by testing all N rational points for ell-torsion (N tests;
+     dual repeats N tests for E[ell]), then Velu sums over ell-1 terms.
+   - Charged model for supplied/constructed small-degree f:
+       division polynomial/ kernel polynomial of degree (ell^2-1)/2 (ell=2:
+       cubic x^3+A x+B); gcd(x^p-x, psi_ell) / polynomial factorization to
+       obtain an F_p-rational kernel: poly(ell, log p) field ops (fixed ell:
+       poly(log p)); Velu target O(ell) field ops; dual kernel f(E[ell]) from
+       ell-torsion / division polynomial O(ell^2 log p); total discovery
+       poly(ell, log p).  If no F_p-rational kernel/path exists: STOP.
+2. Field of definition
+   - Kernel stable under Frobenius (kernel polynomial in F_p[x]); f maps
+     E(F_p) to E'(F_p); p does not divide ell (separable).
+   - Toy: checked formula coefficients in F_p and image of ALL N points in
+     E'(F_p); dual maps ALL N' points back.  General charge: O(ell log p).
+3. Map evaluation
+   - f(P), f(Q) (and dual f_hat(P'), f_hat(Q')): O(ell) field ops per point
+     using ell-1 precomputed (x_Q,t_Q,u_Q) terms + one inversion (batchable).
+   - Toy terms ell-1: Example A 1, Example B 2;
+     fixtures ell=5 -> 4, ell=7 -> 6.  For fixed ell in {2,3,5,7}, O(ell)=O(1).
+4. Degree tests
+   - gcd(ell,r)=1, ell!=p, r odd prime, r!=p, ord(P)=ord(Q)=r via [r]P=[r]Q=O,
+     dual relation on generators.  Toy: exact integer/point tests; general
+     charge O(log r) group ops (poly(log p, log r) field ops).
+5. Admissibility (after transport to source E)
+   - r odd prime !=p, r | #E_odd, p does not divide #E, 2P!=O; four columns
+     P,phi(P),Q,phi(Q) distinct x, nonzero y; fixed bases W_t (4 values) and
+     W_pair (6 values) nonzero.  Toy: Example A W_t=[1, 42, 1, 42],
+     W_pair=[42, 1, 23, 23, 28, 42]; Example B W_t=[1, 228, 1, 228],
+     W_pair=[6, 1, 170, 170, 228, 105]; all nonzero.
+   - General: O(1) fixed-index net evaluations/net bases already in source
+     preprocessing; check on mapped P1,Q1 = f_hat(P'),f_hat(Q') if starting
+     on E'.  Failed check falls to source fallback/exception, not sqrt6 claim.
+6. Verification on source/target
+   - Toy exhaustive: image check N points, homomorphism N^2 pairs:
+       Example A 52 pts / 2704 pairs; Example B
+       234 pts / 54756 pairs; dual f_hat o f=[ell] on N
+       and f o f_hat=[ell] on N'; all r subgroup elements forward and return;
+       all r-1 nonzero scalar logs both directions.
+     Fixtures exhaustive: ell=5 total 3750 hom pairs,
+       ell=7 total 19208 hom pairs; 0 failures.
+   - Algorithmic verification charge (NOT exhaustive): check target equation,
+     f(P),f(Q) in E', f(Q)=[x]f(P) unknown so verify f_hat(f(P))=[ell]P and
+     f_hat(f(Q))=[ell]Q, and admissibility on source: O(log r) group ops per
+     point + algebraic Velu/duality identities; poly(log p, ell).
+7. Preprocessing / memory
+   - Transport data: ell-1 kernel terms (x_Q,t_Q,u_Q), target (A',B'), dual
+     kernel terms, isomorphism scaling c (c^2,c^3), ell^{-1} mod r:
+     O(ell) field elements = O(ell log p) bits; time O(ell + log r).
+   - Source preprocessing (Frobenius orientation A,B, fixed gate bases, Y and
+     Zhang parameters) is unchanged and performed only on E, not on E'; NO
+     new covariance formula or E'-gate bases are required.
+   - Total transport overhead poly(ell, log p, log r); for fixed ell this is
+     poly(log p) = 2^{O(log log p)}, absorbed by D_*=2^{O(sqrt n)} and
+     negligible against Y^10 + Y^6 n^{d/4}.  sqrt(6) leading constant and
+     h1 <= d/2+O(1) are inherited unchanged.  If ell is allowed to grow, all
+     discovery/evaluation/dual charges must be re-priced; stop if they are
+     not dominated/absorbed.
+
+Stopping rules:
+  - STOP at unavailable F_p-rational path: no F_p-rational isogeny of
+    controlled degree from a verified E to E' (e.g. only over F_{p^k}, k>1;
+    target/source quadratic twist with opposite trace; no Frobenius-stable
+    kernel line).  Twists above: #twist=36/226 (r=13 does not divide),
+    no F_p-isogeny since tr(E)=t != -t=tr(twist); sqrt(d) not in F_p.
+  - STOP at uncontrolled kernel: gcd(ell,r)>1, any nonzero subgroup element
+    in ker f, inseparability p|ell, non-rational kernel, or dual-composition
+    failure ([ell]=0 on E[r] when r|ell; for prime ell=r the dual kernel on
+    E'[r] is the image line f(E[r]), not necessarily all r-torsion).  Collision control:
+    r=ell=3; kernel K1=<P> gives f(P)=f(Q)=O; K2!=<P> is forward injective
+    but g2(f2(P))=g2(f2(Q))=O.
+  - STOP/fallback if transported source instance fails odd-block or
+    admissibility checks (no sqrt6 claim for that input without fallback).
+  - NO generic-curve or all-CM claim: only curves with an explicit rational
+    coprime isogeny to a verified j=0/j=1728 curve.  Other CM discriminants
+    (D0>1 covariance) and generic curves are NOT covered; no claim that every
+    curve in the isogeny class is reachable without charging a path.
+
+TOY vs THEOREM: this script verifies finite identities on tiny prime fields
+(and exact Velu formulas), NOT Zhang's analytic/geometric pipeline, NOT a
+speedup of ECDLP, NOT O(n^(1/3)) or practical cryptanalysis.
+
+
+==============================================================================
+SECTION 6: ASSERTION AND RUNTIME SUMMARY
+==============================================================================
+Assertions passed: 3593; failed: 0
+Deterministic Python stdlib toy runtime: 0.711 s
+ALL C12-09 TOY ASSERTIONS PASSED

@@ -1,0 +1,208 @@
+
+==============================================================================
+SECTION 1: Fixture, shell identity, cone domain, and brute-force ring sum
+==============================================================================
+Ring R = (Z/27Z)[X]/(X^3 + 2 X^2 + 1), residue field F_{3^3},
+p=3, e=2, M0=3^(e+1)=27, 26 nonzero residues; interpolation nodes used = 18
+f~ lower coefficients [1,0,2] (monic cubic); f mod 3 irreducible; verified by construction.
+
+Shell identity A=2, B=5, h=1, cutoff m=4 (real Lemma 6.1 shell system):
+  shell counts a_j(r) for r in Z/5, j=0,1,2,3,4:
+    r=0: (1, 0, 0, 0, 0)  sum c_j a_j(r)=1
+    r=1: (0, 1, 1, 0, 1)  sum c_j a_j(r)=1
+    r=2: (0, 1, 1, 0, 1)  sum c_j a_j(r)=1
+    r=3: (0, 1, 1, 0, 1)  sum c_j a_j(r)=1
+    r=4: (0, 1, 1, 0, 1)  sum c_j a_j(r)=1
+  rational weights c = ['1', '0', '1/3', '0', '2/3']
+  cleared table a = 3*c = [3, 0, 1, 0, 2]  (D_i=3 per level; two levels D_w=9, M0=27)
+  shell range tuples J<=4: 13  nonzero-weight tuples: 9
+  total cleared weight per level over all shell tuples = 15 ; two levels = 225
+
+Cone domain (l,nu,k) in [-1,1] x [-2,2] x [-2,1]:
+  domain points=60; support chi=+1 (nu>=0,k>=0): 18; chi=-1 (nu<0,k<0): 12
+  off-support cancellation A=B=1 (nu>=0,k<0): 18; off-support A=B=0: 12
+  P range [-6,4], strict shift s_P=7; E range [-1,6], E*= 6 on support, support E range [0,6], shift s_E=2
+  negative P on support: 10 points; e.g. (-1, -1, -1, -1, 2)
+  negative E off support: 8 points; with A=B=1 (cancelling sides): 4; with A=B=0: 4
+    E<0 example (l,nu,k)=( 0,1,-2 ): P=-3, E=-1, indA=1, indB=1, chi=0
+    E<0 example (l,nu,k)=( 0,2,-2 ): P=-5, E=-1, indA=1, indB=1, chi=0
+    E<0 example (l,nu,k)=( 0,-2,1 ): P=-3, E=-1, indA=0, indB=0, chi=0
+    E<0 example (l,nu,k)=( 0,-1,1 ): P=-2, E=-1, indA=0, indB=0, chi=0
+  node count (new shift, K=1, r0=1): N' = 1+E*+K*(u_P+s_P) = 1+6+1*11 = 18
+  local positive-exponent budget W = (u_P+s_P)+(E_max+s_E)+s_E = 11+8+2 = 21; D_Z=(m-1)W=42
+
+Tuple counts for the separated sum (two shell levels, outer 60 points):
+  table-range shell tuples per level = 13 (J=0,1,2,4); pairs = 169; full table-range tuples = 60*169 = 10140
+  nonzero-weight tuples (J in {0,2,4}) per level = 9; pairs = 81; total = 60*81 = 4860
+  cone-support nonzero-weight tuples (30 outer * 81) = 2430 ; evaluated in full brute force = 2430
+  full-tuple brute-force time = 0.079 s
+  T1 (brute force in R) = (0, 9, 0)  nonzero nonunit: True
+
+Interpolation nodes: 18 distinct nonzero lifts in R (out of 26 nonzero residues).
+  nodes where U(lambda) is nonunit: 1 [(1, (2, 0, 0), (3, 6, 0))]
+  nodes with zero separated-sum value: 1 [(1, (2, 0, 0))]
+  nodes with nonzero nonunit value: 17  (includes lambda* = (0, 1, 0) value (0, 9, 0) )
+  nodes with unit value: 0
+
+Direct canonical series H_can(t) mod t^2 in R (via signed unit-series powers):
+  H_can low coefficients = [(19, 0, 0), (0, 12, 0)]
+  D_w*H_can = 9*H_can low coefficients = [(9, 0, 0), (0, 0, 0)]
+  H_can mod 3 low coefficients = [(1, 0, 0), (0, 0, 0)]
+
+==============================================================================
+SECTION 2: Integer polynomial Z(X), low-coefficient interpolation, late 9-division
+==============================================================================
+Base representatives at lambda* = X in R (coeffs in [0,27)):
+  U(lambda*) = [1, 1, 3]  lambda* = [0, 1, 0]  lambda*^{-1} = [0, 25, 26]
+
+Exact integer Z(X) = sum_support 225*chi * U^(P+s)*lambda^(E+sE)*lambda_inv^sE:
+  l1 norms: ||U||_1=5, ||lambda||_1=1, ||lambda_inv||_1=51
+  actual degree=33 (paper bound D_Z=(m-1)W=42); max |coeff|=4865525206425 (43 bits, log2=42.1457)
+  certified U_Z=(2C+1)^s ... explicit term/L1 bound = 857263183593750 (50 bits, log2=49.6067)
+  Z(X) direct integer-polynomial build time = 0.006 s
+  reduce Z(X) mod (27, f~) -> (0, 9, 0) ; equals T1: True
+
+Interpolation over R at 18 nodes (time 0.037 s):
+  interpolated degree=16 < N'=18; degree bound check passed
+  raw low coefficients before undo = [(9, 0, 0), (9, 0, 0)]
+  undone low coefficients = [(9, 0, 0), (0, 0, 0)]  == 9*H_can: True
+  recovered mod-3 low coefficients = [(1, 0, 0), (0, 0, 0)]  == H_can mod3: True
+  count of node values: zero=1, nonzero nonunit=17, unit=0
+
+==============================================================================
+SECTION 3: Auxiliary primes, primitive roots, cyclic discrete-log evaluation, CRT
+==============================================================================
+Auxiliary prime threshold: ell > D_Z + sum_j deg V_j + 2 = 42 + 5 + 2 = 49
+Primes used (9): [53, 59, 61, 67, 71, 73, 79, 83, 89]
+Product = 38655288426304091 (56 bits, log2=55.1015) > 2*U_Z (1714526367187500, 51 bits); stop after first complete reconstruction.
+
+Direct auxiliary-prime evaluation (time 0.995 s):
+  ell= 53 (N=52): primitive root rho=2, factor(N)=[2, 13], trials=1, power/log tables=52/53, X points=43 (skipped roots=3), check x=46, Cartesian Fourier tuples=80*80*N=332800
+  ell= 59 (N=58): primitive root rho=2, factor(N)=[2, 29], trials=1, power/log tables=58/59, X points=43 (skipped roots=4), check x=47, Cartesian Fourier tuples=80*80*N=371200
+  ell= 61 (N=60): primitive root rho=2, factor(N)=[2, 3, 5], trials=1, power/log tables=60/61, X points=43 (skipped roots=1), check x=44, Cartesian Fourier tuples=80*80*N=384000
+  ell= 67 (N=66): primitive root rho=2, factor(N)=[2, 3, 11], trials=1, power/log tables=66/67, X points=43 (skipped roots=3), check x=46, Cartesian Fourier tuples=80*80*N=422400
+  ell= 71 (N=70): primitive root rho=7, factor(N)=[2, 5, 7], trials=6, power/log tables=70/71, X points=43 (skipped roots=2), check x=45, Cartesian Fourier tuples=80*80*N=448000
+  ell= 73 (N=72): primitive root rho=5, factor(N)=[2, 3], trials=4, power/log tables=72/73, X points=43 (skipped roots=1), check x=44, Cartesian Fourier tuples=80*80*N=460800
+  ell= 79 (N=78): primitive root rho=3, factor(N)=[2, 3, 13], trials=2, power/log tables=78/79, X points=43 (skipped roots=1), check x=44, Cartesian Fourier tuples=80*80*N=499200
+  ell= 83 (N=82): primitive root rho=2, factor(N)=[2, 41], trials=1, power/log tables=82/83, X points=43 (skipped roots=2), check x=45, Cartesian Fourier tuples=80*80*N=524800
+  ell= 89 (N=88): primitive root rho=3, factor(N)=[2, 11], trials=2, power/log tables=88/89, X points=43 (skipped roots=3), check x=46, Cartesian Fourier tuples=80*80*N=563200
+  primitive-root tables: entries total = 1261  sum of lengths 2*(ell-1) over primes; table entries reported separately
+  total X-interpolation point evaluations = 387 ; each direct value sums 30 outer support terms with shell factor 225
+  total Cartesian Fourier frequency tuples across primes = 4006400
+
+Signed CRT reconstruction:
+  reconstructed degree <= 42 integer polynomial; nonzero highest index = 33 ; max |coeff| = 4865525206425  (CRT modulus bits 56 )
+  exact match to Z_REF coefficients: True
+  T3 = reduce CRT Z(X) mod (27,f~) = (0, 9, 0) ; equals T1: True
+
+==============================================================================
+SECTION 4: Exact finite Fourier reconstruction over cyclotomic rings
+==============================================================================
+Exact shell Fourier factor in Q(zeta_80):
+  shell norm counts per level (J=0,1,2,3,4): [1, 4, 4, 0, 4]
+  sum_b A_b(zeta)G_b(zeta) reduced mod Phi_80: constant = 1200 ; nonzero higher remainder terms = 0
+  (1/80)*constant = 15 ; equals exact shell sum 15: True
+Exact Fourier reconstruction time = 24.562 s
+  Cyclotomic reductions: shell nonconstant remainder max = 0 ; exact root-collapse steps = 852200 ; every outer inverse DFT collapsed to an exact integer.
+  shell frequencies per level = 80; cyclic frequencies N=ell-1 per prime;
+  Cartesian frequency tuples per prime = 80*80*(ell-1); total over primes = 4006400
+  (computed factorized because P(z),E(z) depend only on outer variables; the
+   Cartesian product is reported as the paper's frequency count, not iterated.)
+  T4 = (0, 9, 0) ; equals T1: True
+
+==============================================================================
+SECTION 5: Certified numerical damping, finite Gaussian enumeration, interval rounding
+==============================================================================
+Paper parameters: h=2 tables, m=4, L'=8h(m+1)=80, A*=ell;
+effective mass bound B_* = 60 outer box points * (1+ceil(sqrt(10)))^4 = 37500 (ceil log2=16); P0=8+2 ceil(log2 ell); P_f=P0+ceil(log2 B_*)+h ceil(log2 A_*)+12
+shell enumeration radius R=2 (25 shell points per level; direct norm counts: 0:1, 1:4, 2:4, 4:4, 5:8, 8:4).
+
+Charged failed precision level: dps=25 attempted at ell=53; |T-15|_upper+tail = 2.83193e+42, error bound = 1.1869344e+87; fails <1/4: True
+
+Certified damped evaluation (high precision dps=120, time 1.037 s):
+  failed precision levels charged: 1 (dps=25)
+  ell= 53: P0=20, P_f=60, R=2, box points/level=25, tail_bound=3.29329e-81, |T-15|_upper+tail=2.12275e-53, max rounded error bound=1.90411e-49, max interval width=[2.6921281687589225958850027779894052194359067431757751113114603898067830334906713279638814932489244152008082143939817264552874e-49, 2.6921281687589225958850027779894052194359067431757751113114603898067830334906713279638814932489244152008082143939817264552874e-49], mismatches=0
+  ell= 59: P0=20, P_f=60, R=2, box points/level=25, tail_bound=3.29329e-81, |T-15|_upper+tail=2.12275e-53, max rounded error bound=2.30531e-49, max interval width=[3.2593658765576253502019097178333267205210643512696675260693935154182456793432208050933949851374937735876005806375297156415185e-49, 3.2593658765576253502019097178333267205210643512696675260693935154182456793432208050933949851374937735876005806375297156415185e-49], mismatches=0
+  ell= 61: P0=20, P_f=60, R=2, box points/level=25, tail_bound=3.29329e-81, |T-15|_upper+tail=2.12275e-53, max rounded error bound=2.67467e-49, max interval width=[3.7815847186580183621127129322928100072343840539592827650528875040764176390169965141967566125904623892452824416236532612415408e-49, 3.7815847186580183621127129322928100072343840539592827650528875040764176390169965141967566125904623892452824416236532612415408e-49], mismatches=0
+  ell= 67: P0=22, P_f=64, R=2, box points/level=25, tail_bound=1.14848e-86, |T-15|_upper+tail=3.3437e-49, max rounded error bound=4.66446e-45, max interval width=[6.5898444274062468932171181494088534757412888774195865179222821020099346456749799511663203381601309820819384726542612170520912e-45, 6.5898444274062468932171181494088534757412888774195865179222821020099346456749799511663203381601309820819384726542612170520912e-45], mismatches=0
+  ell= 71: P0=22, P_f=64, R=2, box points/level=25, tail_bound=1.14848e-86, |T-15|_upper+tail=3.3437e-49, max rounded error bound=4.41369e-45, max interval width=[6.2355517162553734043344773886879473748949830237948775653458153223319811701010562978778084920224895314323718881029568505439142e-45, 6.2355517162553734043344773886879473748949830237948775653458153223319811701010562978778084920224895314323718881029568505439142e-45], mismatches=0
+  ell= 73: P0=22, P_f=64, R=2, box points/level=25, tail_bound=1.14848e-86, |T-15|_upper+tail=3.3437e-49, max rounded error bound=4.08266e-45, max interval width=[5.7678853375362203990093915845363513217778592970102617479448791731570825823434770755369728551208028165749439964952350867531207e-45, 5.7678853375362203990093915845363513217778592970102617479448791731570825823434770755369728551208028165749439964952350867531207e-45], mismatches=0
+  ell= 79: P0=22, P_f=64, R=2, box points/level=25, tail_bound=1.14848e-86, |T-15|_upper+tail=3.3437e-49, max rounded error bound=4.57418e-45, max interval width=[6.4622990513919324372193674755493272794366187701146912949947540613258713944683674359824560735505800598480945022157916451091475e-45, 6.4622990513919324372193674755493272794366187701146912949947540613258713944683674359824560735505800598480945022157916451091475e-45], mismatches=0
+  ell= 83: P0=22, P_f=64, R=2, box points/level=25, tail_bound=1.14848e-86, |T-15|_upper+tail=3.3437e-49, max rounded error bound=5.27636e-45, max interval width=[7.4543186426143782060907616055678643618062751602638763622088610444241411260753536651902892427359761216668809389594438713320429e-45, 7.4543186426143782060907616055678643618062751602638763622088610444241411260753536651902892427359761216668809389594438713320429e-45], mismatches=0
+  ell= 89: P0=22, P_f=64, R=2, box points/level=25, tail_bound=1.14848e-86, |T-15|_upper+tail=3.3437e-49, max rounded error bound=6.10894e-45, max interval width=[8.6305704436352781891811289311612726166160105942979100847627307529549466649807801941081485719129457378234419996697743681391904e-45, 8.6305704436352781891811289311612726166160105942979100847627307529549466649807801941081485719129457378234419996697743681391904e-45], mismatches=0
+  global max error bound = 6.108941702e-45 < 1/4: True
+  T5 = (0, 9, 0) ; equals T1: True
+
+==============================================================================
+SECTION 6: Negative controls
+==============================================================================
+Early-division control (i): divide cleared low coefficients by 9 then reduce mod 3
+  without the series edge undo: recovered = [(1, 0, 0), (1, 0, 0)]
+  correct H_can mod 3             = [(1, 0, 0), (0, 0, 0)] ; mismatching coefficients = 1/2
+Early-division control (ii) (Example 7.1 in (Z/9)[t], K=1, 3+t^2):
+  low coefficient=3 divisible by 3; node value at t=1 is 4 not divisible by 3;
+  dividing node values early is undefined/nonintegral.
+Early-division control (iii) at nonunit node lambda=-1: (2, 0, 0)
+  U(-1)=(3, 6, 0) (nonzero nonunit); U(-1)^3=(0, 0, 0); U_sh(-1)=U(-1)^7=(0, 0, 0); inverse exists: False
+
+Independent/inconsistent lift control:
+  (i) Z/9 lift ambiguity (p=3 analogue of Example 7.1): 1+2=3 vs 4+2=6; after /3 mod 3 -> 1 vs 2
+  (ii) actual fixture: redundant shell class J1=2 (weight 4) uses independent lift
+       U_B(t)=U_A(t)+3t (same mod 3); other shell classes (weight 11) use U_A
+    off-support A=B=1 points checked: 18; same-lift residual nonzero: 0; independent-lift weighted residual nonzero: 12/18
+    node value at lambda*: correct=(0, 9, 0), inconsistent=(9, 0, 18); recovered mod-3 low coefficients mismatches=1/2
+
+Wrong-cone-sign control (chi -> -chi):
+  node value at lambda*: correct=(0, 9, 0), wrong=(0, 18, 0); recovered mod-3 low coefficient mismatches=1/2
+
+Omitted radial/tail control (numerical damping radius R=1 instead of R=2):
+  ell=53: box points/level=9 (omits J=4 points and beyond); |T_R1-15|_upper+tail=32.0, max error bound=593216.0 > 1/4, rounded residues mismatching on X points: 42/43
+
+Undo-at-node control (multiply node values by U'(lambda)^s before interpolation):
+  recovered mod-3 low coefficient mismatches = 2/2
+
+==============================================================================
+SECTION 7: Five-way reconciliation and accounting summary
+==============================================================================
+All five node-value outputs (same input, lambda* = X in R):
+  (1) brute-force separated sum in lifted ring R       = (0, 9, 0)
+  (2) integer Z(X) reduction / interpolation + late /9 = (0, 9, 0)  (ring value); H_can mod 3 = [(1, 0, 0), (0, 0, 0)]
+  (3) auxiliary-prime discrete-log CRT                 = (0, 9, 0)
+  (4) exact finite Fourier cyclotomic reconstruction   = (0, 9, 0)
+  (5) certified numerical damping + interval rounding  = (0, 9, 0)
+  five-way reconciliation in R (mod 27): True
+  after late division by 9 and reduction mod 3:
+    H_can(t) low coefficients mod 3 = [(1, 0, 0), (0, 0, 0)]
+    interpolated/undone/div-9 result = [(1, 0, 0), (0, 0, 0)] ; agrees: True
+
+Measured counts and resource accounting:
+  shell tuple counts per level: range(J<=4)=13, nonzero-weight(SHELL_NONZERO)=9; table total weight=15; two-level scalar=225
+  outer domain points=60; cone-support=30 (+18/-12); off-support=30 (18 cancel/12 zero)
+  full table-range tuples=60*169=10140; nonzero-weight tuples=4860; cone-support nonzero tuples=2430
+  interpolation nodes used=18; nonzero residues available=26; actual polynomial degree=16
+  integer Z(X): degree=33 (bound 42); max|coeff|=4865525206425 (43 bits, log2=42.1457); certified U_Z=857263183593750 (50 bits)
+  auxiliary primes=9 [53, 59, 61, 67, 71, 73, 79, 83, 89]; CRT modulus bits=56; sum power+log table entries=1261
+  total X-interpolation points evaluated (all primes)=387 (43 per prime); direct outer support terms=30 per point
+  primitive-root power tables lengths sum=626; log tables sum=635
+  Fourier frequency tuples: 80 table frequencies per level, 80*80*(ell-1) per prime; total Cartesian over primes=4006400; computed factorized exactly
+  Gaussian damping: truncation radius R=2, shell box points=25 per level per b, frequencies b=0..79; P_f range 60..64; dps=120; charged failed precision levels=1
+  peak tracemalloc Python memory = 1.155 MiB (current 1.153 MiB)
+  assertions passed=541, failed=0
+  total deterministic runtime = 27.454 s
+
+Exhaustive reference vs claimed fast evaluator (kept separate):
+  exhaustive ring reference: 10140 table-range tuples, 4860 nonzero-weight, 2430 cone-support nonzero
+  brute-force per-node work: 4860 nonzero shell/outer tuples (2430 with cone support); 18 nodes for interpolation; direct Z(X) has 34 coefficients
+  fast toy auxiliary-prime evaluator: 9 primes * 43 X points * 30 outer support terms = 11610 outer term lookups after exact shell-sum factorization (would be 1880820 full tuples without factorization)
+  exact finite Fourier: 852200 root-collapse steps; 4006400 Cartesian frequency tuples reported, evaluated factorized
+  damped numerical evaluator: 9 primes * 80 shell frequencies * 6 distinct shell norms (25 enumerated box points) = 4320 frequency/norm terms; charged failed precision levels=1
+  The factorizations are toy-specific (unit exponents depend only on outer (l,nu,k));
+  they are not a claim that the general Section-8/10 evaluator is fast.
+
+Scope / non-claims:
+  This is one finite exact oracle on a reduced shell/cone fixture, with
+  clear surrogate reductions: units/exponents depend on (l,nu,k) only, so the
+  shell table sums factor and the paper's Cartesian Fourier frequency product
+  is evaluated factorized; outer variables are cut by explicit affine intervals;
+  the elliptic-net/Tate degeneration itself is not constructed.  No O(n^(1/3)),
+  practical-ECDLP, or leading-constant claim is made.

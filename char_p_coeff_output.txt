@@ -1,0 +1,37 @@
+Characteristic-p coefficient extraction / section toy (tiny p, m=2,3)
+All arithmetic exact mod p; synthetic S_3/S_4 over y^2=x^3+x+1 unless noted.
+
+A. Zero-indicator identity C_T = B^m - sum_{A^m} S_T(x)^(p-1) (mod p)
+  T101 p=101 m=2 B=2 A=x-coords(first 2): identity matches zeros mod p on 3/3 targets (bits: 0, 2)
+  T101 p=101 m=3 B=2 A=x-coords(first 2): identity matches zeros mod p on 3/3 targets (bits: 0, 2)
+  T101 m=2 B=2 signed-sum target x=2: grid zeros=2 (ordered signed x tuples; includes repeated/sign branches)
+  T101 m=2 B=2 signed-sum target x=63: grid zeros=2 (ordered signed x tuples; includes repeated/sign branches)
+  Caveat1 p=11 m=2 A=F_11 (B=11) T=0: exact grid zeros=12, B^2-sum*S^(p-1) mod p=1 (=zeros mod p); difference=11 (positive multiple of p)
+  Caveat2 p=5 m=3 A={1,2,3,4} B=4 T=1: exact grid zeros=10, B^3-sum*S^(p-1) mod p=0; residue 0 cannot distinguish 10 zeros from 0
+
+B. Rational W_A / section extraction and state/transition dimensions
+   delta=deg_i(H) (H=(prod Q_A(z_i))*S_T^*), Dstate=prod delta,
+   box=prod((p-1)*delta_i+1) dense positions of H^(p-1),
+   #sections=p^m, rank1=F_p-rank of one-step section numerators,
+   orbit=reachable span from N0 under repeated sections (selected m=2).
+  m=2 p= 5 B=2 interval  A=[1, 2] | delta=[4, 4] Dstate=16 sections=25 nz=25 uniq=25 rank1=15 orbit=- | box=289 Hpow_terms=234 | sec_sum=3 brute=3 zeros=1 ok=True
+  m=2 p= 7 B=2 interval  A=[1, 2] | delta=[4, 4] Dstate=16 sections=49 nz=49 uniq=49 rank1=16 orbit=16 | box=625 Hpow_terms=544 | sec_sum=4 brute=4 zeros=0 ok=True
+  m=2 p=11 B=2 interval  A=[1, 2] | delta=[4, 4] Dstate=16 sections=121 nz=121 uniq=121 rank1=12 orbit=12 | box=1681 Hpow_terms=1534 | sec_sum=4 brute=4 zeros=0 ok=True
+  m=2 p=13 B=2 interval  A=[1, 2] | delta=[4, 4] Dstate=16 sections=169 nz=169 uniq=169 rank1=14 orbit=14 | box=2401 Hpow_terms=2208 | sec_sum=4 brute=4 zeros=0 ok=True
+  m=2 p=17 B=2 interval  A=[1, 2] | delta=[4, 4] Dstate=16 sections=289 nz=289 uniq=289 rank1=15 orbit=- | box=4225 Hpow_terms=3957 | sec_sum=3 brute=3 zeros=1 ok=True
+  m=2 p=13 B=3 interval  A=[1, 2, 3] | delta=[5, 5] Dstate=25 sections=169 nz=169 uniq=169 rank1=25 orbit=- | box=3721 Hpow_terms=3427 | sec_sum=9 brute=9 zeros=0 ok=True
+  m=2 p=13 B=3 subgroup  A=[1, 3, 9] | delta=[5, 5] Dstate=25 sections=169 nz=169 uniq=169 rank1=25 orbit=- | box=3721 Hpow_terms=3151 | sec_sum=9 brute=9 zeros=0 ok=True
+  m=2 p=13 B=3 arbitrary A=[2, 5, 7] | delta=[5, 5] Dstate=25 sections=169 nz=169 uniq=169 rank1=23 orbit=- | box=3721 Hpow_terms=3376 | sec_sum=9 brute=9 zeros=0 ok=True
+  m=2 p=11 B=5 subgroup  A=[1, 3, 4, 5, 9] | delta=[7, 7] Dstate=49 sections=121 nz=121 uniq=121 rank1=45 orbit=- | box=5041 Hpow_terms=4766 | sec_sum=1 brute=1 zeros=2 ok=True
+  m=2 p= 5 B=2 contains0 A=[0, 1] | delta=[3, 3] Dstate=9 sections=25 nz=25 uniq=25 rank1=8 orbit=- | box=169 Hpow_terms=126 | sec_sum=3 brute=3 zeros=1 ok=True
+  m=3 p= 5 B=1 interval  A=[1] | delta=[5, 5, 5] Dstate=125 sections=125 nz=125 uniq=125 rank1=91 orbit=- | box=9261 Hpow_terms=7303 | sec_sum=0 brute=0 zeros=1 ok=True
+  m=3 p= 5 B=2 interval  A=[1, 2] | delta=[6, 6, 6] Dstate=216 sections=125 nz=125 uniq=125 rank1=125 orbit=- | box=15625 Hpow_terms=12414 | sec_sum=4 brute=4 zeros=4 ok=True
+  m=3 p= 5 B=2 subgroup  A=[1, 4] | delta=[6, 6, 6] Dstate=216 sections=125 nz=125 uniq=125 rank1=91 orbit=- | box=15625 Hpow_terms=12534 | sec_sum=4 brute=4 zeros=4 ok=True
+  m=3 p= 5 B=2 arbitrary A=[2, 3] | delta=[6, 6, 6] Dstate=216 sections=125 nz=125 uniq=125 rank1=119 orbit=- | box=15625 Hpow_terms=12410 | sec_sum=3 brute=3 zeros=0 ok=True
+  m=3 p= 7 B=1 interval  A=[1] | delta=[5, 5, 5] Dstate=125 sections=343 nz=343 uniq=343 rank1=91 orbit=- | box=29791 Hpow_terms=25479 | sec_sum=0 brute=0 zeros=1 ok=True
+  Polynomial identity S^*(z)*S^*(z)^(p-1)=S^*(z^p) verified (p=7,m=2,T=1): True (9 terms)
+
+C. m=2 sign-halving denominator check (p=5,B=1): deg_i(H)=[3, 3], all exponents even=True, deg_i(H_even in w_i=z_i^2)=[6, 6] (expected 2*deg_i for m=2)
+
+Total toy runtime: 9.22 s
+No ECDLP algorithm, preprocessing/query tradeoff, or O(n^(1/3)) claim is made.

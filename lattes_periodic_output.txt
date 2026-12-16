@@ -1,0 +1,360 @@
+﻿Lattes periodic/critical dynamics toy study (exact, content-deterministic)
+seed=20261216; fixtures=8; known-label diagnostic only; no O(n^(1/3)) or ECDLP claim; wall-clock runtime varies
+Legend: 'dxc' = c irreducible factors of degree d over F_p.
+====================================================================================================
+[T101] p=101  a=59  b=6  n=#E(F_p)=107  n'=#twist=97 = {97: 1}  G=(78, 4)
+  curve nonsingular, n prime, [n]G=O, ord(G)=n: OK;  2n > p+1+2sqrt(p) + Hasse forces #E(F_p)=n: OK;  n' odd, n+n'=2(p+1): OK
+  P^1(F_p) size 102 = 1(infty) + X_E^fin 53 + X_twist^fin 48
+  phi commutes with doubling on E(F_p): phi(x([k]G))=x([2k]G) all k: OK
+  phi is a permutation of P^1(F_p), on X_E^fin and X_twist^fin: OK
+  X_E cycles: 1 fixed infty + 1 cycles of length 53 (2^L = -1 mod n; C_E=1)
+  X_twist cycles (length x count): 24x2
+  X_E cycle partition = multiplicative cosets of H=<+/-2> (|H|=106): exact check OK
+  C-th power-residue map a -> a^((n-1)/C)=a^106 mod n has image size 1 and induces exactly the cycle-ID partition: OK
+  critical values = roots of cubic x^3+59x+6: irreducible [3x1], in F_{p^3}, none in F_p
+  critical points = roots of monic C6(x) = x^6+93x^4+19x^3+68x^2+99x+70 mod p
+    C6 factorization over F_p: [3x2]; C6 squarefree, gcd(C6,den)=1; C(phi(x)) mod C6 = 0: OK
+  postcritical set = {infty} u roots(cubic); phi(branch values)=infty, phi(infty)=infty: OK; no finite critical point, critical value or finite postcritical point is in F_p; infty is rational, fixed and postcritical (unramified, multiplier 4)
+  inverse quartic phi(X)=x splitting type 1+3 explicitly checked for every x in P^1(F_p): unique rational simple root + irreducible residual cubic (101 finite x + {infty}+cubic): OK
+  dynamics over F_p: all 102 points periodic; preperiod histogram {0: 102}; basin of infty (points hitting infty) size 1 (only infty); targets hitting infty: none
+  target orbits (all 106 scalars k=1..n-1): period histogram {53: 106}; distance-to-cycle histogram {0: 106}; period constant=53
+  phase on G-cycle: 53 of 53 x-pairs = 1.000000 = 1/C_E; each phase j=0..52 occurs once; x([a]G)=phi^j(x(G)) => a=+/-2^j mod n: OK
+  algebraic closure: periodic pts exact period 1: 4+1(infty)=5; exact period m=2,3,4: nu(m)=sum_(d|m) mu(m/d)4^d = 12, 60, 240; all E(bar F_p) is torsion hence preperiodic
+  preperiodic tree over infty: exact levels L0=1, L1=3, L2=6, L3=24, L4=96; L_a=6*4^(a-2) (a>=2); x(E[2^a]) size (4^a+4)/2: a=1..4 -> 4,10,34,130; ramification at critical values: OK
+  Phi_1: deg 4, factors [4x1], linear roots=0 = rational exact-period-1 points 0: OK
+  Phi_2: deg 12, factors [2x6], linear roots=0 = rational exact-period-2 points 0: OK
+  Phi_3: deg 60, factors [12x3, 24x1], linear roots=0 = rational exact-period-3 points 0: OK
+  Phi_4: deg 240, factors [8x12, 18x8], linear roots=0 = rational exact-period-4 points 0: OK
+  --- target cycle-ID correlation tests (empirical MI, bits) ---
+  C_E=1: cycle ID is constant (one nonzero cycle) -> MI(cycleID; any scalar feature)=0 exactly; same-cycle-G fraction 1.000000 (all targets on G's cycle)
+  --- cost accounting (diagnostic, operations scale) ---
+  sqrt(n)=10.34; generic BSGS ~2sqrt(n)=20.69 group ops; Pollard rho ~sqrt(pi n/2)=12.96 group ops
+  G-cycle phase BSGS (succeeds only on fraction 1/C=1.0000): optimistic ~2sqrt(L_E)=14.56 phi evals, memory sqrt(L_E)=7.28
+  phase-BSGS caveat: numeric phasePhi is optimistic (a giant jump is not one phi eval); naive giant stepping ~L_E=53 phi evals; lift+scalar mult O(log n)=6.74 group ops per giant step -> ~sqrt(L_E)*log2(n)=49.08 group ops (O(sqrt(L_E) log n), audit shorthand ~O(sqrt(L_E log n)); worse)
+  cycle-table (C anchors + walk <=L_E; anchor selection not implemented): C*1.5*log2(n)+L_E = 1*1.5*6.74+53 = 63.11 ops, memory 1
+  ratios: cycle-table / BSGS = 3.051; cycle-table / rho = 4.868; optimistic phase-BSGS / rho (even if always on G-cycle) = 1.123
+  fixture runtime: 0.931 s
+
+====================================================================================================
+[T211] p=211  a=166  b=158  n=#E(F_p)=227  n'=#twist=197 = {197: 1}  G=(155, 121)
+  curve nonsingular, n prime, [n]G=O, ord(G)=n: OK;  2n > p+1+2sqrt(p) + Hasse forces #E(F_p)=n: OK;  n' odd, n+n'=2(p+1): OK
+  P^1(F_p) size 212 = 1(infty) + X_E^fin 113 + X_twist^fin 98
+  phi commutes with doubling on E(F_p): phi(x([k]G))=x([2k]G) all k: OK
+  phi is a permutation of P^1(F_p), on X_E^fin and X_twist^fin: OK
+  X_E cycles: 1 fixed infty + 1 cycles of length 113 (2^L = -1 mod n; C_E=1)
+  X_twist cycles (length x count): 98x1
+  X_E cycle partition = multiplicative cosets of H=<+/-2> (|H|=226): exact check OK
+  C-th power-residue map a -> a^((n-1)/C)=a^226 mod n has image size 1 and induces exactly the cycle-ID partition: OK
+  critical values = roots of cubic x^3+166x+158: irreducible [3x1], in F_{p^3}, none in F_p
+  critical points = roots of monic C6(x) = x^6+197x^4+206x^3+3x^2+166x+78 mod p
+    C6 factorization over F_p: [6x1]; C6 squarefree, gcd(C6,den)=1; C(phi(x)) mod C6 = 0: OK
+  postcritical set = {infty} u roots(cubic); phi(branch values)=infty, phi(infty)=infty: OK; no finite critical point, critical value or finite postcritical point is in F_p; infty is rational, fixed and postcritical (unramified, multiplier 4)
+  inverse quartic phi(X)=x splitting type 1+3 explicitly checked for every x in P^1(F_p): unique rational simple root + irreducible residual cubic (211 finite x + {infty}+cubic): OK
+  dynamics over F_p: all 212 points periodic; preperiod histogram {0: 212}; basin of infty (points hitting infty) size 1 (only infty); targets hitting infty: none
+  target orbits (all 226 scalars k=1..n-1): period histogram {113: 226}; distance-to-cycle histogram {0: 226}; period constant=113
+  phase on G-cycle: 113 of 113 x-pairs = 1.000000 = 1/C_E; each phase j=0..112 occurs once; x([a]G)=phi^j(x(G)) => a=+/-2^j mod n: OK
+  algebraic closure: periodic pts exact period 1: 4+1(infty)=5; exact period m=2,3,4: nu(m)=sum_(d|m) mu(m/d)4^d = 12, 60, 240; all E(bar F_p) is torsion hence preperiodic
+  preperiodic tree over infty: exact levels L0=1, L1=3, L2=6, L3=24, L4=96; L_a=6*4^(a-2) (a>=2); x(E[2^a]) size (4^a+4)/2: a=1..4 -> 4,10,34,130; ramification at critical values: OK
+  Phi_1: deg 4, factors [2x2], linear roots=0 = rational exact-period-1 points 0: OK
+  Phi_2: deg 12, factors [2x6], linear roots=0 = rational exact-period-2 points 0: OK
+  Phi_3: deg 60, factors [3x8, 6x6], linear roots=0 = rational exact-period-3 points 0: OK
+  Phi_4: deg 240, factors [2x48, 48x3], linear roots=0 = rational exact-period-4 points 0: OK
+  --- target cycle-ID correlation tests (empirical MI, bits) ---
+  C_E=1: cycle ID is constant (one nonzero cycle) -> MI(cycleID; any scalar feature)=0 exactly; same-cycle-G fraction 1.000000 (all targets on G's cycle)
+  --- cost accounting (diagnostic, operations scale) ---
+  sqrt(n)=15.07; generic BSGS ~2sqrt(n)=30.13 group ops; Pollard rho ~sqrt(pi n/2)=18.88 group ops
+  G-cycle phase BSGS (succeeds only on fraction 1/C=1.0000): optimistic ~2sqrt(L_E)=21.26 phi evals, memory sqrt(L_E)=10.63
+  phase-BSGS caveat: numeric phasePhi is optimistic (a giant jump is not one phi eval); naive giant stepping ~L_E=113 phi evals; lift+scalar mult O(log n)=7.83 group ops per giant step -> ~sqrt(L_E)*log2(n)=83.20 group ops (O(sqrt(L_E) log n), audit shorthand ~O(sqrt(L_E log n)); worse)
+  cycle-table (C anchors + walk <=L_E; anchor selection not implemented): C*1.5*log2(n)+L_E = 1*1.5*7.83+113 = 124.74 ops, memory 1
+  ratios: cycle-table / BSGS = 4.140; cycle-table / rho = 6.606; optimistic phase-BSGS / rho (even if always on G-cycle) = 1.126
+  fixture runtime: 1.953 s
+
+====================================================================================================
+[T1009] p=1009  a=1  b=14  n=#E(F_p)=1013  n'=#twist=1007 = {19: 1, 53: 1}  G=(0, 425)
+  curve nonsingular, n prime, [n]G=O, ord(G)=n: OK;  2n > p+1+2sqrt(p) + Hasse forces #E(F_p)=n: OK;  n' odd, n+n'=2(p+1): OK
+  P^1(F_p) size 1010 = 1(infty) + X_E^fin 506 + X_twist^fin 503
+  phi commutes with doubling on E(F_p): phi(x([k]G))=x([2k]G) all k: OK
+  phi is a permutation of P^1(F_p), on X_E^fin and X_twist^fin: OK
+  X_E cycles: 1 fixed infty + 11 cycles of length 46 (2^L = -1 mod n; C_E=11)
+  X_twist cycles (length x count): 9x1, 26x1, 468x1
+  X_E cycle partition = multiplicative cosets of H=<+/-2> (|H|=92): exact check OK
+  C-th power-residue map a -> a^((n-1)/C)=a^92 mod n has image size 11 and induces exactly the cycle-ID partition: OK
+  critical values = roots of cubic x^3+1x+14: irreducible [3x1], in F_{p^3}, none in F_p
+  critical points = roots of monic C6(x) = x^6+5x^4+280x^3+1004x^2+953x+449 mod p
+    C6 factorization over F_p: [3x2]; C6 squarefree, gcd(C6,den)=1; C(phi(x)) mod C6 = 0: OK
+  postcritical set = {infty} u roots(cubic); phi(branch values)=infty, phi(infty)=infty: OK; no finite critical point, critical value or finite postcritical point is in F_p; infty is rational, fixed and postcritical (unramified, multiplier 4)
+  inverse quartic phi(X)=x splitting type 1+3 explicitly checked for every x in P^1(F_p): unique rational simple root + irreducible residual cubic (1009 finite x + {infty}+cubic): OK
+  dynamics over F_p: all 1010 points periodic; preperiod histogram {0: 1010}; basin of infty (points hitting infty) size 1 (only infty); targets hitting infty: none
+  target orbits (all 1012 scalars k=1..n-1): period histogram {46: 1012}; distance-to-cycle histogram {0: 1012}; period constant=46
+  phase on G-cycle: 46 of 506 x-pairs = 0.090909 = 1/C_E; each phase j=0..45 occurs once; x([a]G)=phi^j(x(G)) => a=+/-2^j mod n: OK
+  algebraic closure: periodic pts exact period 1: 4+1(infty)=5; exact period m=2,3,4: nu(m)=sum_(d|m) mu(m/d)4^d = 12, 60, 240; all E(bar F_p) is torsion hence preperiodic
+  preperiodic tree over infty: exact levels L0=1, L1=3, L2=6, L3=24, L4=96; L_a=6*4^(a-2) (a>=2); x(E[2^a]) size (4^a+4)/2: a=1..4 -> 4,10,34,130; ramification at critical values: OK
+  Phi_1: deg 4, factors [2x2], linear roots=0 = rational exact-period-1 points 0: OK
+  Phi_2: deg 12, factors [6x2], linear roots=0 = rational exact-period-2 points 0: OK
+  Phi_3: deg 60, factors [4x6, 6x6], linear roots=0 = rational exact-period-3 points 0: OK
+  Phi_4: deg 240, factors [2x4, 6x16, 8x1, 16x8], linear roots=0 = rational exact-period-4 points 0: OK
+  --- target cycle-ID correlation tests (empirical MI, bits) ---
+  controls: R=200 random partitions of 506 x-pairs into 11 cycles of length 46 (same cycle structure as phi)
+  feature        bins   H(F)  MI_real ctrl_mean  ctrl_sd ctrl_max       z   p_emp
+  lowbit(a)         2  1.000   0.0120    0.0142   0.0063   0.0360   -0.35   0.587
+  mod3(a)           3  1.585   0.0150    0.0283   0.0089   0.0572   -1.49   0.955
+  mod5(a)           5  2.322   0.0561    0.0579   0.0132   0.1070   -0.13   0.532
+  quartile(a)       4  2.000   0.0431    0.0431   0.0121   0.0974    0.00   0.433
+  modC(a)          11  3.459   0.1821    0.1533   0.0207   0.2120    1.39   0.090
+  QR(a)             2  1.000   0.0000    0.0145   0.0069   0.0386   -2.11   1.000
+  powcoset(a)      11  3.459   3.4594    0.1531   0.0202   0.2123  163.95   0.005
+  planted control: cycleID_planted=(a-1) mod 11 -> MI(cycleID; modC(a))=3.4594 bits (expected log2(C)=3.4594)
+  algebraic positive control: MI(cycleID; powcoset(a))=3.4594 bits (expected log2(C)=3.4594)
+  --- cost accounting (diagnostic, operations scale) ---
+  sqrt(n)=31.83; generic BSGS ~2sqrt(n)=63.66 group ops; Pollard rho ~sqrt(pi n/2)=39.89 group ops
+  G-cycle phase BSGS (succeeds only on fraction 1/C=0.0909): optimistic ~2sqrt(L_E)=13.56 phi evals, memory sqrt(L_E)=6.78
+  phase-BSGS caveat: numeric phasePhi is optimistic (a giant jump is not one phi eval); naive giant stepping ~L_E=46 phi evals; lift+scalar mult O(log n)=9.98 group ops per giant step -> ~sqrt(L_E)*log2(n)=67.72 group ops (O(sqrt(L_E) log n), audit shorthand ~O(sqrt(L_E log n)); worse)
+  cycle-table (C anchors + walk <=L_E; anchor selection not implemented): C*1.5*log2(n)+L_E = 11*1.5*9.98+46 = 210.74 ops, memory 11
+  ratios: cycle-table / BSGS = 3.311; cycle-table / rho = 5.283; optimistic phase-BSGS / rho (even if always on G-cycle) = 0.340
+  fixture runtime: 3.871 s
+
+====================================================================================================
+[T2003] p=2003  a=896  b=1219  n=#E(F_p)=2039  n'=#twist=1969 = {11: 1, 179: 1}  G=(1, 46)
+  curve nonsingular, n prime, [n]G=O, ord(G)=n: OK;  2n > p+1+2sqrt(p) + Hasse forces #E(F_p)=n: OK;  n' odd, n+n'=2(p+1): OK
+  P^1(F_p) size 2004 = 1(infty) + X_E^fin 1019 + X_twist^fin 984
+  phi commutes with doubling on E(F_p): phi(x([k]G))=x([2k]G) all k: OK
+  phi is a permutation of P^1(F_p), on X_E^fin and X_twist^fin: OK
+  X_E cycles: 1 fixed infty + 1 cycles of length 1019 (2^L = +1 mod n; C_E=1)
+  X_twist cycles (length x count): 5x1, 89x1, 445x2
+  X_E cycle partition = multiplicative cosets of H=<+/-2> (|H|=2038): exact check OK
+  C-th power-residue map a -> a^((n-1)/C)=a^2038 mod n has image size 1 and induces exactly the cycle-ID partition: OK
+  critical values = roots of cubic x^3+896x+1219: irreducible [3x1], in F_{p^3}, none in F_p
+  critical points = roots of monic C6(x) = x^6+474x^4+344x^3+1935x^2+1650x+350 mod p
+    C6 factorization over F_p: [6x1]; C6 squarefree, gcd(C6,den)=1; C(phi(x)) mod C6 = 0: OK
+  postcritical set = {infty} u roots(cubic); phi(branch values)=infty, phi(infty)=infty: OK; no finite critical point, critical value or finite postcritical point is in F_p; infty is rational, fixed and postcritical (unramified, multiplier 4)
+  inverse quartic phi(X)=x splitting type 1+3 explicitly checked for every x in P^1(F_p): unique rational simple root + irreducible residual cubic (2003 finite x + {infty}+cubic): OK
+  dynamics over F_p: all 2004 points periodic; preperiod histogram {0: 2004}; basin of infty (points hitting infty) size 1 (only infty); targets hitting infty: none
+  target orbits (all 2038 scalars k=1..n-1): period histogram {1019: 2038}; distance-to-cycle histogram {0: 2038}; period constant=1019
+  phase on G-cycle: 1019 of 1019 x-pairs = 1.000000 = 1/C_E; each phase j=0..1018 occurs once; x([a]G)=phi^j(x(G)) => a=+/-2^j mod n: OK
+  algebraic closure: periodic pts exact period 1: 4+1(infty)=5; exact period m=2,3,4: nu(m)=sum_(d|m) mu(m/d)4^d = 12, 60, 240; all E(bar F_p) is torsion hence preperiodic
+  preperiodic tree over infty: exact levels L0=1, L1=3, L2=6, L3=24, L4=96; L_a=6*4^(a-2) (a>=2); x(E[2^a]) size (4^a+4)/2: a=1..4 -> 4,10,34,130; ramification at critical values: OK
+  Phi_1: deg 4, factors [4x1], linear roots=0 = rational exact-period-1 points 0: OK
+  Phi_2: deg 12, factors [4x3], linear roots=0 = rational exact-period-2 points 0: OK
+  Phi_3: deg 60, factors [2x12, 12x3], linear roots=0 = rational exact-period-3 points 0: OK
+  Phi_4: deg 240, factors [2x4, 4x24, 8x1, 16x8], linear roots=0 = rational exact-period-4 points 0: OK
+  --- target cycle-ID correlation tests (empirical MI, bits) ---
+  C_E=1: cycle ID is constant (one nonzero cycle) -> MI(cycleID; any scalar feature)=0 exactly; same-cycle-G fraction 1.000000 (all targets on G's cycle)
+  --- cost accounting (diagnostic, operations scale) ---
+  sqrt(n)=45.16; generic BSGS ~2sqrt(n)=90.31 group ops; Pollard rho ~sqrt(pi n/2)=56.59 group ops
+  G-cycle phase BSGS (succeeds only on fraction 1/C=1.0000): optimistic ~2sqrt(L_E)=63.84 phi evals, memory sqrt(L_E)=31.92
+  phase-BSGS caveat: numeric phasePhi is optimistic (a giant jump is not one phi eval); naive giant stepping ~L_E=1019 phi evals; lift+scalar mult O(log n)=10.99 group ops per giant step -> ~sqrt(L_E)*log2(n)=350.94 group ops (O(sqrt(L_E) log n), audit shorthand ~O(sqrt(L_E log n)); worse)
+  cycle-table (C anchors + walk <=L_E; anchor selection not implemented): C*1.5*log2(n)+L_E = 1*1.5*10.99+1019 = 1035.49 ops, memory 1
+  ratios: cycle-table / BSGS = 11.466; cycle-table / rho = 18.297; optimistic phase-BSGS / rho (even if always on G-cycle) = 1.128
+  fixture runtime: 3.718 s
+
+====================================================================================================
+[T3001] p=3001  a=1159  b=1467  n=#E(F_p)=3019  n'=#twist=2985 = {3: 1, 5: 1, 199: 1}  G=(1, 714)
+  curve nonsingular, n prime, [n]G=O, ord(G)=n: OK;  2n > p+1+2sqrt(p) + Hasse forces #E(F_p)=n: OK;  n' odd, n+n'=2(p+1): OK
+  P^1(F_p) size 3002 = 1(infty) + X_E^fin 1509 + X_twist^fin 1492
+  phi commutes with doubling on E(F_p): phi(x([k]G))=x([2k]G) all k: OK
+  phi is a permutation of P^1(F_p), on X_E^fin and X_twist^fin: OK
+  X_E cycles: 1 fixed infty + 1 cycles of length 1509 (2^L = -1 mod n; C_E=1)
+  X_twist cycles (length x count): 1x1, 2x1, 4x1, 99x1, 198x1, 396x3
+  X_E cycle partition = multiplicative cosets of H=<+/-2> (|H|=3018): exact check OK
+  C-th power-residue map a -> a^((n-1)/C)=a^3018 mod n has image size 1 and induces exactly the cycle-ID partition: OK
+  critical values = roots of cubic x^3+1159x+1467: irreducible [3x1], in F_{p^3}, none in F_p
+  critical points = roots of monic C6(x) = x^6+2794x^4+2331x^3+2834x^2+2255x+2128 mod p
+    C6 factorization over F_p: [3x2]; C6 squarefree, gcd(C6,den)=1; C(phi(x)) mod C6 = 0: OK
+  postcritical set = {infty} u roots(cubic); phi(branch values)=infty, phi(infty)=infty: OK; no finite critical point, critical value or finite postcritical point is in F_p; infty is rational, fixed and postcritical (unramified, multiplier 4)
+  inverse quartic phi(X)=x splitting type 1+3 explicitly checked for every x in P^1(F_p): unique rational simple root + irreducible residual cubic (3001 finite x + {infty}+cubic): OK
+  dynamics over F_p: all 3002 points periodic; preperiod histogram {0: 3002}; basin of infty (points hitting infty) size 1 (only infty); targets hitting infty: none
+  target orbits (all 3018 scalars k=1..n-1): period histogram {1509: 3018}; distance-to-cycle histogram {0: 3018}; period constant=1509
+  phase on G-cycle: 1509 of 1509 x-pairs = 1.000000 = 1/C_E; each phase j=0..1508 occurs once; x([a]G)=phi^j(x(G)) => a=+/-2^j mod n: OK
+  algebraic closure: periodic pts exact period 1: 4+1(infty)=5; exact period m=2,3,4: nu(m)=sum_(d|m) mu(m/d)4^d = 12, 60, 240; all E(bar F_p) is torsion hence preperiodic
+  preperiodic tree over infty: exact levels L0=1, L1=3, L2=6, L3=24, L4=96; L_a=6*4^(a-2) (a>=2); x(E[2^a]) size (4^a+4)/2: a=1..4 -> 4,10,34,130; ramification at critical values: OK
+  Phi_1: deg 4, factors [1x1, 3x1], linear roots=1 = rational exact-period-1 points 1: OK
+  Phi_2: deg 12, factors [1x2, 5x2], linear roots=2 = rational exact-period-2 points 2: OK
+  Phi_3: deg 60, factors [3x3, 9x3, 24x1], linear roots=0 = rational exact-period-3 points 0: OK
+  Phi_4: deg 240, factors [1x4, 3x4, 5x4, 8x18, 15x4], linear roots=4 = rational exact-period-4 points 4: OK
+  --- target cycle-ID correlation tests (empirical MI, bits) ---
+  C_E=1: cycle ID is constant (one nonzero cycle) -> MI(cycleID; any scalar feature)=0 exactly; same-cycle-G fraction 1.000000 (all targets on G's cycle)
+  --- cost accounting (diagnostic, operations scale) ---
+  sqrt(n)=54.95; generic BSGS ~2sqrt(n)=109.89 group ops; Pollard rho ~sqrt(pi n/2)=68.86 group ops
+  G-cycle phase BSGS (succeeds only on fraction 1/C=1.0000): optimistic ~2sqrt(L_E)=77.69 phi evals, memory sqrt(L_E)=38.85
+  phase-BSGS caveat: numeric phasePhi is optimistic (a giant jump is not one phi eval); naive giant stepping ~L_E=1509 phi evals; lift+scalar mult O(log n)=11.56 group ops per giant step -> ~sqrt(L_E)*log2(n)=449.05 group ops (O(sqrt(L_E) log n), audit shorthand ~O(sqrt(L_E log n)); worse)
+  cycle-table (C anchors + walk <=L_E; anchor selection not implemented): C*1.5*log2(n)+L_E = 1*1.5*11.56+1509 = 1526.34 ops, memory 1
+  ratios: cycle-table / BSGS = 13.890; cycle-table / rho = 22.165; optimistic phase-BSGS / rho (even if always on G-cycle) = 1.128
+  fixture runtime: 5.268 s
+
+====================================================================================================
+[T4001] p=4001  a=2763  b=1486  n=#E(F_p)=3917  n'=#twist=4087 = {61: 1, 67: 1}  G=(3, 1329)
+  curve nonsingular, n prime, [n]G=O, ord(G)=n: OK;  2n > p+1+2sqrt(p) + Hasse forces #E(F_p)=n: OK;  n' odd, n+n'=2(p+1): OK
+  P^1(F_p) size 4002 = 1(infty) + X_E^fin 1958 + X_twist^fin 2043
+  phi commutes with doubling on E(F_p): phi(x([k]G))=x([2k]G) all k: OK
+  phi is a permutation of P^1(F_p), on X_E^fin and X_twist^fin: OK
+  X_E cycles: 1 fixed infty + 1 cycles of length 1958 (2^L = -1 mod n; C_E=1)
+  X_twist cycles (length x count): 30x1, 33x1, 660x3
+  X_E cycle partition = multiplicative cosets of H=<+/-2> (|H|=3916): exact check OK
+  C-th power-residue map a -> a^((n-1)/C)=a^3916 mod n has image size 1 and induces exactly the cycle-ID partition: OK
+  critical values = roots of cubic x^3+2763x+1486: irreducible [3x1], in F_{p^3}, none in F_p
+  critical points = roots of monic C6(x) = x^6+1812x^4+1713x^3+2696x^2+833x+1885 mod p
+    C6 factorization over F_p: [3x2]; C6 squarefree, gcd(C6,den)=1; C(phi(x)) mod C6 = 0: OK
+  postcritical set = {infty} u roots(cubic); phi(branch values)=infty, phi(infty)=infty: OK; no finite critical point, critical value or finite postcritical point is in F_p; infty is rational, fixed and postcritical (unramified, multiplier 4)
+  inverse quartic phi(X)=x splitting type 1+3 explicitly checked for every x in P^1(F_p): unique rational simple root + irreducible residual cubic (4001 finite x + {infty}+cubic): OK
+  dynamics over F_p: all 4002 points periodic; preperiod histogram {0: 4002}; basin of infty (points hitting infty) size 1 (only infty); targets hitting infty: none
+  target orbits (all 3916 scalars k=1..n-1): period histogram {1958: 3916}; distance-to-cycle histogram {0: 3916}; period constant=1958
+  phase on G-cycle: 1958 of 1958 x-pairs = 1.000000 = 1/C_E; each phase j=0..1957 occurs once; x([a]G)=phi^j(x(G)) => a=+/-2^j mod n: OK
+  algebraic closure: periodic pts exact period 1: 4+1(infty)=5; exact period m=2,3,4: nu(m)=sum_(d|m) mu(m/d)4^d = 12, 60, 240; all E(bar F_p) is torsion hence preperiodic
+  preperiodic tree over infty: exact levels L0=1, L1=3, L2=6, L3=24, L4=96; L_a=6*4^(a-2) (a>=2); x(E[2^a]) size (4^a+4)/2: a=1..4 -> 4,10,34,130; ramification at critical values: OK
+  Phi_1: deg 4, factors [4x1], linear roots=0 = rational exact-period-1 points 0: OK
+  Phi_2: deg 12, factors [2x6], linear roots=0 = rational exact-period-2 points 0: OK
+  Phi_3: deg 60, factors [12x5], linear roots=0 = rational exact-period-3 points 0: OK
+  Phi_4: deg 240, factors [8x12, 16x9], linear roots=0 = rational exact-period-4 points 0: OK
+  --- target cycle-ID correlation tests (empirical MI, bits) ---
+  C_E=1: cycle ID is constant (one nonzero cycle) -> MI(cycleID; any scalar feature)=0 exactly; same-cycle-G fraction 1.000000 (all targets on G's cycle)
+  --- cost accounting (diagnostic, operations scale) ---
+  sqrt(n)=62.59; generic BSGS ~2sqrt(n)=125.17 group ops; Pollard rho ~sqrt(pi n/2)=78.44 group ops
+  G-cycle phase BSGS (succeeds only on fraction 1/C=1.0000): optimistic ~2sqrt(L_E)=88.50 phi evals, memory sqrt(L_E)=44.25
+  phase-BSGS caveat: numeric phasePhi is optimistic (a giant jump is not one phi eval); naive giant stepping ~L_E=1958 phi evals; lift+scalar mult O(log n)=11.94 group ops per giant step -> ~sqrt(L_E)*log2(n)=528.14 group ops (O(sqrt(L_E) log n), audit shorthand ~O(sqrt(L_E log n)); worse)
+  cycle-table (C anchors + walk <=L_E; anchor selection not implemented): C*1.5*log2(n)+L_E = 1*1.5*11.94+1958 = 1975.90 ops, memory 1
+  ratios: cycle-table / BSGS = 15.786; cycle-table / rho = 25.190; optimistic phase-BSGS / rho (even if always on G-cycle) = 1.128
+  fixture runtime: 3.008 s
+
+====================================================================================================
+[T8009] p=8009  a=5261  b=6208  n=#E(F_p)=7963  n'=#twist=8057 = {7: 1, 1151: 1}  G=(5320, 2450)
+  curve nonsingular, n prime, [n]G=O, ord(G)=n: OK;  2n > p+1+2sqrt(p) + Hasse forces #E(F_p)=n: OK;  n' odd, n+n'=2(p+1): OK
+  P^1(F_p) size 8010 = 1(infty) + X_E^fin 3981 + X_twist^fin 4028
+  phi commutes with doubling on E(F_p): phi(x([k]G))=x([2k]G) all k: OK
+  phi is a permutation of P^1(F_p), on X_E^fin and X_twist^fin: OK
+  X_E cycles: 1 fixed infty + 3 cycles of length 1327 (2^L = -1 mod n; C_E=3)
+  X_twist cycles (length x count): 3x1, 575x1, 1725x2
+  X_E cycle partition = multiplicative cosets of H=<+/-2> (|H|=2654): exact check OK
+  C-th power-residue map a -> a^((n-1)/C)=a^2654 mod n has image size 3 and induces exactly the cycle-ID partition: OK
+  critical values = roots of cubic x^3+5261x+6208: irreducible [3x1], in F_{p^3}, none in F_p
+  critical points = roots of monic C6(x) = x^6+2278x^4+4025x^3+4915x^2+1656x+6110 mod p
+    C6 factorization over F_p: [3x2]; C6 squarefree, gcd(C6,den)=1; C(phi(x)) mod C6 = 0: OK
+  postcritical set = {infty} u roots(cubic); phi(branch values)=infty, phi(infty)=infty: OK; no finite critical point, critical value or finite postcritical point is in F_p; infty is rational, fixed and postcritical (unramified, multiplier 4)
+  inverse quartic phi(X)=x splitting type 1+3 explicitly checked for every x in P^1(F_p): unique rational simple root + irreducible residual cubic (8009 finite x + {infty}+cubic): OK
+  dynamics over F_p: all 8010 points periodic; preperiod histogram {0: 8010}; basin of infty (points hitting infty) size 1 (only infty); targets hitting infty: none
+  target orbits (all 7962 scalars k=1..n-1): period histogram {1327: 7962}; distance-to-cycle histogram {0: 7962}; period constant=1327
+  phase on G-cycle: 1327 of 3981 x-pairs = 0.333333 = 1/C_E; each phase j=0..1326 occurs once; x([a]G)=phi^j(x(G)) => a=+/-2^j mod n: OK
+  algebraic closure: periodic pts exact period 1: 4+1(infty)=5; exact period m=2,3,4: nu(m)=sum_(d|m) mu(m/d)4^d = 12, 60, 240; all E(bar F_p) is torsion hence preperiodic
+  preperiodic tree over infty: exact levels L0=1, L1=3, L2=6, L3=24, L4=96; L_a=6*4^(a-2) (a>=2); x(E[2^a]) size (4^a+4)/2: a=1..4 -> 4,10,34,130; ramification at critical values: OK
+  Phi_1: deg 4, factors [4x1], linear roots=0 = rational exact-period-1 points 0: OK
+  Phi_2: deg 12, factors [6x2], linear roots=0 = rational exact-period-2 points 0: OK
+  Phi_3: deg 60, factors [1x3, 7x3, 12x3], linear roots=3 = rational exact-period-3 points 3: OK
+  Phi_4: deg 240, factors [2x4, 4x2, 8x16, 24x4], linear roots=0 = rational exact-period-4 points 0: OK
+  --- target cycle-ID correlation tests (empirical MI, bits) ---
+  controls: R=200 random partitions of 3981 x-pairs into 3 cycles of length 1327 (same cycle structure as phi)
+  feature        bins   H(F)  MI_real ctrl_mean  ctrl_sd ctrl_max       z   p_emp
+  lowbit(a)         2  1.000   0.0001    0.0003   0.0003   0.0021   -0.55   0.667
+  mod3(a)           3  1.585   0.0004    0.0008   0.0006   0.0028   -0.62   0.657
+  mod5(a)           5  2.322   0.0008    0.0015   0.0007   0.0043   -0.93   0.836
+  quartile(a)       4  2.000   0.0009    0.0011   0.0006   0.0033   -0.26   0.542
+  modC(a)           3  1.585   0.0004    0.0008   0.0006   0.0028   -0.62   0.657
+  powcoset(a)       3  1.585   1.5850    0.0008   0.0005   0.0023 3237.92   0.005
+  planted control: cycleID_planted=(a-1) mod 3 -> MI(cycleID; modC(a))=1.5850 bits (expected log2(C)=1.5850)
+  algebraic positive control: MI(cycleID; powcoset(a))=1.5850 bits (expected log2(C)=1.5850)
+  --- cost accounting (diagnostic, operations scale) ---
+  sqrt(n)=89.24; generic BSGS ~2sqrt(n)=178.47 group ops; Pollard rho ~sqrt(pi n/2)=111.84 group ops
+  G-cycle phase BSGS (succeeds only on fraction 1/C=0.3333): optimistic ~2sqrt(L_E)=72.86 phi evals, memory sqrt(L_E)=36.43
+  phase-BSGS caveat: numeric phasePhi is optimistic (a giant jump is not one phi eval); naive giant stepping ~L_E=1327 phi evals; lift+scalar mult O(log n)=12.96 group ops per giant step -> ~sqrt(L_E)*log2(n)=472.07 group ops (O(sqrt(L_E) log n), audit shorthand ~O(sqrt(L_E log n)); worse)
+  cycle-table (C anchors + walk <=L_E; anchor selection not implemented): C*1.5*log2(n)+L_E = 3*1.5*12.96+1327 = 1385.32 ops, memory 3
+  ratios: cycle-table / BSGS = 7.762; cycle-table / rho = 12.387; optimistic phase-BSGS / rho (even if always on G-cycle) = 0.651
+  fixture runtime: 6.315 s
+
+====================================================================================================
+[T16001] p=16001  a=14820  b=1030  n=#E(F_p)=16193  n'=#twist=15811 = {97: 1, 163: 1}  G=(8432, 280)
+  curve nonsingular, n prime, [n]G=O, ord(G)=n: OK;  2n > p+1+2sqrt(p) + Hasse forces #E(F_p)=n: OK;  n' odd, n+n'=2(p+1): OK
+  P^1(F_p) size 16002 = 1(infty) + X_E^fin 8096 + X_twist^fin 7905
+  phi commutes with doubling on E(F_p): phi(x([k]G))=x([2k]G) all k: OK
+  phi is a permutation of P^1(F_p), on X_E^fin and X_twist^fin: OK
+  X_E cycles: 1 fixed infty + 4 cycles of length 2024 (2^L = -1 mod n; C_E=4)
+  X_twist cycles (length x count): 24x2, 81x1, 1296x6
+  X_E cycle partition = multiplicative cosets of H=<+/-2> (|H|=4048): exact check OK
+  C-th power-residue map a -> a^((n-1)/C)=a^4048 mod n has image size 4 and induces exactly the cycle-ID partition: OK
+  critical values = roots of cubic x^3+14820x+1030: irreducible [3x1], in F_{p^3}, none in F_p
+  critical points = roots of monic C6(x) = x^6+10096x^4+4599x^3+2631x^2+1416x+15128 mod p
+    C6 factorization over F_p: [3x2]; C6 squarefree, gcd(C6,den)=1; C(phi(x)) mod C6 = 0: OK
+  postcritical set = {infty} u roots(cubic); phi(branch values)=infty, phi(infty)=infty: OK; no finite critical point, critical value or finite postcritical point is in F_p; infty is rational, fixed and postcritical (unramified, multiplier 4)
+  inverse quartic phi(X)=x splitting type 1+3 explicitly checked for every x in P^1(F_p): unique rational simple root + irreducible residual cubic (16001 finite x + {infty}+cubic): OK
+  dynamics over F_p: all 16002 points periodic; preperiod histogram {0: 16002}; basin of infty (points hitting infty) size 1 (only infty); targets hitting infty: none
+  target orbits (all 16192 scalars k=1..n-1): period histogram {2024: 16192}; distance-to-cycle histogram {0: 16192}; period constant=2024
+  phase on G-cycle: 2024 of 8096 x-pairs = 0.250000 = 1/C_E; each phase j=0..2023 occurs once; x([a]G)=phi^j(x(G)) => a=+/-2^j mod n: OK
+  algebraic closure: periodic pts exact period 1: 4+1(infty)=5; exact period m=2,3,4: nu(m)=sum_(d|m) mu(m/d)4^d = 12, 60, 240; all E(bar F_p) is torsion hence preperiodic
+  preperiodic tree over infty: exact levels L0=1, L1=3, L2=6, L3=24, L4=96; L_a=6*4^(a-2) (a>=2); x(E[2^a]) size (4^a+4)/2: a=1..4 -> 4,10,34,130; ramification at critical values: OK
+  Phi_1: deg 4, factors [4x1], linear roots=0 = rational exact-period-1 points 0: OK
+  Phi_2: deg 12, factors [3x4], linear roots=0 = rational exact-period-2 points 0: OK
+  Phi_3: deg 60, factors [3x2, 6x3, 12x3], linear roots=0 = rational exact-period-3 points 0: OK
+  Phi_4: deg 240, factors [4x2, 24x4, 68x2], linear roots=0 = rational exact-period-4 points 0: OK
+  --- target cycle-ID correlation tests (empirical MI, bits) ---
+  controls: R=100 random partitions of 8096 x-pairs into 4 cycles of length 2024 (same cycle structure as phi)
+  feature        bins   H(F)  MI_real ctrl_mean  ctrl_sd ctrl_max       z   p_emp
+  lowbit(a)         2  1.000   0.0002    0.0003   0.0002   0.0016   -0.32   0.564
+  mod3(a)           3  1.585   0.0002    0.0005   0.0003   0.0015   -1.04   0.901
+  mod5(a)           5  2.322   0.0010    0.0011   0.0004   0.0023   -0.14   0.515
+  quartile(a)       4  2.000   0.0007    0.0007   0.0003   0.0017   -0.15   0.495
+  modC(a)           4  2.000   0.0007    0.0008   0.0004   0.0028   -0.26   0.584
+  QR(a)             2  1.000   1.0000    0.0003   0.0002   0.0012 4338.17   0.010
+  powcoset(a)       4  2.000   2.0000    0.0009   0.0004   0.0018 5341.47   0.010
+  planted control: cycleID_planted=(a-1) mod 4 -> MI(cycleID; modC(a))=2.0000 bits (expected log2(C)=2.0000)
+  algebraic positive control: MI(cycleID; powcoset(a))=2.0000 bits (expected log2(C)=2.0000)
+  --- cost accounting (diagnostic, operations scale) ---
+  sqrt(n)=127.25; generic BSGS ~2sqrt(n)=254.50 group ops; Pollard rho ~sqrt(pi n/2)=159.49 group ops
+  G-cycle phase BSGS (succeeds only on fraction 1/C=0.2500): optimistic ~2sqrt(L_E)=89.98 phi evals, memory sqrt(L_E)=44.99
+  phase-BSGS caveat: numeric phasePhi is optimistic (a giant jump is not one phi eval); naive giant stepping ~L_E=2024 phi evals; lift+scalar mult O(log n)=13.98 group ops per giant step -> ~sqrt(L_E)*log2(n)=629.08 group ops (O(sqrt(L_E) log n), audit shorthand ~O(sqrt(L_E log n)); worse)
+  cycle-table (C anchors + walk <=L_E; anchor selection not implemented): C*1.5*log2(n)+L_E = 4*1.5*13.98+2024 = 2107.90 ops, memory 4
+  ratios: cycle-table / BSGS = 8.282; cycle-table / rho = 13.217; optimistic phase-BSGS / rho (even if always on G-cycle) = 0.564
+  fixture runtime: 7.972 s
+
+====================================================================================================
+SUMMARY TABLE
+fixture        p       n    L_E  C_E      1/C  sqrt(n)      rho  phasePhi    cycTab  tab/rho     crit
+T101         101     107     53    1  1.00000    10.34    12.96     14.56     63.11    4.868   [3, 3]
+T211         211     227    113    1  1.00000    15.07    18.88     21.26    124.74    6.606      [6]
+T1009       1009    1013     46   11  0.09091    31.83    39.89     13.56    210.74    5.283   [3, 3]
+T2003       2003    2039   1019    1  1.00000    45.16    56.59     63.84   1035.49   18.297      [6]
+T3001       3001    3019   1509    1  1.00000    54.95    68.86     77.69   1526.34   22.165   [3, 3]
+T4001       4001    3917   1958    1  1.00000    62.59    78.44     88.50   1975.90   25.190   [3, 3]
+T8009       8009    7963   1327    3  0.33333    89.24   111.84     72.86   1385.32   12.387   [3, 3]
+T16001     16001   16193   2024    4  0.25000   127.25   159.49     89.98   2107.90   13.217   [3, 3]
+  phasePhi is an optimistic lower bound (~2sqrt(L_E), treating a BSGS
+  giant jump as one phi eval); naive jumping costs ~L_E phi evals;
+  lift+scalar mult O(log n) per giant step gives ~sqrt(L_E)*log2(n)
+  group ops (O(sqrt(L_E) log n)), so verdict is unchanged/worse.
+  cycTab assumes one scalar anchor per cycle at 1.5*log2(n) group ops;
+  anchor selection itself is not implemented (model-specific bound).
+
+Dynatomic factor degrees over F_p (Phi_m, m=1..4):
+  T101: m1=[4x1]  m2=[2x6]  m3=[12x3, 24x1]  m4=[8x12, 18x8]
+  T211: m1=[2x2]  m2=[2x6]  m3=[3x8, 6x6]  m4=[2x48, 48x3]
+  T1009: m1=[2x2]  m2=[6x2]  m3=[4x6, 6x6]  m4=[2x4, 6x16, 8x1, 16x8]
+  T2003: m1=[4x1]  m2=[4x3]  m3=[2x12, 12x3]  m4=[2x4, 4x24, 8x1, 16x8]
+  T3001: m1=[1x1, 3x1]  m2=[1x2, 5x2]  m3=[3x3, 9x3, 24x1]  m4=[1x4, 3x4, 5x4, 8x18, 15x4]
+  T4001: m1=[4x1]  m2=[2x6]  m3=[12x5]  m4=[8x12, 16x9]
+  T8009: m1=[4x1]  m2=[6x2]  m3=[1x3, 7x3, 12x3]  m4=[2x4, 4x2, 8x16, 24x4]
+  T16001: m1=[4x1]  m2=[3x4]  m3=[3x2, 6x3, 12x3]  m4=[4x2, 24x4, 68x2]
+
+Reading of results:
+  * Over F_p every point is periodic (no tails); X_E cycles all have
+    the same length L_E and cycle ID is the coset kH in F_n^*/H,
+    equivalently the power-residue label a^((n-1)/C_E) mod n.
+  * The coset kH has size |H|=2L_E=(n-1)/C_E (L_E x-pairs); the
+    quotient F_n^*/H has size C_E.  For uniform k, cycle ID alone has
+    exact MI log2(C_E) bits with k (x(Q) already fixes k up to sign),
+    and is correlated only with multiplicative characters trivial on H
+    (powcoset always; QR when n=1 mod 8).  Additive-feature rows
+    (lowbit/mod3/mod5/quartile/modC) are empirical finite-sample tests:
+    small MI biases stay within same-cycle-structure random controls
+    (see p_emp/z), not a proof of exact independence for all additive
+    predicates.
+  * Phase on G's cycle succeeds only for fraction 1/C_E of targets;
+    numeric ~sqrt(2n) phi evals at C_E=1 is an optimistic lower bound
+    (a BSGS giant jump is not one phi eval): naive jumping costs ~L_E
+    phi evals, and lift+scalar mult O(log n) per giant step gives
+    ~sqrt(L_E)*log2(n) group ops (O(sqrt(L_E) log n); audit shorthand
+    ~O(sqrt(L_E log n))).
+    For C_E>1 the cycle-table cost C_E*1.5*log2(n)+L_E exceeds generic
+    rho/BSGS scale in all fixtures; cycTab assumes one scalar anchor per
+    cycle (anchor selection itself not implemented).
+  * No finite critical point, critical value, or finite strictly-preperiodic/
+    non-periodic postcritical point is rational; infty is rational, fixed and
+    postcritical (unramified, multiplier 4).  Every rational target has
+    unique rational halving (splitting 1+3, explicitly checked), so no
+    halving branch info beyond generic x-only iteration.
+TOTAL RUNTIME: 33.042 s

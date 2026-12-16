@@ -1,0 +1,423 @@
+==============================================================================
+DISCRETE MORSE / INCLUSION-EXCLUSION TINY STUDY
+==============================================================================
+command: python discrete_morse_toy.py
+python: 3.13.14  platform: win32
+scope: exact enumeration of all 2^m clause subsets, m<=12; IE-compatible matchings per equal-intersection fiber
+exact acyclic-search limits: fiber_size<=12, node_cap=300000
+
+==============================================================================
+PART A. MAIN RESULTS (no pin Q)
+==============================================================================
+--- P1_unit_dup12  [positive_control] ---
+  desc: x0=1 stated by 12 duplicate unit clauses; D=2, exact K=2
+  b=6 vars, m=12 clauses, raw_subsets=2^m=4096
+  clause lengths: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  consistent_subsets=4096 inconsistent_subsets=0
+  distinct_intersections D=2, nonzero_weight_fibers=2, max_fiber_size=4095
+  fiber_sizes=[1, 4095]
+  sum|w(p)|=2, sum|w(p)|*2^(b-|p|)=96
+  N_valid: IE=32, brute_force=32, match=True
+  critical cells: exact_min=2 (exact_all=True), lower_bound=sum|w|=2
+  public rules K: pivot_first=2 (acyclic=True), pivot_best=2 (acyclic=True), greedy_asc=2 (acyclic=False), greedy_desc=2 (acyclic=True)
+  critical contribution sums vs IE: exact=32 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 1]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- P2_xor_dup6x2  [positive_control] ---
+  desc: x0=x1 via two clauses each duplicated 6 times; D=3, exact K=3
+  b=4 vars, m=12 clauses, raw_subsets=2^m=4096
+  clause lengths: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  consistent_subsets=127 inconsistent_subsets=3969
+  distinct_intersections D=3, nonzero_weight_fibers=3, max_fiber_size=63
+  fiber_sizes=[1, 63, 63]
+  sum|w(p)|=3, sum|w(p)|*2^(b-|p|)=24
+  N_valid: IE=8, brute_force=8, match=True
+  critical cells: exact_min=3 (exact_all=True), lower_bound=sum|w|=3
+  public rules K: pivot_first=3 (acyclic=True), pivot_best=3 (acyclic=True), greedy_asc=3 (acyclic=False), greedy_desc=3 (acyclic=True)
+  critical contribution sums vs IE: exact=8 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 64, 1]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- P3_unit_subsumed_chain12  [positive_control] ---
+  desc: x0=1 plus 11 subsumed chain clauses (x0 OR ... OR xj); D=13, exact K=2
+  b=12 vars, m=12 clauses, raw_subsets=2^m=4096
+  clause lengths: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  consistent_subsets=4096 inconsistent_subsets=0
+  distinct_intersections D=13, nonzero_weight_fibers=2, max_fiber_size=2048
+  fiber_sizes=[1, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]
+  sum|w(p)|=2, sum|w(p)|*2^(b-|p|)=6144
+  N_valid: IE=2048, brute_force=2048, match=True
+  critical cells: exact_min=2 (exact_all=True), lower_bound=sum|w|=2
+  public rules K: pivot_first=2 (acyclic=True), pivot_best=2 (acyclic=True), greedy_asc=2 (acyclic=True), greedy_desc=2 (acyclic=True)
+  critical contribution sums vs IE: exact=2048 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 1]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- G1_half_adder  [arithmetic_gadget] ---
+  desc: half adder s=a XOR b, c=a AND b, m=7, 4 valid input pairs
+  b=4 vars, m=7 clauses, raw_subsets=2^m=128
+  clause lengths: [3, 3, 3, 3, 3, 2, 2]
+  consistent_subsets=15 inconsistent_subsets=113
+  distinct_intersections D=13, nonzero_weight_fibers=13, max_fiber_size=3
+  fiber_sizes=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
+  sum|w(p)|=13, sum|w(p)|*2^(b-|p|)=40
+  N_valid: IE=4, brute_force=4, match=True
+  critical cells: exact_min=13 (exact_all=True), lower_bound=sum|w|=13
+  public rules K: pivot_first=15 (acyclic=True), pivot_best=13 (acyclic=True), greedy_asc=13 (acyclic=True), greedy_desc=13 (acyclic=True)
+  critical contribution sums vs IE: exact=4 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 32, 64, 1, 8, 96, 4, 2]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- G1_ha_inv_c1_s0  [complete_inverse_circuit] ---
+  desc: half adder CNF + units s=0,c=1 (m=9); unique input a=b=1
+  b=4 vars, m=9 clauses, raw_subsets=2^m=512
+  clause lengths: [3, 3, 3, 3, 3, 2, 2, 1, 1]
+  consistent_subsets=38 inconsistent_subsets=474
+  distinct_intersections D=21, nonzero_weight_fibers=16, max_fiber_size=8
+  fiber_sizes: min=1, median=1, max=8 (D=21)
+  sum|w(p)|=16, sum|w(p)|*2^(b-|p|)=59
+  N_valid: IE=1, brute_force=1, match=True
+  critical cells: exact_min=16 (exact_all=True), lower_bound=sum|w|=16
+  public rules K: pivot_first=32 (acyclic=True), pivot_best=18 (acyclic=True), greedy_asc=16 (acyclic=True), greedy_desc=16 (acyclic=True)
+  critical contribution sums vs IE: exact=1 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 128, 256, 32, 64, 384, 160, 192]
+  exact DFS nodes=5, unsolved_fiber_max_size=0
+
+--- G1_ha_inv_c0_s1  [complete_inverse_circuit] ---
+  desc: half adder CNF + units s=1,c=0 (m=9); two inputs a!=b
+  b=4 vars, m=9 clauses, raw_subsets=2^m=512
+  clause lengths: [3, 3, 3, 3, 3, 2, 2, 1, 1]
+  consistent_subsets=45 inconsistent_subsets=467
+  distinct_intersections D=21, nonzero_weight_fibers=11, max_fiber_size=7
+  fiber_sizes: min=1, median=2, max=7 (D=21)
+  sum|w(p)|=11, sum|w(p)|*2^(b-|p|)=46
+  N_valid: IE=2, brute_force=2, match=True
+  critical cells: exact_min=11 (exact_all=True), lower_bound=sum|w|=11
+  public rules K: pivot_first=45 (acyclic=True), pivot_best=11 (acyclic=True), greedy_asc=11 (acyclic=False), greedy_desc=11 (acyclic=True)
+  critical contribution sums vs IE: exact=2 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 256, 128, 384, 1, 8, 16, 257]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- G2_incrementer_unpinned  [arithmetic_gadget] ---
+  desc: 2-bit incrementer y=x+1 mod 4, m=6, 4 valid inputs
+  b=4 vars, m=6 clauses, raw_subsets=2^m=64
+  clause lengths: [2, 2, 3, 3, 3, 3]
+  consistent_subsets=11 inconsistent_subsets=53
+  distinct_intersections D=11, nonzero_weight_fibers=11, max_fiber_size=1
+  fiber_sizes=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  sum|w(p)|=11, sum|w(p)|*2^(b-|p|)=36
+  N_valid: IE=4, brute_force=4, match=True
+  critical cells: exact_min=11 (exact_all=True), lower_bound=sum|w|=11
+  public rules K: pivot_first=11 (acyclic=True), pivot_best=11 (acyclic=True), greedy_asc=11 (acyclic=True), greedy_desc=11 (acyclic=True)
+  critical contribution sums vs IE: exact=4 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 2, 1, 4, 32, 8, 16, 6]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- G2_incrementer_inv_y00  [complete_inverse_circuit] ---
+  desc: 2-bit incrementer + units y=00 (m=8); unique scalar input x=3
+  b=4 vars, m=8 clauses, raw_subsets=2^m=256
+  clause lengths: [2, 2, 3, 3, 3, 3, 1, 1]
+  consistent_subsets=31 inconsistent_subsets=225
+  distinct_intersections D=18, nonzero_weight_fibers=11, max_fiber_size=6
+  fiber_sizes=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 6]
+  sum|w(p)|=11, sum|w(p)|*2^(b-|p|)=49
+  N_valid: IE=1, brute_force=1, match=True
+  critical cells: exact_min=11 (exact_all=True), lower_bound=sum|w|=11
+  public rules K: pivot_first=25 (acyclic=True), pivot_best=11 (acyclic=True), greedy_asc=11 (acyclic=True), greedy_desc=11 (acyclic=True)
+  critical contribution sums vs IE: exact=1 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 64, 128, 192, 1, 129, 8, 16]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- G3_Z4_scalar_neg_inv_Q1  [complete_inverse_circuit] ---
+  desc: toy Z/4 scalar map y=-x mod 4 + units y=1 (m=8); unique x=3
+  b=4 vars, m=8 clauses, raw_subsets=2^m=256
+  clause lengths: [2, 2, 3, 3, 3, 3, 1, 1]
+  consistent_subsets=31 inconsistent_subsets=225
+  distinct_intersections D=18, nonzero_weight_fibers=11, max_fiber_size=6
+  fiber_sizes=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 6]
+  sum|w(p)|=11, sum|w(p)|*2^(b-|p|)=49
+  N_valid: IE=1, brute_force=1, match=True
+  critical cells: exact_min=11 (exact_all=True), lower_bound=sum|w|=11
+  public rules K: pivot_first=25 (acyclic=True), pivot_best=11 (acyclic=True), greedy_asc=11 (acyclic=True), greedy_desc=11 (acyclic=True)
+  critical contribution sums vs IE: exact=1 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 128, 64, 2, 192, 130, 8, 16]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- N_random_3sat_b6_m10_s101  [random_negative] ---
+  desc: random 3-CNF b=6,m=10, seed 101
+  b=6 vars, m=10 clauses, raw_subsets=2^m=1024
+  clause lengths: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  consistent_subsets=63 inconsistent_subsets=961
+  distinct_intersections D=29, nonzero_weight_fibers=29, max_fiber_size=16
+  fiber_sizes: min=1, median=1, max=16 (D=29)
+  sum|w(p)|=31, sum|w(p)|*2^(b-|p|)=198
+  N_valid: IE=22, brute_force=22, match=True
+  critical cells: exact_min=31 (exact_all=True), lower_bound=sum|w|=31
+  public rules K: pivot_first=43 (acyclic=True), pivot_best=31 (acyclic=True), greedy_asc=31 (acyclic=False), greedy_desc=31 (acyclic=True)
+  critical contribution sums vs IE: exact=22 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 4, 32, 64, 1, 16, 512, 2]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- N_random_3sat_b6_m12_s202  [random_negative] ---
+  desc: random 3-CNF b=6,m=12, seed 202
+  b=6 vars, m=12 clauses, raw_subsets=2^m=4096
+  clause lengths: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  consistent_subsets=59 inconsistent_subsets=4037
+  distinct_intersections D=29, nonzero_weight_fibers=27, max_fiber_size=10
+  fiber_sizes: min=1, median=1, max=10 (D=29)
+  sum|w(p)|=29, sum|w(p)|*2^(b-|p|)=192
+  N_valid: IE=10, brute_force=10, match=True
+  critical cells: exact_min=29 (exact_all=True), lower_bound=sum|w|=29
+  public rules K: pivot_first=37 (acyclic=True), pivot_best=29 (acyclic=True), greedy_asc=29 (acyclic=False), greedy_desc=29 (acyclic=True)
+  critical contribution sums vs IE: exact=10 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 32, 2048, 256, 512, 8, 1024, 16]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- N_random_3sat_b7_m12_s303  [random_negative] ---
+  desc: random 3-CNF b=7,m=12, seed 303
+  b=7 vars, m=12 clauses, raw_subsets=2^m=4096
+  clause lengths: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  consistent_subsets=67 inconsistent_subsets=4029
+  distinct_intersections D=50, nonzero_weight_fibers=43, max_fiber_size=3
+  fiber_sizes: min=1, median=1, max=3 (D=50)
+  sum|w(p)|=43, sum|w(p)|*2^(b-|p|)=435
+  N_valid: IE=25, brute_force=25, match=True
+  critical cells: exact_min=43 (exact_all=True), lower_bound=sum|w|=43
+  public rules K: pivot_first=57 (acyclic=True), pivot_best=43 (acyclic=True), greedy_asc=43 (acyclic=True), greedy_desc=43 (acyclic=True)
+  critical contribution sums vs IE: exact=25 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 128, 8, 512, 1024, 64, 2, 4]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- N_planted_unique_3sat_b5_m12  [random_negative] ---
+  desc: random 3-CNF b=5,m=12 with planted unique solution 10110; seed 504
+  b=5 vars, m=12 clauses, raw_subsets=2^m=4096
+  clause lengths: [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+  consistent_subsets=32 inconsistent_subsets=4064
+  distinct_intersections D=27, nonzero_weight_fibers=24, max_fiber_size=3
+  fiber_sizes: min=1, median=1, max=3 (D=27)
+  sum|w(p)|=24, sum|w(p)|*2^(b-|p|)=97
+  N_valid: IE=1, brute_force=1, match=True
+  critical cells: exact_min=24 (exact_all=True), lower_bound=sum|w|=24
+  public rules K: pivot_first=28 (acyclic=True), pivot_best=24 (acyclic=True), greedy_asc=24 (acyclic=True), greedy_desc=24 (acyclic=True)
+  critical contribution sums vs IE: exact=1 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 1, 16, 4, 256, 128, 32, 2]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- N_parity_flat_odd_forbid_b4_m8  [random_negative] ---
+  desc: 8 length-4 clauses forbidding all odd-parity assignments; disjoint violation singletons
+  b=4 vars, m=8 clauses, raw_subsets=2^m=256
+  clause lengths: [4, 4, 4, 4, 4, 4, 4, 4]
+  consistent_subsets=9 inconsistent_subsets=247
+  distinct_intersections D=9, nonzero_weight_fibers=9, max_fiber_size=1
+  fiber_sizes=[1, 1, 1, 1, 1, 1, 1, 1, 1]
+  sum|w(p)|=9, sum|w(p)|*2^(b-|p|)=24
+  N_valid: IE=8, brute_force=8, match=True
+  critical cells: exact_min=9 (exact_all=True), lower_bound=sum|w|=9
+  public rules K: pivot_first=9 (acyclic=True), pivot_best=9 (acyclic=True), greedy_asc=9 (acyclic=True), greedy_desc=9 (acyclic=True)
+  critical contribution sums vs IE: exact=8 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 128, 64, 32, 16, 8, 4, 2]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+--- N_unsat_all8_b3_m8  [random_negative] ---
+  desc: 8 clauses forbidding every 3-bit assignment; N_valid=0 but D=9 critical cells
+  b=3 vars, m=8 clauses, raw_subsets=2^m=256
+  clause lengths: [3, 3, 3, 3, 3, 3, 3, 3]
+  consistent_subsets=9 inconsistent_subsets=247
+  distinct_intersections D=9, nonzero_weight_fibers=9, max_fiber_size=1
+  fiber_sizes=[1, 1, 1, 1, 1, 1, 1, 1, 1]
+  sum|w(p)|=9, sum|w(p)|*2^(b-|p|)=16
+  N_valid: IE=0, brute_force=0, match=True
+  critical cells: exact_min=9 (exact_all=True), lower_bound=sum|w|=9
+  public rules K: pivot_first=9 (acyclic=True), pivot_best=9 (acyclic=True), greedy_asc=9 (acyclic=True), greedy_desc=9 (acyclic=True)
+  critical contribution sums vs IE: exact=0 (match=True), rule_sums_match={'pivot_first': True, 'pivot_best': True, 'greedy_asc': True, 'greedy_desc': True}
+  exact critical masks (first<=8): [0, 128, 64, 32, 16, 8, 4, 2]
+  exact DFS nodes=0, unsolved_fiber_max_size=0
+
+==============================================================================
+PART B. SCALAR-PREFIX / PIN STABILITY
+==============================================================================
+(each row conditions the same formula on pin Q; pins are not added as extra clauses)
+P1_unit_dup12 | pin=-                        | cells=4096 D=  2 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=0) N_IE=  32 N_bf=  32 ok=1
+P1_unit_dup12 | pin=x5=0                     | cells=4096 D=  2 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=0) N_IE=  16 N_bf=  16 ok=1
+P1_unit_dup12 | pin=x5=1                     | cells=4096 D=  2 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=0) N_IE=  16 N_bf=  16 ok=1
+P1_unit_dup12 | pin=x5=0,x4=0                | cells=4096 D=  2 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=0) N_IE=   8 N_bf=   8 ok=1
+P1_unit_dup12 | pin=x5=1,x4=0                | cells=4096 D=  2 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=0) N_IE=   8 N_bf=   8 ok=1
+P1_unit_dup12 | pin=x5=0,x4=1                | cells=4096 D=  2 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=0) N_IE=   8 N_bf=   8 ok=1
+P1_unit_dup12 | pin=x5=1,x4=1                | cells=4096 D=  2 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=0) N_IE=   8 N_bf=   8 ok=1
+  SUMMARY P1_unit_dup12: variants=7, D_range=2..2, K_exact_range=2..2, N_valid_range=8..32
+
+P2_xor_dup6x2 | pin=-                        | cells= 127 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=0) N_IE=   8 N_bf=   8 ok=1
+P2_xor_dup6x2 | pin=x3=0                     | cells= 127 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=0) N_IE=   4 N_bf=   4 ok=1
+P2_xor_dup6x2 | pin=x3=1                     | cells= 127 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=0) N_IE=   4 N_bf=   4 ok=1
+P2_xor_dup6x2 | pin=x3=0,x2=0                | cells= 127 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=0) N_IE=   2 N_bf=   2 ok=1
+P2_xor_dup6x2 | pin=x3=1,x2=0                | cells= 127 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=0) N_IE=   2 N_bf=   2 ok=1
+P2_xor_dup6x2 | pin=x3=0,x2=1                | cells= 127 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=0) N_IE=   2 N_bf=   2 ok=1
+P2_xor_dup6x2 | pin=x3=1,x2=1                | cells= 127 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=0) N_IE=   2 N_bf=   2 ok=1
+  SUMMARY P2_xor_dup6x2: variants=7, D_range=3..3, K_exact_range=3..3, N_valid_range=2..8
+
+P3_unit_subsumed_chain12 | pin=-                        | cells=4096 D= 13 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=1) N_IE=2048 N_bf=2048 ok=1
+P3_unit_subsumed_chain12 | pin=x11=0                    | cells=4096 D= 12 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=1) N_IE=1024 N_bf=1024 ok=1
+P3_unit_subsumed_chain12 | pin=x11=1                    | cells=2048 D= 12 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=1) N_IE=1024 N_bf=1024 ok=1
+P3_unit_subsumed_chain12 | pin=x11=0,x10=0              | cells=4096 D= 11 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=1) N_IE= 512 N_bf= 512 ok=1
+P3_unit_subsumed_chain12 | pin=x11=1,x10=0              | cells=2048 D= 11 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=1) N_IE= 512 N_bf= 512 ok=1
+P3_unit_subsumed_chain12 | pin=x11=0,x10=1              | cells=1024 D= 11 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=1) N_IE= 512 N_bf= 512 ok=1
+P3_unit_subsumed_chain12 | pin=x11=1,x10=1              | cells=1024 D= 11 nz=  2 K_exact=  2(all=1) K_pb=  2 K_ga=  2 (ac=1) N_IE= 512 N_bf= 512 ok=1
+  SUMMARY P3_unit_subsumed_chain12: variants=7, D_range=11..13, K_exact_range=2..2, N_valid_range=512..2048
+
+G1_half_adder | pin=-                        | cells=  15 D= 13 nz= 13 K_exact= 13(all=1) K_pb= 13 K_ga= 13 (ac=1) N_IE=   4 N_bf=   4 ok=1
+G1_half_adder | pin=x2=0                     | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   2 N_bf=   2 ok=1
+G1_half_adder | pin=x2=1                     | cells=  11 D=  7 nz=  6 K_exact=  7(all=1) K_pb=  7 K_ga=  7 (ac=1) N_IE=   2 N_bf=   2 ok=1
+G1_half_adder | pin=x2=0,x3=0                | cells=   4 D=  4 nz=  4 K_exact=  4(all=1) K_pb=  4 K_ga=  4 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G1_half_adder | pin=x2=1,x3=0                | cells=   5 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   2 N_bf=   2 ok=1
+G1_half_adder | pin=x2=0,x3=1                | cells=   8 D=  6 nz=  4 K_exact=  4(all=1) K_pb=  4 K_ga=  4 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G1_half_adder | pin=x2=1,x3=1                | cells=   9 D=  5 nz=  5 K_exact=  5(all=1) K_pb=  5 K_ga=  5 (ac=1) N_IE=   0 N_bf=   0 ok=1
+  SUMMARY G1_half_adder: variants=7, D_range=3..13, K_exact_range=3..13, N_valid_range=0..4
+
+G1_ha_inv_c1_s0 | pin=-                        | cells=  38 D= 21 nz= 16 K_exact= 16(all=1) K_pb= 18 K_ga= 16 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G1_ha_inv_c1_s0 | pin=x1=0                     | cells=  23 D= 13 nz=  9 K_exact=  9(all=1) K_pb= 11 K_ga=  9 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G1_ha_inv_c1_s0 | pin=x1=1                     | cells=  21 D= 12 nz=  9 K_exact=  9(all=1) K_pb= 11 K_ga=  9 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G1_ha_inv_c1_s0 | pin=x1=0,x0=0                | cells=  20 D=  6 nz=  6 K_exact=  6(all=1) K_pb=  8 K_ga=  6 (ac=0) N_IE=   0 N_bf=   0 ok=1
+G1_ha_inv_c1_s0 | pin=x1=1,x0=0                | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G1_ha_inv_c1_s0 | pin=x1=0,x0=1                | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G1_ha_inv_c1_s0 | pin=x1=1,x0=1                | cells=  16 D=  4 nz=  4 K_exact=  4(all=1) K_pb=  6 K_ga=  4 (ac=0) N_IE=   1 N_bf=   1 ok=1
+  SUMMARY G1_ha_inv_c1_s0: variants=7, D_range=4..21, K_exact_range=4..16, N_valid_range=0..1
+
+G1_ha_inv_c0_s1 | pin=-                        | cells=  45 D= 21 nz= 11 K_exact= 11(all=1) K_pb= 11 K_ga= 11 (ac=0) N_IE=   2 N_bf=   2 ok=1
+G1_ha_inv_c0_s1 | pin=x1=0                     | cells=  32 D= 10 nz=  6 K_exact=  6(all=1) K_pb=  6 K_ga=  6 (ac=0) N_IE=   1 N_bf=   1 ok=1
+G1_ha_inv_c0_s1 | pin=x1=1                     | cells=  21 D= 12 nz=  9 K_exact=  9(all=1) K_pb= 11 K_ga=  9 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G1_ha_inv_c0_s1 | pin=x1=0,x0=0                | cells=  24 D=  6 nz=  6 K_exact=  6(all=1) K_pb=  6 K_ga=  6 (ac=0) N_IE=   0 N_bf=   0 ok=1
+G1_ha_inv_c0_s1 | pin=x1=1,x0=0                | cells=  16 D=  4 nz=  4 K_exact=  4(all=1) K_pb=  6 K_ga=  4 (ac=0) N_IE=   1 N_bf=   1 ok=1
+G1_ha_inv_c0_s1 | pin=x1=0,x0=1                | cells=  16 D=  4 nz=  4 K_exact=  4(all=1) K_pb=  6 K_ga=  4 (ac=0) N_IE=   1 N_bf=   1 ok=1
+G1_ha_inv_c0_s1 | pin=x1=1,x0=1                | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   0 N_bf=   0 ok=1
+  SUMMARY G1_ha_inv_c0_s1: variants=7, D_range=4..21, K_exact_range=4..11, N_valid_range=0..2
+
+G2_incrementer_unpinned | pin=-                        | cells=  11 D= 11 nz= 11 K_exact= 11(all=1) K_pb= 11 K_ga= 11 (ac=1) N_IE=   4 N_bf=   4 ok=1
+G2_incrementer_unpinned | pin=x3=0                     | cells=   7 D=  7 nz=  7 K_exact=  7(all=1) K_pb=  7 K_ga=  7 (ac=1) N_IE=   2 N_bf=   2 ok=1
+G2_incrementer_unpinned | pin=x3=1                     | cells=   7 D=  7 nz=  7 K_exact=  7(all=1) K_pb=  7 K_ga=  7 (ac=1) N_IE=   2 N_bf=   2 ok=1
+G2_incrementer_unpinned | pin=x3=0,x2=0                | cells=   5 D=  4 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G2_incrementer_unpinned | pin=x3=1,x2=0                | cells=   5 D=  4 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G2_incrementer_unpinned | pin=x3=0,x2=1                | cells=   5 D=  4 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G2_incrementer_unpinned | pin=x3=1,x2=1                | cells=   5 D=  4 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   1 N_bf=   1 ok=1
+  SUMMARY G2_incrementer_unpinned: variants=7, D_range=4..11, K_exact_range=3..11, N_valid_range=1..4
+
+G2_incrementer_inv_y00 | pin=-                        | cells=  31 D= 18 nz= 11 K_exact= 11(all=1) K_pb= 11 K_ga= 11 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G2_incrementer_inv_y00 | pin=x1=0                     | cells=  20 D= 12 nz=  8 K_exact=  8(all=1) K_pb=  8 K_ga=  8 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G2_incrementer_inv_y00 | pin=x1=1                     | cells=  21 D= 12 nz=  9 K_exact=  9(all=1) K_pb= 11 K_ga=  9 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G2_incrementer_inv_y00 | pin=x1=0,x0=0                | cells=  12 D=  6 nz=  6 K_exact=  6(all=1) K_pb=  6 K_ga=  6 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G2_incrementer_inv_y00 | pin=x1=1,x0=0                | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G2_incrementer_inv_y00 | pin=x1=0,x0=1                | cells=  12 D=  6 nz=  6 K_exact=  6(all=1) K_pb=  6 K_ga=  6 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G2_incrementer_inv_y00 | pin=x1=1,x0=1                | cells=  16 D=  4 nz=  4 K_exact=  4(all=1) K_pb=  6 K_ga=  4 (ac=0) N_IE=   1 N_bf=   1 ok=1
+  SUMMARY G2_incrementer_inv_y00: variants=7, D_range=4..18, K_exact_range=4..11, N_valid_range=0..1
+
+G3_Z4_scalar_neg_inv_Q1 | pin=-                        | cells=  31 D= 18 nz= 11 K_exact= 11(all=1) K_pb= 11 K_ga= 11 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G3_Z4_scalar_neg_inv_Q1 | pin=x1=0                     | cells=  20 D= 12 nz=  8 K_exact=  8(all=1) K_pb=  8 K_ga=  8 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G3_Z4_scalar_neg_inv_Q1 | pin=x1=1                     | cells=  21 D= 12 nz=  9 K_exact=  9(all=1) K_pb= 11 K_ga=  9 (ac=1) N_IE=   1 N_bf=   1 ok=1
+G3_Z4_scalar_neg_inv_Q1 | pin=x1=0,x0=0                | cells=  12 D=  6 nz=  6 K_exact=  6(all=1) K_pb=  6 K_ga=  6 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G3_Z4_scalar_neg_inv_Q1 | pin=x1=1,x0=0                | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G3_Z4_scalar_neg_inv_Q1 | pin=x1=0,x0=1                | cells=  12 D=  6 nz=  6 K_exact=  6(all=1) K_pb=  6 K_ga=  6 (ac=1) N_IE=   0 N_bf=   0 ok=1
+G3_Z4_scalar_neg_inv_Q1 | pin=x1=1,x0=1                | cells=  16 D=  4 nz=  4 K_exact=  4(all=1) K_pb=  6 K_ga=  4 (ac=0) N_IE=   1 N_bf=   1 ok=1
+  SUMMARY G3_Z4_scalar_neg_inv_Q1: variants=7, D_range=4..18, K_exact_range=4..11, N_valid_range=0..1
+
+N_random_3sat_b6_m10_s101 | pin=-                        | cells=  63 D= 29 nz= 29 K_exact= 31(all=1) K_pb= 31 K_ga= 31 (ac=0) N_IE=  22 N_bf=  22 ok=1
+N_random_3sat_b6_m10_s101 | pin=x5=0                     | cells=  62 D= 26 nz= 24 K_exact= 26(all=1) K_pb= 28 K_ga= 26 (ac=0) N_IE=  13 N_bf=  13 ok=1
+N_random_3sat_b6_m10_s101 | pin=x5=1                     | cells=  27 D= 18 nz= 18 K_exact= 19(all=1) K_pb= 19 K_ga= 19 (ac=1) N_IE=   9 N_bf=   9 ok=1
+N_random_3sat_b6_m10_s101 | pin=x5=0,x4=0                | cells=  62 D= 23 nz= 19 K_exact= 22(all=1) K_pb= 24 K_ga= 22 (ac=0) N_IE=   4 N_bf=   4 ok=1
+N_random_3sat_b6_m10_s101 | pin=x5=1,x4=0                | cells=  27 D= 17 nz= 16 K_exact= 17(all=1) K_pb= 17 K_ga= 17 (ac=1) N_IE=   1 N_bf=   1 ok=1
+N_random_3sat_b6_m10_s101 | pin=x5=0,x4=1                | cells=  10 D=  7 nz=  6 K_exact=  6(all=1) K_pb=  6 K_ga=  6 (ac=1) N_IE=   9 N_bf=   9 ok=1
+N_random_3sat_b6_m10_s101 | pin=x5=1,x4=1                | cells=   4 D=  4 nz=  4 K_exact=  4(all=1) K_pb=  4 K_ga=  4 (ac=1) N_IE=   8 N_bf=   8 ok=1
+  SUMMARY N_random_3sat_b6_m10_s101: variants=7, D_range=4..29, K_exact_range=4..31, N_valid_range=1..22
+
+N_random_3sat_b6_m12_s202 | pin=-                        | cells=  59 D= 29 nz= 27 K_exact= 29(all=1) K_pb= 29 K_ga= 29 (ac=0) N_IE=  10 N_bf=  10 ok=1
+N_random_3sat_b6_m12_s202 | pin=x5=0                     | cells=  50 D= 20 nz= 19 K_exact= 20(all=1) K_pb= 20 K_ga= 20 (ac=0) N_IE=   5 N_bf=   5 ok=1
+N_random_3sat_b6_m12_s202 | pin=x5=1                     | cells=  31 D= 19 nz= 16 K_exact= 17(all=1) K_pb= 17 K_ga= 17 (ac=1) N_IE=   5 N_bf=   5 ok=1
+N_random_3sat_b6_m12_s202 | pin=x5=0,x4=0                | cells=  12 D=  8 nz=  8 K_exact=  8(all=1) K_pb=  8 K_ga=  8 (ac=1) N_IE=   4 N_bf=   4 ok=1
+N_random_3sat_b6_m12_s202 | pin=x5=1,x4=0                | cells=  13 D= 10 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   1 N_bf=   1 ok=1
+N_random_3sat_b6_m12_s202 | pin=x5=0,x4=1                | cells=  48 D= 14 nz= 10 K_exact= 10(all=1) K_pb= 10 K_ga= 10 (ac=0) N_IE=   1 N_bf=   1 ok=1
+N_random_3sat_b6_m12_s202 | pin=x5=1,x4=1                | cells=  24 D= 13 nz= 12 K_exact= 12(all=1) K_pb= 12 K_ga= 12 (ac=1) N_IE=   4 N_bf=   4 ok=1
+  SUMMARY N_random_3sat_b6_m12_s202: variants=7, D_range=8..29, K_exact_range=8..29, N_valid_range=1..10
+
+N_random_3sat_b7_m12_s303 | pin=-                        | cells=  67 D= 50 nz= 43 K_exact= 43(all=1) K_pb= 43 K_ga= 43 (ac=1) N_IE=  25 N_bf=  25 ok=1
+N_random_3sat_b7_m12_s303 | pin=x6=0                     | cells=  43 D= 28 nz= 21 K_exact= 21(all=1) K_pb= 21 K_ga= 21 (ac=1) N_IE=  13 N_bf=  13 ok=1
+N_random_3sat_b7_m12_s303 | pin=x6=1                     | cells=  43 D= 34 nz= 33 K_exact= 33(all=1) K_pb= 33 K_ga= 33 (ac=1) N_IE=  12 N_bf=  12 ok=1
+N_random_3sat_b7_m12_s303 | pin=x6=0,x5=0                | cells=  27 D= 12 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   6 N_bf=   6 ok=1
+N_random_3sat_b7_m12_s303 | pin=x6=1,x5=0                | cells=  26 D= 17 nz= 15 K_exact= 16(all=1) K_pb= 16 K_ga= 16 (ac=1) N_IE=   6 N_bf=   6 ok=1
+N_random_3sat_b7_m12_s303 | pin=x6=0,x5=1                | cells=  33 D= 22 nz= 17 K_exact= 17(all=1) K_pb= 17 K_ga= 17 (ac=1) N_IE=   7 N_bf=   7 ok=1
+N_random_3sat_b7_m12_s303 | pin=x6=1,x5=1                | cells=  32 D= 24 nz= 20 K_exact= 20(all=1) K_pb= 20 K_ga= 20 (ac=1) N_IE=   6 N_bf=   6 ok=1
+  SUMMARY N_random_3sat_b7_m12_s303: variants=7, D_range=12..50, K_exact_range=9..43, N_valid_range=6..25
+
+N_planted_unique_3sat_b5_m12 | pin=-                        | cells=  32 D= 27 nz= 24 K_exact= 24(all=1) K_pb= 24 K_ga= 24 (ac=1) N_IE=   1 N_bf=   1 ok=1
+N_planted_unique_3sat_b5_m12 | pin=x4=0                     | cells=  29 D= 19 nz= 16 K_exact= 17(all=1) K_pb= 17 K_ga= 17 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_planted_unique_3sat_b5_m12 | pin=x4=1                     | cells=  15 D= 15 nz= 15 K_exact= 15(all=1) K_pb= 15 K_ga= 15 (ac=1) N_IE=   1 N_bf=   1 ok=1
+N_planted_unique_3sat_b5_m12 | pin=x4=0,x3=0                | cells=  20 D= 11 nz=  8 K_exact=  8(all=1) K_pb=  8 K_ga=  8 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_planted_unique_3sat_b5_m12 | pin=x4=1,x3=0                | cells=  10 D=  8 nz=  6 K_exact=  6(all=1) K_pb=  6 K_ga=  6 (ac=1) N_IE=   1 N_bf=   1 ok=1
+N_planted_unique_3sat_b5_m12 | pin=x4=0,x3=1                | cells=  12 D=  9 nz=  8 K_exact=  8(all=1) K_pb=  8 K_ga=  8 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_planted_unique_3sat_b5_m12 | pin=x4=1,x3=1                | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   0 N_bf=   0 ok=1
+  SUMMARY N_planted_unique_3sat_b5_m12: variants=7, D_range=8..27, K_exact_range=6..24, N_valid_range=0..1
+
+N_parity_flat_odd_forbid_b4_m8 | pin=-                        | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   8 N_bf=   8 ok=1
+N_parity_flat_odd_forbid_b4_m8 | pin=x3=0                     | cells=   5 D=  5 nz=  5 K_exact=  5(all=1) K_pb=  5 K_ga=  5 (ac=1) N_IE=   4 N_bf=   4 ok=1
+N_parity_flat_odd_forbid_b4_m8 | pin=x3=1                     | cells=   5 D=  5 nz=  5 K_exact=  5(all=1) K_pb=  5 K_ga=  5 (ac=1) N_IE=   4 N_bf=   4 ok=1
+N_parity_flat_odd_forbid_b4_m8 | pin=x3=0,x2=0                | cells=   3 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   2 N_bf=   2 ok=1
+N_parity_flat_odd_forbid_b4_m8 | pin=x3=1,x2=0                | cells=   3 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   2 N_bf=   2 ok=1
+N_parity_flat_odd_forbid_b4_m8 | pin=x3=0,x2=1                | cells=   3 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   2 N_bf=   2 ok=1
+N_parity_flat_odd_forbid_b4_m8 | pin=x3=1,x2=1                | cells=   3 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   2 N_bf=   2 ok=1
+  SUMMARY N_parity_flat_odd_forbid_b4_m8: variants=7, D_range=3..9, K_exact_range=3..9, N_valid_range=2..8
+
+N_unsat_all8_b3_m8 | pin=-                        | cells=   9 D=  9 nz=  9 K_exact=  9(all=1) K_pb=  9 K_ga=  9 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_unsat_all8_b3_m8 | pin=x2=0                     | cells=   5 D=  5 nz=  5 K_exact=  5(all=1) K_pb=  5 K_ga=  5 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_unsat_all8_b3_m8 | pin=x2=1                     | cells=   5 D=  5 nz=  5 K_exact=  5(all=1) K_pb=  5 K_ga=  5 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_unsat_all8_b3_m8 | pin=x2=0,x1=0                | cells=   3 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_unsat_all8_b3_m8 | pin=x2=1,x1=0                | cells=   3 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_unsat_all8_b3_m8 | pin=x2=0,x1=1                | cells=   3 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   0 N_bf=   0 ok=1
+N_unsat_all8_b3_m8 | pin=x2=1,x1=1                | cells=   3 D=  3 nz=  3 K_exact=  3(all=1) K_pb=  3 K_ga=  3 (ac=1) N_IE=   0 N_bf=   0 ok=1
+  SUMMARY N_unsat_all8_b3_m8: variants=7, D_range=3..9, K_exact_range=3..9, N_valid_range=0..0
+
+==============================================================================
+PART C. CROSS-INSTANCE CHECKS / AGGREGATES
+==============================================================================
+all base witness counts match brute force and critical sums: True
+all pinned witness counts match brute force and critical sums: True
+pivot rules acyclic on all base fibers: True
+any base greedy rule cyclic (not a valid DM matching): True
+base+pin runs=105; runs where exact DFS search ran=14; total exact DFS nodes=88; max unsolved fiber size=0; any exact flag false=False
+base+pin runs where a deterministic rule differs from exact K: 44
+  gap: G1_half_adder pin=- rule=pivot_first K_rule=15 K_exact=13 K_pivot_best=13
+  gap: G1_half_adder pin=x2=0,x3=1 rule=pivot_first K_rule=8 K_exact=4 K_pivot_best=4
+  gap: G1_half_adder pin=x2=1,x3=1 rule=pivot_first K_rule=7 K_exact=5 K_pivot_best=5
+  gap: G1_ha_inv_c1_s0 pin=- rule=pivot_first K_rule=32 K_exact=16 K_pivot_best=18
+  gap: G1_ha_inv_c1_s0 pin=x1=0 rule=pivot_first K_rule=19 K_exact=9 K_pivot_best=11
+  gap: G1_ha_inv_c1_s0 pin=x1=1 rule=pivot_first K_rule=17 K_exact=9 K_pivot_best=11
+  gap: G1_ha_inv_c1_s0 pin=x1=0,x0=0 rule=pivot_first K_rule=8 K_exact=6 K_pivot_best=8
+  gap: G1_ha_inv_c1_s0 pin=x1=1,x0=1 rule=pivot_first K_rule=6 K_exact=4 K_pivot_best=6
+  gap: G1_ha_inv_c0_s1 pin=- rule=pivot_first K_rule=45 K_exact=11 K_pivot_best=11
+  gap: G1_ha_inv_c0_s1 pin=x1=0 rule=pivot_first K_rule=28 K_exact=6 K_pivot_best=6
+  gap: G1_ha_inv_c0_s1 pin=x1=1 rule=pivot_first K_rule=17 K_exact=9 K_pivot_best=11
+  gap: G1_ha_inv_c0_s1 pin=x1=0,x0=0 rule=pivot_first K_rule=12 K_exact=6 K_pivot_best=6
+  gap: G1_ha_inv_c0_s1 pin=x1=1,x0=0 rule=pivot_first K_rule=6 K_exact=4 K_pivot_best=6
+  gap: G1_ha_inv_c0_s1 pin=x1=0,x0=1 rule=pivot_first K_rule=6 K_exact=4 K_pivot_best=6
+  gap: G2_incrementer_inv_y00 pin=- rule=pivot_first K_rule=25 K_exact=11 K_pivot_best=11
+  gap: G2_incrementer_inv_y00 pin=x1=0 rule=pivot_first K_rule=18 K_exact=8 K_pivot_best=8
+  gap: G2_incrementer_inv_y00 pin=x1=1 rule=pivot_first K_rule=17 K_exact=9 K_pivot_best=11
+  gap: G2_incrementer_inv_y00 pin=x1=0,x0=0 rule=pivot_first K_rule=8 K_exact=6 K_pivot_best=6
+  gap: G2_incrementer_inv_y00 pin=x1=1,x0=1 rule=pivot_first K_rule=6 K_exact=4 K_pivot_best=6
+  gap: G3_Z4_scalar_neg_inv_Q1 pin=- rule=pivot_first K_rule=25 K_exact=11 K_pivot_best=11
+discovery-cost ratios (raw subsets 2^m vs distinct intersections D):
+  P1_unit_dup12: 2^m=4096, D=2, 2^m/D=2048.0, K_exact=2
+  P2_xor_dup6x2: 2^m=4096, D=3, 2^m/D=1365.3, K_exact=3
+  P3_unit_subsumed_chain12: 2^m=4096, D=13, 2^m/D=315.1, K_exact=2
+  G1_half_adder: 2^m=128, D=13, 2^m/D=9.8, K_exact=13
+  G1_ha_inv_c1_s0: 2^m=512, D=21, 2^m/D=24.4, K_exact=16
+  G1_ha_inv_c0_s1: 2^m=512, D=21, 2^m/D=24.4, K_exact=11
+  G2_incrementer_unpinned: 2^m=64, D=11, 2^m/D=5.8, K_exact=11
+  G2_incrementer_inv_y00: 2^m=256, D=18, 2^m/D=14.2, K_exact=11
+  G3_Z4_scalar_neg_inv_Q1: 2^m=256, D=18, 2^m/D=14.2, K_exact=11
+  N_random_3sat_b6_m10_s101: 2^m=1024, D=29, 2^m/D=35.3, K_exact=31
+  N_random_3sat_b6_m12_s202: 2^m=4096, D=29, 2^m/D=141.2, K_exact=29
+  N_random_3sat_b7_m12_s303: 2^m=4096, D=50, 2^m/D=81.9, K_exact=43
+  N_planted_unique_3sat_b5_m12: 2^m=4096, D=27, 2^m/D=151.7, K_exact=24
+  N_parity_flat_odd_forbid_b4_m8: 2^m=256, D=9, 2^m/D=28.4, K_exact=9
+  N_unsat_all8_b3_m8: 2^m=256, D=9, 2^m/D=28.4, K_exact=9
+
+runtime_seconds = 4.369
+END OF OUTPUT

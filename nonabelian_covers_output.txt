@@ -1,0 +1,91 @@
+Nonabelian Galois cover feasibility toy: explicit S3 (=D3) cover of prime-order E/F_p
+C: z^3=(w-c)/(w+c), w^2=x-x1, y^2=x^3+a x+b; pi:C->E; genus 8 by Riemann-Hurwitz.
+Exact point/fiber counts + zeta/representation order extraction; no genus-8 Jacobian arithmetic.
+No O(n^(1/3))/ECDLP claim; deterministic run.
+
+=== Fixture T31: p=31 (p mod 3=1), E: y^2 = x^3 + 1x + 3, n=#E(F_p)=41, P1=G=(1, 6), c=2 ===
+  E checks: #E(F_p)=n prime, G has order n, orbit covers E: True; omega=25 (omega^2+omega+1=0 mod p); d2=3 (nonsquare), d3=3 (noncube);
+  branch data: P1=(1, 6), -P1=(1, 25); x1+c^2=5, g(x1+c^2)=9 (Legendre=1) -> Q1,Q2 over F_p: True
+  exact counts: #C(Fp)=40, #C(Fp^2)=1012, #C(Fp^3)=29200; #D(Fp)=40, #D(Fp^2)=1004, #D(Fp^3)=29776
+  norm-character self-test (direct pow vs norm method, Fp^2+Fp^3): 96 nonzero elements passed
+  zeta: P_E=[1, 9, 31] (n=41); P_E'=[1, -1, 31] (n'=31); P_D pred #D(Fp^3)=29776 matches actual 29776: True
+  representation extraction P_C = P_E P_E' P_B^2: P_B=[1, 0, 2, -96, 62, 0, 29791]
+  #B(Fp)=29760 = 2^6 * 3 * 5 * 31, ratio #B/p^3=0.998959
+  #J(C)(Fp) = n*n'*#B^2 = 1125670809600; #Prym(Fp) = n'*#B^2 = 27455385600 (= 31 * #B^2); gcd(n, #Prym)=1
+  direct C(Fp) enumeration: 40 points matches formula; distinct E-images N_img=9
+  fibers: branch transposition P1,-P1: 2 pts (3 C-points each); branch 3-cycle Q1,Q2: 2 pts (2 C-points each); unramified non-branch (+O): 37 pts = identity 5, 3-cycle 12, transposition 20
+  splitting (unramified incl O): identity 5/37=0.1351 (theory 1/6=0.1667), 3-cycle 12/37=0.3243 (theory 1/3=0.3333), transposition 20/37=0.5405 (theory 1/2=0.5000)
+  target [17]G=(24, 5): C(Fp)-fiber=0, D-fiber=0, class=transposition/cubic_roots=1, lifts_to_C=False
+  split control: [10]G=(26, 20) has 6 C(Fp) lifts
+  non-lift control: [3]G=(12, 10) has 0 C(Fp) lifts (D-fiber=0, class=transposition/cubic_roots=1)
+  multiples kG (k=0..40): with >=1 C(Fp) lift=9 (N_img=9); full unramified split (6 lifts, incl O)=5
+  S3 action r:(w,y,z)->(w,y,omega z), sigma:(w,y,z)->(-w,y,1/z): preserves C(Fp) set=True, relations r^3=sigma^2=1, sigma r sigma=r^-1: True, noncommuting sample points=36/40
+  generic rho sizes (sqrt of orders): E=6.40, E'=5.57, B(dim3)=172.51, Prym(dim7)=165696.7, J(C)(dim8)=1060976.3; sqrt(n)=6.40
+  fixture runtime: 0.166s
+
+=== Fixture T37: p=37 (p mod 3=1), E: y^2 = x^3 + 2x + 8, n=#E(F_p)=31, P1=G=(1, 14), c=4 ===
+  E checks: #E(F_p)=n prime, G has order n, orbit covers E: True; omega=26 (omega^2+omega+1=0 mod p); d2=2 (nonsquare), d3=2 (noncube);
+  branch data: P1=(1, 14), -P1=(1, 23); x1+c^2=17, g(x1+c^2)=34 (Legendre=1) -> Q1,Q2 over F_p: True
+  exact counts: #C(Fp)=40, #C(Fp^2)=1492, #C(Fp^3)=51784; #D(Fp)=32, #D(Fp^2)=1468, #D(Fp^3)=50978
+  norm-character self-test (direct pow vs norm method, Fp^2+Fp^3): 96 nonzero elements passed
+  zeta: P_E=[1, -7, 37] (n=31); P_E'=[1, 1, 37] (n'=39); P_D pred #D(Fp^3)=50978 matches actual 50978: True
+  representation extraction P_C = P_E P_E' P_B^2: P_B=[1, 4, 14, 169, 518, 5476, 50653]
+  #B(Fp)=56835 = 3^3 * 5 * 421, ratio #B/p^3=1.122046
+  #J(C)(Fp) = n*n'*#B^2 = 3905332625025; #Prym(Fp) = n'*#B^2 = 125978471775 (= 3 * 13 * #B^2); gcd(n, #Prym)=1
+  direct C(Fp) enumeration: 40 points matches formula; distinct E-images N_img=9
+  fibers: branch transposition P1,-P1: 2 pts (3 C-points each); branch 3-cycle Q1,Q2: 2 pts (2 C-points each); unramified non-branch (+O): 27 pts = identity 5, 3-cycle 8, transposition 14
+  splitting (unramified incl O): identity 5/27=0.1852 (theory 1/6=0.1667), 3-cycle 8/27=0.2963 (theory 1/3=0.3333), transposition 14/27=0.5185 (theory 1/2=0.5000)
+  target [17]G=(22, 9): C(Fp)-fiber=6, D-fiber=2, class=identity/cubic_roots=3, lifts_to_C=True
+  split control: [14]G=(22, 28) has 6 C(Fp) lifts
+  non-lift control: [2]G=(28, 1) has 0 C(Fp) lifts (D-fiber=2, class=3cycle/cubic_roots=0)
+  multiples kG (k=0..30): with >=1 C(Fp) lift=9 (N_img=9); full unramified split (6 lifts, incl O)=5
+  S3 action r:(w,y,z)->(w,y,omega z), sigma:(w,y,z)->(-w,y,1/z): preserves C(Fp) set=True, relations r^3=sigma^2=1, sigma r sigma=r^-1: True, noncommuting sample points=36/40
+  generic rho sizes (sqrt of orders): E=5.57, E'=6.24, B(dim3)=238.40, Prym(dim7)=354934.5, J(C)(dim8)=1976191.4; sqrt(n)=5.57
+  fixture runtime: 0.314s
+
+Theory permutation-triple checks: S3 (2,2,3) generating triple exists=True; A4 (2,3,3) generating triple exists=True
+
+=== Genus / representation / cost model ===
+General genus-g cover C->E with |G| sheets, N_img=# distinct E-images of C(Fp):
+  random reduced degree-g divisor splits into g Fp-points with prob ~1/g!;
+  conditional hit of factor-base image set size B: ~(B/N_img)^g;
+  attempts/relation ~ g! (N_img/B)^g; B relations ~ g! N_img^g / B^(g-1).
+  optimistic sparse LA O(B^2): B~N_img^(g/(g+1)), total N_img^(2g/(g+1)).
+  dense LA O(B^3): B~N_img^(g/(g+2)), total N_img^(3g/(g+2)).
+  N_img=Theta(n); for nonabelian S3 N_img~n/6 (only a constant factor; exponent unchanged).
+
+  cover              |G|  g(C) dimPrym split_prob  sparse_exp  dense_exp   rho_J     rho_Prym    smallest block
+  cyclic C2 (g=2)              2     2      1    1/2       1.3333      1.5000     n^1      n^0.5      E' dim1: rho n^0.5
+  cyclic C3 (g=4, p=1mod3)     3     4      3    1/3       1.6000      2.0000     n^2      n^1.5      Prym dim3: rho n^1.5
+  S3=D3 (this toy, p=1mod3)    6     8      7    1/6       1.7778      2.4000     n^4      n^3.5      B dim3: rho n^1.5; E' dim1 n^0.5
+  A4 (min (2,3,3), theory)    12    12     11    1/12      1.8462      2.5714     n^6      n^5.5      B dim3 in A_3=B^3: n^1.5; C3 quotient P dim2: n^1
+
+  Relation-generation exponents for S3 g=8: sparse n^(16/9)=n^1.7778, dense n^(12/5)=n^2.4;
+  worse than cyclic g=2 (n^4/3, n^3/2) and g=4 (n^8/5, n^2). Splitting factor 8!=40320;
+  N_img~n/6 only changes constants (optimized N_img^(16/9)=(n/6)^(16/9)); exponent unchanged.
+  Generic rho: J(C) dim8 ~n^4, Prym dim7 ~n^3.5; even the smallest nonabelian
+  isotypic block B (dim3, A_rho~B^2) costs rho ~n^1.5 > sqrt(n); E' dim1 has same
+  rho order as E (n^0.5) and no nonzero hom from E(Fp) when gcd(n,#Prym)=1.
+
+  measured T31: p=31, n=41, n'=31, #B=29760, #Prym=27455385600, #J=1125670809600, gcd(n,#Prym)=1, N_img=9, tally={'branch2': 2, '3cycle': 12, 'transposition': 20, 'branch3': 2, 'identity': 5}
+  measured T37: p=37, n=31, n'=39, #B=56835, #Prym=125978471775, #J=3905332625025, gcd(n,#Prym)=1, N_img=9, tally={'branch2': 2, 'transposition': 14, '3cycle': 8, 'branch3': 2, 'identity': 5}
+
+A4 theory (not instantiated; marked theory-only):
+  A4 order 12; R-H branch types: (2,2,3) impossible (product of two V4 elements
+  in V4 != order3); minimal generating tuple is (2,3,3): R=6+8+8=22 -> g=12,
+  Prym dim 11; splitting prob 1/12; no index-2 subgroup (no sign/quadratic quotient).
+  Minimal (2,3,3) permutation triple exists and generates A4: True; S3 (2,2,3) exists: True.
+  H^0 at (2,3,3): 1 + chi + chi^2 + 3*rho_3, dims 1+1+1+9=12; A_3 dim9 with M_3(Q)
+  gives A_3 ~ B^3 (dim B=3); cyclic C3 quotient C/V4 genus3, Prym dim2 (~n^1 rho).
+  A4 rho: J dim12 ~n^6, Prym dim11 ~n^5.5; relation exponents n^1.846/n^2.571: worse.
+
+Stopping rule / verdict:
+  - S3 genus 8 / Prym dim 7 grow much faster than cyclic g=2/4; relation exponents
+    (1.778 sparse, 2.4 dense) and all rho costs (J n^4, Prym n^3.5, B n^1.5) exceed
+    E rho n^0.5; exact gcd(n,#Prym)=1 blocks homomorphic transfer E(Fp)->Prym(Fp);
+    full C-lift density is only ~1/6 (target may not lift at all; branch images aside).
+  - A4 minimal genus 12/Prym 11 is worse; not instantiated. S3=D3 serves as both
+    the S3 toy and the dihedral control. No general Jacobian/Prym arithmetic or
+    end-to-end DLP was run; no O(n^(1/3)) or ECDLP improvement claim is made.
+
+Total deterministic runtime: 0.480s

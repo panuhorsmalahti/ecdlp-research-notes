@@ -1,0 +1,86 @@
+C10 weighted first-moment (linear amplitude) evaluator prototype
+Exact rational/Gaussian/cyclotomic arithmetic, stdlib only, deterministic.
+No O(n^(1/3)) or ECDLP claims; toy tests only.
+
+========================================================================
+TEST 1: augmented weighted moment recurrence vs direct integration
+========================================================================
+  PASS 1D nonsingular complex: s=1, N=4, I/J rows match direct (faces=3, I_rows=20, J_rows=17)
+  PASS 1D affine/kernel: s=1, N=4, I/J rows match direct (faces=3, I_rows=20, J_rows=17)
+  PASS 2D nonsingular complex: s=2, N=3, I/J rows match direct (faces=9, I_rows=57, J_rows=48)
+  PASS 2D singular/image branch: s=2, N=3, I/J rows match direct (faces=9, I_rows=57, J_rows=48)
+  PASS 2D singular/kernel branch: s=2, N=3, I/J rows match direct (faces=9, I_rows=57, J_rows=48)
+  PASS 2D affine/kernel nullity 2: s=2, N=3, I/J rows match direct (faces=9, I_rows=57, J_rows=48)
+  PASS 3D singular mixed (rank 1): s=3, N=2, I/J rows match direct (faces=27, I_rows=162, J_rows=135)
+  total exact recurrence assertions: 96
+  [section time: 0.049 s]
+========================================================================
+TEST 2: face-split Taylor integral, external amplitude, dual derivative
+========================================================================
+  PASS 2D cell N=5: direct weighted Taylor=G(433668668728793/28740096000000,1007392875179/923788800000), C*T=G(8393748632629/734832000000,-11257742047597219/620786073600000)
+  dual derivative of I_(N+1)(lambda) matches weighted integral; faces=9=3^2
+  exact assertions: 11
+  [section time: 0.077 s]
+========================================================================
+TEST 3: denominator bounds U vs U'=lcm(1..2N+2), scaled recurrence
+========================================================================
+  N=1..4096: U'/U=1 for 4084 values, =2 for 12 values; ratio 2 iff N+1 is a power of two: PASS (0 exceptions)
+  rational p with common denominator S=6, affine weight denominator S:
+  63 denominator assertions PASS for N=0..6, s=2
+  scaled recurrence identity verified exactly for 1D image branch, N=4
+  [section time: 0.258 s]
+========================================================================
+TEST 4: weighted absolute-error and Fourier-product margins
+========================================================================
+  n   D    b   lambda   log2(q*smooth)  log2(q*tail)  log2(prod_err)
+   8   2   16      40            -408          -3992          -279
+  16   4   24      72            -608          -7184          -415
+  32   6   40     118           -1008         -11768          -687
+  64   8   72     184           -1808         -18336         -1231
+ 128   8  136     256           -3408         -25472         -2319
+  all weighted margins strictly below 2^-20b and product error < 1/2: PASS
+  (weight q<=2^n multiplies every unweighted error; margins have >=5b slack)
+  [section time: 0.000 s]
+========================================================================
+TEST 5: exact weighted Fourier inversion on prime-field digit boxes
+========================================================================
+  PASS F7 full q=7 g=2 h=4 B=3 d=2 M=6: boxes=1, auxiliary primes tested=2 (exact full/paired/t=0 and negative controls)
+  PASS F7 prefix U=5 q=7 g=2 h=4 B=3 d=2: boxes=2, auxiliary primes tested=2 (exact full/paired/t=0 and negative controls)
+  PASS F11 full q=11 g=2 h=5 B=4 d=2 M=10: boxes=4, auxiliary primes tested=2 (exact full/paired/t=0 and negative controls)
+  PASS F13 full q=13 g=2 h=7 B=4 d=2 M=12: boxes=1, auxiliary primes tested=2 (exact full/paired/t=0 and negative controls)
+  all prefixes F5(1..4) and F7(1..6) per-box paired inversion: 26 checks PASS
+  total Fourier assertions: 232
+  [section time: 0.015 s]
+========================================================================
+TEST 6: weighted Fourier boxes -> CRT -> first-moment recovery (prime fields)
+========================================================================
+  F5 exhaustive (q=5, B=2, d=2): {'cases': 16, 'members': 11, 'nonmembers': 5, 'identity': 4, 'proper': 3}, max primes/pair=5, 16 pairs PASS
+  F7 exhaustive (q=7, B=3, d=2): {'cases': 36, 'members': 21, 'nonmembers': 15, 'identity': 6, 'proper': 9}, max primes/pair=14, 52 total pairs PASS
+  F7 CRT/reconstruction bits over pairs: P_bits in [12,66], Z_S_bits in [7,34], naive_height_bits in [8,60]
+  F7/F5 CRT recovered exact lifted integer Z_S before reducing mod q; both H and weighted S used one shared prime scan per pair.
+  F16 x^4+x+1 direct formula audit: {'cases': 225, 'members': 147, 'nonmembers': 78, 'identity': 15, 'proper': 27, 'r_gt_p': 146, 'x_ge_p': 118}
+  F25 x^2+2 direct formula audit:   {'cases': 576, 'members': 301, 'nonmembers': 275, 'identity': 24, 'proper': 109, 'r_gt_p': 284, 'x_ge_p': 194}
+  Extension fields: mod-p data alone fails for 118 (F16) and 194 (F25) member pairs with x>=p; the formula needs the characteristic-q scalar.
+  Note: weighted Fourier+CRT pipe is instantiated for prime fields (m=1, A=1, c=Z); extension-ring Teichmuller/LLL layer is untested here.
+  [section time: 1.249 s]
+========================================================================
+TEST 7: measured row counts for the augmented face recurrence
+========================================================================
+  s=2 nonsingular; faces=3^2=9; standard I rows per face K_l+1,
+  augmented = I_ext (K_l+2) + J (K_l+1) = 2K_l+3.
+    N   std_I_rows  aug_I_rows  aug_J_rows  total_aug  ratio_aug/std
+     2          39          48          39         87         2.2308
+     4          57          66          57        123         2.1579
+     8          93         102          93        195         2.0968
+    16         165         174         165        339         2.0545
+    32         309         318         309        627         2.0291
+  Streaming (two-layer) slots: unweighted 2*3^s; augmented 4*3^s
+  (I_h, I_{h+1}, J_{h-1}, J_h), independent of N; ~2x slots.
+  Per-face arithmetic is ~2x rows plus O(1) extra scalar sources per
+  order; no new face table, no new lattice, no new frequency.
+  [section time: 0.056 s]
+
+========================================================================
+ALL TESTS PASSED; total assertion count tracked >= 465
+wall-clock runtime: 1.7040 s
+========================================================================

@@ -1,0 +1,66 @@
+# Independent audit — PSD rigidity option (Codex6 Priority 5)
+
+**Date:** 16 December 2026  
+**Audited files:** `PSD_RIGIDITY_OPTION.md`, `psd_rigidity_toy.py`, `psd_rigidity_output.txt`, and `RESEARCH_LOG.md` Sec. 206.  
+**Scope:** finite exact toy study only (`D <= 9`; gadget/adder rows `D <= 5`, circuit rows `D = 6`, one full-adder pin row `D = 9`); no `O(n^(1/3))` or ECDLP claim.
+
+## Verdict
+
+**The negative/stopped verdict stands for the tested direct Gram-slice formulation.** All 24 instances, the 12 unique / 12 non-unique split, all 12 exact minimum stress kernel dimensions, every printed alternative PSD matrix, and every printed dual stress certificate reproduce and verify under an independent exact-arithmetic checker. The stopping counterexample `CIRC_sel_unique_bool_flex` is exact: one Boolean witness, an explicit rank-2 rational fractional PSD completion, an exact rank-3 stress with 3-dimensional kernel, and reduced face affine dimension 1.
+
+There is **no fatal mathematical or numerical error** and **no floating-point PSD verdict**. Corrections are needed in counts/wording (the most substantive: only **11** non-unique instances have printed alternative matrices, not 12, and `RAND_HA_pin_s1` has no printed alternative; only **7** of the 12 non-unique instances have nonzero stresses printed in Sec. 3), in the claimed output line count (652, not 593), and in minor documentation/implementation wording. None changes any computed result or the stopping verdict.
+
+## Verified items
+
+### 1. Formalization and certificate logic
+
+- **Gram representation:** `G >= 0`, `G_00 = 1`, `G_ii = G_0i`. On a rank-one PSD `G`, `G_00 = 1` gives `G = vv^T` with `v_0 = 1` (up to sign), and `G_ii = G_0i` gives `v_i^2 = v_i`, so every `v_i in {0,1}`. Conversely every Boolean assignment gives a rank-one feasible `G`. Thus `2^n` wire enumeration is exhaustive for rank-one completions. The "Boolean idempotence" is the affine moment/PSD lift `G_ii = G_0i`; fractional `x_i` are correctly allowed and explained.
+- **Gate constraints:** AND `G_0z = G_xy`, XOR `G_0z = G_0x + G_0y - 2G_xy`, OR `G_0z = G_0x + G_0y - G_xy`, NOT `G_0z = G_00 - G_0x`, MUX `G_0z = G_0a + G_sb - G_sa`; all match `Circuit.build()` and the Boolean truth-table checks (AND/XOR/HA/MUX) and self-tests.
+- **Slack bijection:** With `x_i = G_0i`, `S = X - xx^T`, Schur complement gives `G >= 0` iff `S >= 0`, `S_ii = x_i(1-x_i)`, `G_ij = x_i x_j + S_ij`, plus `x in [0,1]^n` (which also follows from `S_ii >= 0`). Fractional PSD completions correspond exactly to some `x_i not in {0,1}` / `S != 0`; all-Boolean `x` forces `S = 0` and the unique rank-one completion. Correct.
+- **Dual stress:** For `Omega = sum_k y_k C_k` with `Omega >= 0` and `<Omega,G*> = sum y_k b_k = 0` (equivalently `Omega G* = 0`), every feasible `G` has `<Omega,G> = 0`, hence `Omega G = 0` and `range(G) subset ker(Omega)`. `dim ker = 1` with `G_00 = 1` proves uniqueness. For `dim ker = k > 1`, restricting constraints to `Sym(K)` and obtaining reduced affine dimension 0 proves uniqueness in the face. A distinct feasible rational `G_alt` proves non-uniqueness regardless of stress. Correct.
+- **Minimum kernel dimension lower bounds:** `K_span` (span of ranges of all exhibited feasible completions) is contained in every stress kernel. For residual dual space dimension `p <= 3`, the `{0,...,D}^p` grid maximum rank is an exact maximum rank over the whole linear span (a nonzero minor has degree at most `D` per coefficient; `D+1` grid values per variable). Hence `dim ker >= D - r_ub`. For `p > 3` the code uses the trivial `r_ub = D` (no spurious bound). Matching lower bound and exhibited stress proves exact `min_kdim`. All 24 rows independently match.
+- **PSD/constraint proof verification:** The code uses exact rational LDL without pivoting, valid for symmetric PSD matrices (negative diagonal fails; zero diagonal requires zero residual row; positive pivots eliminate by congruence). No float PSD verdicts exist; floats occur only in timing and formatting. Exact rational bit lengths are reported.
+
+### 2. Re-run, counts, and output checks
+
+- **Re-run:** `python psd_rigidity_toy.py` redirected to temp produced **652 lines** identical to saved `psd_rigidity_output.txt` on every non-timing line; only the two timing lines differ. This run: 2.65 s per-instance sum / 2.74 s internal / 3.04 s wall; saved output: 3.967 s sum / 4.071582 s internal. Python 3.13.14, stdlib only, deterministic fixed seeds; runtime discrepancy is ordinary machine variance.
+- **24 instances:** 17 Boolean gadget/adder/circuit + 4 fixed-seed half-adder pin controls + 3 non-Boolean Gram controls. **12 unique PSD completions** (10 with exact kernel-1 stresses: `AND_pin_z1`, `XOR_pin_x1_y0`, `MUX_forward_a1b0s1`, `HA_pin_c1`, `HA_forward_a1b1`, three random-pin controls, `FA_pin_s1_cout1`, `CIRC_add1_2bit`; plus `CTRL_simplex3`, `CTRL_boundary_unique3` via reduced-face affine dim 0). **12 non-unique** (11 with printed alternatives; all 12 justified either by multiple rank-one witnesses, explicit alternative, or both).
+- **Printed matrices:** Independent checker rebuilt all 24 constraint systems from scratch and parsed all 11 matrices in Sec. 2 and all 19 matrices in Sec. 3. Every matrix is symmetric, exact PSD with the printed rank, satisfies every constraint, differs from every target, is in the exact constraint span via printed `y`, annihilates all targets/alternatives, and has dual objective `sum y_k b_k = 0`. Zero discrepancies.
+- **Stresses:** 19 nonzero stress matrices; `RAND_HA_pin_s1` has a printed stress (rank 2, kernel dim 3) despite no printed alternative. Zero-stress rows are the four free gadgets plus `CTRL_flexible2`; each independently has `k_span = D`, so `min_kdim = D` is exact, not a search failure.
+- **Free gadgets:** `AND_free`, `XOR_free`, `MUX_free`, `HA_free` have 4, 4, 8, 4 rank-one completions and full-rank alternatives of ranks 2, 4, 5, 5; `K_span = D = 4,4,5,5`; no nonzero PSD stress; `min_kdim = D = 4,4,5,5`.
+- **`CIRC_sel_unique_bool_flex`:** Independent enumeration finds exactly one Boolean witness `(z,x,y,n,w)=(1,0,1,0,0)`. The printed rank-2 rational alternative (`x=y=n=1/2`, `z=1,w=0`, slacks `S_xy=S_xn=-1/4`, `S_yn=+1/4`) satisfies all constraints and is PSD. The printed stress has rank 3, kernel dimension 3; independent restriction to `Sym(K)` gives `dim K=3`, rank 5, reduced affine dim **1**. Positive-dimensional PSD completion segment confirmed.
+- **`MUX_pin_s0_z1`:** Independent computation gives `K_span=2`, residual dual space span of a 2x2 block on indices `{0,1}` and a scalar at index 4, maximum rank 2, stress kernel dim `3 = D - 2`, so `min_kdim=3 > K_span=2` is exact.
+- **All 24 exact minima:** Each row's printed `min_kdim` matches the independent lower bound `max(k_span, D - r_ub)` (or `D` for zero-stress rows) and the printed stress rank. No unresolved or interval-only row exists.
+- **Hints and precision:** The embedded `XOR_XY_HINT`, `ADD1_HINT`, and `FA11_HINT` matrices match output Sec. 3 exactly; all verify exactly. `FA_pin_s1_cout1` has stress/y bit length 8 and rank 8 in `D=9`; alternatives have bit length at most 4; constraints at most 2. `FA` numerical discovery is only provenance, not a numerical certificate; XOR/CIRC_add1 are called rational-search hints; all three are printed as `source=hint0` and exact-verified independently.
+- **No overclaims:** The option repeatedly scopes to finite toys (`D<=9`), explicitly disclaims universal impossibility, higher Lasserre levels, and any `O(n^(1/3))` algorithm/ECDLP consequence. Stopping support is the explicit `CIRC_sel` separation plus flexible pinned gadgets; the direct formulation genuinely fails on a complete pinned `D=6` circuit with unique Boolean witness.
+
+## Corrections needed (none changes computed results or stopping verdict)
+
+1. **Alternative/stress count overstatement — `PSD_RIGIDITY_OPTION.md` lines 225–226 and 328–331; `RESEARCH_LOG.md` lines 5622–5624.**
+   - Output Sec. 2 contains **11** alternative matrices, not one for every non-unique instance. `RAND_HA_pin_s1` has **no printed alternative** (`alt_rank = -`). It is already rigorously non-unique from its two Boolean witnesses (`bool:1010`, `bool:1100`), has a rank-2 / kernel-3 printed stress, and has `reduced affine dim 2` on `dim K=3`.
+   - OPTION line 328 lists `RAND_HA_pin_s1` among instances non-unique "because of explicit fractional alternatives"; that is false as printed. (A fractional rank-2 alternative does exist—the `HA_pin_s1_c0` alternative matrix also satisfies `RAND_HA_pin_s1`'s constraints—but it is not in the script/output.) Either remove `RAND_HA_pin_s1` from that sentence/soften the "Every flexible instance" claim, or print that alternative and regenerate the output.
+   - Only **7** of the 12 non-unique instances have nonzero stresses in Sec. 3 (`AND_pin_z0`, `XOR_pin_z1`, `XOR_pin_z0`, `MUX_pin_s0_z1`, `HA_pin_s1_c0`, `RAND_HA_pin_s1`, `CIRC_sel`); the four free gadgets and `CTRL_flexible2` have only the trivial zero stress. RESEARCH_LOG's "12 non-unique with exact rational alternative PSD matrices Sec2 and exact rational dual stresses Sec3" should say 11 alternatives and 7 nonzero non-unique stresses (or list the zero-stress/non-unique cases separately).
+
+2. **Output line count — `PSD_RIGIDITY_OPTION.md` line 10 and `RESEARCH_LOG.md` line 5616.** Both say `593 lines`; actual saved and rerun output is **652 lines**.
+
+3. **`r_bool` terminology — OPTION lines 174–176 and 391–392; script/output Sec. 5 `C_recovery` wording (script lines 1250–1252, output lines 647–649).** `r_bool = ceil(log2(#rank-one completions))` is an enumeration exponent, not necessarily a number of "independent Boolean parameters": `AND_pin_z0` has 3 rank-one completions and `r_bool=2` (`2^2=4`). The table definition is correct; reword prose from "leaves r independent Boolean parameters" / "r_bool Boolean params remain" to "rank-one/Boolean alternatives remain; at most 2^r_bool enumeration candidates" or similar.
+
+4. **Vacuous zero-stress guard — `psd_rigidity_toy.py` line 1023.** `assert k_span == D or stress["source"] == "zero_trivial"` is automatically true whenever the zero stress is chosen (it is the initialized default), so it does not actually enforce `k_span == D`; the output branch then prints "no nonzero stress found; k_span=D=..." unconditionally. For all five current zero-stress rows independent checking confirms `k_span = D`, so the saved results are sound; nevertheless replace with an unconditional `assert k_span == D` (or report the actual strict bound) to prevent a future search failure being mislabeled.
+
+5. **Stale audit status — OPTION line 200.** It says complementarity pivots "Sec.177, audit pending"; `RESEARCH_LOG.md` Sec. 185 and `COMPLEMENTARITY_PIVOT_AUDIT.md` already record the independent audit (negative/stopped stands). Update the cross-reference; the substantive description of `(1/2,1/2,1)` and the shared lesson is consistent with that audit.
+
+6. **Minor wording/docstring items.**
+   - Script module docstring lines 56–60 says hints for "two D>=6 instances" and "both hints"; the file actually embeds **three** hints (`XOR_pin_x1_y0` D=4, `CIRC_add1_2bit` D=6, `FA_pin_s1_cout1` D=9). All three print as `source=hint0`, so the output label alone does not distinguish the numerically discovered FA hint from the rational-search hints. No math issue: all are exact-verified.
+   - "All arithmetic is `fractions.Fraction`" should be read as all mathematical/PSD arithmetic; timing and formatting use floats, and no float verdict is used (accurately stated elsewhere).
+   - "main gadget table `D<=5`" is ambiguous because the only summary table includes `D=6` circuit rows and the `D=9` FA row; say "gadget/adder rows `D<=5`" or "main gadget block `D<=5`".
+   - Output labels non-Boolean controls (`CTRL_simplex3`, `CTRL_boundary_unique3`, `CTRL_flexible2`) as "rank-one/Boolean completions=1"; they have one known/target Gram, not a Boolean wire assignment. Purely cosmetic.
+   - `FA_pin_s1_cout1` numerical-hint provenance (earlier eigensolver scratch run, rounded/scaled) is not independently reproducible from the committed files, but the resulting exact integer stress is fully verified by exact rational LDL, constraint-span reconstruction, and annihilation; the result does not rely on provenance.
+
+## Stopping verdict
+
+The negative stopping verdict **stands**. The direct Gram-slice formulation fails on `CIRC_sel_unique_bool_flex`, a complete pinned `D=6` circuit with exactly one Boolean witness but an explicit rank-2 fractional PSD completion and a positive-dimensional PSD face (reduced affine dim 1), and it also has persistent fractional completions in five other pinned gadget instances and multiple flexible free gadgets. This supports stopping the tested direct formulation in toy scope. The "persistent in complete pinned circuits" wording rests on one flexible complete pinned circuit (`CIRC_sel`) plus the flexible pinned gadgets, not a statistical family of complete circuits; the claim is appropriately scoped and does not assert a universal impossibility theorem or any `O(n^(1/3))`/ECDLP consequence.
+
+## File
+
+Audit created at: `PSD_RIGIDITY_AUDIT.md`  
+No existing files were modified.

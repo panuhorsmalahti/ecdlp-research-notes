@@ -1,0 +1,132 @@
+Short-list residual decoding toy (exact, full orbit; known labels for diagnostics)
+seed=20261215; S={0,...,M-1}; M=ceil(n^(1/3)); anchors k=iM, i=1..M
+self-test duplicate abscissae handling: PASS
+
+=== T101: p=101 a=59 b=6 n=107 G=(78, 4) ===
+verified: nonsingular, #E(F_p)=n=107 prime, ord(G)=n
+M=ceil(n^(1/3))=5; M^2=25 (target captured scale n^(2/3)=22.5); window k in [5,29] size=25: anchors=5, held-out=20
+p vs n: p<n (p-n=-6); direct feature is integer lift x mod n
+polynomial interpolation anchors: requested=5 kept=5 degree=4 same_dup=0 conflict_drop=0
+direct x mod n: total hits=3 (anchors 0/5, window held-out 0/20, outside 3/81); window held-out per-distance (d=1..4)=[0, 0, 0, 0]
+  sign-pair controls x99: total null mean=5.16 q95=10 max=11 p=0.940; window held-out null mean=0.97 q95=3 max=3 p=1.000
+poly v=P(x mod n): total hits=14 (anchors 5/5, window held-out 2/20, outside 7/81); window held-out per-distance (d=1..4)=[0, 0, 0, 2]
+  sign-pair controls x99: total null mean=9.22 q95=13 max=14 p=0.020; window held-out null mean=0.96 q95=3 max=4 p=0.220; anchor hits null mean=5.00 min=5 max=5
+oracle top-M residual S (hidden full-orbit scan):
+  direct x: K_topM=17 max_bin=4 nonzero_bins=64 top10=[4, 4, 3, 3, 3, 3, 3, 3, 2, 2] K_topM/M^2=0.680; ideal balanced-sample estimate M*n/K_topM=31 (target n/M=21 for K=M^2)
+  poly P(x): K_topM=18 max_bin=5 nonzero_bins=70 top10=[5, 4, 3, 3, 3, 3, 3, 3, 3, 3] K_topM/M^2=0.720; ideal balanced-sample estimate M*n/K_topM=30
+decoder direct: captured=3 deterministic_verified=3 uncaptured_tested=20 random trials=1500 hits=37 (expected 41.69) recovered=37 errors=0 predicted E[trials]=35.67
+decoder poly:   captured=14 deterministic_verified=14 uncaptured_tested=20 random trials=500 hits=71 (expected 64.77) recovered=71 errors=0 predicted E[trials]=7.64
+fixture elapsed=0.02s
+
+=== T211: p=211 a=166 b=158 n=227 G=(155, 121) ===
+verified: nonsingular, #E(F_p)=n=227 prime, ord(G)=n
+M=ceil(n^(1/3))=7; M^2=49 (target captured scale n^(2/3)=37.2); window k in [7,55] size=49: anchors=7, held-out=42
+p vs n: p<n (p-n=-16); direct feature is integer lift x mod n
+polynomial interpolation anchors: requested=7 kept=7 degree=6 same_dup=0 conflict_drop=0
+direct x mod n: total hits=6 (anchors 0/7, window held-out 3/42, outside 3/177); window held-out per-distance (d=1..6)=[0, 0, 3, 0, 0, 0]
+  sign-pair controls x99: total null mean=7.31 q95=12 max=15 p=0.740; window held-out null mean=1.61 q95=4 max=5 p=0.230
+poly v=P(x mod n): total hits=18 (anchors 7/7, window held-out 2/42, outside 9/177); window held-out per-distance (d=1..6)=[0, 1, 0, 1, 0, 0]
+  sign-pair controls x99: total null mean=13.65 q95=17 max=21 p=0.060; window held-out null mean=1.14 q95=3 max=4 p=0.330; anchor hits null mean=7.00 min=7 max=7
+oracle top-M residual S (hidden full-orbit scan):
+  direct x: K_topM=27 max_bin=4 nonzero_bins=145 top10=[4, 4, 4, 4, 4, 4, 3, 3, 3, 3] K_topM/M^2=0.551; ideal balanced-sample estimate M*n/K_topM=59 (target n/M=32 for K=M^2)
+  poly P(x): K_topM=27 max_bin=7 nonzero_bins=139 top10=[7, 4, 4, 3, 3, 3, 3, 3, 3, 3] K_topM/M^2=0.551; ideal balanced-sample estimate M*n/K_topM=59
+decoder direct: captured=6 deterministic_verified=6 uncaptured_tested=20 random trials=1500 hits=42 (expected 39.38) recovered=42 errors=0 predicted E[trials]=37.83
+decoder poly:   captured=18 deterministic_verified=18 uncaptured_tested=20 random trials=500 hits=33 (expected 39.33) recovered=33 errors=0 predicted E[trials]=12.61
+fixture elapsed=0.04s
+
+=== T1009: p=1009 a=1 b=14 n=1013 G=(0, 425) ===
+verified: nonsingular, #E(F_p)=n=1013 prime, ord(G)=n
+M=ceil(n^(1/3))=11; M^2=121 (target captured scale n^(2/3)=100.9); window k in [11,131] size=121: anchors=11, held-out=110
+p vs n: p<n (p-n=-4); direct feature is integer lift x mod n
+polynomial interpolation anchors: requested=11 kept=11 degree=10 same_dup=0 conflict_drop=0
+direct x mod n: total hits=15 (anchors 0/11, window held-out 0/110, outside 15/891); window held-out per-distance (d=1..10)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  sign-pair controls x99: total null mean=10.76 q95=15 max=17 p=0.140; window held-out null mean=1.13 q95=3 max=4 p=1.000
+poly v=P(x mod n): total hits=24 (anchors 11/11, window held-out 0/110, outside 13/891); window held-out per-distance (d=1..10)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  sign-pair controls x99: total null mean=21.84 q95=28 max=30 p=0.320; window held-out null mean=1.07 q95=3 max=4 p=1.000; anchor hits null mean=11.00 min=11 max=11
+oracle top-M residual S (hidden full-orbit scan):
+  direct x: K_topM=48 max_bin=6 nonzero_bins=652 top10=[6, 5, 5, 4, 4, 4, 4, 4, 4, 4] K_topM/M^2=0.397; ideal balanced-sample estimate M*n/K_topM=232 (target n/M=92 for K=M^2)
+  poly P(x): K_topM=54 max_bin=13 nonzero_bins=640 top10=[13, 5, 4, 4, 4, 4, 4, 4, 4, 4] K_topM/M^2=0.446; ideal balanced-sample estimate M*n/K_topM=206
+decoder direct: captured=15 deterministic_verified=15 uncaptured_tested=20 random trials=1500 hits=25 (expected 22.20) recovered=25 errors=0 predicted E[trials]=67.53
+decoder poly:   captured=24 deterministic_verified=24 uncaptured_tested=20 random trials=500 hits=13 (expected 11.85) recovered=13 errors=0 predicted E[trials]=42.21
+fixture elapsed=0.19s
+
+=== T2003: p=2003 a=896 b=1219 n=2039 G=(1, 46) ===
+verified: nonsingular, #E(F_p)=n=2039 prime, ord(G)=n
+M=ceil(n^(1/3))=13; M^2=169 (target captured scale n^(2/3)=160.8); window k in [13,181] size=169: anchors=13, held-out=156
+p vs n: p<n (p-n=-36); direct feature is integer lift x mod n
+polynomial interpolation anchors: requested=13 kept=13 degree=12 same_dup=0 conflict_drop=0
+direct x mod n: total hits=13 (anchors 0/13, window held-out 0/156, outside 13/1869); window held-out per-distance (d=1..12)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  sign-pair controls x99: total null mean=12.62 q95=19 max=21 p=0.500; window held-out null mean=0.92 q95=2 max=4 p=1.000
+poly v=P(x mod n): total hits=26 (anchors 13/13, window held-out 0/156, outside 13/1869); window held-out per-distance (d=1..12)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  sign-pair controls x99: total null mean=25.16 q95=32 max=38 p=0.430; window held-out null mean=1.05 q95=3 max=6 p=1.000; anchor hits null mean=13.00 min=13 max=13
+oracle top-M residual S (hidden full-orbit scan):
+  direct x: K_topM=62 max_bin=5 nonzero_bins=1288 top10=[5, 5, 5, 5, 5, 5, 5, 5, 5, 5] K_topM/M^2=0.367; ideal balanced-sample estimate M*n/K_topM=428 (target n/M=157 for K=M^2)
+  poly P(x): K_topM=72 max_bin=14 nonzero_bins=1267 top10=[14, 6, 6, 5, 5, 5, 5, 5, 5, 4] K_topM/M^2=0.426; ideal balanced-sample estimate M*n/K_topM=368
+decoder direct: captured=13 deterministic_verified=13 uncaptured_tested=20 random trials=1500 hits=10 (expected 9.56) recovered=10 errors=0 predicted E[trials]=156.85
+decoder poly:   captured=26 deterministic_verified=26 uncaptured_tested=20 random trials=500 hits=9 (expected 6.38) recovered=9 errors=0 predicted E[trials]=78.42
+fixture elapsed=0.34s
+
+=== T3001: p=3001 a=1159 b=1467 n=3019 G=(1, 714) ===
+verified: nonsingular, #E(F_p)=n=3019 prime, ord(G)=n
+M=ceil(n^(1/3))=15; M^2=225 (target captured scale n^(2/3)=208.9); window k in [15,239] size=225: anchors=15, held-out=210
+p vs n: p<n (p-n=-18); direct feature is integer lift x mod n
+polynomial interpolation anchors: requested=15 kept=15 degree=14 same_dup=0 conflict_drop=0
+direct x mod n: total hits=9 (anchors 0/15, window held-out 1/210, outside 8/2793); window held-out per-distance (d=1..14)=[0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  sign-pair controls x99: total null mean=14.81 q95=20 max=25 p=0.960; window held-out null mean=1.17 q95=3 max=4 p=0.710
+poly v=P(x mod n): total hits=31 (anchors 15/15, window held-out 1/210, outside 15/2793); window held-out per-distance (d=1..14)=[0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  sign-pair controls x99: total null mean=29.88 q95=37 max=39 p=0.380; window held-out null mean=1.08 q95=3 max=4 p=0.670; anchor hits null mean=15.00 min=15 max=15
+oracle top-M residual S (hidden full-orbit scan):
+  direct x: K_topM=77 max_bin=6 nonzero_bins=1920 top10=[6, 6, 5, 5, 5, 5, 5, 5, 5, 5] K_topM/M^2=0.342; ideal balanced-sample estimate M*n/K_topM=588 (target n/M=201 for K=M^2)
+  poly P(x): K_topM=89 max_bin=16 nonzero_bins=1922 top10=[16, 7, 6, 6, 6, 5, 5, 5, 5, 5] K_topM/M^2=0.396; ideal balanced-sample estimate M*n/K_topM=509
+decoder direct: captured=9 deterministic_verified=9 uncaptured_tested=20 random trials=1500 hits=4 (expected 4.47) recovered=4 errors=0 predicted E[trials]=335.44
+decoder poly:   captured=31 deterministic_verified=31 uncaptured_tested=20 random trials=500 hits=4 (expected 5.12) recovered=4 errors=0 predicted E[trials]=97.39
+fixture elapsed=0.62s
+
+=== T4001: p=4001 a=2763 b=1486 n=3917 G=(3, 1329) ===
+verified: nonsingular, #E(F_p)=n=3917 prime, ord(G)=n
+M=ceil(n^(1/3))=16; M^2=256 (target captured scale n^(2/3)=248.5); window k in [16,271] size=256: anchors=16, held-out=240
+p vs n: p>n (p-n=84); direct feature is integer lift x mod n
+polynomial interpolation anchors: requested=16 kept=16 degree=15 same_dup=0 conflict_drop=0
+direct x mod n: total hits=23 (anchors 0/16, window held-out 4/240, outside 19/3660); window held-out per-distance (d=1..15)=[0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 0]
+  sign-pair controls x99: total null mean=15.78 q95=24 max=28 p=0.090; window held-out null mean=1.37 q95=4 max=6 p=0.070
+poly v=P(x mod n): total hits=30 (anchors 16/16, window held-out 0/240, outside 14/3660); window held-out per-distance (d=1..15)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  sign-pair controls x99: total null mean=31.81 q95=38 max=42 p=0.710; window held-out null mean=0.80 q95=2 max=4 p=1.000; anchor hits null mean=15.99 min=15 max=16
+oracle top-M residual S (hidden full-orbit scan):
+  direct x: K_topM=78 max_bin=6 nonzero_bins=2452 top10=[6, 6, 5, 5, 5, 5, 5, 5, 5, 5] K_topM/M^2=0.305; ideal balanced-sample estimate M*n/K_topM=803 (target n/M=245 for K=M^2)
+  poly P(x): K_topM=94 max_bin=16 nonzero_bins=2453 top10=[16, 6, 6, 6, 5, 5, 5, 5, 5, 5] K_topM/M^2=0.367; ideal balanced-sample estimate M*n/K_topM=667
+decoder direct: captured=23 deterministic_verified=23 uncaptured_tested=20 random trials=1500 hits=10 (expected 8.80) recovered=10 errors=0 predicted E[trials]=170.30
+decoder poly:   captured=30 deterministic_verified=30 uncaptured_tested=20 random trials=500 hits=5 (expected 3.83) recovered=5 errors=0 predicted E[trials]=130.57
+fixture elapsed=0.74s
+
+=== T16: p=65353 a=1 b=16 n=65003 G=(1, 15165) ===
+verified: nonsingular, #E(F_p)=n=65003 prime, ord(G)=n
+M=ceil(n^(1/3))=41; M^2=1681 (target captured scale n^(2/3)=1616.7); window k in [41,1721] size=1681: anchors=41, held-out=1640
+p vs n: p>n (p-n=350); direct feature is integer lift x mod n
+polynomial interpolation anchors: requested=41 kept=41 degree=40 same_dup=0 conflict_drop=0
+direct x mod n: total hits=38 (anchors 0/41, window held-out 0/1640, outside 38/63321); window held-out per-distance (d=1..40)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  sign-pair controls x49: total null mean=41.12 q95=52 max=56 p=0.720; window held-out null mean=1.37 q95=3 max=4 p=1.000
+poly v=P(x mod n): total hits=78 (anchors 41/41, window held-out 4/1640, outside 33/63321); window held-out per-distance (d=1..40)=[0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+  sign-pair controls x49: total null mean=82.92 q95=95 max=98 p=0.780; window held-out null mean=1.04 q95=2 max=3 p=0.020; anchor hits null mean=41.00 min=41 max=41
+oracle top-M residual S (hidden full-orbit scan):
+  direct x: K_topM=255 max_bin=9 nonzero_bins=41025 top10=[9, 8, 7, 7, 7, 7, 6, 6, 6, 6] K_topM/M^2=0.152; ideal balanced-sample estimate M*n/K_topM=10451 (target n/M=1585 for K=M^2)
+  poly P(x): K_topM=278 max_bin=41 nonzero_bins=41099 top10=[41, 7, 7, 7, 7, 6, 6, 6, 6, 6] K_topM/M^2=0.165; ideal balanced-sample estimate M*n/K_topM=9587
+decoder direct: captured=38 deterministic_verified=38 uncaptured_tested=20 random trials=1500 hits=2 (expected 0.88) recovered=2 errors=0 predicted E[trials]=1710.61
+decoder poly:   captured=78 deterministic_verified=78 uncaptured_tested=20 random trials=500 hits=2 (expected 0.60) recovered=2 errors=0 predicted E[trials]=833.37
+fixture elapsed=12.43s
+
+=== Summary table ===
+fixture n M M^2 target | directK d_ctrl_mean d_ctrl_q95 d_p | polyK poly_anchor poly_held ctrl_held_mean ctrl_held_q95 p_held | oracle_direct_topM oracle_poly_topM
+T101     107  5   25 |    3     5.16    10 0.940 |   14   5    2     0.96     3 0.220 |   17   18
+T211     227  7   49 |    6     7.31    12 0.740 |   18   7    2     1.14     3 0.330 |   27   27
+T1009   1013 11  121 |   15    10.76    15 0.140 |   24  11    0     1.07     3 1.000 |   48   54
+T2003   2039 13  169 |   13    12.62    19 0.500 |   26  13    0     1.05     3 1.000 |   62   72
+T3001   3019 15  225 |    9    14.81    20 0.960 |   31  15    1     1.08     3 0.670 |   77   89
+T4001   3917 16  256 |   23    15.78    24 0.090 |   30  16    0     0.80     2 1.000 |   78   94
+T16    65003 41 1681 |   38    41.12    52 0.720 |   78  41    4     1.04     2 0.020 |  255  278
+
+Interpretation (diagnostic only; no O(n^(1/3)) or ECDLP claim):
+- direct x mod n total hits scale like M ~ n^(1/3), not M^2 ~ n^(2/3);
+- polynomial anchors hit automatically (~M); held-out hits match sign-pair controls;
+- top-M oracle residual sets still fall far short of M^2 and require hidden full scan;
+- decoder algebra/table/lookup verified on all captured points and random trials.
+total elapsed=14.44s

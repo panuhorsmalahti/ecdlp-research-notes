@@ -1,0 +1,7 @@
+﻿- Independent audit S5 symmetrization check (15 Dec 2026): verify S5 resultant
+  construction S5=Res_V(Res_U(S3(x1,x2,U),S3(x3,V,U)),S3(x4,T,V)), symmetry in
+  x1..x4, SymPy formal reduction and e-variable mapping, witness/remainder
+  computations, term/degree counts and rem_zero, output reproducibility/sample
+  (heavy symbolic runtime; no full rerun needed), support count caveat vs old
+  5193, no solver/prime-field claim. Create ONE `S5_SYMMETRIZATION_AUDIT.md`;
+  runtime <60s. Report concise summary.

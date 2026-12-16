@@ -1,0 +1,272 @@
+C12 direction 04 toy -- common line intersection via net discriminant
+Deterministic stdlib-only; exact small-field/rational arithmetic.
+No O(n^(1/3)), practical ECDLP or leading-exponent claim.
+==============================================================================================
+
+0. EXACT RATIONAL (Q) LOCAL CHECKS
+----------------------------------------------------------------------------------------------
+  Rational fixture: 3 lines/colour, planted cross-colour triple at (0,0).
+    F lines: [(1, 0, 0), (1, 1, 1), (2, 1, 1)]
+    G lines: [(0, 1, 0), (1, 2, 1), (3, 1, 1)]
+    H lines: [(1, 1, 0), (2, 3, 1), (1, 4, 1)]
+    gradients F,G,H at origin: [('1', '0'), ('0', '1'), ('1', '1')]
+    t0 = [-1, -1, 1]
+    local germ phi(a,b) over Q (params a=t1-ratio, b=t2-ratio), D=4:
+      deg 0: 0
+      deg 1: 0
+      deg 2: 1/4*a^1*b^1
+      deg 3: -1/32*a^0*b^3 + 11/64*a^1*b^2 + 21/64*a^2*b^1
+      deg 4: -45/512*a^0*b^4 + -25/512*a^1*b^3 + 419/1024*a^2*b^2 + 157/512*a^3*b^1
+    multiplicity=2; quadratic coeffs (a^2,ab,b^2)=(0,1/4,0); disc=1/16 != 0
+    => ordinary node A1 of parameter discriminant D: mu=1, tau=1, delta=1, 2 branches (alg closed).
+    Hessian of C_t0 at origin det=-16; gradient residual zero mod deg 4: True
+    exact rational germ bytes=1920; time=0.07903 s
+
+  Canonical monochrome triple local model over Q: F0=x*y*(x+y),
+    perturbation a + s(bx+cy) with b=-3, c=5 (a=linear normal param, s=line param).
+    Critical-point scaling x=sqrt(s)X,y=sqrt(s)Y, U=X+Y, W=U^2, gives
+      3W^2+2(b+c)W-(c-b)^2=0; critical value h^2 = W*K(W)^2, K=W/4+(b+c)/2+(c-b)^2/(4W):
+      W=4 (quadratic residual 0): K=6, h^2=144 (h!=0: True)
+      W=-16/3 (quadratic residual 0): K=-10/3, h^2=-1600/27 (h!=0: True)
+    Discriminant germ near [F] (up to analytic unit) has two A2 cusps:
+      (a^2 - (144)*s^3) * (a^2 - (-1600/27)*s^3), constants distinct nonzero: True
+    => multiplicity 4, tangent cone a^4 (two cusps tangent to a=0),
+       branches=2 (unibranch cusps), mu=15, tau=15, delta=8, intersection cusp-cusp=6.
+    Matches general monochrome m-line vertex: generic ordinary C(m,2)-fold point
+    replaced by C(m,2)-3 smooth node branches + two A2 cusp branches (mult +1).
+
+1. F_307 LINE-NET FIXTURES, PROJECTIVE SCAN AND DISCRIMINANT LOCAL TYPES
+----------------------------------------------------------------------------------------------
+  m=C(4,2)=6 lines/colour (total 18 lines), N=b^2=16, clean arrangements:
+  clean = duplicate-free, max 3-line concurrence, and only the specified 3-line pattern.
+  [generic] clean-search tries=61 clean_scanned=2 scans_to_final=2; patterns={(2, 0, 0): 45, (1, 1, 0): 108}; triple_pts=[]
+    full projective scan: q_points=94557, distinct parameter points t=327, total (q,t) pairs=370
+    coordinate-vertex preimage counts [F],[G],[H] = 15,15,15 (expect C(6,2)=15 each)
+    non-vertex parameter points with >=2 rational singular q: 1 [((1, 279, 220), [(147, 73, 1), (215, 150, 1)])]
+
+  [planted_cross] clean-search tries=27 clean_scanned=1 scans_to_final=1; patterns={(2, 0, 0): 45, (1, 1, 1): 1, (1, 1, 0): 105}; triple_pts=[((1, 207, 205), 3, (1, 1, 1))]
+    full projective scan: q_points=94557, distinct parameter points t=286, total (q,t) pairs=329
+    coordinate-vertex preimage counts [F],[G],[H] = 15,15,15 (expect C(6,2)=15 each)
+    non-vertex parameter points with >=2 rational singular q: 1 [((1, 82, 158), [(119, 265, 1), (197, 19, 1)])]
+    scan time=3.7833 s
+
+  [monochrome] clean-search tries=13 clean_scanned=1 scans_to_final=1; patterns={(3, 0, 0): 1, (2, 0, 0): 42, (1, 1, 0): 108}; triple_pts=[((1, 207, 205), 3, (3, 0, 0))]
+    full projective scan: q_points=94557, distinct parameter points t=298, total (q,t) pairs=339
+    coordinate-vertex preimage counts [F],[G],[H] = 13,15,15 (mono [F]=12 nodes + 1 triple point=13; [G],[H]=15 nodes each)
+    non-vertex parameter points with >=2 rational singular q: 1 [((1, 136, 298), [(273, 148, 1), (283, 219, 1)])]
+    scan time=3.7546 s
+
+  Local discriminant germs over F_307 (formal critical-point lifting, D=8):
+  (a) planted cross-colour triple at base point q=(3,7,1), t0=(1, 276, 238):
+      multiplicity=2 kind=ordinary_node_A1 quadratic(v2,vw,w2)=(199, 147, 62) disc=194 leg=-1 nonzero=True
+      mu=1 tau=1 delta=1 branches=2 residual_zero=True Hessian=(217, 162, 196)
+      local chart k=0; param chart fixed=0 vars=[1, 2]; series_muls=2209; active coeffs=45; worst scalar bound=1093455
+      time=0.25502 s; phi bytes=2456
+
+  (b) ordinary moving node (nonbase, q not on any line), q=(60, 0, 1), t=(1, 105, 267):
+      F(q),G(q),H(q)=[93, 282, 213] all nonzero; Hessian det=129; checks=61
+      germ multiplicity=1 kind=smooth_germ gradient=(84, 279) nonzero=True nonzero_gradient=True; mu=tau=delta=0, 1 branch
+      => discriminant D is smooth at an ordinary moving node; local equation is a coordinate, not a node.
+      time=0.25100 s; series_muls=2235
+
+  (c) generic arrangement (no cross-colour triple): member with TWO ordinary nodes
+      t_two=(1, 279, 220); nodes q1=(147, 73, 1), q2=(215, 150, 1) (both nonbase)
+      branch 1: mult=1 kind=smooth_germ gradient=(90, 32)
+      branch 2: mult=1 kind=smooth_germ gradient=(159, 243)
+      product tangent cone (v^2,vw,w^2)=(188, 249, 101) disc=171 nonzero=True kind=ordinary_node_A1
+      => local discriminant at t_two is ALSO an ordinary node A1 (mu=1,tau=1,delta=1)!
+      Local discriminant type alone does NOT distinguish planted base-point node from generic two-node false positive.
+
+  (d) reducible coordinate member [F] (u=1, local parameters v,w):
+      generic: nodes=15=15, higher-singular=0, distinct branch tangents=True;
+        tangent cone degree=15 coeffs=16
+        => ordinary C(6,2)=15-fold point: 15 smooth branches with distinct tangents;
+           mu=tau=(15-1)^2=196, delta=C(15,2)=105, branches=15.
+      monochrome: ordinary nodes=12 (=C(6,2)-3), higher 3-line singular points=[(1, 207, 205)];
+        node tangents distinct=True; cusp tangent form (G(p*),H(p*))=(1, 26) distinct from node tangents=True
+        tangent cone degree=16 coeffs=17 (12 node factors * cusp tangent^4)
+        => 12 smooth branches + two A2 cusp branches tangent to v*G(p*)+w*H(p*)=0:
+           multiplicity=16 (vs 15 generic), branches=14, delta=122, mu=231.
+        The +1 multiplicity/ two-cusp change sits inside a degree-C(m,2) local branch product;
+        detecting it requires the full C(m,2)-branch tangent cone (Theta(N^2) degree/branches asymptotically).
+
+  (e) infinity / broken affine-chart control (p=211, m=6): planted cross triple at q=[1:2:0]
+      clean search tries=108; patterns={(2, 0, 0): 45, (1, 1, 1): 1, (1, 1, 0): 105}; triple point=[((1, 2, 0), 3, (1, 1, 1))]
+      q_hom=(1, 2, 0) has Z=0 so the naive affine Z-chart cannot be used; homogeneous chart k=0 (fixed X=1, local coordinates Y-2,Z) succeeds.
+      t0=(1, 166, 2); germ multiplicity=2 kind=ordinary_node_A1 disc=143 nonzero=True; residual_zero=True
+      => infinity base point has same ordinary node A1 local discriminant type.
+
+  (f) duplicate-line control: F[1] := F[0] -> validation ok=False reason=duplicate_line duplicate=((0, 0), (0, 1), (1, 164, 56))
+      Repeated linear factor => F has non-isolated singular locus; discriminant nets/resultants degenerate;
+      rejected before any elimination/local germ. Duplicate across colours is caught by the same canonical check.
+
+2. ORDINARY PRIME-FIELD ELLIPTIC-CURVE FIXTURES (p=10007, r=10039)
+----------------------------------------------------------------------------------------------
+  parameter search: p=10007, E: y^2=x^3+3x+6, #E=r=10039 (prime=True), trace=-31 (ordinary=True)
+    trials=44, search time=0.981 s (charged); G=(0, 1973); hidden w=1953; Q=wG=(2767, 6330)
+    dual line of affine pair sum S=(x_S,y_S): x_S U + y_S V + W = 0.
+
+  Clean elliptic fixtures (all listed points distinct/nonzero, all 3m pair sums distinct/nonzero):
+  b  scenario        M  tries patterns(triple counts)            clean3pts baseline_lookups hits recovery
+  4  planted_cross   6     1 counts(1, 1, 1) n=3                         1               36    1 recovered
+       recovery: A=2664 C=415 x_cand=1953 verified=True matches_secret=True relation_sum_O=True
+  4  generic         6     1 none                                        0               36    0 no_cross_hit
+       recovery: no cross-colour hit (nothing to recover)
+  4  monochrome      6     1 counts(3, 0, 0) n=3                         1               36    0 no_cross_hit
+       recovery: no cross-colour hit (nothing to recover)
+  4  zero_coeff      6     1 counts(1, 1, 1) n=3                         1               36    1 discarded_zero_target_coefficient
+       recovery: A=0 C=0 relation_sum_O=True status=discarded_zero_target_coefficient (discarded)
+  6  planted_cross  15    40 counts(1, 1, 1) n=3                         1              225    1 recovered
+       recovery: A=8010 C=366 x_cand=1953 verified=True matches_secret=True relation_sum_O=True
+  6  generic        15    13 none                                        0              225    0 no_cross_hit
+       recovery: no cross-colour hit (nothing to recover)
+  6  monochrome     15     9 counts(3, 0, 0) n=3                         1              225    0 no_cross_hit
+       recovery: no cross-colour hit (nothing to recover)
+  6  zero_coeff     15    40 counts(1, 1, 1) n=3                         1              225    1 discarded_zero_target_coefficient
+       recovery: A=0 C=0 relation_sum_O=True status=discarded_zero_target_coefficient (discarded)
+
+  Local discriminant germs on elliptic dual-line nets (D=8, exact F_10007 formal lifting):
+  b=4 (m=6) planted cross: q=(1, 7600, 1014), t0=(1, 9820, 472), on_third_line=True, pair_sum_O=True, kernel_ok=True, shared_base=True
+    germ mult=2 kind=ordinary_node_A1 quad(v2,vw,w2)=(7687, 3680, 7065) disc=265 leg=-1 nonzero=True
+    mu=1 tau=1 delta=1 branches=2 residual_zero=True Hessian=(8543, 809, 6798)
+    time=0.24239 s; series_muls=2232; active coeffs=45; worst scalar bound=1104840; phi bytes=2540
+    zero-target fixture: q=(1, 1068, 7769) t0=(1, 3894, 2597) shared_base=True germ mult=2 kind=ordinary_node_A1 nonzero=True; recovery status=discarded_zero_target_coefficient
+    => discriminant geometry sees the planted relation identically; zero C label is discarded only after incidence/recovery.
+    ordinary moving node: q=(9187, 1, 1) t=(1, 8867, 7178) line_vals_nonzero=[7040, 6796, 2110] Hessian_det=47 checks=19195
+      germ mult=1 kind=smooth_germ gradient=(349, 8422) nonzero_gradient=True residual_zero=True; time=0.24727 s series_muls=2235
+
+  b=6 (m=15) planted cross: q=(1, 3625, 6453), t0=(1, 9783, 2790), on_third_line=True, pair_sum_O=True, kernel_ok=True, shared_base=True
+    germ mult=2 kind=ordinary_node_A1 quad(v2,vw,w2)=(9126, 8631, 1857) disc=1543 leg=-1 nonzero=True
+    mu=1 tau=1 delta=1 branches=2 residual_zero=True Hessian=(2852, 9304, 7980)
+    time=0.67525 s; series_muls=10332; active coeffs=45; worst scalar bound=5114340; phi bytes=2540
+    zero-target fixture: q=(1, 5884, 6341) t0=(1, 5930, 1521) shared_base=True germ mult=2 kind=ordinary_node_A1 nonzero=True; recovery status=discarded_zero_target_coefficient
+    => discriminant geometry sees the planted relation identically; zero C label is discarded only after incidence/recovery.
+    ordinary moving node: q=(9786, 0, 1) t=(1, 1002, 9250) line_vals_nonzero=[4184, 8985, 6082] Hessian_det=9385 checks=9787
+      germ mult=1 kind=smooth_germ gradient=(5918, 8452) nonzero_gradient=True residual_zero=True; time=0.61842 s series_muls=10335
+
+
+  Coordinate member [F] branch counts on elliptic fixtures:
+  b=4 m=6: generic [F] nodes=15 (=C(m,2)), tangents distinct=True, tangent-cone deg=15 coeffs=16; mu=196 delta=105
+           monochrome [F]: ordinary nodes=12 (=C(m,2)-3), higher triple pts=1, node tangents distinct=True,
+             cusp tangent distinct from node tangents=True; tangent-cone deg=16 coeffs=17 (mult=16).
+  b=6 m=15: generic [F] nodes=105 (=C(m,2)), tangents distinct=True, tangent-cone deg=105 coeffs=106; mu=10816 delta=5460
+           monochrome [F]: ordinary nodes=102 (=C(m,2)-3), higher triple pts=1, node tangents distinct=True,
+             cusp tangent distinct from node tangents=True; tangent-cone deg=106 coeffs=107 (mult=106).
+
+3. DEGREE / ELIMINATION / EXCEPTIONAL-FACTOR / MEMORY COSTS AND STOP RULE
+----------------------------------------------------------------------------------------------
+  Net member C_{u,v,w}=uF+vG+wH has degree m=C(b,2) (one factor per dual line per colour).
+  Parameter discriminant D in P^2_[u:v:w] = singular loci of the net (excluding nothing):
+    deg(D) = 3(m-1)^2  [ternary resultant of the three degree-(m-1) partials has coefficient degree 3(m-1)^2;
+                         pencil restriction: 3(m-1)^2 singular members, classical 3(d-1)^2 for degree d].
+    #homogeneous coefficients of D = C(deg+2,2) ~ (9/32) N^4 = Theta(N^4) field elements,
+      raw bits ~ (9/32) n N^4 = 2^(4n/3+o(1)) bits (where N=b^2, n=log2 r).
+  Incidence/Jacobian curve S = {det J(q)=0} in primal P^2 has degree 3(m-1) ~ (3/2)N;
+    dense ternary/bivariate expansion has C(3(m-1)+2,2) ~ (9/8) N^2 = Theta(N^2) coefficients;
+    map q -> t=kernel J(q) is given by degree 2(m-1) minors; implicitization to D still outputs Theta(N^4) coeffs.
+  Exceptional-factor removal: coordinate vertices [F],[G],[H] are actual points ON D, not line factors;
+    each has local multiplicity C(m,2)~N^2/8 branches in a generic clean arrangement.  The three subtotal
+    multiplicities ~3*C(m,2)~3N^2/8 are already half of deg(D)~3N^2/4; no exceptional factor division
+    can reduce the quadratic degree order.  Monochrome triple changes one vertex by +1 multiplicity/two A2 cusps.
+  Macaulay ternary resultant for one evaluation of Disc(C_t) at fixed [u:v:w]:
+    d=m-1, D_mac=sum(d_i-1)+1=3d-2=3m-5;
+    rows=C(D_mac+2,2), cols=3*C(D_mac-d+2,2); entries=rows*cols.
+    asymptotic rows~(9/8)N^2, cols~(3/2)N^2, entries~(27/16)N^4 field entries per evaluation;
+    plus interpolation over C(deg+2,2)~Theta(N^4) parameter points for the full D polynomial.
+
+  Toy degree/elimination table (not formed unless stated):
+  b  m  lines=3m  N=b^2  deg(D)  D_coeffs  raw_D_bits  Macaulay_rows  cols  entries  inc_curve_deg  inc_curve_coeffs
+  4  6     18     16       75      2926        40964            105    135     14175            15            136
+  6 15     45     36      588    173755      2432570            861   1134    976374            42            946
+    (raw_D_bits uses p=10007 -> 14-bit field coefficients; entries are per Macaulay matrix at one parameter t)
+
+  Parameter-scan/ground-truth costs measured (not proposed elimination algorithms):
+    F_307 clean projective scan visits p^2+p+1=94557 points per fixture, O(m) work per point.
+    Elliptic ordinary-node search scans up to a coordinate line (p=10007 points) to find one root of det V=0.
+    Largest actually-formed objects in toy:
+    name                                                       coeffs  raw_bits  python_bytes
+    p307 generic projective scan dict (327 t, 370 pairs)          370      9990       150512
+    elliptic b=6 local Taylor poly (m=15)                         135      1669        16448
+    elliptic b=6 monochrome [F] tangent cone (deg 106)            107      1498         3908
+    elliptic b=6 generic [F] tangent cone (deg 105)               106      1484         3872
+    elliptic b=6 germ phi D=8 stored 9x9 (active 42)               42       588         2540
+    p307 monochrome [F] tangent cone (deg 16)                      17       153          668
+    p307 generic [F] tangent cone (deg 15)                         16       144          632
+    elliptic b=4 generic [F] tangent cone (deg 15)                 16       224          632
+    NOT formed: full discriminant D coeff vector (2926 coeffs for m=6; 173755 coeffs for m=15);
+      Macaulay matrices (14175 entries m=6; 976374 entries m=15 per evaluation).
+
+4. FULL COST ACCOUNTING (one target; b=ceil(r^(1/6)), N=b^2, n=log2 r; formal asymptotics)
+----------------------------------------------------------------------------------------------
+  M=m=C(b,2)=(N-b)/2~N/2; total dual lines L=3m~1.5N-1.5sqrt(N)=Theta(N).
+  baselines/objects:
+    direct baseline cubic MITM: M^2~N^2/4 = 2^(2n/3-2) group adds/lookups; hash map M points memory O(Nn) bits.
+    incidence curve S=det J=0: deg 3(m-1)~1.5N; dense expansion C(3(m-1)+2,2)~(9/8)N^2=Theta(N^2) coeffs (raw ~(9/8)nN^2 bits).
+    parameter discriminant D: deg 3(m-1)^2~(3/4)N^2=Theta(N^2); coefficients C(deg+2,2)~(9/32)N^4=Theta(N^4) field elements,
+      raw bits ~(9/32)nN^4=2^(4n/3+o(1)) bits; one-discriminant Macaulay matrix per parameter has entries ~(27/16)N^4=Theta(N^4).
+    C12-01 dense scheme comparison: dense F_all degree 3m~1.5N coefficients ~(9/8)N^2=Theta(N^2) (same as S);
+      graded saturation matrix entries ~15.19 N^4=Theta(N^4).  Net D coefficient vector ~(9/32)N^4 field elements
+      and Macaulay per-evaluation ~(27/16)N^4 entries are the same N^4 asymptotic order (or worse after interpolation).
+    local germ at *supplied* (q,t): formal lifting order D costs O(D) iterations of 2-var truncated series;
+      toy implementation forms the full degree-m local Taylor polynomial (C(m+2,2)~N^2/8 coeffs, sequential O(m^3) ops;
+      m=15: 136 slots, 135 nonzero, 16.4 KB measured), whereas a fixed-order jet truncated to degree D+1 could be
+      accessed from factored lines in O(m D^2) ops (O(m) for the Hessian) without full expansion -- but only at a supplied q,t.
+      local invariants mu,tau,delta at node are O(1).  Candidate location/base-point verification is NOT supplied and
+      costs pair enumeration Theta(N^2) (M^2) or full D / elimination Theta(N^2) degree and Theta(N^4) coeff storage.
+    exceptional vertex handling: C(m,2)~N^2/8 branches per coordinate vertex; tangent cone degree ~N^2/8; resolving
+      monochrome +1 change requires all branches (Theta(N^2) output).
+    recovery/verification: sum 6 labels O(1) n-bit ops; x=-A/C O(log r) field ops; xG=Q and sum O check O(log r) group ops.
+    coefficient access: factored F,G,H evaluated at a point O(m) field ops; dense partials/forms each C(m+2,2)~N^2/8 coeffs;
+      dense derivative expansion of all three colours Theta(N^2) coeffs; no free dense coefficient oracle.
+    parameter selection/validation: toy 44 point-count trials 0.981 s charged; target curve public in ECDLP.
+    listed setup: 3b points, 6b scalar mults ~O(b n)=N^{1/2+o(1)} group ops; labels 6bn bits; points 6bn bits;
+      pair formation 3M=L~1.5N group additions; dual line coords 3nL~4.5nN bits.
+    lifting/root extraction beyond toy: candidate roots of D singular locus or base points require solving high-degree
+      systems; no cheap lifting from a parameter-space exceptional point to a six-term witness was found.
+
+  Leading log2 values (b~2^(n/6), N=b^2~2^(n/3)):
+  n(bits)  log2 N   log2(baseline M^2)  log2 degD  log2(D_coeffs)  log2(Macaulay_entries)  log2(inc_coeffs)
+  64         21.33              40.67      42.25           83.50                   86.09            42.84
+  128        42.67              83.33      84.92          168.84                  171.42            85.50
+  256        85.33             168.67     170.25          339.50                  342.09           170.84
+  For n=256: D coefficient vector alone ~2^339.50 field elements (~2^595.50 raw bits); budget N^{1+o(1)}=2^85.33 field ops.
+
+  Hit probability (direction 03): mu=C(b,2)^3(1-1/r)/r; at b=ceil(r^(1/6)), mu->1/8;
+    Poisson one-shot ~1-exp(-1/8)=0.1175; lower bound mu/(1+mu)->1/9=0.1111; deletions/zero-target only lower it.
+  Ceiling: restricted-family filter only.  Even if local germ check at a supplied (q,t) is near-linear,
+    neither locating a candidate nor excluding generic two-node false positives is near-linear;
+    expected detector cost remains Theta(N^2) or worse (full D has Theta(N^2) degree / Theta(N^4) coeffs).
+    Ceiling NOT reached; no O(n^(1/3)) / practical ECDLP claim.
+
+  STOP RULE VERDICT:
+    (i) Local discriminant type at a supplied candidate DOES distinguish: planted cross base-point ->
+        ordinary node A1 (mult 2, mu=tau=1, delta=1); ordinary moving node -> smooth germ;
+        reducible vertices -> ordinary C(m,2)-fold; monochrome triple -> coordinate-vertex cusp change +1 mult;
+        zero-target planted -> same node geometry as planted (discard only by labels).
+    (ii) But local discriminant singularity type alone is INDISTINGUISHABLE between a planted base-point
+        node and a generic two-node member parameter (both ordinary A1 node), verified exactly over F_307:
+        generic clean fixture has t_two with two nonbase ordinary nodes and product tangent cone A1 node;
+        planted clean fixture also has its planted node plus (in toy) a two-node parameter.
+    (iii) Globally, finding exceptional singularities of D without a supplied base point requires the full
+        degree-Theta(N^2) discriminant / elimination or Theta(N^2) incidence-curve dense coefficients,
+        with D polynomial output Theta(N^4) coefficients (Macaulay per-evaluation Theta(N^4) entries).
+    STOP triggered on both counts (indistinguishable by local type alone; full degree-Theta(N^2) discriminant needed).
+    No large-instance elimination or practical ECDLP run is attempted or claimed.
+
+5. EXACT TOY vs ASYMPTOTIC SEPARATION
+----------------------------------------------------------------------------------------------
+  Exact toy (verified): Q m=3 rational germ and canonical cusps; F_307 clean projective scans and germs;
+    F_10007 elliptic curve fixtures b=4,6 (m=6,15), incidence/recovery/zero-target discard, local germs,
+    vertex branch/tangent-cone counts, duplicate/infinity controls, operation/size/memory measurements.
+  Asymptotic (formal cost formulas only): b=r^(1/6), N=b^2, M=C(b,2)~N/2, deg D~3N^2/4, D coeffs~9N^4/32,
+    Macaulay entries per evaluation ~27N^4/16, incidence curve coeffs~9N^2/8, baseline M^2~N^2/4, mu->1/8.
+  No empirical large-b scaling or practical ECDLP algorithm was run or claimed.
+
+6. FILE LIST
+----------------------------------------------------------------------------------------------
+  Created (existing workspace files untouched):
+    C12_NET_SINGULARITY_OPTION.md (report)
+    c12_net_singularity_toy.py (this deterministic stdlib-only toy)
+    c12_net_singularity_output.txt (saved run output)
+
+Total runtime: 24.736 s

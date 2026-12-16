@@ -1,0 +1,227 @@
+c11_orbit_shell_toy.py -- C11-06 orbit-averaged shell identities
+Deterministic exact/modular toy; fixed primes P=1000000007 P2=1000000009
+
+==============================================================================
+1. Exact finite quadratic module and Gamma_0(4B) action
+==============================================================================
+  B= 5 A=2  N0= 20  |D|=(2B)^2=  100  [SL2:Gamma0]=  36  [SL2:Gamma1]=   288
+    Gamma0 valence H0(h): h=1,2,3 -> 3,6,9; Gamma1 exact valence -> 24,48,72; Zhang paper H_h=floor(4hB^2/3) -> 33,66,100
+  B=17 A=4  N0= 68  |D|=(2B)^2= 1156  [SL2:Gamma0]= 108  [SL2:Gamma1]=  3456
+    Gamma0 valence H0(h): h=1,2,3 -> 9,18,27; Gamma1 exact valence -> 288,576,864; Zhang paper H_h=floor(4hB^2/3) -> 385,770,1156
+  B=37 A=6  N0=148  |D|=(2B)^2= 5476  [SL2:Gamma0]= 228  [SL2:Gamma1]= 16416
+    Gamma0 valence H0(h): h=1,2,3 -> 19,38,57; Gamma1 exact valence -> 1368,2736,4104; Zhang paper H_h=floor(4hB^2/3) -> 1825,3650,5476
+
+--- Finite Weil matrices B=5 (all units mod 20) ---
+  B=5: 8/8 diamond matrices satisfy z->a z and scalar (-1)^((a-1)/2); S0 from integral coset has 100 support terms (95 nonintegral)
+
+--- Finite Weil matrices B=17 (selected units mod 68) ---
+  B=17: 6/6 selected diamond matrices satisfy z->a z and scalar (-1)^((a-1)/2); S0 from integral coset has 1156 support terms (1139 nonintegral)
+  Exact group statement (PROOF from the Weil matrices):
+    M in Gamma0(4B), c=0 mod 4B, acts on integral theta labels by
+    z -> a z mod B (all coordinates simultaneously), scalar chi_h(M)=chi(a)^h,
+    chi(a)=+1 if a=1 mod 4, -1 if a=3 mod 4 (order 2).
+    Gamma1(4B) acts by a common scalar (equal 1 on integral cosets).
+    S0 and other non-Gamma0 matrices mix integral and nonintegral cosets.
+    For h coordinates the action is diagonal: z=(z_1,...,z_h) -> a z.
+
+==============================================================================
+2. Phase-degree check for variable-unit multiplication
+==============================================================================
+  Q_L(m) numerator in (m1,m2): degree 2
+  Q_L(u m) = u^2 Q_L(m): degree 4 (homogeneous quartic, 3 monomials)
+  u * J_digit(v,w): degree 3 (cubic)
+  u^2 * J_digit(v,w): degree 4 (quartic)
+  k*(v+A w-u z0) with z0 fixed: degree 2 (bilinear quadratic)
+  beta(u*gamma, delta) with delta fixed: degree 2 (quadratic)
+  Existing evaluator (arithmetic.tex Prop. frequencies, Theorem 9.1) admits
+  rational quadratic phase Q only.  A fixed unit preserves quadraticity via
+  the modular diamond action; a summation variable u multiplying the shell
+  index gives a cubic phase, and scaling lattice coordinates gives a quartic
+  phase.  Both lie outside the existing quadratic evaluator; the bilinear
+  fixed-target congruence remains degree 2 but still needs B-1 unit values
+  per independent level.
+
+==============================================================================
+Grid data construction: B=5,17,37; h=1,2,3
+==============================================================================
+  built B= 5 h=1 Hmax=  33 classes=  2 orbits=   2 H0= 3 Hmin=  1 (0.00s)
+  built B= 5 h=2 Hmax=  66 classes=  3 orbits=   7 H0= 6 Hmin=  2 (0.00s)
+  built B= 5 h=3 Hmax= 100 classes=  4 orbits=  32 H0= 9 Hmin=  3 (0.00s)
+  built B=17 h=1 Hmax= 385 classes=  5 orbits=   2 H0= 9 Hmin=  5 (0.00s)
+  built B=17 h=2 Hmax= 770 classes= 15 orbits=  19 H0=18 Hmin= 10 (0.01s)
+  built B=17 h=3 Hmax=1156 classes= 35 orbits= 308 H0=27 Hmin= 31 (0.10s)
+  built B=37 h=1 Hmax=  25 classes= 10 orbits=   2 H0=19 Hmin= 13 (0.00s)
+  built B=37 h=2 Hmax=  50 classes= 55 orbits=  39 H0=38 Hmin= 40 (0.03s)
+  built B=37 h=3 Hmax= 175 classes=220 orbits=1408 H0=57 Hmin=163 (3.44s)
+
+==============================================================================
+3. Exact unit orbits and transformation structure
+==============================================================================
+  B   h  labels  U-size orbits  size-1 size-(B-1) rank(M) rank(orb@H0) rank(point@H0)
+   5  2     25      4      7       1         6       3           3               3
+   5  3    125      4     32       1        31       4           4               4
+  17  2    289     16     19       1        18       5           5              15
+  17  3   4913     16    308       1       307      10          10              28
+  37  2   1369     36     39       1        38       7           6              39
+  37  3  50653     36   1408       1      1407      26          20              58
+  (For B=5, K=<A>\U is trivial; for B=17 K=C4; for B=37 K=C9.)
+
+==============================================================================
+4. Full direct enumeration comparison at Gamma0 cutoff H0
+==============================================================================
+  B   h   H0   one-coord vectors  direct tuples  labels compared  mismatches
+   5  2    6           21               233          25          0
+   5  3    9           29              4197         125          0
+  17  2   18           61              1737         289          0
+  17  3   27           89            108089        4913          0
+  37  2   38          121              7361        1369          0
+  37  3   57          177            975505       50653          0
+  Direct enumeration is over the full B^h label set; all labels match.
+  Also verified for h=1 trivially by one-coordinate definition; B=5,17
+  paper-cutoff ranks are checked against C9-3/C10-6 (asserts in grid loop).
+
+==============================================================================
+5. Orbit-averaged systems, ranks, reconstruction at H0 and Hmin
+==============================================================================
+  At Gamma0 valence cutoff H0 (exact rational orbit solution; mod-P point rank):
+  B   h   H0 cols  Rpt rank_pt cons_pt  O  rank_orb cons_orb fail_cls/labels  restore_deficit
+   5  2    6    7    3     3    True     7      3    True      0/    0         0
+   5  3    9   10    4     4    True    32      4    True      0/    0         0
+  17  2   18   19   15    15    True    19      5    True     14/  288        10
+  17  3   27   28   35    28    False  308     10    True     22/ 2816        18
+  37  2   38   39   55    39    False   39      6    True     54/ 1368        33
+  37  3   57   58  220    58    False 1408     20    True    216/50076        38
+
+  Detailed point-class value distributions of the exact orbit solution at H0:
+   B=17 h=2 H0=18: pt_consistent=True (rank 15, aug 15), orbit_rank=5 (aug 5), fail classes=14/15, fail labels=288/289
+     value_mod_P signed distribution over point classes: {-4: 1, 0: 7, 1: 1, 2: 3, 4: 3}
+   B=17 h=3 H0=27: pt_consistent=False (rank 28, aug 29), orbit_rank=10 (aug 10), fail classes=22/35, fail labels=2816/4913
+     value_mod_P signed distribution over point classes: {0: 12, 1: 13, 2: 8, 3: 2}
+   B=37 h=2 H0=38: pt_consistent=False (rank 39, aug 40), orbit_rank=6 (aug 6), fail classes=54/55, fail labels=1368/1369
+     value_mod_P signed distribution over point classes: {-18: 1, 0: 45, 1: 1, 9: 8}
+   B=37 h=3 H0=57: pt_consistent=False (rank 58, aug 59), orbit_rank=20 (aug 20), fail classes=216/220, fail labels=50076/50653
+     value_mod_P signed distribution over point classes: {-37: 2, -32: 1, -30: 5, -28: 1, -25: 3, -23: 1, -21: 5, -16: 6, -11: 2, -9: 9, -7: 11, -4: 3, -2: 6, -1: 4, 0: 80, 1: 4, 2: 2, 3: 7, 5: 3, 6: 3, 9: 7, 10: 10, 11: 1, 12: 22, 15: 3, 17: 1, 19: 3, 20: 1, 22: 2, 24: 7, 27: 2, 34: 1, 36: 2}
+
+  At pointwise minimal cutoff Hmin (C9-3 for B=5,17; newly computed for B=37):
+  B   h  Hmin cols  Rpt rank_pt cons_pt rank_orb cons_orb fail_cls/labels  point_exact
+   5  2     2    3    3     3    True      3    True      0/    0       yes
+   5  3     3    4    4     4    True      4    True      0/    0       yes
+  17  2    10   11   15    11    True      5    True     14/  288       yes
+  17  3    31   32   35    32    True     10    True     22/ 2816       yes
+  37  2    40   41   55    41    True      6    True     54/ 1368       yes
+  37  3   163  164  220   164    True     20    True    216/50076       yes
+
+  Decisive inconsistency at the Gamma0 valence cutoff H0 < Hmin:
+   B=17 h=3: H0=27 < Hmin=31; point augmented rank 29 > rank 28 (inconsistent mod P), while orbit system is consistent with exact solution failing 22/35 point classes.
+   B=37 h=2: H0=38 < Hmin=40; point augmented rank 40 > rank 39 (inconsistent mod P), while orbit system is consistent with exact solution failing 54/55 point classes.
+   B=37 h=3: H0=57 < Hmin=163; point augmented rank 59 > rank 58 (inconsistent mod P), while orbit system is consistent with exact solution failing 216/220 point classes.
+
+  Example orbit in B=17,h=2 (rep label (0, 1), size 16):
+    orbit-weighted average = 1 (verified); pointwise non-1 labels in this orbit = 16/16
+    point classes hit/multiplicities: {1: 4, 2: 4, 3: 4, 4: 4}
+    orbit sum exact check = |O|: True
+
+==============================================================================
+6. Restoration attempt and controls
+==============================================================================
+  Greedy restoration by adding point-class rows (mod P) to the orbit system:
+  B   h  Hcut  orbit_rank  point_rank  extra_independent  contradiction_at_class (of Rpt)
+  17  2    18        5         15           10                 none
+  17  3    27       10         28           18                 24
+      -> adding the 24-th point class makes the augmented system rank 29 > coefficient rank 28: impossible even before all 35 classes.
+  37  2    38        6         39           33                 38
+      -> adding the 38-th point class makes the augmented system rank 40 > coefficient rank 39: impossible even before all 55 classes.
+  37  3    57       20         58           38                 41
+      -> adding the 41-th point class makes the augmented system rank 59 > coefficient rank 58: impossible even before all 220 classes.
+  37  2    40        6         41           35                 none
+  37  3   163       20        164          144                 none
+  Interpretation: when pointwise is consistent, at least point_rank-orbit_rank extra
+  independent point-class constraints are needed; when H0 < Hmin a contradiction
+  occurs partway through the point-class scan.  No unit-free orbit identity avoids this.
+
+--- Trivial/constant/random/unweighted controls (B=17,h=2,H0=18 unless stated) ---
+  true pointwise exact solution (free-free pivot minor): support 5/19, max denom 1
+  constant c=1: pointwise failures 15/15 classes, 289/289 labels
+  trivial c=e_0: pointwise failures 14/15 classes, 288/289 labels
+  unweighted RHS=1 orbit solution: weighted complement failures 18/19 orbit rows; pointwise non-1 classes 14/15
+  random RHS control: orbit rank=5, augmented rank=6 (consistent=False)
+  random affine orbit solutions: pointwise fail classes over 5 draws = [14, 14, 14, 14, 14] (out of 15); nullspace dim=14
+  random label sample (30 labels) for exact orbit solution: 30/30 labels have pointwise weight !=1, while every orbit average is 1
+
+--- Two independent levels with unrelated targets (decisive control) ---
+  Level 1: B=37,h=2,target=(1, 2), H0=38; value of exact orbit weights f1(z1) mod P = 9 (1 means passes)
+  Level 2: B=37,h=3,target=(3, 5, 7), H0=57; value f2(z2) mod P = -11
+  Fixed unrelated two-level product f1(z1)*f2(z2) mod P = -99 (must be 1 for digit identity)
+  Independent unit-orbit averages: avg_{u1} f1(u1 z1)=1 and avg_{u2} f2(u2 z2)=1, so avg over (u1,u2) of product = 1.
+  orbit sum checks: level1 orbit size=36, sum_z f1(z) mod P = 36 (=|O| 36); level2 orbit size=36, sum_z f2(z) mod P = 36 (=|O| 36)
+  Restoration cost on these two levels: full unit scans require (B-1)^2 = 1296 target evaluations, i.e. factor B-1 per level;
+  no orbit solution at H0 can be pointwise because both pointwise systems are
+  inconsistent (Hmin=40 and 163 respectively).
+  B=17 analogue: h=2 H0=18 has pointwise Hmin=10, h=3 H0=27 < Hmin=31 (h3 pointwise inconsistent at H0);
+  restoration factor per level B-1=16; over 2g low levels this is 16^(2g)=B^(2g).
+
+==============================================================================
+7. Cost accounting and stopping-rule verdict
+==============================================================================
+  Table lengths m+1=H+1; Fourier period per table L'=8h_tables*(m+1).
+  B   h  Hpaper  H0  exact_Gamma1_valence  ratio H0/Hpaper  ratio H0/HGamma1
+      unit_scan  net_ratio_vs_paper  net_ratio_vs_Gamma1
+   5  2     66   6         48           0.10448          0.12500
+          4        0.41791              0.50000
+   5  3    100   9         72           0.09901          0.12500
+          4        0.39604              0.50000
+  17  2    770  18        576           0.02464          0.03125
+         16        0.39429              0.50000
+  17  3   1156  27        864           0.02420          0.03125
+         16        0.38721              0.50000
+  37  2   3650  38       2736           0.01068          0.01389
+         36        0.38455              0.50000
+  37  3   5476  57       4104           0.01059          0.01389
+         36        0.38123              0.50000
+
+  Character/Fourier restoration factors per prime:
+    B   |U|=B-1  |K|=|U|/|<A>|  multiplicative chars  period mult/level  two-level mult
+    5       4            1                 4                   4               16
+   17      16            4                16                  16              256
+   37      36            9                36                  36             1296
+  C9-3/C10-6 reference cutoffs/classes/paper ranks reproduced by asserts:
+    B=5  Hmin(h1,2,3)=(1,2,3), classes=(2,3,4), paper H=(33,66,100), paper ranks=(2,3,4)
+    B=17 Hmin=(5,10,31), classes=(5,15,35), paper H=(385,770,1156), paper ranks=(5,15,34)
+    B=37 newly computed Hmin=(13,40,163), classes=(10,55,220) (paper H formula: 1825,3650,5476)
+
+  Orbit enumeration workload over B=5,17,37,h=2,3: 57374 labels -> 1813 unit orbits (exact).
+  Orbit construction/incidence ranks at H0: rank(M)=B5h2:3, B5h3:4, B17h2:5, B17h3:10, B37h2:7, B37h3:26
+  Point classes (rotation-compressed, used directly by C9-3/C10-6) vs orbit ranks:
+    B=5 h=2: point classes=3, orbit rows=7, ranks point/orbit at H0=3/3, H0=6, Hmin=2, Hpaper=66
+    B=5 h=3: point classes=4, orbit rows=32, ranks point/orbit at H0=4/4, H0=9, Hmin=3, Hpaper=100
+    B=17 h=2: point classes=15, orbit rows=19, ranks point/orbit at H0=15/5, H0=18, Hmin=10, Hpaper=770
+    B=17 h=3: point classes=35, orbit rows=308, ranks point/orbit at H0=28/10, H0=27, Hmin=31, Hpaper=1156
+    B=37 h=2: point classes=55, orbit rows=39, ranks point/orbit at H0=39/6, H0=38, Hmin=40, Hpaper=3650
+    B=37 h=3: point classes=220, orbit rows=1408, ranks point/orbit at H0=58/20, H0=57, Hmin=163, Hpaper=5476
+
+  Cost summary:
+   * Exact Gamma_0 orbit algebra: simultaneous unit action on (Z/B)^h;
+     index drops from [SL2:Gamma1]=12(B^2-1) to [SL2:Gamma0]=6(B+1) for prime B;
+     valence cutoff H0=floor(h*6(B+1)/12)=floor(h(B+1)/2) ~ B instead of B^2.
+   * Per low-level table length saving factor ~3/(8B) vs Zhang paper H_h
+     (or ~1/(2B) vs exact Gamma1 valence H1=h(B^2-1)).
+   * Individual label restoration requires either all B-1 unit transforms or
+     all B-1 multiplicative characters/Fourier frequencies per independent
+     level; factor (B-1) per level.  With 2g low levels this is (B-1)^(2g)~B^(2g),
+     multiplying the table product from B^(2g)=Y^2 back to B^(4g)=Y^4:
+     the Y^4 -> Y^2 exponent saving is completely consumed (only a constant
+     ~3/8 or ~1/2 ratio remains at fixed prime B inside D_*).
+   * Where pointwise is inconsistent at H0 (B=17,h=3 and B=37,h=2,3),
+     restoration cannot even produce a pointwise identity at H0; one must
+     raise the cutoff to Hmin (31,40,163), forfeiting the Gamma0 cutoff.
+   * Character decomposition multiplies stored tables/periods by B-1 and adds
+     an extra unit variable; if it multiplies the quadratic shell index/phase
+     the phase becomes cubic/quartic, outside the existing quadratic evaluator.
+   * Orbit construction at real h=O(sqrt(n)): explicit enumeration B^h labels
+     is impossible; orbit-invariant span rank falls far below point rank but
+     still needs B-symmetrized products / characters; costs are inside D_*
+     until restoration/phase stops the route.
+
+==============================================================================
+TOTAL: 337 assertions passed, 0 failed; runtime 4.38 s
+==============================================================================

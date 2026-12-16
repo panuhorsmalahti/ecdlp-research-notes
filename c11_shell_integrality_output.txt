@@ -1,0 +1,363 @@
+==============================================================================
+C11-02 GOOD-CHARACTERISTIC SHELL INTEGRALITY: DETERMINISTIC TOY/AUDIT
+==============================================================================
+Definitions: B=A^2+1, N0=4B, H_h=floor(h*N0^2/12)=floor(4hB^2/3),
+a_j(z)=#{(v,w): v+A w = z mod B, ||v||^2+||w||^2=j}; system A c = 1.
+Good prime: p does not divide 2B.  Bad prime: p | 2B (includes p=2).
+No ECDLP or O(n^(1/3)) claim.  All results deterministic.
+
+------------------------------------------------------------------------------
+PART 1. CUTOFFS AND ORBIT REDUCTION
+------------------------------------------------------------------------------
+  [PASS] H_h=floor(h*(4B)^2/12)=floor(4hB^2/3) for all 12 grid pairs
+  A=2, B=5: one-coordinate rotation orbit types m=2, sizes=[1, 4], sum=5
+  [PASS] B=5: orbit sizes partition B (rotation z->Az mod B)
+  A=4, B=17: one-coordinate rotation orbit types m=5, sizes=[1, 4, 4, 4, 4], sum=17
+  [PASS] B=17: orbit sizes partition B (rotation z->Az mod B)
+  A=6, B=37: one-coordinate rotation orbit types m=10, sizes=[1, 4, 4, 4, 4, 4, 4, 4, 4, 4], sum=37
+  [PASS] B=37: orbit sizes partition B (rotation z->Az mod B)
+  A=8, B=65: one-coordinate rotation orbit types m=17, sizes=[1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], sum=65
+  [PASS] B=65: orbit sizes partition B (rotation z->Az mod B)
+  B=5, h=2: orbit-multiset rows R=3, label partition sum=25=B^h=25
+  [PASS] B=5, h=2: multiset orbit sizes sum to B^h
+  B=5, h=3: orbit-multiset rows R=4, label partition sum=125=B^h=125
+  [PASS] B=5, h=3: multiset orbit sizes sum to B^h
+  B=17, h=2: orbit-multiset rows R=15, label partition sum=289=B^h=289
+  [PASS] B=17, h=2: multiset orbit sizes sum to B^h
+  B=17, h=3: orbit-multiset rows R=35, label partition sum=4913=B^h=4913
+  [PASS] B=17, h=3: multiset orbit sizes sum to B^h
+  B=37, h=2: orbit-multiset rows R=55, label partition sum=1369=B^h=1369
+  [PASS] B=37, h=2: multiset orbit sizes sum to B^h
+  B=37, h=3: orbit-multiset rows R=220, label partition sum=50653=B^h=50653
+  [PASS] B=37, h=3: multiset orbit sizes sum to B^h
+  B=65, h=2: orbit-multiset rows R=153, label partition sum=4225=B^h=4225
+  [PASS] B=65, h=2: multiset orbit sizes sum to B^h
+  B=65, h=3: orbit-multiset rows R=969, label partition sum=274625=B^h=274625
+  [PASS] B=65, h=3: multiset orbit sizes sum to B^h
+
+------------------------------------------------------------------------------
+PART 2. EXACT COLUMN HNF POSITIVE CONTROLS (PAPER CUTOFFS)
+------------------------------------------------------------------------------
+Each HNF is an exact Z-basis of col_Z(A).  Integer coordinates x
+with H x = 1 certify 1 in A Z^N (an integer shell solution, e_p=0 all p).
+  B= 5 h=1 H=  33: R= 2, N=  34, rank= 2, consistent=True, lcm_den=1, coord_bits<=1, max_entry=8, time=0.00s
+  [PASS] B=5,h=1,H=33: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  B= 5 h=2 H=  66: R= 3, N=  67, rank= 3, consistent=True, lcm_den=1, coord_bits<=1, max_entry=144, time=0.00s
+  [PASS] B=5,h=2,H=66: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  B= 5 h=3 H= 100: R= 4, N= 101, rank= 4, consistent=True, lcm_den=1, coord_bits<=4, max_entry=7200, time=0.00s
+  [PASS] B=5,h=3,H=100: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  B=17 h=1 H= 385: R= 5, N= 386, rank= 5, consistent=True, lcm_den=1, coord_bits<=1, max_entry=8, time=0.00s
+  [PASS] B=17,h=1,H=385: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  B=17 h=2 H= 770: R=15, N= 771, rank=15, consistent=True, lcm_den=1, coord_bits<=4, max_entry=768, time=0.05s
+  [PASS] B=17,h=2,H=770: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  B=17 h=3 H=1156: R=35, N=1157, rank=34, consistent=True, lcm_den=1, coord_bits<=3549, max_entry=89760, time=0.54s
+  [PASS] B=17,h=3,H=1156: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  B=37 h=1 H=1825: R=10, N=1826, rank=10, consistent=True, lcm_den=1, coord_bits<=2, max_entry=12, time=0.01s
+  [PASS] B=37,h=1,H=1825: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  B=37 h=2 H=3650: R=55, N=3651, rank=54, consistent=True, lcm_den=1, coord_bits<=50, max_entry=1872, time=2.09s
+  [PASS] B=37,h=2,H=3650: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  B=65 h=1 H=5633: R=17, N=5634, rank=17, consistent=True, lcm_den=1, coord_bits<=8, max_entry=16, time=0.05s
+  [PASS] B=65,h=1,H=5633: integer HNF coordinates => 1 in A Z^N, e_p=0 all p
+  [PASS] 9 exact HNF paper-cutoff systems certified integral
+  [PASS] rank_Q(A) at B=5,h=1 equals 2
+  [PASS] rank_Q(A) at B=5,h=2 equals 3
+  [PASS] rank_Q(A) at B=5,h=3 equals 4
+  [PASS] rank_Q(A) at B=17,h=1 equals 5
+  [PASS] rank_Q(A) at B=17,h=2 equals 15
+  [PASS] rank_Q(A) at B=17,h=3 equals 34
+  [PASS] rank_Q(A) at B=37,h=1 equals 10
+  [PASS] rank_Q(A) at B=37,h=2 equals 54
+  [PASS] rank_Q(A) at B=65,h=1 equals 17
+  [PASS] C10-6/C9-3 cutoff cross-check: B=5,h=2,H=66; B=17,h=3,N=1157
+
+------------------------------------------------------------------------------
+PART 3. PAPER-CUTOFF MODULAR SCREENING (GOOD AND BAD PRIMES SEPARATELY)
+------------------------------------------------------------------------------
+  Built FFT-rounded rows B=37,h=3: shape=(220, 5477), max_entry=408000, exact sample validation 3 rows: True (time=0.17s)
+  [PASS] B=37,h=3: FFT-rounded rows agree exactly on sample rows [0, 111, 219]
+  Built FFT-rounded rows B=65,h=2: shape=(153, 11267), max_entry=2976, exact sample validation 3 rows: True (time=0.26s)
+  [PASS] B=65,h=2: FFT-rounded rows agree exactly on sample rows [0, 76, 152]
+
+  Exact left-null certificates (signed residues mod 10^9+7 verified over Z):
+    B=65,h=2: rank_p=144, R=153, exact left-null rows=9, max|coef|=4, exact b^T A=0: True, all sums=0: True, time=3.90s
+  [PASS] B=65,h=2: exact rational rank=144, full left-null basis has coefficient sum 0
+    B=37,h=3: rank_p=164, R=220, exact left-null rows=56, max|coef|=8, exact b^T A=0: True, all sums=0: True, time=4.18s
+  [PASS] B=37,h=3: exact rational rank=164, full left-null basis has coefficient sum 0
+
+  B=5, h=1, H=33, R=2, N=34, rank_Q=2:
+    p= 3 (good): rank_p=  2, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/34, t=0.00s
+  [PASS] B=5,h=1,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p=  2, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/34, t=0.00s
+  [PASS] B=5,h=1,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p=  2, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/34, t=0.00s
+  [PASS] B=5,h=1,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p=  2, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/34, t=0.00s
+  [PASS] B=5,h=1,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p= 5 (bad ): rank_p=  2, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/34, t=0.00s
+  [PASS] B=5,h=1,p=5 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=5, h=2, H=66, R=3, N=67, rank_Q=3:
+    p= 3 (good): rank_p=  3, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/67, t=0.00s
+  [PASS] B=5,h=2,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p=  3, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/67, t=0.00s
+  [PASS] B=5,h=2,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p=  3, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/67, t=0.00s
+  [PASS] B=5,h=2,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p=  3, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/67, t=0.00s
+  [PASS] B=5,h=2,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p= 5 (bad ): rank_p=  3, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=2/67, t=0.00s
+  [PASS] B=5,h=2,p=5 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=5, h=3, H=100, R=4, N=101, rank_Q=4:
+    p= 3 (good): rank_p=  4, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/101, t=0.00s
+  [PASS] B=5,h=3,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p=  4, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/101, t=0.00s
+  [PASS] B=5,h=3,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p=  4, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/101, t=0.00s
+  [PASS] B=5,h=3,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p=  4, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=3/101, t=0.00s
+  [PASS] B=5,h=3,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p= 5 (bad ): rank_p=  4, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/101, t=0.00s
+  [PASS] B=5,h=3,p=5 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=17, h=1, H=385, R=5, N=386, rank_Q=5:
+    p= 3 (good): rank_p=  5, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/386, t=0.00s
+  [PASS] B=17,h=1,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 5 (good): rank_p=  5, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/386, t=0.00s
+  [PASS] B=17,h=1,p=5 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p=  5, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/386, t=0.00s
+  [PASS] B=17,h=1,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p=  5, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/386, t=0.00s
+  [PASS] B=17,h=1,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p=  5, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/386, t=0.00s
+  [PASS] B=17,h=1,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p=17 (bad ): rank_p=  5, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=4/386, t=0.00s
+  [PASS] B=17,h=1,p=17 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=17, h=2, H=770, R=15, N=771, rank_Q=15:
+    p= 3 (good): rank_p= 15, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=5/771, t=0.00s
+  [PASS] B=17,h=2,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 5 (good): rank_p= 15, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=5/771, t=0.00s
+  [PASS] B=17,h=2,p=5 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p= 15, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=5/771, t=0.00s
+  [PASS] B=17,h=2,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p= 15, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=5/771, t=0.00s
+  [PASS] B=17,h=2,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p= 15, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=5/771, t=0.00s
+  [PASS] B=17,h=2,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p=17 (bad ): rank_p= 15, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=5/771, t=0.00s
+  [PASS] B=17,h=2,p=17 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=17, h=3, H=1156, R=35, N=1157, rank_Q=34:
+    p= 3 (good): rank_p= 34, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=24/1157, t=0.01s
+  [PASS] B=17,h=3,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 5 (good): rank_p= 34, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=25/1157, t=0.01s
+  [PASS] B=17,h=3,p=5 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p= 34, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=26/1157, t=0.01s
+  [PASS] B=17,h=3,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p= 34, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=30/1157, t=0.01s
+  [PASS] B=17,h=3,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p= 30, left_null_dim=  5, mod-p solve ok=True, verified=True, rank_p==rank_Q:False, support=16/1157, t=0.01s
+  [PASS] B=17,h=3,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p=17 (bad ): rank_p= 34, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=30/1157, t=0.01s
+  [PASS] B=17,h=3,p=17 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=37, h=1, H=1825, R=10, N=1826, rank_Q=10:
+    p= 3 (good): rank_p= 10, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=8/1826, t=0.00s
+  [PASS] B=37,h=1,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 5 (good): rank_p= 10, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=8/1826, t=0.00s
+  [PASS] B=37,h=1,p=5 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p= 10, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=8/1826, t=0.00s
+  [PASS] B=37,h=1,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p= 10, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=8/1826, t=0.00s
+  [PASS] B=37,h=1,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p= 10, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=8/1826, t=0.00s
+  [PASS] B=37,h=1,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p=37 (bad ): rank_p= 10, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=8/1826, t=0.00s
+  [PASS] B=37,h=1,p=37 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=37, h=2, H=3650, R=55, N=3651, rank_Q=54:
+    p= 3 (good): rank_p= 54, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=18/3651, t=0.05s
+  [PASS] B=37,h=2,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 5 (good): rank_p= 54, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=19/3651, t=0.05s
+  [PASS] B=37,h=2,p=5 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p= 54, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=19/3651, t=0.05s
+  [PASS] B=37,h=2,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p= 54, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=19/3651, t=0.05s
+  [PASS] B=37,h=2,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p= 54, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=14/3651, t=0.04s
+  [PASS] B=37,h=2,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p=37 (bad ): rank_p= 54, left_null_dim=  1, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=19/3651, t=0.04s
+  [PASS] B=37,h=2,p=37 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=37, h=3, H=5476, R=220, N=5477, rank_Q=164:
+    p= 3 (good): rank_p=164, left_null_dim= 56, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=101/5477, t=2.62s
+  [PASS] B=37,h=3,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 5 (good): rank_p=164, left_null_dim= 56, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=132/5477, t=3.07s
+  [PASS] B=37,h=3,p=5 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p=164, left_null_dim= 56, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=145/5477, t=2.57s
+  [PASS] B=37,h=3,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p=164, left_null_dim= 56, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=149/5477, t=2.36s
+  [PASS] B=37,h=3,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p=140, left_null_dim= 80, mod-p solve ok=True, verified=True, rank_p==rank_Q:False, support=69/5477, t=1.18s
+  [PASS] B=37,h=3,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p=37 (bad ): rank_p=164, left_null_dim= 56, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=156/5477, t=2.38s
+  [PASS] B=37,h=3,p=37 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=65, h=1, H=5633, R=17, N=5634, rank_Q=17:
+    p= 3 (good): rank_p= 17, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=11/5634, t=0.00s
+  [PASS] B=65,h=1,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p= 17, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=11/5634, t=0.00s
+  [PASS] B=65,h=1,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p= 17, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=11/5634, t=0.00s
+  [PASS] B=65,h=1,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p=17 (good): rank_p= 17, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=11/5634, t=0.00s
+  [PASS] B=65,h=1,p=17 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p= 17, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=11/5634, t=0.00s
+  [PASS] B=65,h=1,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p= 5 (bad ): rank_p= 17, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=11/5634, t=0.00s
+  [PASS] B=65,h=1,p=5 (bad): A c=1 solvable mod p / left-null sums zero
+    p=13 (bad ): rank_p= 17, left_null_dim=  0, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=11/5634, t=0.00s
+  [PASS] B=65,h=1,p=13 (bad): A c=1 solvable mod p / left-null sums zero
+
+  B=65, h=2, H=11266, R=153, N=11267, rank_Q=144:
+    p= 3 (good): rank_p=144, left_null_dim=  9, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=33/11267, t=2.19s
+  [PASS] B=65,h=2,p=3 (good): A c=1 solvable mod p / left-null sums zero
+    p= 7 (good): rank_p=144, left_null_dim=  9, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=45/11267, t=2.44s
+  [PASS] B=65,h=2,p=7 (good): A c=1 solvable mod p / left-null sums zero
+    p=11 (good): rank_p=144, left_null_dim=  9, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=46/11267, t=2.37s
+  [PASS] B=65,h=2,p=11 (good): A c=1 solvable mod p / left-null sums zero
+    p=17 (good): rank_p=144, left_null_dim=  9, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=48/11267, t=2.60s
+  [PASS] B=65,h=2,p=17 (good): A c=1 solvable mod p / left-null sums zero
+    p= 2 (bad ): rank_p=141, left_null_dim= 12, mod-p solve ok=True, verified=True, rank_p==rank_Q:False, support=17/11267, t=1.48s
+  [PASS] B=65,h=2,p=2 (bad): A c=1 solvable mod p / left-null sums zero
+    p= 5 (bad ): rank_p=144, left_null_dim=  9, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=39/11267, t=2.43s
+  [PASS] B=65,h=2,p=5 (bad): A c=1 solvable mod p / left-null sums zero
+    p=13 (bad ): rank_p=144, left_null_dim=  9, mod-p solve ok=True, verified=True, rank_p==rank_Q:True, support=48/11267, t=2.46s
+  [PASS] B=65,h=2,p=13 (bad): A c=1 solvable mod p / left-null sums zero
+
+  Summary of paper-cutoff modular cells:
+    paper cells: 65 total = 41 good + 24 bad; good rank drops=0, good inconsistency=0; bad rank drops=3, bad inconsistency=0
+  [PASS] At paper cutoff H_h, all tested good and bad prime cells are mod-p consistent
+  [PASS] At paper cutoff H_h, no tested good prime drops rank; all good tested cells are p-saturated
+
+------------------------------------------------------------------------------
+PART 4. MINIMAL-CUTOFF DATA AND TRUNCATED NEGATIVE CONTROLS
+------------------------------------------------------------------------------
+  B=37, h=1: H_min=13 (modular incremental rank 9), cols=14/21, exact rational weights support=8/14, max_den=1
+  B=37, h=2: H_min=40 (modular incremental rank 41), cols=41/51, exact rational weights support=19/41, max_den=4 factors={2: 2}
+  B=65, h=1: H_min=29 (modular incremental rank 16), cols=30/41, exact rational weights support=11/30, max_den=1
+  B=65, h=2: H_min=98 (modular incremental rank 99), cols=99/121, exact rational weights support=49/99, max_den=89 factors={89: 1}
+  [PASS] Minimal cutoffs H_min: B=37 h1/h2 = 13/40; B=65 h1/h2 = 29/98 (B=65 matches C9-3)
+  [PASS] Minimal-cutoff rational denominators: 1,4,1,89 (89 is a good prime for B=65)
+
+  B=5,h=2,H=1 truncated rows (orbit rows): [[1, 0], [0, 1], [0, 0]]
+  [PASS] B=5,h=2,H=1 has a zero orbit row; dual e_zero has coefficient sum 1 != 0
+
+  B=5,h=2,H=1: shape R=3, N=2
+    p= 3 (good): rank_p=2/3, consistent=False
+    p= 7 (good): rank_p=2/3, consistent=False
+    p= 2 (bad ): rank_p=2/3, consistent=False
+    p= 5 (bad ): rank_p=2/3, consistent=False
+
+  B=17,h=3,H=31 minimal cutoff exact weights: support=31/32, max_den=48 = {2: 4, 3: 1}
+  [PASS] B=17,h=3,H=31 rational weights max denominator 48=2^4*3
+
+  B=17,h=3,H=31: shape R=35, N=32
+    p= 3 (good): rank_p=31/35, consistent=False
+    p= 5 (good): rank_p=32/35, consistent=True
+    p= 7 (good): rank_p=32/35, consistent=True
+    p=11 (good): rank_p=32/35, consistent=True
+    p=13 (good): rank_p=32/35, consistent=True
+    p= 2 (bad ): rank_p=30/35, consistent=True
+    p=17 (bad ): rank_p=32/35, consistent=True
+  [PASS] CERTIFIED TRUNCATED GOOD-PRIME COUNTEREXAMPLE: B=17,h=3,H=31,p=3 (rank 31, aug 32)
+  [PASS] B=17,h=3,H=31,p=2: mod-2 consistent despite non-2-integral rational weights
+
+  B=37,h=2,H=40 minimal cutoff exact weights: support=19/41, max_den=4
+  [PASS] B=37,h=2,H=40 rational weights max denominator 4
+
+  B=37,h=2,H=40: shape R=55, N=41
+    p= 3 (good): rank_p=41/55, consistent=True
+    p= 5 (good): rank_p=41/55, consistent=True
+    p= 7 (good): rank_p=41/55, consistent=True
+    p=11 (good): rank_p=41/55, consistent=True
+    p= 2 (bad ): rank_p=40/55, consistent=False
+    p=37 (bad ): rank_p=41/55, consistent=True
+
+  B=65,h=2,H=98 minimal cutoff exact weights: support=49/99, max_den=89 = {89: 1}
+  [PASS] B=65,h=2,H=98 rational weights max denominator 89
+
+  B=65,h=2,H=98: shape R=153, N=99
+    p= 3 (good): rank_p=99/153, consistent=True
+    p= 7 (good): rank_p=99/153, consistent=True
+    p=11 (good): rank_p=99/153, consistent=True
+    p=17 (good): rank_p=99/153, consistent=True
+    p=89 (good): rank_p=98/153, consistent=False
+    p= 2 (bad ): rank_p=99/153, consistent=True
+    p= 5 (bad ): rank_p=99/153, consistent=True
+    p=13 (bad ): rank_p=99/153, consistent=True
+  [PASS] CERTIFIED TRUNCATED GOOD-PRIME COUNTEREXAMPLE: B=65,h=2,H=98,p=89 (rank 98, aug 99)
+
+  B=65,h=2,H=97: shape R=153, N=98
+    p= 3 (good): rank_p=98/153, consistent=False
+    p= 7 (good): rank_p=98/153, consistent=False
+    p=89 (good): rank_p=98/153, consistent=False
+    p= 2 (bad ): rank_p=98/153, consistent=False
+    p= 5 (bad ): rank_p=98/153, consistent=False
+    p=13 (bad ): rank_p=98/153, consistent=False
+
+------------------------------------------------------------------------------
+PART 5. ARTIFICIAL NONSATURATED CONTROLS AND p-ADIC LIFTING TESTS
+------------------------------------------------------------------------------
+  artificial [[p,0],[0,1]], p=3: Q-solvable c=(1/p,1); mod p rank=1, rank[A|1]=2, A c=1 solvable=False; left-null relation e1 has sum 1 != 0
+  [PASS] artificial [[3,0],[0,1]]: mod-p relation sum nonzero => no F_p solution
+  artificial [[p,0],[0,1]], p=5: Q-solvable c=(1/p,1); mod p rank=1, rank[A|1]=2, A c=1 solvable=False; left-null relation e1 has sum 1 != 0
+  [PASS] artificial [[5,0],[0,1]]: mod-p relation sum nonzero => no F_p solution
+  artificial [[p,1],[p,1+p]], p=3: det=9=p^2; mod p rank=1, A c=1 solvable mod p=True; left-null sums 0 mod p=True; unique Q solution c=(1/3,0)
+  [PASS] artificial [[3,1],[3,4]]: mod-p S_p holds and F_p solvable
+    solve mod p^2=9: ok=False, pivot valuations=[0], reason=residual row 1 rhs=6 mod 9
+  [PASS] artificial [[3,1],[3,4]]: fails mod p^2 => not Z_(p)-solvable
+    solve mod p^3=27: ok=False, pivot valuations=[0, 2], reason=pivot 1 valuation 2 does not divide rhs 24 mod 27
+  [PASS] artificial [[3,1],[3,4]]: unique rational solution is (1/3,0), not p-integral
+  artificial [[p,1],[p,1+p]], p=5: det=25=p^2; mod p rank=1, A c=1 solvable mod p=True; left-null sums 0 mod p=True; unique Q solution c=(1/5,0)
+  [PASS] artificial [[5,1],[5,6]]: mod-p S_p holds and F_p solvable
+    solve mod p^2=25: ok=False, pivot valuations=[0], reason=residual row 1 rhs=20 mod 25
+  [PASS] artificial [[5,1],[5,6]]: fails mod p^2 => not Z_(p)-solvable
+    solve mod p^3=125: ok=False, pivot valuations=[0, 2], reason=pivot 1 valuation 2 does not divide rhs 120 mod 125
+  [PASS] artificial [[5,1],[5,6]]: unique rational solution is (1/5,0), not p-integral
+
+  Shell p-adic lifting at p=2:
+    B=17,h=3,H=31, mod 2^1=2: ok=True, pivots=30, nonzero_vals=0, reason=None
+    B=17,h=3,H=31, mod 2^2=4: ok=False, pivots=31, nonzero_vals=1, reason=residual row 31 rhs=2 mod 4
+  [PASS] B=17,h=3,H=31,p=2: mod-2 consistent but fails mod 4 => not Z_(2)-solvable
+    B=17,h=3,H=1156(paper), mod 2^1=2: ok=True, pivots=30, nonzero_vals=0, reason=None
+    B=17,h=3,H=1156(paper), mod 2^2=4: ok=True, pivots=33, nonzero_vals=3, reason=None
+  [PASS] B=17,h=3,H=1156,p=2: mod-4 solvable (integer HNF solution exists)
+
+------------------------------------------------------------------------------
+PART 6. SUMMARY AND STOPPING-RULE TALLY
+------------------------------------------------------------------------------
+  Exact HNF paper systems with integer solution (all primes): 9; exact left-null rank-certified paper systems: 2
+  Paper-cutoff modular cells: 65 = 41 good + 24 bad; inconsistencies: 0 good / 0 bad
+  Truncated modular cells: 31 = 19 good + 12 bad; inconsistencies: 7 good / 6 bad
+  Truncated good-prime counterexamples to S_p (coefficient sum != 0 mod p):
+    B=5,h=2,H=1 at good p=3: rank=2/3 (inconsistent)
+    B=5,h=2,H=1 at good p=7: rank=2/3 (inconsistent)
+    B=17,h=3,H=31 at good p=3: rank=31/35 (inconsistent)
+    B=65,h=2,H=98 at good p=89: rank=98/153 (inconsistent)
+    B=65,h=2,H=97 at good p=3: rank=98/153 (inconsistent)
+    B=65,h=2,H=97 at good p=7: rank=98/153 (inconsistent)
+    B=65,h=2,H=97 at good p=89: rank=98/153 (inconsistent)
+  Paper-cutoff good-prime counterexamples to S_p: 0 on this grid
+  Certified paper-cutoff good-prime p-local obstructions: 0 on this grid
+  p-adic gap witness: artificial [[p,1],[p,1+p]] satisfies S_p and mod-p
+    solvability, is Q-solvable, but fails mod p^2; truncated B=17 h=3 H=31
+    at (bad) p=2 is mod-2 solvable but fails mod 4.
+  C11-02 stopping rule: stop any cutoff-independent universal claim at
+    truncated good-prime counterexamples; retain paper-cutoff restricted
+    statement (mod-p only; p-local needs saturation/explicit lift).
+
+  TOTAL ASSERTIONS: 123 passed, 0 failed
+  TOTAL RUNTIME: 42.01 s
+==============================================================================

@@ -1,0 +1,56 @@
+==============================================================================
+RESTRICTED COUNTING-ENGINE BENCHMARK: dense x-interval factor base
+Secondary GALACTIC / restricted-toy track ONLY; NOT a practical
+ECDLP attack and NOT the Kaarelson/Anthropic counting engine.
+Curve family E: y^2 = x^3 + x over F_p, p = 2^k - 1 (n = p+1 = 2^k).
+==============================================================================
+==============================================================================
+[1] TINY BRUTE-FORCE VERIFICATION (p=31, n=32, x-interval F)
+------------------------------------------------------------------------------
+tiny curve: E: y^2=x^3+x over F_31, n=32, G=(6,25), X=7, B=6, brute tuples=46656
+  all 32 targets: DP==brute=True, MITM==brute=True, NTT==brute=True, sum==B^6=True
+  tiny random F (|F|=5, 5^6=15625 tuples): all three == brute: True
+  NTT exact correction: q1*q2 = 1.003e+18 > max(B^6) for all tested B.
+
+Shared cyclic log table for p=8191, n=8192: 8192 group adds, 1458 KB, 12.41 ms
+(charged in full to the NTT column of every row below)
+
+[2] MEASURED TOTAL WORK ON SAME CURVE/F/TARGETS (K=B targets)
+------------------------------------------------------------------------------
+DP = exhaustive chain contraction (SumsetNetworkOracle);
+MITM = 3+3 Sigma3Counter build+queries (K queries, actual group adds);
+NTT = O(n) log table + 2-prime NTT 6-fold cyclic convolution + CRT, O(1) queries.
+time = build/preproc + K queries; bytes = measured Python heap (deep_size).
+
+randB8      B=  8 beta=0.231 K=  8 | DP    29.87ms/   10032 adds/     439KB | MITM     1.73ms/   1116 adds/     47KB | NTT  140.69ms/ 8192 gadd+ 507904 mmul/   1682KB | speedup vs DP   0.2x MITM   0.0x | exact=True
+            breakdown: DP build=29.85ms query=0.024ms entries=2810; MITM build=0.32ms query=0.176ms/target (156+K*120 adds, S3=120 entries); NTT logtable=12.41ms + ntt=128.24ms (group adds=8192, modmuls=507904, butterflies=212992, bytes p/w=1568124/153856)
+randB16     B= 16 beta=0.308 K= 16 | DP   250.33ms/  178304 adds/    3097KB | MITM    14.71ms/  13464 adds/    289KB | NTT  113.51ms/ 8192 gadd+ 507904 mmul/   2322KB | speedup vs DP   2.2x MITM   0.1x | exact=True
+            breakdown: DP build=250.31ms query=0.020ms entries=19329; MITM build=1.61ms query=0.818ms/target (952+K*782 adds, S3=782 entries); NTT logtable=12.41ms + ntt=101.06ms (group adds=8192, modmuls=507904, butterflies=212992, bytes p/w=1786832/590936)
+randB32     B= 32 beta=0.385 K= 32 | DP   778.58ms/  677728 adds/    4646KB | MITM   163.46ms/ 143056 adds/   1409KB | NTT  127.80ms/ 8192 gadd+ 507904 mmul/   2326KB | speedup vs DP   6.1x MITM   1.3x | exact=True
+            breakdown: DP build=778.56ms query=0.026ms entries=29371; MITM build=10.49ms query=4.780ms/target (6512+K*4267 adds, S3=4267 entries); NTT logtable=12.41ms + ntt=115.29ms (group adds=8192, modmuls=507904, butterflies=212992, bytes p/w=1788148/593288)
+randB64     B= 64 beta=0.462 K= 64 | DP  2031.43ms/ 1692416 adds/    5634KB | MITM   772.85ms/ 570336 adds/   2933KB | NTT  137.45ms/ 8192 gadd+ 507904 mmul/   2326KB | speedup vs DP  14.8x MITM   5.6x | exact=True
+            breakdown: DP build=2031.38ms query=0.053ms entries=34636; MITM build=80.46ms query=10.819ms/target (47840+K*8164 adds, S3=8164 entries); NTT logtable=12.41ms + ntt=124.88ms (group adds=8192, modmuls=507904, butterflies=212992, bytes p/w=1788148/593288)
+randB96     B= 96 beta=0.507 K= 96 | DP  3241.16ms/ 2711904 adds/    5903KB | MITM  1453.46ms/ 943184 adds/   3373KB | NTT  132.22ms/ 8192 gadd+ 507904 mmul/   2326KB | speedup vs DP  24.5x MITM  11.0x | exact=True
+            breakdown: DP build=3241.08ms query=0.081ms entries=36441; MITM build=297.15ms query=12.045ms/target (156752+K*8192 adds, S3=8192 entries); NTT logtable=12.41ms + ntt=119.58ms (group adds=8192, modmuls=507904, butterflies=212992, bytes p/w=1788148/593288)
+x<85_B96    B= 96 beta=0.507 K= 96 | DP  3458.52ms/ 2705376 adds/    5880KB | MITM  1369.71ms/ 943184 adds/   3353KB | NTT  145.78ms/ 8192 gadd+ 507904 mmul/   2326KB | speedup vs DP  23.7x MITM   9.4x | exact=True
+            breakdown: DP build=3458.43ms query=0.091ms entries=36373; MITM build=263.33ms query=11.525ms/target (156752+K*8192 adds, S3=8192 entries); NTT logtable=12.41ms + ntt=133.12ms (group adds=8192, modmuls=507904, butterflies=212992, bytes p/w=1788148/593288)
+
+[3] CONTROLS AND VERDICT
+------------------------------------------------------------------------------
+tiny brute verification (all 32 points, both F): True
+main x-interval B=96: NTT==DP on all 8192 group elements: True, sum==B^6: True, MITM==DP/NTT on all 96 targets: True
+random dense control B=96: NTT==DP all 8192 points: True, MITM targets exact: True
+sparse control B=8 (beta=0.231): MITM 1.726ms < NTT 140.692ms < DP 29.875ms; exact=True
+
+Measured main fixture (x-interval, B=96, beta=0.509, K=96):
+  NTT total 145.78 ms vs MITM 1369.71 ms (9.4x) vs DP 3458.52 ms (23.7x).
+  NTT work: 8192 group adds (log table) + 507904 modmuls; MITM 943184 group adds; DP 2705376 group adds.
+  Memory: NTT 2326 KB vs MITM 3353 KB vs DP 5880 KB.
+
+VERDICT: YES in this restricted dense regime; NO for balanced/sparse
+m=6 (beta=1/6) and NO claim of practical ECDLP relevance.
+The win is a density/group-algebra phenomenon (n log n < B^3 or
+B^4 for K=B queries), not a network-topology/treewidth win.
+It requires an explicit cyclic labeling of E(F_p) (O(n) table, counted)
+and dense factor base beta > 1/4 for K=B queries (beta > 1/3 for one
+query); at standard x<X, B~n^(1/6), MITM remains far cheaper.

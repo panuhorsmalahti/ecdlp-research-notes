@@ -1,0 +1,453 @@
+codex9_cost_modeller.py -- count-only/streaming Zhang EC cost modeller
+Deterministic stdlib-only model; displayed terms exclude all hidden D*=2^{O(sqrt n)} factors.
+No O(n^(1/3)), practical-crossover, or ECDLP breakthrough claim.
+
+Exact rule source: temp/opencode/zhang_tex/search.tex (4.1);
+paper text: ec_dlog_sqrt12_full.txt Sections 4,7,8,9,10;
+advisory: CODEX_NEXT_IDEAS_9.md A.2/A.3; cost audit: REVIEW_SECP256K1_COST_AUDIT.md.
+
+====================================================================================================
+1. BASELINE PARAMETERS FROM EXACT RULE (4.1): n = 3 + ceil(log2 q)
+====================================================================================================
+Columns: M=ceil(log2 q) (field bits), n=3+M (Zhang bit length), l=ceil(log2 n),
+a=ceil(sqrt n), d=ceil(sqrt(12n/l)), g=ceil(a/d), A_rad=2^ceil(n/(2a)),
+B=A_rad^2+1, Y=B^g.  long=10 log2 Y, local=6 log2 Y + (d/2) log2 n.
+All flags use exact integer powers: B odd, B^a>2^n, Y^d>=B^a, gd<=a+d.
+
+     M      n   l    a    d   g    A_rad      log2B      log2Y        long       local    jointMax     log2Sum       Xn   max/Xn flags(odd,Ba,Yd,gd)
+----------------------------------------------------------------------------------------------------------------------------------------------------
+   256    259   9   17   19   1      2^8  16.000022  16.000022  160.000220  172.159811  172.159811  172.160126  45.5670   3.7782 Y/Y/Y/Y
+  4096   4099  13   65   62   2     2^32  64.000000 128.000000 1280.000000 1140.032745 1280.000000 1280.000000 221.7934   5.7711 Y/Y/Y/Y
+ 16384  16387  15  129  115   2     2^64 128.000000 256.000000 2560.000000 2341.015188 2560.000000 2560.000000 478.9805   5.3447 Y/Y/Y/Y
+
+Published/CODEX9 row comparison (CODEX_NEXT_IDEAS_9 A.2):
+  256 bits   : CODEX a,d,g=(17,19,1), logY=16.00002, long=160.00, local=172.16
+  4096 bits  : not tabulated in CODEX9; computed here a,d,g=(65,62,2), logY=128, long=1280, local=1140.03
+  16384 bits : CODEX a,d,g=(129,115,2), logY=256, long=2560, local=2341.02
+  16384 cand : CODEX a,d,g=(129,129,1), logY=128, long=1280, local=1671.02
+  -> all four CODEX9 numerical claims verified by exact integer parameters.
+
+====================================================================================================
+2. EXACT INEQUALITY CHECKS, CANDIDATE d=129,g=1, AND FAILURE MODES (M=16384)
+====================================================================================================
+n=16387, a=129, ceil(n/(2a))=ceil(16387/258)=64, published A_rad=2^64.
+min_A_any(129)=13184748693316667155 (odd? True); min_A_even(129)=13184748693316667156 (even? True);
+min_even B= 173837598105915561991474332303689128337 has log2B=127.031007752 vs published log2B=128.000000000; saving=0.968992 bits.
+
+                                  case    d   g  Bodd  B^a>2^n  Y^d>=B^a  gd<=a+d  pass       long      local
+                             published  115   2     Y        Y         Y        Y     Y    2560.00    2341.02
+         candidate d=a=129,g=1 (pub A)  129   1     Y        Y         Y        Y     Y    1280.00    1671.02
+    candidate d=a=129,g=1 (min even A)  129   1     Y        Y         Y        Y     Y    1270.31    1665.20
+                    bad g=1 with d=115  115   1     Y        Y         N        Y     N          -          -
+                   bad odd A=min_A_any  129   1     N        Y         Y        Y     N          -          -
+                 bad A=2^63 (half pub)  129   1     Y        N         Y        Y     N          -          -
+        neighbor d=130,g=1 (dominated)  130   1     Y        Y         Y        Y     Y    1280.00    1678.02
+neighbor d=128,g=1? (g=ceil(129/128)=2)  128   2     Y        Y         Y        Y     Y    2560.00    2432.02
+
+Note: search.tex (4.1) has A_rad=2^{ceil(n/(2a))}.  The flattened PDF text
+prints '2 ceil(n/(2a))'; official TeX and B=65537 at n=259 prove the exponent.
+Every use of A_rad in Sections 4-10 found in the TeX is as u=A_rad in (6.4);
+Lemma 6.1 requires A even and B=A^2+1 (so B odd and gcd(A,B)=1).  No identity
+in these sections requires A to be a power of two, but adopting min_even A_rad
+requires an independent check of any unexamined use (including the proof guide).
+
+====================================================================================================
+3. HIDDEN D* AND Y POWERS FROM ACTUAL LOOP COUNTS (Sections 4,7,8,9,10)
+====================================================================================================
+Definitions: n=3+ceil(log2 q) is Zhang's input bit length (NOT field bits M and
+NOT the prime p).  D*=2^{O(sqrt n)} is an unspecified multiplier; log2 D*=o(Xn).
+Displayed (10.5): T <= D* (Y^10 + Y^6 n^{d/2}).  The exponent n^{d/2} has
+log2 = (d/2) log2 n; it is NOT field_bits^{d/2} and NOT p^{d/2}.
+
+Derived loop/ledger bounds (symbolic):
+  - global queries (order+search+recovery)     <= D*                                | Sec 4.2-4.3, 10.1; small-order scan 8aB, centers A B^k0, digit recovery <= a(2 floor sqrt(J*)+1)
+  - sums (4.6) per query                       <= D*                                | nets/quotients; h0<=4d-1, h1<=d, odd b_nu<=Y, numbers of columns s=O(a+gd)
+  - slope/branch choices (groups)              <= (2g+4)^d <= D*                    | Sec 6.2-6.3; log2 = d log2(2g+4) = O(sqrt n), shown explicitly below
+  - truncation degree K per group              K <= D* Y^2                          | Sec 10.1; lower bound K>=max(4Y^2,128 s^2(e0+1)) from (5.2)
+  - node count N per group                     N=1+E*+3K r0 J0 <= D*Y^2             | (7.4); J0=C^2+1, E*<=Y^2 D*, r0 shifted pairs, C coordinate bound
+  - total node calls N0 (all queries)          N0 <= D*Y^2                          | Lemma 10.1; D* queries x D*Y^2 nodes/group, D* absorbs fixed powers
+  - live outer arrays S                        S <= D*(K+N) <= D*Y^2 bits           | Lemma 10.1; peak space D*Y^2 bits, not a time term
+  - outer record ops G (outside local)         G <= D*Y^8                           | Lemma 10.1; per group K^4 + NK + N^3 + K + N <= D*Y^8
+  -   series/precomputation K^4                D*^4 Y^8 -> D*Y^8                    | Sec 10.1: residual recomputation O(D* K^4)
+  -   Horner evaluation N*K per group/total    D*Y^4 (paper phrases D*Y^6)          | Sec 10.1: O(D* N K); summed nodes/uniform bounds; paper line 1617 absorbs into first term
+  -   Lagrange interpolation N^3               D*Y^6 per group -> D*Y^8 bound       | Sec 10.1: O(N^3) ring operations
+  - node argument/result record                <= D* bits; R0<=D*                   | Lemma 10.2 / (10.4); record headers/preparation are D*
+  - low tables per node (count, length)        <= 2g+2 tables; length <= B^2 n^{O(1)} | Lemma 10.2; B^2 <= D* in published scaling (a~sqrt n)
+  - frequency tuples per node Nf               Nf <= D*Y^4                          | Prop 8.1: product L'_i=8h(mi+1); <=D*(B^2 n^{O(1)})^{2g} <=D*B^{4g}=D*Y^4
+  - per-frequency interval/Gaussian work L_tuple <= D* n^{d/2}                        | Theorem 9.1/(10.2): 2^{O(s+d loglog(n+4))}(1+log2 2L+log2(n+2))^d n^{O(1)}; (O(Xn))^d=D*n^{d/2}
+  - local work per node L0                     L0 <= D*Y^4 n^{d/2}                  | Lemma 10.3: <=2^d signs (D*) and Prop 8.1 frequency bound
+  - local workspace live bits S0               S0 <= D* bits                        | Lemma 10.3; one frequency tuple, suspended counters and one Gaussian workspace
+  - single-tape node total                     N0*L0*(1+S0) -> D*^3 Y^6 n^{d/2}     | Lemma 10.4 second term; (1+R0)^O(1) absorbed in D*
+  - single-tape outer scan                     (G+N0)(S+S0) -> D*^2 Y^10 + D*^2Y^8 + D*^2Y^4 | (10.3)-(10.5); G*S=Y^8*Y^2=Y^10 dominates
+  - single-tape cross-call copy/Horner         <= D*Y^4 scans; <=D*Y^6 Horner       | Sec 10.5 explicitly absorbed into first term; no new Y power beyond Y^10
+  - aux primes / CRT / integer reconstruction  <= D* primes, D_Z=(m-1)W, log2(2U_Z)<=D*; CRT bits D* | Sec 8.1, Lemma 10.3: W<=3J0 r; D_Z and log2 U_Z bounded by D*
+  - precision and interpolation parameters     log2 Nf, log2 B*, log2 Wf, P0,Pf,q*,l0,l1 all poly(n) <=D* | Sec 8.2, 9.2-9.4, 10.3; hidden inside D* and inside n^{O(1)} factor of 9.1
+
+Concrete hidden-quantity snapshots (log2 values; not included in displayed terms):
+config                                         logY       Y2       Y4       Y6       Y8      Y10  Nf_lead       J*  scan8aB    recov    Hh(a)  branches      tbl
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+published M=256                               16.00     32.0     64.0     96.0    128.0    160.0     64.0     34.1     23.1     22.1     36.5      49.1     34.0
+published M=4096                             128.00    256.0    512.0    768.0   1024.0   1280.0    512.0    132.0     73.0     73.0    134.4     186.0    130.6
+published M=16384                            256.00    512.0   1024.0   1536.0   2048.0   2560.0   1024.0    261.0    138.0    138.5    263.4     345.0    258.6
+candidate M=16384 a129 d129 g1 pubA          128.00    256.0    512.0    768.0   1024.0   1280.0    512.0    261.0    138.0    138.5    263.4     333.5    258.0
+candidate M=16384 a129 d129 g1 minEvenA      127.03    254.1    508.1    762.2   1016.2   1270.3    508.1    259.1    137.0    137.5    261.5     333.5    256.1
+
+Notes on snapshot columns:
+  Y2/Y4/Y6/Y8/Y10 are the pure Y powers (logs = 2/4/6/8/10 * log2Y).
+  Nf_lead = 4 log2Y is the leading B^{4g} period product per node (inside Y^4).
+  J* = a(B-1)^2/4 is the maximum squared sphere radius; a naive iteration over
+  all spheres J<=J* would be ~J* (huge), not shown in displayed terms.
+  scan8aB = log2(8aB) (small-order direct scan bound).
+  recov = log2(a(2 floor sqrt(J*)+1)) (digit-recovery query allowance).
+  Hh(a) = log2(floor(a(4B)^2/12)) at illustrative level group size h=a; actual
+  level group sizes h_j<=s=O(a+gd); H_h sets table lengths/denominators.
+  branches = d log2(2g+4), log2 of slope/sign choice count (2g+4)^d <= D*.
+  tbl = 2 log2B + log2(2g+2): leading log of total low-table length upper bound
+  (each of <=2g+2 tables <=B^2 n^{O(1)}; entries have D* bit cost).
+
+Conditional secp256k1 (M=256, published a=17,d=19,g=1) hidden lower-bound check
+(review assumptions: nonexceptional scalar, prescribed successful batch, admissible
+middle group, at least one shifted pair; not a universal bound):
+  K0 = 128*15^2*((65521*16384)^2+1) has log2 = 74.813121
+  C0 = floor(K0/(2*65537^2)) = 3863583388792, log2 = 41.813077
+  N0 = 1+3*K0*(C0^2+1), log2 N0 = 160.024237
+  log2(N0/Y^2) = 128.024193 > 128.024 (D_N lower bound on this schedule).
+  -> exact integer arithmetic reproduces CODEX9 D logs 160.024237 and 128.024193.
+
+====================================================================================================
+4. PARAMETER SWEEPS: TOP 10 CONFIGURATIONS PER FIELD SIZE
+====================================================================================================
+
+--- SWEEP SUMMARY M=256, n=259, ceil(log2 n)=9, n/(2a0)=7.617647 ---
+a set range = [9, 66], #a=27, radix-jump a values=13: [9, 10, 11, 12, 13, 15, 17, 19, 22, 26, 33, 44]...
+a=ceil(sqrt n), d=ceil(sqrt(12n/ceil(log2 n))), g=ceil(a/d), A_pub=2^ceil(n/(2a)).
+d set per a = {ceil(a/j)-1, ceil(a/j), ceil(a/j)+1 : 1<=j<=a} U {d_rule-1,d_rule,d_rule+1}.
+A set per a = {A_pub, A_pub+-2, min_even, min_even+-2, min_any, floor(A_pub/2)}.
+Total configs evaluated = 2971; passing all 4 inequalities = 1937; unique passing (a,d,g) = 496
+Failure counts (configs failing each inequality; a config may fail several): B_not_odd=173, Bpow_le_2n=861, Yd_lt_Ba=0, gd_gt_a_plus_d=0
+A-kind candidate counts (per a): half_pub2:22, half_pub2+min_any+min_even:1, half_pub2+min_even-2:2, half_pub2+min_even-2+pub2-2:2, min_any:11, min_any+min_even:8, min_any+min_even+pub2:6, min_any+min_even+pub2-2:1, min_even:11, min_even+2:17, min_even+2+pub2:1, min_even+2+pub2+2:6, min_even+2+pub2-2:3, min_even-2:19, min_even-2+pub2-2:4, pub2:20, pub2+2:21, pub2-2:17
+Best passing: a=20, d=20, g=1, A=90 (min_even), logB=12.983884, logY=12.983884, long=129.839, local=158.071, joint_max=158.071, norm=3.468987
+Best at a radix-jump value: a=19, d=19, g=1, A=114 (min_even), joint_max=158.155, norm=3.470822
+Best holding a=a_published=17: d=17, g=1, A=198 (min_even), joint_max=159.695, norm=3.504626
+Failure/inequality audit samples (some A/d choices):
+  odd min_any, d=a,g=1               A=197                  d=17   g=1 -> Bodd=N Ba>2^n=Y Yd>=Ba=Y gd<=a+d=Y pass=N
+  low half A_pub, d=a,g=1            A=2^7                  d=17   g=1 -> Bodd=Y Ba>2^n=N Yd>=Ba=Y gd<=a+d=Y pass=N
+  g=1,d=a-1                          A=2^8                  d=16   g=1 -> Bodd=Y Ba>2^n=Y Yd>=Ba=N gd<=a+d=Y pass=N
+  d=a+1,g=1 (passes but dominated)   A=2^8                  d=18   g=1 -> Bodd=Y Ba>2^n=Y Yd>=Ba=Y gd<=a+d=Y pass=Y
+Boundary-neighbour audit at published a=17, published A_rad=2^8 (d_rule=19, j=1..3 boundaries and d_rule+-1):
+     d   g  Bodd  B^a>2^n  Y^d>=B^a  gd<=a+d  pass      long     local      jmax
+     5   4     Y        Y         Y        Y     Y    640.00    404.04    640.00
+     6   3     Y        Y         Y        Y     Y    480.00    312.05    480.00
+     7   3     Y        Y         Y        Y     Y    480.00    316.06    480.00
+     8   3     Y        Y         Y        Y     Y    480.00    320.07    480.00
+     9   2     Y        Y         Y        Y     Y    320.00    228.08    320.00
+    10   2     Y        Y         Y        Y     Y    320.00    232.08    320.00
+    16   2     Y        Y         Y        Y     Y    320.00    256.13    320.00
+    17   1     Y        Y         Y        Y     Y    160.00    164.14    164.14
+    18   1     Y        Y         Y        Y     Y    160.00    168.15    168.15
+    19   1     Y        Y         Y        Y     Y    160.00    172.16    172.16
+    20   1     Y        Y         Y        Y     Y    160.00    176.17    176.17
+
+TOP 10 PASSING CONFIGURATIONS FOR M=256 (sorted by log2(2^long+2^local))
+All listed rows pass: B odd (A even), B^a>2^n, Y^d>=B^a (gd>=a), gd<=a+d.
+A_rad column: exact integer unless shown as 2^k; kind explains origin.
+rk    a    d   g                  A_rad kind             logB     logY      long     local      jmax    logsum  max/Xn   c_lead  branch jump
+--------------------------------------------------------------------------------------------------------------------------------------------
+ 1   20   20   1                     90 min_even      12.9839  12.9839    129.84    158.07    158.07    158.07  3.4690  3.46453    51.7    N
+ 2   19   19   1                    114 min_even      13.6659  13.6659    136.66    158.16    158.16    158.16  3.4708  3.46630    49.1    Y
+ 3   21   21   1                     72 min_any+min_even  12.3401  12.3401    123.40    158.22    158.22    158.22  3.4722  3.47129    54.3    N
+ 4   20   20   1                     92 min_even+2    13.0473  13.0473    130.47    158.45    158.45    158.45  3.4773  3.46453    51.7    N
+ 5   19   19   1                    116 min_even+2    13.7161  13.7161    137.16    158.46    158.46    158.46  3.4774  3.46630    49.1    Y
+ 6   18   18   1                    148 min_even      14.4190  14.4190    144.19    158.67    158.67    158.67  3.4820  3.47806    46.5    N
+ 7   21   21   1                     74 min_even+2    12.4192  12.4192    124.19    158.69    158.69    158.69  3.4826  3.47129    54.3    N
+ 8   18   18   1                    150 min_even+2    14.4577  14.4577    144.58    158.90    158.90    158.90  3.4871  3.47806    46.5    N
+ 9   22   22   1                     60 min_any+min_even  11.8142  11.8142    118.14    159.07    159.07    159.07  3.4909  3.48544    56.9    Y
+10   34   17   2                     14 min_any+min_even+pub2-2   7.6221  15.2441    152.44    159.61    159.61    159.62  3.5027  3.50154    51.0    N
+Top distinct (a,d,g) representatives (ignoring A_rad variants):
+  1. a=20, d=20, g=1, A=90 (min_even), logB=12.9839, logY=12.9839, long=129.84, local=158.07, jmax=158.07, norm=3.4690, c_lead=3.464525
+  2. a=19, d=19, g=1, A=114 (min_even), logB=13.6659, logY=13.6659, long=136.66, local=158.16, jmax=158.16, norm=3.4708, c_lead=3.466304
+  3. a=21, d=21, g=1, A=72 (min_any+min_even), logB=12.3401, logY=12.3401, long=123.40, local=158.22, jmax=158.22, norm=3.4722, c_lead=3.471293
+  4. a=18, d=18, g=1, A=148 (min_even), logB=14.4190, logY=14.4190, long=144.19, local=158.67, jmax=158.67, norm=3.4820, c_lead=3.478055
+  5. a=22, d=22, g=1, A=60 (min_any+min_even), logB=11.8142, logY=11.8142, long=118.14, local=159.07, jmax=159.07, norm=3.4909, c_lead=3.485443
+Top-10 joint_max spread = 1.5361 bits; hidden branch_log alone is ~51.7 bits, so sub-bit top-10 order is not robust.
+Best row if hidden slope-choice log2((2g+4)^d) is added to joint_max:
+  a=16, d=16, g=1, A=274 (min_any+min_even), joint_max=161.96, branch_log=41.36, stressed=203.32
+
+--- ROUNDING DECOMPOSITION, M=256 ---
+configuration                             a    d   g     joint  sqrt12Xn  g_round  A_round    shape sum=g+A+s   lead_c     norm
+-------------------------------------------------------------------------------------------------------------------------------
+published (4.1)                          17   19   1    172.16    157.85    10.11     3.98     0.23     14.31  3.46630  3.77817
+best sweep row                           20   20   1    158.07    157.85     0.00     0.00     0.22      0.22  3.46453  3.46899
+Definition: joint_max - sqrt(12)*Xn = g_round + A_round + shape_gap, where
+  g_round  = joint(a,d,g,B) - joint with fractional g=a/d (same B); integer ceiling penalty
+  A_round  = fractional-g joint with B vs B_min_even(a); power-of-two A_rad penalty
+  shape_gap= fractional-g joint(B_min_even) - sqrt(12)*Xn; finite d/a/ceil(log2 n) shape
+Asymptotic envelope for any fixed alpha=d/sqrt(n/log2 n):
+  max{10/alpha, 6/alpha + alpha/2} >= sqrt(12) = 3.464101615...,
+  unique minimum at alpha=sqrt(12); at that point long constant 10/sqrt12=2.88675
+  is strictly below local constant sqrt12.  Every passing sweep row has c_lead>=sqrt12.
+  Forcing g=1 for all n forces d~a~sqrt(n) (alpha~sqrt(log2 n)->infinity), so
+  local constant ~alpha/2 -> infinity; g=1 finite wins are rounding-cliff events.
+  Sweep c_lead range over all passing configs: [3.464525035, 56.839]; min >= sqrt12? True
+
+--- SWEEP SUMMARY M=4096, n=4099, ceil(log2 n)=13, n/(2a0)=31.530769 ---
+a set range = [48, 82], #a=35, radix-jump a values=19: [48, 49, 50, 52, 53, 54, 56, 57, 59, 61, 63, 65]...
+a=ceil(sqrt n), d=ceil(sqrt(12n/ceil(log2 n))), g=ceil(a/d), A_pub=2^ceil(n/(2a)).
+d set per a = {ceil(a/j)-1, ceil(a/j), ceil(a/j)+1 : 1<=j<=a} U {d_rule-1,d_rule,d_rule+1}.
+A set per a = {A_pub, A_pub+-2, min_even, min_even+-2, min_any, floor(A_pub/2)}.
+Total configs evaluated = 7830; passing all 4 inequalities = 5080; unique passing (a,d,g) = 1016
+Failure counts (configs failing each inequality; a config may fail several): B_not_odd=718, Bpow_le_2n=2032, Yd_lt_Ba=0, gd_gt_a_plus_d=0
+A-kind candidate counts (per a): half_pub2:35, min_any:25, min_any+min_even:10, min_even:25, min_even+2:35, min_even-2:35, pub2:35, pub2+2:35, pub2-2:35
+Best passing: a=64, d=64, g=1, A=4365311624 (min_even), logB=64.046875, logY=64.046875, long=640.469, local=768.315, joint_max=768.315, norm=3.464102
+Best at a radix-jump value: a=65, d=65, g=1, A=3102468102 (min_even), joint_max=768.404, norm=3.464501
+Best holding a=a_published=65: d=65, g=1, A=3102468102 (min_even), joint_max=768.404, norm=3.464501
+Failure/inequality audit samples (some A/d choices):
+  odd min_any, d=a,g=1               A=3102468101           d=65   g=1 -> Bodd=N Ba>2^n=Y Yd>=Ba=Y gd<=a+d=Y pass=N
+  low half A_pub, d=a,g=1            A=2^31                 d=65   g=1 -> Bodd=Y Ba>2^n=N Yd>=Ba=Y gd<=a+d=Y pass=N
+  g=1,d=a-1                          A=2^32                 d=64   g=1 -> Bodd=Y Ba>2^n=Y Yd>=Ba=N gd<=a+d=Y pass=N
+  d=a+1,g=1 (passes but dominated)   A=2^32                 d=66   g=1 -> Bodd=Y Ba>2^n=Y Yd>=Ba=Y gd<=a+d=Y pass=Y
+Boundary-neighbour audit at published a=65, published A_rad=2^32 (d_rule=62, j=1..3 boundaries and d_rule+-1):
+     d   g  Bodd  B^a>2^n  Y^d>=B^a  gd<=a+d  pass      long     local      jmax
+    21   4     Y        Y         Y        Y     Y   2560.00   1662.01   2560.00
+    22   3     Y        Y         Y        Y     Y   1920.00   1284.01   1920.00
+    23   3     Y        Y         Y        Y     Y   1920.00   1290.01   1920.00
+    32   3     Y        Y         Y        Y     Y   1920.00   1344.02   1920.00
+    33   2     Y        Y         Y        Y     Y   1280.00    966.02   1280.00
+    34   2     Y        Y         Y        Y     Y   1280.00    972.02   1280.00
+    61   2     Y        Y         Y        Y     Y   1280.00   1134.03   1280.00
+    62   2     Y        Y         Y        Y     Y   1280.00   1140.03   1280.00
+    63   2     Y        Y         Y        Y     Y   1280.00   1146.03   1280.00
+    64   2     Y        Y         Y        Y     Y   1280.00   1152.03   1280.00
+    65   1     Y        Y         Y        Y     Y    640.00    774.03    774.03
+    66   1     Y        Y         Y        Y     Y    640.00    780.03    780.03
+
+TOP 10 PASSING CONFIGURATIONS FOR M=4096 (sorted by log2(2^long+2^local))
+All listed rows pass: B odd (A even), B^a>2^n, Y^d>=B^a (gd>=a), gd<=a+d.
+A_rad column: exact integer unless shown as 2^k; kind explains origin.
+rk    a    d   g                  A_rad kind             logB     logY      long     local      jmax    logsum  max/Xn   c_lead  branch jump
+--------------------------------------------------------------------------------------------------------------------------------------------
+ 1   64   64   1             4365311624 min_even      64.0469  64.0469    640.47    768.32    768.32    768.32  3.4641  3.46410   165.4    N
+ 2   64   64   1             4365311626 min_even+2    64.0469  64.0469    640.47    768.32    768.32    768.32  3.4641  3.46410   165.4    N
+ 3   65   65   1             3102468102 min_even      63.0615  63.0615    630.62    768.40    768.40    768.40  3.4645  3.46450   168.0    Y
+ 4   65   65   1             3102468104 min_even+2    63.0615  63.0615    630.62    768.40    768.40    768.40  3.4645  3.46450   168.0    Y
+ 5   63   63   1             6209138782 min_even      65.0635  65.0635    650.63    768.41    768.41    768.41  3.4645  3.46455   162.9    Y
+ 6   63   63   1             6209138784 min_even+2    65.0635  65.0635    650.63    768.41    768.41    768.41  3.4645  3.46455   162.9    Y
+ 7   66   66   1             2227889146 min_any+min_even  62.1061  62.1061    621.06    768.67    768.67    768.67  3.4657  3.46571   170.6    N
+ 8   66   66   1             2227889148 min_even+2    62.1061  62.1061    621.06    768.67    768.67    768.67  3.4657  3.46571   170.6    N
+ 9   62   62   1             8932715160 min_any+min_even  66.1129  66.1129    661.13    768.71    768.71    768.71  3.4659  3.46588   160.3    N
+10   62   62   1             8932715162 min_even+2    66.1129  66.1129    661.13    768.71    768.71    768.71  3.4659  3.46588   160.3    N
+Top distinct (a,d,g) representatives (ignoring A_rad variants):
+  1. a=64, d=64, g=1, A=4365311624 (min_even), logB=64.0469, logY=64.0469, long=640.47, local=768.32, jmax=768.32, norm=3.4641, c_lead=3.464102
+  2. a=65, d=65, g=1, A=3102468102 (min_even), logB=63.0615, logY=63.0615, long=630.62, local=768.40, jmax=768.40, norm=3.4645, c_lead=3.464501
+  3. a=63, d=63, g=1, A=6209138782 (min_even), logB=65.0635, logY=65.0635, long=650.63, local=768.41, jmax=768.41, norm=3.4645, c_lead=3.464549
+  4. a=66, d=66, g=1, A=2227889146 (min_any+min_even), logB=62.1061, logY=62.1061, long=621.06, local=768.67, jmax=768.67, norm=3.4657, c_lead=3.465708
+  5. a=62, d=62, g=1, A=8932715160 (min_any+min_even), logB=66.1129, logY=66.1129, long=661.13, local=768.71, jmax=768.71, norm=3.4659, c_lead=3.465883
+Top-10 joint_max spread = 0.3951 bits; hidden branch_log alone is ~165.4 bits, so sub-bit top-10 order is not robust.
+Best row if hidden slope-choice log2((2g+4)^d) is added to joint_max:
+  a=54, d=54, g=1, A=266197064130 (min_even), joint_max=779.47, branch_log=139.59, stressed=919.06
+
+--- ROUNDING DECOMPOSITION, M=4096 ---
+configuration                             a    d   g     joint  sqrt12Xn  g_round  A_round    shape sum=g+A+s   lead_c     norm
+-------------------------------------------------------------------------------------------------------------------------------
+published (4.1)                          65   62   2   1280.00    768.32   505.39     5.90     0.40    511.68  3.46588  5.77114
+best sweep row                           64   64   1    768.32    768.32     0.00     0.00     0.00      0.00  3.46410  3.46410
+Definition: joint_max - sqrt(12)*Xn = g_round + A_round + shape_gap, where
+  g_round  = joint(a,d,g,B) - joint with fractional g=a/d (same B); integer ceiling penalty
+  A_round  = fractional-g joint with B vs B_min_even(a); power-of-two A_rad penalty
+  shape_gap= fractional-g joint(B_min_even) - sqrt(12)*Xn; finite d/a/ceil(log2 n) shape
+Asymptotic envelope for any fixed alpha=d/sqrt(n/log2 n):
+  max{10/alpha, 6/alpha + alpha/2} >= sqrt(12) = 3.464101615...,
+  unique minimum at alpha=sqrt(12); at that point long constant 10/sqrt12=2.88675
+  is strictly below local constant sqrt12.  Every passing sweep row has c_lead>=sqrt12.
+  Forcing g=1 for all n forces d~a~sqrt(n) (alpha~sqrt(log2 n)->infinity), so
+  local constant ~alpha/2 -> infinity; g=1 finite wins are rounding-cliff events.
+  Sweep c_lead range over all passing configs: [3.464101795, 184.812]; min >= sqrt12? True
+
+--- SWEEP SUMMARY M=16384, n=16387, ceil(log2 n)=15, n/(2a0)=63.515504 ---
+a set range = [96, 162], #a=67, radix-jump a values=36: [96, 97, 98, 99, 100, 102, 103, 104, 106, 107, 108, 110]...
+a=ceil(sqrt n), d=ceil(sqrt(12n/ceil(log2 n))), g=ceil(a/d), A_pub=2^ceil(n/(2a)).
+d set per a = {ceil(a/j)-1, ceil(a/j), ceil(a/j)+1 : 1<=j<=a} U {d_rule-1,d_rule,d_rule+1}.
+A set per a = {A_pub, A_pub+-2, min_even, min_even+-2, min_any, floor(A_pub/2)}.
+Total configs evaluated = 20424; passing all 4 inequalities = 13585; unique passing (a,d,g) = 2717
+Failure counts (configs failing each inequality; a config may fail several): B_not_odd=1405, Bpow_le_2n=5434, Yd_lt_Ba=0, gd_gt_a_plus_d=0
+A-kind candidate counts (per a): half_pub2:67, min_any:34, min_any+min_even:33, min_even:34, min_even+2:67, min_even-2:67, pub2:67, pub2+2:67, pub2-2:67
+Best passing: a=119, d=119, g=1, A=533090058848590489564 (min_any+min_even), logB=137.705882, logY=137.705882, long=1377.059, local=1659.251, joint_max=1659.251, norm=3.464131
+Best at a radix-jump value: a=119, d=119, g=1, A=533090058848590489564 (min_any+min_even), joint_max=1659.251, norm=3.464131
+Best holding a=a_published=129: d=129, g=1, A=13184748693316667156 (min_even), joint_max=1665.203, norm=3.476557
+Failure/inequality audit samples (some A/d choices):
+  odd min_any, d=a,g=1               A=13184748693316667155 d=129  g=1 -> Bodd=N Ba>2^n=Y Yd>=Ba=Y gd<=a+d=Y pass=N
+  low half A_pub, d=a,g=1            A=2^63                 d=129  g=1 -> Bodd=Y Ba>2^n=N Yd>=Ba=Y gd<=a+d=Y pass=N
+  g=1,d=a-1                          A=2^64                 d=128  g=1 -> Bodd=Y Ba>2^n=Y Yd>=Ba=N gd<=a+d=Y pass=N
+  d=a+1,g=1 (passes but dominated)   A=2^64                 d=130  g=1 -> Bodd=Y Ba>2^n=Y Yd>=Ba=Y gd<=a+d=Y pass=Y
+Boundary-neighbour audit at published a=129, published A_rad=2^64 (d_rule=115, j=1..3 boundaries and d_rule+-1):
+     d   g  Bodd  B^a>2^n  Y^d>=B^a  gd<=a+d  pass      long     local      jmax
+    42   4     Y        Y         Y        Y     Y   5120.00   3366.01   5120.00
+    43   3     Y        Y         Y        Y     Y   3840.00   2605.01   3840.00
+    44   3     Y        Y         Y        Y     Y   3840.00   2612.01   3840.00
+    64   3     Y        Y         Y        Y     Y   3840.00   2752.01   3840.00
+    65   2     Y        Y         Y        Y     Y   2560.00   1991.01   2560.00
+    66   2     Y        Y         Y        Y     Y   2560.00   1998.01   2560.00
+   114   2     Y        Y         Y        Y     Y   2560.00   2334.02   2560.00
+   115   2     Y        Y         Y        Y     Y   2560.00   2341.02   2560.00
+   116   2     Y        Y         Y        Y     Y   2560.00   2348.02   2560.00
+   128   2     Y        Y         Y        Y     Y   2560.00   2432.02   2560.00
+   129   1     Y        Y         Y        Y     Y   1280.00   1671.02   1671.02
+   130   1     Y        Y         Y        Y     Y   1280.00   1678.02   1678.02
+
+TOP 10 PASSING CONFIGURATIONS FOR M=16384 (sorted by log2(2^long+2^local))
+All listed rows pass: B odd (A even), B^a>2^n, Y^d>=B^a (gd>=a), gd<=a+d.
+A_rad column: exact integer unless shown as 2^k; kind explains origin.
+rk    a    d   g                  A_rad kind             logB     logY      long     local      jmax    logsum  max/Xn   c_lead  branch jump
+--------------------------------------------------------------------------------------------------------------------------------------------
+ 1  119  119   1  533090058848590489564 min_any+min_even 137.7059 137.7059   1377.06   1659.25   1659.25   1659.25  3.4641  3.46413   307.6    Y
+ 2  119  119   1  533090058848590489566 min_even+2   137.7059 137.7059   1377.06   1659.25   1659.25   1659.25  3.4641  3.46413   307.6    Y
+ 3  118  118   1  798824610301258625438 min_even     138.8729 138.8729   1388.73   1659.25   1659.25   1659.25  3.4641  3.46413   305.0    Y
+ 4  118  118   1  798824610301258625440 min_even+2   138.8729 138.8729   1388.73   1659.25   1659.25   1659.25  3.4641  3.46413   305.0    Y
+ 5  120  120   1  358160135440760618530 min_even     136.5583 136.5583   1365.58   1659.37   1659.37   1659.37  3.4644  3.46437   310.2    N
+ 6  120  120   1  358160135440760618532 min_even+2   136.5583 136.5583   1365.58   1659.37   1659.37   1659.37  3.4644  3.46437   310.2    N
+ 7  117  117   1 1205326950540622266846 min_any+min_even 140.0598 140.0598   1400.60   1659.37   1659.37   1659.37  3.4644  3.46439   302.4    N
+ 8  117  117   1 1205326950540622266848 min_even+2   140.0598 140.0598   1400.60   1659.37   1659.37   1659.37  3.4644  3.46439   302.4    N
+ 9  121  121   1  242219352375928485806 min_any+min_even 135.4298 135.4298   1354.30   1659.59   1659.59   1659.59  3.4648  3.46485   312.8    Y
+10  121  121   1  242219352375928485808 min_even+2   135.4298 135.4298   1354.30   1659.59   1659.59   1659.59  3.4648  3.46485   312.8    Y
+Top distinct (a,d,g) representatives (ignoring A_rad variants):
+  1. a=119, d=119, g=1, A=533090058848590489564 (min_any+min_even), logB=137.7059, logY=137.7059, long=1377.06, local=1659.25, jmax=1659.25, norm=3.4641, c_lead=3.464131
+  2. a=118, d=118, g=1, A=798824610301258625438 (min_even), logB=138.8729, logY=138.8729, long=1388.73, local=1659.25, jmax=1659.25, norm=3.4641, c_lead=3.464134
+  3. a=120, d=120, g=1, A=358160135440760618530 (min_even), logB=136.5583, logY=136.5583, long=1365.58, local=1659.37, jmax=1659.37, norm=3.4644, c_lead=3.464370
+  4. a=117, d=117, g=1, A=1205326950540622266846 (min_any+min_even), logB=140.0598, logY=140.0598, long=1400.60, local=1659.37, jmax=1659.37, norm=3.4644, c_lead=3.464388
+  5. a=121, d=121, g=1, A=242219352375928485806 (min_any+min_even), logB=135.4298, logY=135.4298, long=1354.30, local=1659.59, jmax=1659.59, norm=3.4648, c_lead=3.464848
+Top-10 joint_max spread = 0.3435 bits; hidden branch_log alone is ~307.6 bits, so sub-bit top-10 order is not robust.
+Best row if hidden slope-choice log2((2g+4)^d) is added to joint_max:
+  a=101, d=101, g=1, A=2634424983627277395551188 (min_any+min_even), joint_max=1680.50, branch_log=261.08, stressed=1941.58
+
+--- ROUNDING DECOMPOSITION, M=16384 ---
+configuration                             a    d   g     joint  sqrt12Xn  g_round  A_round    shape sum=g+A+s   lead_c     norm
+-------------------------------------------------------------------------------------------------------------------------------
+published (4.1)                         129  115   2   2560.00   1659.24   893.49     6.52     0.75    900.76  3.46567  5.34469
+best sweep row                          119  119   1   1659.25   1659.24     0.00     0.00     0.01      0.01  3.46413  3.46413
+explicit candidate 129,129,1 (pub A)    129  129   1   1671.02   1659.24     0.00     5.81     5.97     11.78  3.47656  3.48870
+Definition: joint_max - sqrt(12)*Xn = g_round + A_round + shape_gap, where
+  g_round  = joint(a,d,g,B) - joint with fractional g=a/d (same B); integer ceiling penalty
+  A_round  = fractional-g joint with B vs B_min_even(a); power-of-two A_rad penalty
+  shape_gap= fractional-g joint(B_min_even) - sqrt(12)*Xn; finite d/a/ceil(log2 n) shape
+Asymptotic envelope for any fixed alpha=d/sqrt(n/log2 n):
+  max{10/alpha, 6/alpha + alpha/2} >= sqrt(12) = 3.464101615...,
+  unique minimum at alpha=sqrt(12); at that point long constant 10/sqrt12=2.88675
+  is strictly below local constant sqrt12.  Every passing sweep row has c_lead>=sqrt12.
+  Forcing g=1 for all n forces d~a~sqrt(n) (alpha~sqrt(log2 n)->infinity), so
+  local constant ~alpha/2 -> infinity; g=1 finite wins are rounding-cliff events.
+  Sweep c_lead range over all passing configs: [3.464130539, 342.122]; min >= sqrt12? True
+
+====================================================================================================
+4. LARGEST GROUPS BY ESTIMATED COST (Section 6.2 levels; proxy includes Y^2 nodes)
+====================================================================================================
+For a group with max low-level count Lmax, the leading table-period product is
+B^{2 Lmax}; with node allowance Y^2=B^{2g} and tail n^{d/2}, the per-group local
+proxy is 2(g+Lmax) log2B + (d/2)log2 n = 2 log2Y + 2Lmax log2B + (d/2)log2 n.
+Exact N=1+E*+3Kr0J0, K, C, r0, table lengths and branch counts are D*-hidden;
+the proxy only compares derivable Y/B powers and levels.
+
+### published M=256: a=17, d=19, g=1
+  group                          levels         Lmax  freq_log proxy_bits proxy/Xn  note
+  ordinary theta l               1                 1      32.0     140.16   3.0759  g levels
+  first diff nu=0 (L=2l-1,w)     1,2               2      64.0     172.16   3.7782  g and 2g levels; w up to 4K; |L|<=5 sqrt(K)
+  middle j=0 (l,nu,k)            1,0,2             2      64.0     172.16   3.7782  g,0,2g levels; |nu|<=sqrt(B)/2, |k|<=1+2K; worst-case 2g levels; all-middle j0 has up to d half-lines
+  last diff (l,nu,k)             1,1,1             1      32.0     140.16   3.0759  g,g,g levels; |k|<=1+2K/Y, |nu|<=sqrt(2K)
+
+### published M=4096: a=65, d=62, g=2
+  group                          levels         Lmax  freq_log proxy_bits proxy/Xn  note
+  ordinary theta l               2                 2     256.0     884.03   3.9858  g levels
+  first diff nu=0 (L=2l-1,w)     2,4               4     512.0    1140.03   5.1401  g and 2g levels; w up to 4K; |L|<=5 sqrt(K)
+  middle j=0 (l,nu,k)            2,0,4             4     512.0    1140.03   5.1401  g,0,2g levels; |nu|<=sqrt(B)/2, |k|<=1+2K; worst-case 2g levels; all-middle j0 has up to d half-lines
+  middle j=1 (l,nu,k)            2,1,3             3     384.0    1012.03   4.5630  levels g,1,3; max 3
+  last diff (l,nu,k)             2,2,2             2     256.0     884.03   3.9858  g,g,g levels; |k|<=1+2K/Y, |nu|<=sqrt(2K)
+
+### published M=16384: a=129, d=115, g=2
+  group                          levels         Lmax  freq_log proxy_bits proxy/Xn  note
+  ordinary theta l               2                 2     512.0    1829.02   3.8186  g levels
+  first diff nu=0 (L=2l-1,w)     2,4               4    1024.0    2341.02   4.8875  g and 2g levels; w up to 4K; |L|<=5 sqrt(K)
+  middle j=0 (l,nu,k)            2,0,4             4    1024.0    2341.02   4.8875  g,0,2g levels; |nu|<=sqrt(B)/2, |k|<=1+2K; worst-case 2g levels; all-middle j0 has up to d half-lines
+  middle j=1 (l,nu,k)            2,1,3             3     768.0    2085.02   4.3530  levels g,1,3; max 3
+  last diff (l,nu,k)             2,2,2             2     512.0    1829.02   3.8186  g,g,g levels; |k|<=1+2K/Y, |nu|<=sqrt(2K)
+
+### candidate M=16384 a129 d129 g1 pubA: a=129, d=129, g=1
+  group                          levels         Lmax  freq_log proxy_bits proxy/Xn  note
+  ordinary theta l               1                 1     256.0    1415.02   2.9542  g levels
+  first diff nu=0 (L=2l-1,w)     1,2               2     512.0    1671.02   3.4887  g and 2g levels; w up to 4K; |L|<=5 sqrt(K)
+  middle j=0 (l,nu,k)            1,0,2             2     512.0    1671.02   3.4887  g,0,2g levels; |nu|<=sqrt(B)/2, |k|<=1+2K; worst-case 2g levels; all-middle j0 has up to d half-lines
+  last diff (l,nu,k)             1,1,1             1     256.0    1415.02   2.9542  g,g,g levels; |k|<=1+2K/Y, |nu|<=sqrt(2K)
+
+
+====================================================================================================
+5. RECONCILIATION WITH THE UNVERIFIED SOCIAL CHART 32042 -> 20879 -> 14152 -> 10960 -> 7772 -> 5473
+====================================================================================================
+Source status: image/social sequence only; underlying manuscripts, parameter
+ledgers and calculator were not found.  Every chart row below is UNVERIFIED.
+At M=16384, published displayed: long=2560, local=2341.015, joint_max=2560.000,
+joint_sum=2560.000.  Candidate d=129,g=1: long=1280, local=1671.017,
+joint_max=1671.017, joint_sum=1671.017.  Neither matches any chart row.
+
+Reference points at M=16384 (field bits): rho exponent M/2 = 8192.00 (2^8192);
+bare cube-root exponent M/3 = 5461.333333 (2^5461.333...).  Last chart value 5473
+is 11.6667 bits above the cube-root benchmark, not evidence of an n^(1/3) method.
+
+Consecutive chart ratios:
+  32042 / 20879 = 1.534652   (initial/Papers01-03? -> Papers01-03 claimed)
+  20879 / 14152 = 1.475339   (Papers01-03 claimed -> Papers04-06 claimed)
+  14152 / 10960 = 1.291241   (Papers04-06 claimed -> Round12a claimed)
+  10960 / 7772 = 1.410190   (Round12a claimed -> Paper07a claimed)
+  7772 / 5473 = 1.420062   (Paper07a claimed -> Paper07b claimed)
+Our derived ratios (for comparison only):
+  published joint_max / candidate joint_max = 1.532001
+  published long / candidate long           = 2.000000
+  published local / candidate local         = 1.400952
+  published local / published long          = 0.914459
+Only the first chart ratio 32042/20879=1.5346 is numerically near our
+published/candidate max ratio 1.5320; this is a ratio coincidence, not a row
+reproduction (row magnitudes differ by >10x-12x in log2).
+
+Closest displayed-term sweep row (M=16384, passing configs, joint_sum = log2(2^long+2^local))
+to each chart value.  Any proximity is coincidental: the chart claims different
+revisions including hidden charges; displayed terms omit D* and are not total time.
+chart row                  value nearest jsum     diff    a    d   g kind         status
+----------------------------------------------------------------------------------------
+initial/Papers01-03?       32042     32774.00   732.00  100    5  20 min_any+min_even UNVERIFIED/coincidental (no source)
+Papers01-03 claimed        20879     20880.00     1.00  142    8  18 pub2-2       UNVERIFIED/coincidental (no source)
+Papers04-06 claimed        14152     14147.05    -4.95  139   12  12 min_any+min_even UNVERIFIED/coincidental (no source)
+Round12a claimed           10960     10980.00    20.00  135   15   9 pub2-2       UNVERIFIED/coincidental (no source)
+Paper07a claimed            7772      7750.61   -21.39  148   22   7 min_any+min_even UNVERIFIED/coincidental (no source)
+Paper07b claimed            5473      5462.33   -10.67  120   30   4 min_even     UNVERIFIED/coincidental (no source)
+
+Explicit verdict: none of 32042, 20879, 14152, 10960, 7772, 5473 is reproducible
+from (4.1) or from the two displayed terms (10.5) at M=16384; rows 5473..32042
+are UNREACHABLE from the published baseline/candidate values 2560/2341/1280/1671.
+Nearest sweep values, if close, are different (a,d,g,A) choices under the same
+displayed-term model with no hidden D*, not the claimed chart revisions.  The chart
+is UNVERIFIED because no immutable papers, parameter sets, or cost ledger exist locally.
+
+====================================================================================================
+6. HIDDEN CHARGES THAT COULD INVALIDATE OR REORDER APPARENT WINS
+====================================================================================================
+The displayed terms are only the two polynomial/loop leading factors in (10.5).
+Every total-time statement still has an unspecified D*=2^{O(sqrt n)} multiplier
+(and similar powers in intermediate bounds).  Specific hidden/invalidation channels:
+  * sphere counts / J* / digit vectors: J*=a(B-1)^2/4; naive sphere-by-sphere scan ~J*; k0<=a, x in Z^k0; paper evaluates weighted sums without enumerating all x, D* absorbs query counts; a naive implementation blows up.
+  * weight tables and table periods: <=2g+2 low tables, length <=B^2 n^{O(1)}; B^2<=D* only for a~sqrt n; entries have D* bit cost; Nf<=D*Y^4 is a period product (already leading B^{4g}=Y^4 in local term) but summed over nodes gives Y^6; storing/copying tables is D* hidden. g=1 configs have fewer tables (4 vs 6) but minimal-even A and non-power-of-two A require audit.
+  * branches, slopes, half-lines: 2^s branch choices (s=O(a+gd)); slope/difference choices (2g+4)^d <=D*; log2~333-345 bits at 16384; all-middle j=0 can carry up to d half-lines; hidden choices can exceed sub-bit top-10 margins.
+  * precision and interpolation: P0, Pf, q*, l0=1024 Lambda0, l1=8(P+ceil log2 B2+32), P=16 l0, endpoint choices 2^d, group count [O(log L)]^d; poly(n) bits hidden in D*, but larger d increases group/precision exponents and rational denominator work.
+  * CRT / auxiliary primes / denominators: D_Z=(m-1)W, log2 U_Z<=D*, ~D* primes, CRT registers D* bits; Lemma 6.1 common denominators have polynomial bit length but astronomical practical size (H_h~B^2); clearing/CRT charged only as D* bit operations.
+  * memory traffic / single-tape scheduling: T<=D*[(G+N0)(S+S0)+N0 L0(1+S0)]; Y^10 comes from G*S with S<=D*Y^2 bits; peak live bits D*Y^2; (1+R0)^O(1) polynomial factor. Different RAM/cache model changes the Y^10 vs Y^6 n^{d/2} balance; D* factors in S/S0/records are not set to one.
+  * setup, point counting, fallback: Schoof/order/primary reduction polynomial bit time hidden in D*; bounded sizes use repeated addition up to r~q ~2^M; no practical threshold; q and r relation assumed q~r for asymptotic L bound.
+  * A_rad not power of two: min_even A_rad saves <=2 bits in log2B vs power-of-two, finite-size only; B^2 n^{O(1)} table storage still <=D* since a~sqrt n; must verify no hidden power-of-two use outside Sections 4-10. Published A_rad=2^{ceil(n/(2a))} remains fallback.
+
+Quantitative stress observation: top-10 joint_max spread is ~0.0-1.0 bits per field,
+while one hidden factor (2g+4)^d already contributes hundreds of log2 bits to D*.
+Thus the exact top-10 ordering is NOT robust.  The large published->g=1 drop at
+M=4096 and M=16384 (hundreds of displayed bits) is robust within displayed terms,
+but it is a finite-size integer-ceiling (g=ceil(a/d)) and power-of-two-A_rad effect,
+not an asymptotic leading-constant improvement; actual total cost retains D* and
+cannot be claimed lower without a full ledger for the chosen schedule.
+
+Fallback: use published (4.1) parameters as default/fallback for all n; any swept
+choice must re-check exact inequalities and all D*-hidden bounds before adoption.
+
+Runtime: 0.386 seconds (stdlib only; deterministic except this timing line).

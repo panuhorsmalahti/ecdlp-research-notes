@@ -1,0 +1,196 @@
+Reduced-arity m=d-1 Semaev index calculus over E(F_{q^d}), d=3,4,5
+(plus d=6 m=5 reference); q=3,5 exact orbit toys and DLP verification.
+FAMILY-SPECIFIC extension-field track; NOT prime-field ECDLP; no
+prime-field O(n^(1/3)) claim.
+Standard: Gaudry-Diem, Semaev + Weil descent, reduced arity m=d-1
+(Joux-Vitse EUROCRYPT 2012 / ePrint 2011/020; Gorla-Massierer Rmk 3.3),
+symmetrized variables (Faugere-Huot-Joux-Renault-Vitse 2014),
+double-large-prime heuristic. Curve-search tries/times below are recorded
+offline constants, not rerun by this script.
+Original: exact fixed-degree S3/S4/S5/S6 evaluators, S_m-orbit solvers,
+same-curve m=d-1 vs m=d measurements and representation/crossover tables.
+
+== 1. Cost / exponent / representation table across small degrees ==
+E/F_{q^d}, generic prime-order n~q^d, factor base x in F_q (|F|~q).
+Exponents in q (heuristic, NOT proved); BSGS=(q^d)^{1/2}=q^{d/2}.
+plain_whole: whole-FB plain max(d-m+1,2); plain_subset: optimized-B plain;
+LP: double-large-prime balance (None for m=1); m=d-1 row highlighted.
+ d m  role          plain_whole plain_subset LP    BSGS  p_heur(B=q/2)  attempts(B=q/2)
+ 2  1  reduced d-1             2            2 n/a      q^1.0  q^-1/1         0.5 q^2
+ 2  2  balanced d              2        1.333 q^1      q^1.0  q^0/2          1 q^1
+ 3  1  floor d/2               3            3 n/a      q^1.5  q^-2/1         0.5 q^3
+ 3  2  reduced d-1             2            2 q^2      q^1.5  q^-1/2         1 q^2
+ 3  3  balanced d              2          1.5 q^1.333  q^1.5  q^0/6          3 q^1
+ 4  2  half d/2                3            3 q^3      q^2.0  q^-2/2         1 q^3
+ 4  3  reduced d-1             2            2 q^2      q^2.0  q^-1/6         3 q^2
+ 4  4  balanced d              2          1.6 q^1.5    q^2.0  q^0/24         12 q^1
+ 5  2  floor d/2               4            4 q^4      q^2.5  q^-3/2         1 q^4
+ 5  3  ceil d/2                3            3 q^3      q^2.5  q^-2/6         3 q^3
+ 5  4  reduced d-1             2            2 q^2      q^2.5  q^-1/24        12 q^2
+ 5  5  balanced d              2        1.667 q^1.6    q^2.5  q^0/120        60 q^1
+ 6  2  low m                   5            5 q^5      q^3.0  q^-4/2         1 q^5
+ 6  3  half d/2                4            4 q^4      q^3.0  q^-3/6         3 q^4
+ 6  5  reduced d-1             2            2 q^2      q^3.0  q^-1/120       60 q^2
+ 6  6  balanced d              2        1.714 q^1.667  q^3.0  q^0/720        360 q^1
+
+-- Representation sizes: direct descended vs symmetrized e-variables --
+D=2^(m-1) per-variable degree; direct: total deg mD, box (D+1)^m;
+sym: d eqs total e-deg <= D, simplex support C(D+m,m), initial Macaulay D.
+Froberg is generic-form estimate for d equations deg D in m vars (m+1 eqs).
+ d m  role        D total  direct_sup/comp direct_coeffs init_cols_D  sym_sup/comp sym_coeffs init_cols_Dsym  froberg_Dreg froberg_maxcols
+ 2  1  reduced d-1  1     1               2              4            1            2          4               1             1                1
+ 2  2  balanced d  2     4               9             18            5            6         12               3             3                4
+ 3  1  floor d/2   1     1               2              6            1            2          6               1             1                1
+ 3  2  reduced d-1  2     4               9             27            5            6         18               3             2                3
+ 3  3  balanced d  4    12             125            375           91           35        105              15            10               66
+ 4  2  half d/2    2     4               9             36            5            6         24               3             2                3
+ 4  3  reduced d-1  4    12             125            500           91           35        140              15             7               36
+ 4  4  balanced d  8    32           6,561         26,244        6,545          495      1,980             165            29            4,960
+ 5  2  floor d/2   2     4               9             45            5            6         30               3             2                3
+ 5  3  ceil d/2    4    12             125            625           91           35        175              15             6               28
+ 5  4  reduced d-1  8    32           6,561         32,805        6,545          495      2,475             165            18            1,330
+ 5  5  balanced d 16    80       1,419,857      7,099,285    1,929,501       20,349    101,745           4,845            76        1,581,580
+ 6  2  low m       2     4               9             54            5            6         36               3             2                3
+ 6  3  half d/2    4    12             125            750           91           35        210              15             6               28
+ 6  5  reduced d-1 16    80       1,419,857      8,519,142    1,929,501       20,349    122,094           4,845            46          230,300
+ 6  6  balanced d 32   192   1,291,467,969  7,748,807,814 2,349,279,569    2,760,681 16,564,086         435,897           187    2,063,130,048
+
+-- Direct reduction factors (sym vs direct) for m=d-1 --
+ d=2 m=1: support factor 1.00x, coefficient factor 1.00x, initial D columns factor 1.0x; sym Froberg Dreg=1 maxcols=1
+ d=3 m=2: support factor 1.50x, coefficient factor 1.50x, initial D columns factor 1.7x; sym Froberg Dreg=2 maxcols=3
+ d=4 m=3: support factor 3.57x, coefficient factor 3.57x, initial D columns factor 6.1x; sym Froberg Dreg=7 maxcols=36
+ d=5 m=4: support factor 13.25x, coefficient factor 13.25x, initial D columns factor 39.7x; sym Froberg Dreg=18 maxcols=1,330
+ d=6 m=5: support factor 69.78x, coefficient factor 69.78x, initial D columns factor 398.2x; sym Froberg Dreg=46 maxcols=230,300
+ Tuple-space / implementation baselines for m=d-1 (B_x~q):
+  exact orbit enumeration: attempts~q^2 x C(q+m-1,m)~q^{d+1}/((d-1)!) total,
+    streaming O(1) memory; ordered q^m is (d-1)! larger per attempt.
+  MITM split: table O(q^{ceil((d-1)/2)}) memory, per-target q^{floor((d-1)/2)},
+    total ~q^{2+floor((d-1)/2)} (d=3 q^3, d=4 q^3, d=5 q^4, d=6 q^4).
+  BSGS: q^{d/2}.  All exact enumeration/MITM baselines are above BSGS.
+  d=2,m=1 degeneracy: S_2(x1,xR)=x1-xR=0 has no solution for generic
+    x_R in F_{q^2}\F_q; the naive yield q^{-1} counts only target x_R in F_q,
+    i.e. R itself already in the factor base (trivial 1-term relation).
+
+-- Exponents in group size n=q^d (same-n comparison) --
+  d | m=d-1 reduced plain/LP | balanced m=d plain_whole | balanced subset-opt plain | balanced LP | BSGS
+  2 |                 deg. |                      1 |                    0.6667 |         0.5 | 0.5
+  3 |               0.6667 |                 0.6667 |                       0.5 |      0.4444 | 0.5
+  4 |                  0.5 |                    0.5 |                       0.4 |       0.375 | 0.5
+  5 |                  0.4 |                    0.4 |                    0.3333 |        0.32 | 0.5
+  6 |               0.3333 |                 0.3333 |                    0.2857 |      0.2778 | 0.5
+
+== 2. Instances, Semaev validation, and ordered-vs-orbit checks ==
+  q=3 d=3: modpoly=[1, 1, 2, 1] A=24 B=8 n=37 Bx=3 |F|=6 A,B not in proper subfield=True (recorded search 37 tries ~0.001s, field setup 0.000s)
+  q=3 d=4: modpoly=[1, 1, 0, 2, 1] A=19 B=19 n=73 Bx=3 |F|=6 A,B not in proper subfield=True (recorded search 143 tries ~0.016s, field setup 0.001s)
+  q=3 d=5: modpoly=[2, 1, 1, 0, 0, 1] A=90 B=89 n=271 Bx=3 |F|=6 A,B not in proper subfield=True (recorded search 4 tries ~0.002s, field setup 0.002s)
+  q=3 d=6(ref): A=250 B=669 n=757 Bx=3 |F|=6 (fixed M5 curve; field setup 0.006s)
+  q=5 d=3: modpoly=[2, 1, 3, 1] A=52 B=8 n=127 Bx=5 |F|=10 A,B not in proper subfield=True (recorded search 313 tries ~0.077s, field setup 0.001s)
+  q=5 d=4: modpoly=[4, 1, 3, 3, 1] A=8 B=620 n=653 Bx=5 |F|=10 A,B not in proper subfield=True (recorded search 778 tries ~1.644s, field setup 0.004s)
+  q=5 d=5: modpoly=[3, 2, 2, 3, 0, 1] A=2816 B=1672 n=3109 Bx=5 |F|=10 A,B not in proper subfield=True (recorded search 477 tries ~5.609s, field setup 0.022s)
+  q=5 d=6(ref): A=7903 B=12750 n=15619 Bx=5 |F|=10 (fixed M5 curve; field setup 0.154s)
+
+  q=3 d=3 m=2 (reduced): sym perm 16/16, reachable zero 6/6, wrong-xR nonzero 6/6, ordered-zero/stage match 3/3, static cache 6 entries, orbits/attempt C(4,2)=6, pre 0.10 ms
+  q=3 d=3 m=3 (balanced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 3/3, static cache 10 entries, orbits/attempt C(5,3)=10, pre 0.56 ms
+  q=3 d=4 m=3 (reduced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 7/8, ordered-zero/stage match 3/3, static cache 10 entries, orbits/attempt C(5,3)=10, pre 0.54 ms
+  q=3 d=4 m=4 (balanced): sym perm 16/16, reachable zero 4/4, wrong-xR nonzero 4/4, ordered-zero/stage match 3/3, static cache 10 entries, orbits/attempt C(6,4)=15, pre 0.55 ms
+  q=3 d=5 m=4 (reduced): sym perm 16/16, reachable zero 7/7, wrong-xR nonzero 7/7, ordered-zero/stage match 3/3, static cache 10 entries, orbits/attempt C(6,4)=15, pre 0.33 ms
+  q=3 d=5 m=5 (balanced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 2/2, static cache 10 entries, orbits/attempt C(7,5)=21, pre 0.57 ms
+  q=3 d=6 m=5 (reduced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 7/8, ordered-zero/stage match 2/2, static cache 10 entries, orbits/attempt C(7,5)=21, pre 0.86 ms
+  q=5 d=3 m=2 (reduced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 2/2, static cache 15 entries, orbits/attempt C(6,2)=15, pre 0.17 ms
+  q=5 d=3 m=3 (balanced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 2/2, static cache 35 entries, orbits/attempt C(7,3)=35, pre 1.90 ms
+  q=5 d=4 m=3 (reduced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 2/2, static cache 35 entries, orbits/attempt C(7,3)=35, pre 2.24 ms
+  q=5 d=4 m=4 (balanced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 2/2, static cache 35 entries, orbits/attempt C(8,4)=70, pre 4.22 ms
+  q=5 d=5 m=4 (reduced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 2/2, static cache 35 entries, orbits/attempt C(8,4)=70, pre 2.21 ms
+  q=5 d=5 m=5 (balanced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 2/2, static cache 35 entries, orbits/attempt C(9,5)=126, pre 2.06 ms
+  q=5 d=6 m=5 (reduced): sym perm 16/16, reachable zero 8/8, wrong-xR nonzero 8/8, ordered-zero/stage match 2/2, static cache 35 entries, orbits/attempt C(9,5)=126, pre 2.64 ms
+
+== 3. End-to-end q=3,5 DLP runs on same curves/walks (m=d-1 vs m=d) ==
+  Columns: q d m role  n Bx cols attempts(rel_att/fail) relations sols wit spurious/fail
+           orbits/att total_orbit_evals(ordered-space x attempts) static_cache
+           solver_ms/att LA(ms,mat,rank) total_s alpha BSGS(adds,ms) verified
+  q=3 d=3 m=2  d-1: n=37 Bx=3 cols=4 att=10 (3/7) rel=4 sols=6 wit=6 spur=0 fail=0
+    orbits/att=6 orbit_evals=60 (ordered space 9/att = 90) static_cache=6 p_heur=0.6667 pred_att=6.0
+    solver_ms/att=0.016 LA_ms=0.07 mat=(4, 4) rank=4 total=0.000s wall(incl BSGS)=0.001s alpha=23 (true 23) BSGS adds=10 ms=0.05 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 2.00, 0.90, 0.40  (of 6 orbits; ordered: 2.70, 1.10, 0.60)
+  q=3 d=3 m=3  bal: n=37 Bx=3 cols=4 att=3 (3/0) rel=7 sols=20 wit=28 spur=0 fail=0
+    orbits/att=10 orbit_evals=30 (ordered space 27/att = 81) static_cache=10 p_heur=1.3333 pred_att=3.0
+    solver_ms/att=0.085 LA_ms=0.03 mat=(7, 4) rank=4 total=0.000s wall(incl BSGS)=0.001s alpha=23 (true 23) BSGS adds=10 ms=0.04 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 5.33, 3.00, 2.33  (of 10 orbits; ordered: 15.33, 8.67, 6.67)
+  q=3 d=4 m=3  d-1: n=73 Bx=3 cols=4 att=11 (5/6) rel=7 sols=19 wit=27 spur=0 fail=0
+    orbits/att=10 orbit_evals=110 (ordered space 27/att = 297) static_cache=10 p_heur=0.4444 pred_att=9.0
+    solver_ms/att=0.045 LA_ms=0.03 mat=(7, 4) rank=4 total=0.001s wall(incl BSGS)=0.001s alpha=3 (true 3) BSGS adds=9 ms=0.05 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 4.55, 2.00, 0.64, 0.64  (of 10 orbits; ordered: 11.64, 4.91, 1.73, 1.73)
+  q=3 d=4 m=4  bal: n=73 Bx=3 cols=4 att=4 (4/0) rel=8 sols=51 wit=94 spur=0 fail=0
+    orbits/att=15 orbit_evals=60 (ordered space 81/att = 324) static_cache=10 p_heur=0.6667 pred_att=6.0
+    solver_ms/att=0.530 LA_ms=0.04 mat=(8, 4) rank=4 total=0.002s wall(incl BSGS)=0.002s alpha=3 (true 3) BSGS adds=9 ms=0.04 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 7.75, 3.25, 2.50, 2.00  (of 15 orbits; ordered: 42.25, 16.75, 14.00, 12.75)
+  q=3 d=5 m=4  d-1: n=271 Bx=3 cols=4 att=28 (7/21) rel=17 sols=99 wit=213 spur=0 fail=0
+    orbits/att=15 orbit_evals=420 (ordered space 81/att = 2,268) static_cache=10 p_heur=0.2222 pred_att=18.0
+    solver_ms/att=0.440 LA_ms=0.16 mat=(17, 4) rank=4 total=0.013s wall(incl BSGS)=0.013s alpha=63 (true 63) BSGS adds=20 ms=0.11 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 4.96, 2.04, 1.04, 0.68, 0.61  (of 15 orbits; ordered: 28.00, 12.25, 6.61, 4.18, 3.54)
+  q=3 d=5 m=5  bal: n=271 Bx=3 cols=4 att=10 (5/5) rel=12 sols=151 wit=465 spur=0 fail=0
+    orbits/att=21 orbit_evals=210 (ordered space 243/att = 2,430) static_cache=10 p_heur=0.2667 pred_att=15.0
+    solver_ms/att=1.577 LA_ms=0.11 mat=(12, 4) rank=4 total=0.016s wall(incl BSGS)=0.017s alpha=63 (true 63) BSGS adds=20 ms=0.10 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 8.30, 3.20, 2.20, 1.20, 1.20  (of 21 orbits; ordered: 94.60, 36.20, 26.40, 15.10, 15.10)
+  q=3 d=6 m=5  d-1: n=757 Bx=3 cols=4 att=11 (4/7) rel=8 sols=135 wit=320 spur=0 fail=0
+    orbits/att=21 orbit_evals=231 (ordered space 243/att = 2,673) static_cache=10 p_heur=0.0889 pred_att=45.0
+    solver_ms/att=1.683 LA_ms=0.08 mat=(8, 4) rank=4 total=0.019s wall(incl BSGS)=0.020s alpha=735 (true 735) BSGS adds=54 ms=0.28 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 7.64, 3.27, 1.82, 0.82, 0.73, 0.73  (of 21 orbits; ordered: 82.73, 40.73, 25.09, 13.18, 12.27, 12.27)
+  q=5 d=3 m=2  d-1: n=127 Bx=5 cols=6 att=16 (4/12) rel=8 sols=15 wit=15 spur=0 fail=0
+    orbits/att=15 orbit_evals=240 (ordered space 25/att = 400) static_cache=15 p_heur=0.4000 pred_att=15.0
+    solver_ms/att=0.029 LA_ms=0.05 mat=(8, 6) rank=6 total=0.001s wall(incl BSGS)=0.001s alpha=74 (true 74) BSGS adds=18 ms=0.07 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 3.69, 1.06, 0.50  (of 15 orbits; ordered: 6.44, 1.81, 0.94)
+  q=5 d=3 m=3  bal: n=127 Bx=5 cols=6 att=8 (4/4) rel=9 sols=42 wit=42 spur=0 fail=0
+    orbits/att=35 orbit_evals=280 (ordered space 125/att = 1,000) static_cache=35 p_heur=1.3333 pred_att=4.5
+    solver_ms/att=0.117 LA_ms=0.04 mat=(9, 6) rank=6 total=0.001s wall(incl BSGS)=0.001s alpha=74 (true 74) BSGS adds=18 ms=0.07 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 7.50, 2.12, 1.12  (of 35 orbits; ordered: 28.75, 9.00, 5.25)
+  q=5 d=4 m=3  d-1: n=653 Bx=5 cols=6 att=63 (10/53) rel=11 sols=54 wit=54 spur=0 fail=0
+    orbits/att=35 orbit_evals=2,205 (ordered space 125/att = 7,875) static_cache=35 p_heur=0.2667 pred_att=22.5
+    solver_ms/att=0.110 LA_ms=0.17 mat=(11, 6) rank=6 total=0.008s wall(incl BSGS)=0.008s alpha=598 (true 598) BSGS adds=49 ms=0.20 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 7.40, 1.70, 0.38, 0.17  (of 35 orbits; ordered: 26.90, 6.08, 1.63, 0.86)
+  q=5 d=4 m=4  bal: n=653 Bx=5 cols=6 att=21 (7/14) rel=10 sols=136 wit=136 spur=0 fail=0
+    orbits/att=70 orbit_evals=1,470 (ordered space 625/att = 13,125) static_cache=35 p_heur=0.6667 pred_att=9.0
+    solver_ms/att=2.075 LA_ms=0.18 mat=(10, 6) rank=6 total=0.044s wall(incl BSGS)=0.045s alpha=598 (true 598) BSGS adds=49 ms=0.20 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 14.33, 3.10, 1.19, 0.48  (of 70 orbits; ordered: 132.71, 30.19, 14.95, 6.48)
+  q=5 d=5 m=4  d-1: n=3109 Bx=5 cols=6 att=50 (8/42) rel=16 sols=119 wit=198 spur=0 fail=0
+    orbits/att=70 orbit_evals=3,500 (ordered space 625/att = 31,250) static_cache=35 p_heur=0.1333 pred_att=45.0
+    solver_ms/att=2.212 LA_ms=0.29 mat=(16, 6) rank=6 total=0.112s wall(incl BSGS)=0.113s alpha=3048 (true 3048) BSGS adds=110 ms=0.60 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 14.18, 2.90, 0.82, 0.38, 0.32  (of 70 orbits; ordered: 124.26, 25.94, 7.00, 2.88, 2.38)
+  q=5 d=5 m=5  bal: n=3109 Bx=5 cols=6 att=21 (5/16) rel=6 sols=235 wit=235 spur=0 fail=0
+    orbits/att=126 orbit_evals=2,646 (ordered space 3125/att = 65,625) static_cache=35 p_heur=0.2667 pred_att=22.5
+    solver_ms/att=9.823 LA_ms=0.06 mat=(6, 6) rank=6 total=0.207s wall(incl BSGS)=0.208s alpha=3048 (true 3048) BSGS adds=110 ms=0.62 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 25.24, 5.43, 1.33, 0.38, 0.29  (of 126 orbits; ordered: 621.71, 136.19, 38.24, 14.10, 11.19)
+  q=5 d=6 m=5  d-1: n=15619 Bx=5 cols=6 att=75 (6/69) rel=9 sols=280 wit=280 spur=0 fail=0
+    orbits/att=126 orbit_evals=9,450 (ordered space 3125/att = 234,375) static_cache=35 p_heur=0.0533 pred_att=112.5
+    solver_ms/att=12.638 LA_ms=0.13 mat=(9, 6) rank=6 total=0.950s wall(incl BSGS)=0.952s alpha=34 (true 34) BSGS adds=125 ms=1.00 solved=True verified=True bsgs_ok=True
+    avg stage survivors/att (scalar components 0..j zero): 25.04, 5.35, 1.15, 0.31, 0.15, 0.12  (of 126 orbits; ordered: 605.05, 125.33, 29.16, 7.68, 4.13, 3.73)
+
+== 4. d=6 m=5 reference check against M5_EXT6_TOY / M5_SYMMETRIZED ==
+  q=3 d=6 m=5: attempts/relations/rel_attempts/ordered_sols/alpha = (11, 8, 4, 135, 735); prior M5 expected (11, 8, 4, 135, 735) -> match=True
+  q=5 d=6 m=5: attempts/relations/rel_attempts/ordered_sols/alpha = (75, 9, 6, 280, 34); prior M5 expected (75, 9, 6, 280, 34) -> match=True
+
+== 5. Same-curve/walk comparisons: reduced m=d-1 vs balanced m=d ==
+  q d | m=d-1: att rel solver_ms/att orbits/att total | m=d: att rel solver_ms/att orbits/att total
+      | ratios: att_bal/att_red ; solver_time red/bal (=bal_ms/red_ms speedup) ; total_bal/total_red
+  3 3 |   10   4    0.016   6   0.000s |    3   7    0.085  10   0.000s | att 0.30x; solver red/bal 0.191x (speedup 5.22x); total 1.04x
+  3 4 |   11   7    0.045  10   0.001s |    4   8    0.530  15   0.002s | att 0.36x; solver red/bal 0.085x (speedup 11.81x); total 3.52x
+  3 5 |   28  17    0.440  15   0.013s |   10  12    1.577  21   0.016s | att 0.36x; solver red/bal 0.279x (speedup 3.58x); total 1.25x
+  5 3 |   16   8    0.029  15   0.001s |    8   9    0.117  35   0.001s | att 0.50x; solver red/bal 0.247x (speedup 4.04x); total 1.72x
+  5 4 |   63  11    0.110  35   0.008s |   21  10    2.075  70   0.044s | att 0.33x; solver red/bal 0.053x (speedup 18.84x); total 5.80x
+  5 5 |   50  16    2.212  70   0.112s |   21   6    9.823 126   0.207s | att 0.42x; solver red/bal 0.225x (speedup 4.44x); total 1.85x
+
+== 6. Practical crossover d=5 vs d=6 reduced arity (m=4 vs m=5) ==
+  same q=3: d=5 m=4: att=28 solver=0.440ms/att total=0.013s; d=6 m=5: att=11 solver=1.683ms/att total=0.019s; per-attempt speedup d5/d6=3.83x, attempt ratio d6/d5=0.39x
+  same q=5: d=5 m=4: att=50 solver=2.212ms/att total=0.112s; d=6 m=5: att=75 solver=12.638ms/att total=0.950s; per-attempt speedup d5/d6=5.71x, attempt ratio d6/d5=1.50x
+  Asymptotic same-group-size n: q_d=n^{1/d}. Reduced arity total ~ S_d(q_d)*q_d^2.
+  d=5 vs d=6 ratio = (S_5/S_6)*n^{2/5-1/3} = (S_5/S_6)*n^{1/15}; d=6 wins as n->inf
+  for fixed S, but measured S_5/S_6 <<1 gives a finite-n crossover window if
+  S_6/S_5 > n^{1/15}.  Balanced m=d has LP q^{2-2/d} (d=5 n^{8/25}=n^{0.32},
+  d=6 n^{5/18}~n^{0.2778}) vs reduced arity LP/plain q^2 (n^{2/5} vs n^{1/3}).
+
+  Family-specific only: uses subfield F_q of F_{q^d}; no prime-field ECDLP
+  or practical O(n^{1/3}) claim.  All toy runs verified; no spurious/failures.
+Note: BSGS rows use the same single target Q (alpha column); at q=5,d=6
+the fixed seed gives alpha=34, so that BSGS hit is an unusually cheap one;
+all BSGS times are still orders of magnitude below the index-calculus toys.
+Total script wall time: 2.90s

@@ -1,0 +1,140 @@
+Exact sparse rational agreement diagnostics (small ordinary curves)
+seed=20261215; numpy=2.5.5; sympy=1.14.0
+
+fixture E11_13: p=11 a=1 b=6 #E=n=13 G=(2, 4) (validated prime, nonsingular, order n)
+fixture E13_19: p=13 a=0 b=2 #E=n=19 G=(1, 4) (validated prime, nonsingular, order n)
+fixture E17_23: p=17 a=3 b=5 #E=n=23 G=(1, 3) (validated prime, nonsingular, order n)
+fixture E19_23: p=19 a=2 b=9 #E=n=23 G=(0, 3) (validated prime, nonsingular, order n)
+fixture E23_31: p=23 a=19 b=9 #E=n=31 G=(0, 20) (validated prime, nonsingular, order n)
+
+==============================================================================
+SECTION 1. Exact exhaustive L(D[O]) maxima and random baselines
+==============================================================================
+
+E11_13 (p=11, n=13)
+ D  | maxK true | best coeffs | M=p^D | UB threshold(k: M*tail<1) | perm null mean/q95/max | p_perm
+ 2  |         5 | (4, 4)               |     121 |   5 | 4.12/5.0/6 | 0.210 (0.01s)
+ 3  |         5 | (4, 4, 0)            |    1331 |   6 | 5.36/6.0/7 | 1.000 (0.01s)
+ 4  |         7 | (6, 0, 8, 3)         |   14641 |   7 | 6.40/7.0/7 | 0.423 (0.04s)
+ 5  |         8 | (1, 0, 0, 10, 6)     |  161051 |   8 | 7.33/8.0/8 | 0.385 (0.18s)
+
+E13_19 (p=13, n=19)
+ D  | maxK true | best coeffs | M=p^D | UB threshold(k: M*tail<1) | perm null mean/q95/max | p_perm
+ 2  |         6 | (8, 10)              |     169 |   6 | 5.40/7.0/8 | 0.407 (0.01s)
+ 3  |         6 | (0, 4, 3)            |    2197 |   7 | 6.50/8.0/8 | 1.000 (0.03s)
+ 4  |         7 | (2, 5, 4, 8)         |   28561 |   8 | 7.80/9.0/9 | 1.000 (0.15s)
+ 5  |         9 | (7, 2, 11, 12, 6)    |  371293 |   9 | 8.58/9.0/9 | 0.615 (0.88s)
+
+E17_23 (p=17, n=23)
+ D  | maxK true | best coeffs | M=p^D | UB threshold(k: M*tail<1) | perm null mean/q95/max | p_perm
+ 2  |         6 | (0, 5)               |     289 |   6 | 5.34/7.0/8 | 0.358 (0.01s)
+ 3  |         7 | (11, 13, 1)          |    4913 |   7 | 6.70/8.0/8 | 0.627 (0.06s)
+ 4  |         7 | (1, 11, 3, 8)        |   83521 |   9 | 8.00/9.0/9 | 1.000 (0.58s)
+ 5  |         9 | (0, 7, 8, 6, 7)      | 1419857 |  10 | 9.00/10.0/10 | 0.846 (2.46s)
+
+E19_23 (p=19, n=23)
+ D  | maxK true | best coeffs | M=p^D | UB threshold(k: M*tail<1) | perm null mean/q95/max | p_perm
+ 2  |         6 | (0, 18)              |     361 |   6 | 5.20/6.0/7 | 0.284 (0.01s)
+ 3  |         6 | (0, 18, 0)           |    6859 |   7 | 6.54/7.0/8 | 1.000 (0.05s)
+ 4  |         7 | (0, 4, 9, 5)         |  130321 |   9 | 7.92/9.0/10 | 1.000 (0.38s)
+ 5  |         9 | (5, 13, 10, 2, 15)   | 2476099 |  10 | 8.83/9.4/10 | 0.769 (3.26s)
+
+E23_31 (p=23, n=31)
+ D  | maxK true | best coeffs | M=p^D | UB threshold(k: M*tail<1) | perm null mean/q95/max | p_perm
+ 2  |         6 | (1, 11)              |     529 |   6 | 5.70/7.0/7 | 0.605 (0.01s)
+ 3  |         8 | (4, 0, 1)            |   12167 |   8 | 7.42/9.0/10 | 0.373 (0.17s)
+ 4  |         8 | (2, 17, 10, 8)       |  279841 |   9 | 8.76/9.8/10 | 1.000 (1.69s)
+ 5  |        10 | (1, 3, 21, 2, 12)    | 6436343 |  11 | not run (3.94s)
+
+==============================================================================
+SECTION 2. Exact full Rat_2 maxima (all degree<=2 functions, incl O)
+==============================================================================
+E11_13: maxK=6 info=(0, (0, 1, 6, 0)) | M~n p^3=17303 | UB thresh=7 | perm null mean=6.35 q95=7.0 max=8 p=1.000 (0.06s)
+E13_19: maxK=7 info=(2, (1, 11, 7, 10)) | M~n p^3=41743 | UB thresh=9 | perm null mean=7.78 q95=8.0 max=9 p=1.000 (0.22s)
+E17_23: maxK=8 info=(1, (1, 16, 7, 11)) | M~n p^3=112999 | UB thresh=9 | perm null mean=8.10 q95=9.0 max=9 p=0.951 (0.64s)
+E19_23: maxK=7 info=(0, (1, 6, 8, 18)) | M~n p^3=157757 | UB thresh=9 | perm null mean=7.90 q95=9.0 max=9 p=1.000 (0.78s)
+E23_31: maxK=7 info=(0, (0, 1, 1, 1)) | M~n p^3=377177 | UB thresh=10 | perm null mean=8.93 q95=10.0 max=10 p=1.000 (2.32s)
+
+==============================================================================
+SECTION 3. Exact full Rat_3 maxima for p=11,13,17 (incl O, exact eval)
+==============================================================================
+E11_13: exact maxK=8 q=0 c=(1, 2, 0, 10, 3, 5) A=[0, 4, 6, 7, 8, 9, 10, 11] | M~n p^5=2093663 | UB thresh=9 (0.38s)
+  E11_13 full Rat_3 permutation control (12 perms, 5.14s): null vals=[8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] mean=8.00 max=8 p=1.000
+E13_19: exact maxK=9 q=6 c=(1, 0, 7, 10, 7, 8) A=[0, 5, 7, 9, 11, 12, 14, 16, 18] | M~n p^5=7054567 | UB thresh=11 (1.61s)
+E17_23: exact maxK=9 q=0 c=(1, 10, 7, 5, 5, 8) A=[2, 3, 4, 5, 6, 12, 16, 20, 21] | M~n p^5=32656711 | UB thresh=11 (9.35s)
+
+==============================================================================
+SECTION 4. Inversion/reflection identity F=f(P)+f(-P)-n and equivariant controls
+==============================================================================
+E11_13: c0=n/2 mod p=1; D3 odd+c maxK=4 par=(3,) equiv-null mean=3.61 q95=6.0 max=8 p=0.735;
+        D5 odd+c maxK=8 par=(10, 6) equiv-null mean=6.09 q95=8.0 max=10 p=0.103
+E13_19: c0=n/2 mod p=3; D3 odd+c maxK=4 par=(1,) equiv-null mean=4.42 q95=6.0 max=8 p=0.950;
+        D5 odd+c maxK=6 par=(2, 4) equiv-null mean=7.16 q95=10.0 max=12 p=1.000
+E17_23: c0=n/2 mod p=3; D3 odd+c maxK=6 par=(6,) equiv-null mean=4.66 q95=6.0 max=10 p=0.329;
+        D5 odd+c maxK=6 par=(2, 8) equiv-null mean=7.52 q95=10.0 max=12 p=1.000
+E19_23: c0=n/2 mod p=2; D3 odd+c maxK=4 par=(6,) equiv-null mean=4.52 q95=6.0 max=12 p=0.956;
+        D5 odd+c maxK=6 par=(0, 3) equiv-null mean=7.25 q95=10.0 max=12 p=1.000
+E23_31: c0=n/2 mod p=4; D3 odd+c maxK=8 par=(1,) equiv-null mean=5.10 q95=8.0 max=10 p=0.080;
+        D5 odd+c maxK=8 par=(1, 0) equiv-null mean=8.14 q95=10.0 max=14 p=0.890
+
+Audit counterexample check on E23_31: f=y+4, D=3, K=8, A=[1, 9, 13, 15, 16, 18, 22, 30], -A=[1, 9, 13, 15, 16, 18, 22, 30], A=-A? True, |A cap -A|=8 > 2D=6
+Check F(P)=y(P)+4 + y(-P)+4 - n = 2*4 - 31 = -23 = 0 mod 23 identically: True
+
+Inversion-identity subspace f=odd+c0: subspace max vs general L(D) max:
+  E11_13 L(2): odd+c0 max=2, general max=5
+  E11_13 L(3): odd+c0 max=4, general max=5
+  E11_13 L(4): odd+c0 max=4, general max=7
+  E11_13 L(5): odd+c0 max=8, general max=8 TIES general max
+  E13_19 L(2): odd+c0 max=2, general max=6
+  E13_19 L(3): odd+c0 max=4, general max=6
+  E13_19 L(4): odd+c0 max=4, general max=7
+  E13_19 L(5): odd+c0 max=6, general max=9
+  E17_23 L(2): odd+c0 max=2, general max=6
+  E17_23 L(3): odd+c0 max=6, general max=7
+  E17_23 L(4): odd+c0 max=6, general max=7
+  E17_23 L(5): odd+c0 max=6, general max=9
+  E19_23 L(2): odd+c0 max=2, general max=6
+  E19_23 L(3): odd+c0 max=4, general max=6
+  E19_23 L(4): odd+c0 max=4, general max=7
+  E19_23 L(5): odd+c0 max=6, general max=9
+  E23_31 L(2): odd+c0 max=2, general max=6
+  E23_31 L(3): odd+c0 max=8, general max=8 TIES general max
+  E23_31 L(4): odd+c0 max=8, general max=8 TIES general max
+  E23_31 L(5): odd+c0 max=8, general max=10
+  ties: [('E11_13', 5, 8), ('E23_31', 3, 8), ('E23_31', 4, 8)]
+
+==============================================================================
+SECTION 5. Divisor, energy, saturation / Abel checks on exact best functions
+==============================================================================
+E11_13 L(3) best coeffs=(4, 4, 0): K=5 actual_pole_deg=2 max_r(h)=3 (bound 4D=12) sat r=4D:0 sat branch=2D:0 energy=69 K^4/n=48.1 (bound (4D+1)K^2=325)
+E13_19 L(5) best coeffs=(7, 2, 11, 12, 6): K=9 actual_pole_deg=5 max_r(h)=5 (bound 4D=20) sat r=4D:0 sat branch=2D:0 energy=385 K^4/n=345.3 (bound (4D+1)K^2=1701)
+E17_23 L(5) best coeffs=(0, 7, 8, 6, 7): K=9 actual_pole_deg=5 max_r(h)=5 (bound 4D=20) sat r=4D:0 sat branch=2D:0 energy=333 K^4/n=285.3 (bound (4D+1)K^2=1701)
+E23_31 L(3) best coeffs=(4, 0, 1): K=8 actual_pole_deg=3 max_r(h)=4 (bound 4D=12) sat r=4D:0 sat branch=2D:0 energy=192 K^4/n=132.1 (bound (4D+1)K^2=832)
+E23_31 L(5) best coeffs=(1, 3, 21, 2, 12): K=10 actual_pole_deg=5 max_r(h)=5 (bound 4D=20) sat r=4D:0 sat branch=2D:0 energy=394 K^4/n=322.6 (bound (4D+1)K^2=2100)
+
+==============================================================================
+SECTION 6. Random-label union-bound thresholds vs exact maxima summary
+==============================================================================
+Curve    D | exact L(D) max | UB thresh L(D) | exact Rat_D max | UB thresh Rat_D
+E11_13  2 |              5 |               5 | 6               | 7              
+E11_13  3 |              5 |               6 | 8               | 9              
+E11_13  4 |              7 |               7 | -               | -              
+E11_13  5 |              8 |               8 | -               | -              
+E13_19  2 |              6 |               6 | 7               | 9              
+E13_19  3 |              6 |               7 | 9               | 11             
+E13_19  4 |              7 |               8 | -               | -              
+E13_19  5 |              9 |               9 | -               | -              
+E17_23  2 |              6 |               6 | 8               | 9              
+E17_23  3 |              7 |               7 | 9               | 11             
+E17_23  4 |              7 |               9 | -               | -              
+E17_23  5 |              9 |              10 | -               | -              
+E19_23  2 |              6 |               6 | 7               | 9              
+E19_23  3 |              6 |               7 | -               | -              
+E19_23  4 |              7 |               9 | -               | -              
+E19_23  5 |              9 |              10 | -               | -              
+E23_31  2 |              6 |               6 | 7               | 10             
+E23_31  3 |              8 |               8 | -               | -              
+E23_31  4 |              8 |               9 | -               | -              
+E23_31  5 |             10 |              11 | -               | -              
+
+Total elapsed: 36.64s

@@ -1,0 +1,183 @@
+C10 IDEAS 8/9 TOY: BRANCH NEGATION PARITY + LOCAL SHELL-WEIGHT LINEAR SYSTEM
+Deterministic exact computations; no random choices; fixed curves/points.
+
+==============================================================================
+PART A. SIMULTANEOUS NEGATION, D-PARITY, BRANCH PAIRING, COLUMN CHANGE
+==============================================================================
+Curves: E/F13 y^2=x^3+x+1, P=(4,2), ord=9; points P,2P,3P=((4, 2), (8, 1), (10, 6))
+        T101 y^2=x^3+59x+6 over F101, G=(78,4), ord=107; G,2G,3G=((78, 4), (79, 68), (0, 39))
+
+--- A.0 D_v formula and parity-only dependence ---
+D_v=sum_j v_j^2-sum_{i<j}v_i v_j; parity depends only on v mod 2: True (178 vectors/shift checks)
+
+--- A.1 W_v(-R) = (-1)^(1-D_v) W_v(R): finite-field determinant nets ---
+  E13 rank1             : W_v(-R)=(-1)^(1-D_v)W_v(R) 20/20
+  E13 rank2 P,2P        : W_v(-R)=(-1)^(1-D_v)W_v(R) 24/24
+  E13 rank3 P,2P,3P     : W_v(-R)=(-1)^(1-D_v)W_v(R) 124/124
+  T101 rank1            : W_v(-R)=(-1)^(1-D_v)W_v(R) 20/20
+  T101 rank2 G,2G       : W_v(-R)=(-1)^(1-D_v)W_v(R) 24/24
+  T101 rank3 G,2G,3G    : W_v(-R)=(-1)^(1-D_v)W_v(R) 124/124
+  E13 rank1 EDS vs determinant for n=1..10 and W_-n=-W_n negative: True
+
+--- A.2 Relation/zero controls (distinct x): W_v=0 on both signs ---
+  E13 rank2 v=(2,-1): W_v(R)=0, W_v(-R)=0 (both zero)
+  T101 rank3 v=(1,1,-1): W_v(R)=0, W_v(-R)=0 (both zero)
+  collision/negation chart guard on x1=x2: W_det_fp returned None=True; regularized distinct-x W_(1,1)=1; D_(1,1)=1 parity=1
+  tangent control W_2=Z and W_2(-R)=-W_2(R) over F13,F101: True; D_(2)=4, sign=-1
+
+--- A.3 C_{b,v}(-R)=C_{b,v}(R) for odd b=3,5: finite-field checks ---
+  C_{b,v}(-R)=C_{b,v}(R) and X_v(-R)=X_v(R): 16/16 (ranks 1,2,3 on E13/T101; includes relation vectors and b=3,5)
+
+--- A.4 Telescoping product parity: rank-one order vs rank-two search ---
+  E13 rank1 chain A=[0, 1, 4, 9], b=[1, 3, 5], i=0..9: term sign ratio=(-1)^(1-i) 30/30; parity reduction 1-D_u==1-D_i 30/30
+    sign by i parity: i even -> -1, i odd -> 1 (nonconstant in i; W_2=Z flips, W_3 even)
+    sphere parity check (odd B=3,5; k0<=3; J<=6; 214 x-tuples): val(x)==J mod2 => i=C+val(x) parity = C+J mod2 fixed per sphere
+  E13 rank2 search chain A=[0, 1, 4], b=[1, 3], v=(i,-1), i=0..3: term(-R)==term(R) 8/8; D_(i,-1) parity = [1] (constant 1 -> sign +1)
+
+--- A.5 Parity of D on actual telescoping factors ---
+  A_{j+1}+A_j odd => unsquared factor index u==v (mod2); squared factors contribute 2*(1-D)=0;
+  rank1: D_(i)=i^2==i mod2 => 1-D_u==1-i (parity character);
+  rank2 search: D_(i,-1)=i^2+1+i==1 mod2 => 1-D_v==0 constant for every i,x,radius.
+
+--- A.6 Column representation W_{Tv}=J(v) * Wtilde_v and parity cancellation ---
+  T columns t_j=[(1, 0), (0, 2), (1, 1)]; old rank2 W_t=[1, 2, 1]; old W_{t_i+t_j}=[11, 7, 1]
+  new rank3 points R'_(t_j)=[(4, 2), (11, 2), (10, 6)] (distinct x)
+  identity W_old(Tw)=J(w)W_new(w) on [-1,1]^3\{0}: 26/26; sign factor sigma_J == D2(Tw)+D3(w) mod2: 26/26
+  Query-like v(Tw)=(i,-1), two digit reps w (same Tw, differ by integer kernel (2,1,-2)):
+    i   w            D2(Tw)%2  D3(w)%2  sigma_J  sign_new  sign_J*sign_new  sign_old
+    1   (0, -1, 1)        1         1         1        1          1             1
+    1   (2, 0, -1)        1         1         1        1          1             1
+    3   (2, -1, 1)        1         1         1        1          1             1
+    3   (4, 0, -1)        1         1         1        1          1             1
+    4   (3, -1, 1)        1         0        -1       -1          1             1
+    4   (5, 0, -1)        1         1         1        1          1             1
+  D2(Tw) is always 1 for Tw=(i,-1) => old sign=+1; D3(w) varies with rep; J sign sigma_J compensates; total old sign +1.
+  C_old(3,Tw)=J(w)^8 C_new(3,w): 6/6; b^2-1=8 even -> no sign under negation from quotient J factor.
+
+--- A.7 Formal branches at the nodal family E_S: both signs (+,+) and (-,-) ---
+  rank1 formal branches (u=2, x_input=4, trunc S^5): y^-=-L_S(x)-y^+ exact; W_2 flips sign (D=4 even), W_3 even, W_1=1.
+  rank2 formal branches u=(2,3), input P=(4,2),2P=(8,1): product W_(3,-1)*W_(2,-1)^2*C_(3,(1,-1))
+    H_(+,+)==H_(-,-) (trunc S^5) = True; mixed (+,-),(-,+) differ = True; nonzero = True
+    factor D parities: D2(3,-1)=1, D2(2,-1)=1, D2(1,-1)=1 all odd -> W signs +1, C even.
+  Branch weight W_eps(S) stays branch-dependent; pairing changes H_{-eps}=H_eps while
+  both W_eps and W_{-eps} are combined as W_eps+W_{-eps} (cost O(sK) series ops).
+
+--- A.8 Test summary ---
+  W_v(-R) sign checks: 336/336 across 6 suites (E13/T101 rank 1,2,3)
+  C_{b,v} evenness checks: 16/16
+  Telescoping parity checks: rank1 30/30, rank2 8/8
+  Column change identity: 26/26; sign decomposition: 26/26
+
+==============================================================================
+PART B. LOCALIZED SHELL-WEIGHT SYSTEM A c = 1 FOR B=5,17, h=1,2,3
+==============================================================================
+
+--- B.0 Mandatory control: Example 6.2 (A=2,h=2,B=5,H=66) and Example 7.1 ---
+Example 6.2 enumeration: totals by R {0: 1, 2: 24, 66: 1152}; zero label counts {0: 1, 2: 0, 66: 0}; all 24 nonzero labels {0: 0, 2: 1, 66: 48}
+  published weights c=(1, -15, 1/3) on shells (0,2,66): 3c=(3,-45,1), cleared sum=3 on all 25 labels; denominator 3 at p=3 -> e_pub=1 per level;
+  two levels: D_w=3*3=9=3^2, M0=3^(e+1)=27 (paper lift).
+  Full H=66 system A c=1 also has integral weights c0=c2=1, c_other=0 (support 2/67, denom 1); solves orbit rows: True; e=0 at p=3.
+  Even restricting to support {0,2,66}, all 24 nonzero labels have the same row (0,1,48), so c2=1-48t, c66=t works integrally for t=1; the value 1/3 is not intrinsic.
+  Example 7.1 control in Z/9, K=2: P(t)=3+t^3 has low coeffs (3,0,0) divisible by 3, but node value at t=1 is 4 not divisible by 3; late division needed if denominators p^e exist (here alternative integral shell weights remove e).
+
+--- B=5 (A=2), h=1, paper cutoff H=33, N=H+1=34 ---
+  orbit types m=2 reps=[0, 1]; multisets=2; distinct rows=2; N=34; B^h full-label rows=5; max entry=8; orbit-invariant=True; label partition sum=5
+  rank_Q=2, pivot rows=[0, 1]; x denominators=[1]; all integer=True; HNF+track time=0.00s; delta_bits=1
+  explicit integer shell weights: support=2/34, max coefficient bits=1, verified on all 2 orbit rows=True
+  column lattice index determinant delta=1 (bits=1); primes dividing delta=[]
+  p   rankM rankAug e_p  1 in A Z_(p)^N  rank mod p == rQ  selected-column p-integral solution
+   2      2       2   0      True           True             yes support=2/34 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   3      2       2   0      True           True             yes support=2/34 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   5      2       2   0      True           True             yes support=2/34 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   7      2       2   0      True           True             yes support=2/34 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+  11      2       2   0      True           True             yes support=2/34 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+  C9-3 cross-check H_min=1: shape 2x2, rank=2, weights support=2/2, max_den=1 (bits=1), max_num_bits=1
+  case wall time=0.00s
+
+--- B=5 (A=2), h=2, paper cutoff H=66, N=H+1=67 ---
+  orbit types m=2 reps=[0, 1]; multisets=3; distinct rows=3; N=67; B^h full-label rows=25; max entry=144; orbit-invariant=True; label partition sum=25
+  rank_Q=3, pivot rows=[0, 1, 2]; x denominators=[1]; all integer=True; HNF+track time=0.00s; delta_bits=1
+  explicit integer shell weights: support=2/67, max coefficient bits=1, verified on all 3 orbit rows=True
+  column lattice index determinant delta=1 (bits=1); primes dividing delta=[]
+  p   rankM rankAug e_p  1 in A Z_(p)^N  rank mod p == rQ  selected-column p-integral solution
+   2      3       3   0      True           True             yes support=2/67 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   3      3       3   0      True           True             yes support=2/67 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   5      3       3   0      True           True             yes support=2/67 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   7      3       3   0      True           True             yes support=2/67 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+  11      3       3   0      True           True             yes support=2/67 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+  C9-3 cross-check H_min=2: shape 3x3, rank=3, weights support=2/3, max_den=1 (bits=1), max_num_bits=1
+  case wall time=0.00s
+
+--- B=5 (A=2), h=3, paper cutoff H=100, N=H+1=101 ---
+  orbit types m=2 reps=[0, 1]; multisets=4; distinct rows=4; N=101; B^h full-label rows=125; max entry=7200; orbit-invariant=True; label partition sum=125
+  rank_Q=4, pivot rows=[0, 1, 2, 3]; x denominators=[1]; all integer=True; HNF+track time=0.00s; delta_bits=1
+  explicit integer shell weights: support=7/101, max coefficient bits=7, verified on all 4 orbit rows=True
+  column lattice index determinant delta=1 (bits=1); primes dividing delta=[]
+  p   rankM rankAug e_p  1 in A Z_(p)^N  rank mod p == rQ  selected-column p-integral solution
+   2      4       4   0      True           True             yes support=4/101 max_den_bits=1 max_num_bits=2 max_den=1 vp(den)=0
+   3      4       4   0      True           True             yes support=4/101 max_den_bits=1 max_num_bits=2 max_den=1 vp(den)=0
+   5      4       4   0      True           True             yes support=4/101 max_den_bits=1 max_num_bits=2 max_den=1 vp(den)=0
+   7      4       4   0      True           True             yes support=4/101 max_den_bits=1 max_num_bits=2 max_den=1 vp(den)=0
+  11      4       4   0      True           True             yes support=4/101 max_den_bits=1 max_num_bits=2 max_den=1 vp(den)=0
+  C9-3 cross-check H_min=3: shape 4x4, rank=4, weights support=4/4, max_den=1 (bits=1), max_num_bits=2
+  case wall time=0.00s
+
+--- B=17 (A=4), h=1, paper cutoff H=385, N=H+1=386 ---
+  orbit types m=5 reps=[0, 1, 2, 3, 6]; multisets=5; distinct rows=5; N=386; B^h full-label rows=17; max entry=8; orbit-invariant=True; label partition sum=17
+  rank_Q=5, pivot rows=[0, 1, 2, 3, 4]; x denominators=[1]; all integer=True; HNF+track time=0.01s; delta_bits=1
+  explicit integer shell weights: support=2/386, max coefficient bits=1, verified on all 5 orbit rows=True
+  column lattice index determinant delta=1 (bits=1); primes dividing delta=[]
+  p   rankM rankAug e_p  1 in A Z_(p)^N  rank mod p == rQ  selected-column p-integral solution
+   2      5       5   0      True           True             yes support=4/386 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   3      5       5   0      True           True             yes support=4/386 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   5      5       5   0      True           True             yes support=4/386 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   7      5       5   0      True           True             yes support=4/386 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+  11      5       5   0      True           True             yes support=4/386 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+  C9-3 cross-check H_min=5: shape 5x6, rank=5, weights support=4/6, max_den=1 (bits=1), max_num_bits=1
+  case wall time=0.01s
+
+--- B=17 (A=4), h=2, paper cutoff H=770, N=H+1=771 ---
+  orbit types m=5 reps=[0, 1, 2, 3, 6]; multisets=15; distinct rows=15; N=771; B^h full-label rows=289; max entry=768; orbit-invariant=True; label partition sum=289
+  rank_Q=15, pivot rows=[0, 1, 2, 3, 4, 5, 6, 7]...; x denominators=[1]; all integer=True; HNF+track time=0.27s; delta_bits=1
+  explicit integer shell weights: support=7/771, max coefficient bits=6, verified on all 15 orbit rows=True
+  column lattice index determinant delta=1 (bits=1); primes dividing delta=[]
+  p   rankM rankAug e_p  1 in A Z_(p)^N  rank mod p == rQ  selected-column p-integral solution
+   2     15      15   0      True           True             yes support=5/771 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   3     15      15   0      True           True             yes support=5/771 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   5     15      15   0      True           True             yes support=5/771 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+   7     15      15   0      True           True             yes support=5/771 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+  11     15      15   0      True           True             yes support=5/771 max_den_bits=1 max_num_bits=1 max_den=1 vp(den)=0
+  C9-3 cross-check H_min=10: shape 15x11, rank=11, weights support=5/11, max_den=1 (bits=1), max_num_bits=1
+  case wall time=0.27s
+
+--- B=17 (A=4), h=3, paper cutoff H=1156, N=H+1=1157 ---
+  orbit types m=5 reps=[0, 1, 2, 3, 6]; multisets=35; distinct rows=35; N=1157; B^h full-label rows=4913; max entry=89760; orbit-invariant=True; label partition sum=4913
+  rank_Q=34, pivot rows=[0, 1, 2, 3, 4, 5, 6, 7]...; x denominators=[1]; all integer=True; HNF+track time=2.20s; delta_bits=6
+  explicit integer shell weights: support=45/1157, max coefficient bits=2690, verified on all 35 orbit rows=True
+  column lattice index determinant delta=32 (bits=6); primes dividing delta=[2]
+  p   rankM rankAug e_p  1 in A Z_(p)^N  rank mod p == rQ  selected-column p-integral solution
+   2     30      30   0      True           False            no subset (rank mod p < rank_Q); HNF integer witness used
+   3     34      34   0      True           True             yes support=33/1157 max_den_bits=7 max_num_bits=14 max_den=94 vp(den)=0
+   5     34      34   0      True           True             yes support=31/1157 max_den_bits=6 max_num_bits=10 max_den=48 vp(den)=0
+   7     34      34   0      True           True             yes support=31/1157 max_den_bits=6 max_num_bits=10 max_den=48 vp(den)=0
+  11     34      34   0      True           True             yes support=31/1157 max_den_bits=6 max_num_bits=10 max_den=48 vp(den)=0
+  C9-3 cross-check H_min=31: shape 35x32, rank=32, weights support=31/32, max_den=48 (bits=6), max_num_bits=10
+    (minimal-cutoff weights for B=17,h=3 have max denominator 48=2^4*3; at paper cutoff H=1156 the HNF integer witness above removes it.)
+  case wall time=2.24s
+
+--- B.9 Summary of all (B,h,p) local tests ---
+  Every one of 6*(B,h) systems has x_coords in Z; hence integer shell weights exist
+  and 1 lies in A Z^N subset A Z_(p)^N for all five primes p=2,3,5,7,11.
+  Total (B,h,p) cells tested: 30; all e_p=0; no obstruction.
+  Notable finite-field rank drop: B=17,h=3 has rank_Q=34, rank_F2=30, rank_Fp=34 (p=3,5,7,11);
+  augmented rank mod 2 is also 30, and exact HNF integer coordinates prove Z-solvability
+  despite the rank-2 drop (rank deficiency alone is not an obstruction).
+  Example 6.2 published vector c=(1,-15,1/3) has denominator 3 (e_pub=1 at p=3);
+  the full paper-cutoff system has integral solutions (e=0), so 3 is not intrinsic.
+
+==============================================================================
+OVERALL ASSERTION SUMMARY
+==============================================================================
+Checks passed: 162; failed: 0
+Total wall time: 2.55 s
+RESULT: ALL CHECKS PASSED

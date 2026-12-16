@@ -1,0 +1,95 @@
+==============================================================================
+ISOGENY ENSEMBLE TOY: exact small-class enumeration, Semaev measures,
+signed-sum coverage, model search, and explicit 5-isogeny transport.
+==============================================================================
+
+[1] F_p-isogeny class enumeration (same trace t, same prime order n)
+  T101: p=101 t=-5 n=107 class_size=3 expected=3 match=True enum_time=0.00s
+        j-values=[17, 33, 36]
+  T211: p=211 t=-15 n=227 class_size=5 expected=5 match=True enum_time=0.02s
+        j-values=[18, 98, 102, 123, 153]
+  T1009: p=1009 t=-3 n=1013 class_size=9 expected=9 match=True enum_time=0.69s
+        j-values=[47, 131, 152, 302, 497, 572, 767, 840, 928]
+  J0_67: p=67 t=-11 n=79 class_size=3 expected=None match=True enum_time=0.00s
+        j-values=[0, 10, 19]
+        note: j=0 curve has End=O_K (disc -3); other two curves have End=Z[pi] (disc -147 stratum).
+    (section 1 elapsed: 0.72s)
+
+[2] Sparse Semaev measures across each class and random curve controls
+    S3 terms (symbolic support) and exact S4=Res_z(S3(x1,x2,z),S3(z,x3,x4))
+  T101 (p=101, n=107, class size 3):
+    class j=  17 a=   8 b=  63 trace=  -5 #E= 107 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j=  33 a=   8 b=  86 trace=  -5 #E= 107 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j=  36 a=   2 b=  80 trace=  -5 #E= 107 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    ctrl  j=  30 a=  46 b=  16 trace=   6 #E=  96 S3_terms=13 S4_terms=391 S4_totaldeg=12
+    ctrl  j=  96 a=  63 b=  35 trace= -17 #E= 119 S3_terms=13 S4_terms=439 S4_totaldeg=12
+  T211 (p=211, n=227, class size 5):
+    class j=  18 a=   2 b= 125 trace= -15 #E= 227 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j=  98 a=   8 b= 192 trace= -15 #E= 227 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 102 a=   8 b= 197 trace= -15 #E= 227 S3_terms=13 S4_terms=435 S4_totaldeg=12
+    class j= 123 a=   4 b= 129 trace= -15 #E= 227 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 153 a=   8 b=   3 trace= -15 #E= 227 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    ctrl  j=  19 a= 132 b= 135 trace=  -8 #E= 220 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    ctrl  j=  49 a= 163 b=  85 trace=   5 #E= 207 S3_terms=13 S4_terms=439 S4_totaldeg=12
+  T1009 (p=1009, n=1013, class size 9):
+    class j=  47 a= 322 b= 499 trace=  -3 #E=1013 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 131 a= 322 b= 706 trace=  -3 #E=1013 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 152 a=  11 b= 427 trace=  -3 #E=1013 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 302 a=   1 b= 484 trace=  -3 #E=1013 S3_terms=13 S4_terms=435 S4_totaldeg=12
+    class j= 497 a= 121 b= 845 trace=  -3 #E=1013 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 572 a= 121 b= 243 trace=  -3 #E=1013 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 767 a=   1 b= 573 trace=  -3 #E=1013 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 840 a= 121 b=  25 trace=  -3 #E=1013 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j= 928 a=   1 b=  14 trace=  -3 #E=1013 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    ctrl  j= 899 a= 546 b= 651 trace=  51 #E= 959 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    ctrl  j= 847 a= 945 b= 138 trace=   7 #E=1003 S3_terms=13 S4_terms=439 S4_totaldeg=12
+  J0_67 (p=67, n=79, class size 3):
+    class j=   0 a=   0 b=   7 trace= -11 #E=  79 S3_terms= 9 S4_terms=191 S4_totaldeg=12
+    class j=  10 a=   1 b=  35 trace= -11 #E=  79 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    class j=  19 a=   4 b=   3 trace= -11 #E=  79 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    ctrl  j=  65 a=  30 b=   9 trace= -16 #E=  84 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    ctrl  j=  24 a=  34 b=  12 trace=  12 #E=  56 S3_terms=13 S4_terms=439 S4_totaldeg=12
+    (section 2 elapsed: 33.04s)
+
+[3] Small-x factor-base signed-sum coverage; random-subset & random-curve controls
+    coverage = |distinct finite x-values of signed m-sums|; fraction denominator = |X_E| = (n-1)/2
+  T101 (p=101, n=107):
+    B=2 m=3: class small-x counts=[8, 8, 8] fracs=[0.151,0.151] random-subset mean=7.9 range=[5,8] ctrl small-x fracs=[0.043, 0.136]
+    B=3 m=3: class small-x counts=[19, 22, 22] fracs=[0.358,0.415] random-subset mean=18.7 range=[14,22] ctrl small-x fracs=[0.239, 0.339]
+    B=2 m=4: class small-x counts=[12, 12, 12] fracs=[0.226,0.226] random-subset mean=10.8 range=[6,12] ctrl small-x fracs=[0.065, 0.169]
+  T211 (p=211, n=227):
+    B=2 m=3: class small-x counts=[8, 8, 8, 8, 8] fracs=[0.071,0.071] random-subset mean=7.9 range=[5,8] ctrl small-x fracs=[0.073, 0.078]
+    B=3 m=3: class small-x counts=[22, 22, 19, 19, 22] fracs=[0.168,0.195] random-subset mean=19.6 range=[14,22] ctrl small-x fracs=[0.174, 0.214]
+    B=2 m=4: class small-x counts=[12, 12, 12, 12, 12] fracs=[0.106,0.106] random-subset mean=11.8 range=[6,12] ctrl small-x fracs=[0.11, 0.117]
+  T1009 (p=1009, n=1013):
+    B=2 m=3: class small-x counts=[8, 8, 8, 8, 8, 8, 8, 8, 8] fracs=[0.016,0.016] random-subset mean=8.0 range=[6,8] ctrl small-x fracs=[0.017, 0.016]
+    B=3 m=3: class small-x counts=[22, 22, 22, 22, 22, 22, 22, 22, 22] fracs=[0.043,0.043] random-subset mean=21.8 range=[17,22] ctrl small-x fracs=[0.042, 0.044]
+    B=2 m=4: class small-x counts=[12, 12, 12, 12, 12, 12, 12, 12, 12] fracs=[0.024,0.024] random-subset mean=11.9 range=[9,12] ctrl small-x fracs=[0.025, 0.024]
+  J0_67 (p=67, n=79):
+    B=2 m=3: class small-x counts=[6, 8, 8] fracs=[0.154,0.205] random-subset mean=7.5 range=[5,8] ctrl small-x fracs=[0.146, 0.296]
+    B=3 m=3: class small-x counts=[17, 20, 14] fracs=[0.359,0.513] random-subset mean=19.2 range=[14,22] ctrl small-x fracs=[0.341, 0.519]
+    B=2 m=4: class small-x counts=[8, 12, 12] fracs=[0.205,0.308] random-subset mean=10.8 range=[6,12] ctrl small-x fracs=[0.195, 0.444]
+    (section 3 elapsed: 0.47s)
+
+[3b] Best structured small-x interval search across class vs random subsets
+  T101 B=2 m=3: windows=156 best_window_count=8 at j=17 S=(2, 3) | random_subset_over_same_N mean=7.74 max=8 min=5 | scan_time=0.01s
+  T101 B=3 m=3: windows=153 best_window_count=22 at j=17 S=(3, 4, 6) | random_subset_over_same_N mean=18.93 max=22 min=8 | scan_time=0.07s
+  T211 B=2 m=3: windows=560 best_window_count=8 at j=18 S=(0, 2) | random_subset_over_same_N mean=7.88 max=8 min=5 | scan_time=0.04s
+  T211 B=3 m=3: windows=555 best_window_count=22 at j=18 S=(0, 2, 5) | random_subset_over_same_N mean=20.64 max=22 min=9 | scan_time=0.12s
+  T1009 B=2 m=3: windows=4545 best_window_count=8 at j=47 S=(1, 2) | random_subset_over_same_N mean=7.98 max=8 min=5 | scan_time=0.36s
+  J0_67 B=2 m=3: windows=114 best_window_count=8 at j=0 S=(4, 5) | random_subset_over_same_N mean=7.75 max=8 min=5 | scan_time=0.01s
+  J0_67 B=3 m=3: windows=111 best_window_count=22 at j=0 S=(5, 6, 7) | random_subset_over_same_N mean=18.22 max=22 min=9 | scan_time=0.02s
+    (section 3b elapsed: 1.36s)
+
+[4] Transverse consistency under F_p-isomorphism and explicit 5-isogeny
+  isomorphism u=3: (a,b) (59,6)->(32,31), j same=True, #E same=True, coverage_count 20->20, x-set image equality=True
+  explicit Velu degree-5 isogenies found: 2 (kernel polynomials degree 2 over F_p)
+    isog#0: kernel_quad=(30, 16) target(a,b)=(8,63) target_j=17 in_class=True #E'=107 oncurve_all=True bijective_images=True homomorphism_20=True
+              phi(Q)=[53]phi(G): True; transport x-coverage (B=3,m=3) E0=20 -> E'=20, transported_set_equality=True; S0=[0, 2, 5] -> S1=[8, 9, 59]
+    isog#1: kernel_quad=(91, 37) target(a,b)=(18,63) target_j=33 in_class=True #E'=107 oncurve_all=True bijective_images=True homomorphism_20=True
+              phi(Q)=[53]phi(G): True; transport x-coverage (B=3,m=3) E0=20 -> E'=20, transported_set_equality=True; S0=[0, 2, 5] -> S1=[24, 44, 71]
+  transport_cost: each degree-l isogeny in this toy has l=5, kernel poly degree 2; one point eval uses 2 F_p inversions + O(l) mults (asymptotically O(l) field ops per point; path of length d costs O(sum l_i) field ops per pushed point).
+    (section 4 elapsed: 0.06s)
+
+TOTAL RUNTIME: 35.64 s
+VERDICT: Enumerated F_p-isogeny classes have nearly constant S3/S4 supports for generic models (S3 13; S4 435-439, with occasional mod-p coefficient cancellations) vs special CM j=0 (9/191 terms) and unchanged total degree 12; small-x coverage and best-of-class small-interval search do not beat random-subset/curve controls; transported factor bases give exact coverage equality. Constant-factor/special-family only; no exponent/sub-rho/n^(1/3) gain.

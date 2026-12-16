@@ -1,0 +1,909 @@
+﻿
+====================================================================================================
+C11-30 PORTFOLIO COMPATIBILITY / COST CERTIFICATE
+====================================================================================================
+Deterministic standard-library script. Field bit sizes M=256,384,521,1024,4096,16384.
+Zhang bit parameter convention: n = 3 + ceil(log2 q) = 3 + M; L = ceil(log2 n); a = ceil(sqrt n);
+A_rad = 2^ceil(n/(2a)); B = A_rad^2 + 1; d = ceil(sqrt(c n / L)) with c=12 (generic) or c=24 (CM);
+g = ceil(a/d); Y = B^g. D* = 2^{O(sqrt n)} is kept symbolic everywhere and is never set to zero or one.
+Evidence labels: [EXACT], [LOG-INT], [PROVED-UB], [PROVED-LB], [TOY], [HEURISTIC], [UNRESOLVED], [CONFLICT], [STOPPED].
+
+
+====================================================================================================
+SECTION 1. PUBLISHED PARAMETER TUPLES, CM sqrt6 TUPLES, AND CHARGED RADIX SWEEP
+====================================================================================================
+----------------------------------------------------------------------------------------------------
+M = 256
+PUB generic c=12 M=256   n=259   L=9  a=17  A_rad=256                  B=A^2+1=65537                                    d=19  g=1  Y=B^g=65537
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[16.000022013599,16.000022013613] | log2n=[8.016808287677,8.016808287692]
+   long=10log2Y=[160.000220135989,160.000220136135] local=[172.159810814526,172.159810814752] dominant=LOCAL joint_max=[172.159810814526,172.159810814752] joint_max/Xn=3.565830045
+CM special c=24  M=256   n=259   L=9  a=17  A_rad=256                  B=A^2+1=65537                                    d=27  g=1  Y=B^g=65537
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[16.000022013599,16.000022013613] | log2n=[8.016808287677,8.016808287692]
+   long=10log2Y=[160.000220135989,160.000220136135] local=[150.113588023414,150.113588023600] dominant=LONG joint_max=[160.000220135989,160.000220136135] joint_max/Xn=3.313976645
+   C9-2 best public-A passing config [EXACT sweep + certified finalist]:
+      a=19 d=19 g=1 A=128 logB=[14.000088052417,14.000088052431] logY=[14.000088052417,14.000088052431] long=[140.000880524167,140.000880524312] local=[160.160207047433,160.160207047658] joint=[160.160207047433,160.160207047658]
+   C9-2 best arbitrary-even-A passing config [CONDITIONAL: non-power-of-two A proof-guide check]:
+      a=20 d=20 g=1 A=90 logB=[12.983884292160,12.983884292174] logY=[12.983884292160,12.983884292174] long=[129.838842921599,129.838842921745] local=[158.071388629731,158.071388629964] joint=[158.071388629731,158.071388629964]
+   Charged parameter optimization: a_candidates=38 configs_checked=10701 passed_4_inequalities=8779 bigint_pow_checks=373 elapsed=0.0111s
+----------------------------------------------------------------------------------------------------
+M = 384
+PUB generic c=12 M=384   n=387   L=9  a=20  A_rad=1024                 B=A^2+1=1048577                                  d=23  g=1  Y=B^g=1048577
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[20.000001375854,20.000001375869] | log2n=[8.596189756136,8.596189756150]
+   long=10log2Y=[200.000013758545,200.000013758690] local=[218.856190450686,218.856190450941] dominant=LOCAL joint_max=[218.856190450686,218.856190450941] joint_max/Xn=3.708361795
+CM special c=24  M=384   n=387   L=9  a=20  A_rad=1024                 B=A^2+1=1048577                                  d=33  g=1  Y=B^g=1048577
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[20.000001375854,20.000001375869] | log2n=[8.596189756136,8.596189756150]
+   long=10log2Y=[200.000013758545,200.000013758690] local=[190.918573743245,190.918573743453] dominant=LONG joint_max=[200.000013758545,200.000013758690] joint_max/Xn=3.388857352
+   C9-2 best public-A passing config [EXACT sweep + certified finalist]:
+      a=96 d=24 g=4 A=4 logB=[4.087462841242,4.087462841257] logY=[16.349851364968,16.349851365027] long=[163.498513649683,163.498513650266] local=[201.253385263437,201.253385263961] joint=[201.253385263437,201.253385263961]
+   C9-2 best arbitrary-even-A passing config [CONDITIONAL: non-power-of-two A proof-guide check]:
+      a=23 d=23 g=1 A=342 logB=[16.835717364229,16.835717364243] logY=[16.835717364229,16.835717364243] long=[168.357173642289,168.357173642435] local=[199.870486380933,199.870486381187] joint=[199.870486380933,199.870486381187]
+   Charged parameter optimization: a_candidates=43 configs_checked=16944 passed_4_inequalities=13990 bigint_pow_checks=429 elapsed=0.0179s
+----------------------------------------------------------------------------------------------------
+M = 521
+PUB generic c=12 M=521   n=524   L=10 a=23  A_rad=4096                 B=A^2+1=16777217                                 d=26  g=1  Y=B^g=16777217
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[24.000000085987,24.000000086002] | log2n=[9.033423001529,9.033423001543]
+   long=10log2Y=[240.000000859873,240.000000860018] local=[261.434499535797,261.434499536073] dominant=LOCAL joint_max=[261.434499535797,261.434499536073] joint_max/Xn=3.611580123
+CM special c=24  M=521   n=524   L=10 a=23  A_rad=4096                 B=A^2+1=16777217                                 d=36  g=1  Y=B^g=16777217
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[24.000000085987,24.000000086002] | log2n=[9.033423001529,9.033423001543]
+   long=10log2Y=[240.000000859873,240.000000860018] local=[225.300807529682,225.300807529900] dominant=LONG joint_max=[240.000000859873,240.000000860018] joint_max/Xn=3.315473796
+   C9-2 best public-A passing config [EXACT sweep + certified finalist]:
+      a=130 d=26 g=5 A=4 logB=[4.087462841242,4.087462841257] logY=[20.437314206210,20.437314206283] long=[204.373142062104,204.373142062832] local=[240.058384257136,240.058384257762] joint=[240.058384257136,240.058384257762]
+   C9-2 best arbitrary-even-A passing config [CONDITIONAL: non-power-of-two A proof-guide check]:
+      a=26 d=26 g=1 A=1082 logB=[20.158970799952,20.158970799966] logY=[20.158970799952,20.158970799966] long=[201.589707999519,201.589707999665] local=[238.388323819585,238.388323819861] joint=[238.388323819585,238.388323819861]
+   Charged parameter optimization: a_candidates=45 configs_checked=18326 passed_4_inequalities=14335 bigint_pow_checks=461 elapsed=0.0113s
+----------------------------------------------------------------------------------------------------
+M = 1024
+PUB generic c=12 M=1024  n=1027  L=11 a=33  A_rad=65536                B=A^2+1=4294967297                               d=34  g=1  Y=B^g=4294967297
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[32.000000000335,32.000000000349] | log2n=[10.004220466304,10.004220466319]
+   long=10log2Y=[320.000000003347,320.000000003492] local=[362.071747929178,362.071747929513] dominant=LOCAL joint_max=[362.071747929178,362.071747929513] joint_max/Xn=3.406536716
+CM special c=24  M=1024  n=1027  L=11 a=33  A_rad=65536                B=A^2+1=4294967297                               d=48  g=1  Y=B^g=4294967297
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[32.000000000335,32.000000000349] | log2n=[10.004220466304,10.004220466319]
+   long=10log2Y=[320.000000003347,320.000000003492] local=[312.050645597657,312.050645597919] dominant=LONG joint_max=[320.000000003347,320.000000003492] joint_max/Xn=3.010706457
+   C9-2 best public-A passing config [EXACT sweep + certified finalist]:
+      a=37 d=37 g=1 A=16384 logB=[28.000000005370,28.000000005384] logY=[28.000000005370,28.000000005384] long=[280.000000053697,280.000000053842] local=[353.078078658844,353.078078659200] joint=[353.078078658844,353.078078659200]
+   C9-2 best arbitrary-even-A passing config [CONDITIONAL: non-power-of-two A proof-guide check]:
+      a=35 d=35 g=1 A=26094 logB=[29.342860990480,29.342860990495] logY=[29.342860990480,29.342860990495] long=[293.428609904804,293.428609904950] local=[351.131024103204,351.131024103546] joint=[351.131024103204,351.131024103546]
+   Charged parameter optimization: a_candidates=45 configs_checked=21000 passed_4_inequalities=15429 bigint_pow_checks=474 elapsed=0.0114s
+----------------------------------------------------------------------------------------------------
+M = 4096
+PUB generic c=12 M=4096  n=4099  L=13 a=65  A_rad=4294967296           B=A^2+1=18446744073709551617                     d=62  g=2  Y=B^g=340282366920938463500268095579187314689
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[128.000000000000,128.000000000015] | log2n=[12.001056274632,12.001056274647]
+   long=10log2Y=[1280.000000000000,1280.000000000146] local=[1140.032744513592,1140.032744514130] dominant=LONG joint_max=[1280.000000000000,1280.000000000146] joint_max/Xn=5.544971705
+CM special c=24  M=4096  n=4099  L=13 a=65  A_rad=4294967296           B=A^2+1=18446744073709551617                     d=87  g=1  Y=B^g=18446744073709551617
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[64.000000000000,64.000000000015] | log2n=[12.001056274632,12.001056274647]
+   long=10log2Y=[640.000000000000,640.000000000146] local=[645.022973973246,645.022973973650] dominant=LOCAL joint_max=[645.022973973246,645.022973973650] joint_max/Xn=2.794245422
+   C9-2 best public-A passing config [EXACT sweep + certified finalist]:
+      a=57 d=57 g=1 A=68719476736 logB=[72.000000000000,72.000000000015] logY=[72.000000000000,72.000000000015] long=[720.000000000000,720.000000000146] local=[774.030103827012,774.030103827514] joint=[774.030103827012,774.030103827514]
+   C9-2 best arbitrary-even-A passing config [CONDITIONAL: non-power-of-two A proof-guide check]:
+      a=64 d=64 g=1 A=4365311624 logB=[64.046875000713,64.046875000728] logY=[64.046875000713,64.046875000728] long=[640.468750007130,640.468750007276] local=[768.315050792502,768.315050793055] joint=[768.315050792502,768.315050793055]
+   Charged parameter optimization: a_candidates=43 configs_checked=32602 passed_4_inequalities=22562 bigint_pow_checks=455 elapsed=0.0226s
+----------------------------------------------------------------------------------------------------
+M = 16384
+PUB generic c=12 M=16384 n=16387 L=15 a=129 A_rad=18446744073709551616 B=A^2+1=340282366920938463463374607431768211457  d=115 g=2  Y=B^g=115792089237316195423570985008687907853950549399482440966384333222776666062849
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[256.000000000000,256.000000000015] | log2n=[14.000264141156,14.000264141170]
+   long=10log2Y=[2560.000000000000,2560.000000000146] local=[2341.015188116449,2341.015188117373] dominant=LONG joint_max=[2560.000000000000,2560.000000000146] joint_max/Xn=5.163505084
+CM special c=24  M=16384 n=16387 L=15 a=129 A_rad=18446744073709551616 B=A^2+1=340282366920938463463374607431768211457  d=162 g=1  Y=B^g=340282366920938463463374607431768211457
+   flags: B_odd=True B^a>2^n=True Y^d>=B^a=True gd<=a+d=True ALL=True | log2Y=[128.000000000000,128.000000000015] | log2n=[14.000264141156,14.000264141170]
+   long=10log2Y=[1280.000000000000,1280.000000000146] local=[1335.010697716803,1335.010697717480] dominant=LOCAL joint_max=[1335.010697716803,1335.010697717480] joint_max/Xn=2.692708799
+   C9-2 best public-A passing config [EXACT sweep + certified finalist]:
+      a=119 d=119 g=1 A=590295810358705651712 logB=[138.000000000000,138.000000000015] logY=[138.000000000000,138.000000000015] long=[1380.000000000000,1380.000000000146] local=[1661.015716398761,1661.015716399714] joint=[1661.015716398761,1661.015716399714]
+   C9-2 best arbitrary-even-A passing config [CONDITIONAL: non-power-of-two A proof-guide check]:
+      a=119 d=119 g=1 A=533090058848590489564 logB=[137.705882352937,137.705882352951] logY=[137.705882352937,137.705882352951] long=[1377.058823529369,1377.058823529514] local=[1659.251010516382,1659.251010517335] joint=[1659.251010516382,1659.251010517335]
+   Charged parameter optimization: a_candidates=40 configs_checked=56409 passed_4_inequalities=37415 bigint_pow_checks=422 elapsed=0.1422s
+
+====================================================================================================
+SECTION 2. PER-SIZE EXACT LEDGER CORE QUANTITIES (PUBLISHED GENERIC AND CM SPECIAL)
+====================================================================================================
+----------------------------------------------------------------------------------------------------
+M = 256  (n = 259)
+  [PUBLISHED GENERIC c=12]
+    params: a=17 A_rad=256 B=65537 d=19 g=1 Y=65537
+    displayed: long=[160.000220135989,160.000220136135] local=[172.159810814526,172.159810814752] dominant=LOCAL joint_max=[172.159810814526,172.159810814752] Xn=48.280430818 joint/Xn=3.565830045
+    h1 bound: 19 (CM m_places+1=10; generic d=19) | s_proxy=a+gd=36 [HEURISTIC: constant in s unresolved]
+    J*=18253611008 log2(J*+1)=[34.087462841315,34.087462841329] R=135105 L_mult=5 m_max=L^(a-2)=30517578125 log2=[34.828921423308,34.828921423323] p>m_max_check=True
+    H1=5726797825 log2(H1+1)=[32.415081526662,32.415081526677] H1_64bit_buffer_bytes=45814382608 3buffers=137443147824 dense_table_entries=375317149122562
+    H2=11453595650 H3=17180393476 | shell determinant bit bound h=1: log2(bits)=[37.520050374863,37.520051973231] (approx 1.971e+11 bits, 22.94 GiB)
+    K: [PROVED-LB] K>=4Y^2=17180393476 log2=[34.000044027212,34.000044027227] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[57.282408535437,57.282408535451] loc=[43.642095720148,43.642095720163]
+    N: [PROVED-LB] N>=K+1>=17180393477 log2=[34.000044027300,34.000044027314] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=416332357042177 pair_old=3KJ0(r0=1)=218919583397437348650611018803200 log2=[107.432100052611,107.432100052625] pair_new=(2J0-1)K(r0=1)=145946388931624723824108899481600 log2=[106.847137551886,106.847137551900] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[32.000044027212,32.000044027227] Y^4=[64.000088054439,64.000088054454] Y^6=[96.000132081666,96.000132081681] Y^8=[128.000176108879,128.000176108893] Y^10=[160.000220136106,160.000220136120] (Y^4 exact=18447869999386460161)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=8913034 log2=[23.087485178577,23.087485178592] ; N_ord=142607456 log2=[27.087474171814,27.087474171829] ; sphere_scan=N_C*(J*+1)=162695055545991306 log2=[57.174948019907,57.174948019921]
+      ball_detect=8913034 log2=[23.087485178577,23.087485178592] ; prefix_per_witness=(a-1)(2R+1)=4323376 log2=[22.043726880860,22.043726880875] ; ball+one_prefix=13236410 log2=[23.658008549377,23.658008549392]
+      ball+prefix_all_centers=38534406195818 log2=[45.131212393142,45.131212393157] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=16 ; s=a+gd proxy=36 ; intervals d'<=h1<=19 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+  [CM SPECIAL c=24 (j=0/1728 only)]
+    params: a=17 A_rad=256 B=65537 d=27 g=1 Y=65537
+    displayed: long=[160.000220135989,160.000220136135] local=[150.113588023414,150.113588023600] dominant=LONG joint_max=[160.000220135989,160.000220136135] Xn=48.280430818 joint/Xn=3.313976645
+    h1 bound: 10 (CM m_places+1=10; generic d=27) | s_proxy=a+gd=44 [HEURISTIC: constant in s unresolved]
+    J*=18253611008 log2(J*+1)=[34.087462841315,34.087462841329] R=135105 L_mult=5 m_max=L^(a-2)=30517578125 log2=[34.828921423308,34.828921423323] p>m_max_check=True
+    H1=5726797825 log2(H1+1)=[32.415081526662,32.415081526677] H1_64bit_buffer_bytes=45814382608 3buffers=137443147824 dense_table_entries=375317149122562
+    H2=11453595650 H3=17180393476 | shell determinant bit bound h=1: log2(bits)=[37.520050374863,37.520051973231] (approx 1.971e+11 bits, 22.94 GiB)
+    K: [PROVED-LB] K>=4Y^2=17180393476 log2=[34.000044027212,34.000044027227] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[57.540959083955,57.540959083970] loc=[43.957871588049,43.957871588063]
+    N: [PROVED-LB] N>=K+1>=17180393477 log2=[34.000044027300,34.000044027314] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=595803576991745 pair_old=3KJ0(r0=1)=374782258928211928142853762846720 log2=[108.207751698137,108.207751698152] pair_new=(2J0-1)K(r0=1)=249854839285474409083034393161728 log2=[107.622789197412,107.622789197427] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[32.000044027212,32.000044027227] Y^4=[64.000088054439,64.000088054454] Y^6=[96.000132081666,96.000132081681] Y^8=[128.000176108879,128.000176108893] Y^10=[160.000220136106,160.000220136120] (Y^4 exact=18447869999386460161)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=8913034 log2=[23.087485178577,23.087485178592] ; N_ord=142607456 log2=[27.087474171814,27.087474171829] ; sphere_scan=N_C*(J*+1)=162695055545991306 log2=[57.174948019907,57.174948019921]
+      ball_detect=8913034 log2=[23.087485178577,23.087485178592] ; prefix_per_witness=(a-1)(2R+1)=4323376 log2=[22.043726880860,22.043726880875] ; ball+one_prefix=13236410 log2=[23.658008549377,23.658008549392]
+      ball+prefix_all_centers=38534406195818 log2=[45.131212393142,45.131212393157] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=16 ; s=a+gd proxy=44 ; intervals d'<=h1<=10 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+----------------------------------------------------------------------------------------------------
+M = 384  (n = 387)
+  [PUBLISHED GENERIC c=12]
+    params: a=20 A_rad=1024 B=1048577 d=23 g=1 Y=1048577
+    displayed: long=[200.000013758545,200.000013758690] local=[218.856190450686,218.856190450941] dominant=LOCAL joint_max=[218.856190450686,218.856190450941] Xn=59.016946719 joint/Xn=3.708361795
+    h1 bound: 23 (CM m_places+1=11; generic d=23) | s_proxy=a+gd=43 [HEURISTIC: constant in s unresolved]
+    J*=5497558138880 log2(J*+1)=[42.321928094883,42.321928094898] R=2344687 L_mult=5 m_max=L^(a-2)=3814697265625 log2=[41.794705707958,41.794705707973] p>m_max_check=True
+    H1=1466018299905 log2(H1+1)=[40.415040250999,40.415040251013] H1_64bit_buffer_bytes=11728146399248 3buffers=35184439197744 dense_table_entries=1537233070860533762
+    H2=2932036599810 H3=4398054899716 | shell determinant bit bound h=1: log2(bits)=[45.821544282862,45.821544363936] (approx 6.218e+13 bits, 7238.85 GiB)
+    K: [PROVED-LB] K>=4Y^2=4398054899716 log2=[42.000002751709,42.000002751724] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[66.071700781584,66.071700781598] loc=[51.920355607130,51.920355607144]
+    N: [PROVED-LB] N>=K+1>=4398054899717 log2=[42.000002751709,42.000002751724] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=1243558723600385 pair_old=3KJ0(r0=1)=289301944665109036182631283528522880 log2=[117.800059342029,117.800059342044] pair_new=(2J0-1)K(r0=1)=192867963110072613241635388379351424 log2=[117.215096841319,117.215096841333] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[40.000002751709,40.000002751724] Y^4=[80.000005503432,80.000005503447] Y^6=[120.000008255156,120.000008255171] Y^8=[160.000011006880,160.000011006894] Y^10=[200.000013758603,200.000013758618] (Y^4 exact=1208930431307244676055041)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=167772322 log2=[27.321929487938,27.321929487953] ; N_ord=3187672598 log2=[31.569856313450,31.569856313465] ; sphere_scan=N_C*(J*+1)=922338094290063851682 log2=[69.643857582822,69.643857582836]
+      ball_detect=167772322 log2=[27.321929487938,27.321929487953] ; prefix_per_witness=(a-1)(2R+1)=89098125 log2=[26.408891735889,26.408891735904] ; ball+one_prefix=256870447 log2=[27.936465676510,27.936465676525]
+      ball+prefix_all_centers=14948199484868572 log2=[53.730821240024,53.730821240038] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=19 ; s=a+gd proxy=43 ; intervals d'<=h1<=23 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+  [CM SPECIAL c=24 (j=0/1728 only)]
+    params: a=20 A_rad=1024 B=1048577 d=33 g=1 Y=1048577
+    displayed: long=[200.000013758545,200.000013758690] local=[190.918573743245,190.918573743453] dominant=LONG joint_max=[200.000013758545,200.000013758690] Xn=59.016946719 joint/Xn=3.388857352
+    h1 bound: 11 (CM m_places+1=11; generic d=33) | s_proxy=a+gd=53 [HEURISTIC: constant in s unresolved]
+    J*=5497558138880 log2(J*+1)=[42.321928094883,42.321928094898] R=2344687 L_mult=5 m_max=L^(a-2)=3814697265625 log2=[41.794705707958,41.794705707973] p>m_max_check=True
+    H1=1466018299905 log2(H1+1)=[40.415040250999,40.415040251013] H1_64bit_buffer_bytes=11728146399248 3buffers=35184439197744 dense_table_entries=1537233070860533762
+    H2=2932036599810 H3=4398054899716 | shell determinant bit bound h=1: log2(bits)=[45.821544282862,45.821544363936] (approx 6.218e+13 bits, 7238.85 GiB)
+    K: [PROVED-LB] K>=4Y^2=4398054899716 log2=[42.000002751709,42.000002751724] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[66.301333711788,66.301333711803] loc=[52.237212712469,52.237212712484]
+    N: [PROVED-LB] N>=K+1>=4398054899717 log2=[42.000002751709,42.000002751724] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=1709696798310401 pair_old=3KJ0(r0=1)=466369943025399130170049194127656576 log2=[118.488958132642,118.488958132657] pair_new=(2J0-1)K(r0=1)=310913295350265995853590266180228992 log2=[117.903995631932,117.903995631947] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[40.000002751709,40.000002751724] Y^4=[80.000005503432,80.000005503447] Y^6=[120.000008255156,120.000008255171] Y^8=[160.000011006880,160.000011006894] Y^10=[200.000013758603,200.000013758618] (Y^4 exact=1208930431307244676055041)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=167772322 log2=[27.321929487938,27.321929487953] ; N_ord=3187672598 log2=[31.569856313450,31.569856313465] ; sphere_scan=N_C*(J*+1)=922338094290063851682 log2=[69.643857582822,69.643857582836]
+      ball_detect=167772322 log2=[27.321929487938,27.321929487953] ; prefix_per_witness=(a-1)(2R+1)=89098125 log2=[26.408891735889,26.408891735904] ; ball+one_prefix=256870447 log2=[27.936465676510,27.936465676525]
+      ball+prefix_all_centers=14948199484868572 log2=[53.730821240024,53.730821240038] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=19 ; s=a+gd proxy=53 ; intervals d'<=h1<=11 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+----------------------------------------------------------------------------------------------------
+M = 521  (n = 524)
+  [PUBLISHED GENERIC c=12]
+    params: a=23 A_rad=4096 B=16777217 d=26 g=1 Y=16777217
+    displayed: long=[240.000000859873,240.000000860018] local=[261.434499535797,261.434499536073] dominant=LOCAL joint_max=[261.434499535797,261.434499536073] Xn=72.387844283 joint/Xn=3.611580123
+    h1 bound: 26 (CM m_places+1=12; generic d=26) | s_proxy=a+gd=49 [HEURISTIC: constant in s unresolved]
+    J*=1618481116086272 log2(J*+1)=[50.523561956055,50.523561956070] R=40230350 L_mult=5 m_max=L^(a-2)=476837158203125 log2=[48.760489992623,48.760489992637] p>m_max_check=True
+    H1=375300013686785 log2(H1+1)=[48.415037671250,48.415037671264] H1_64bit_buffer_bytes=3002400109494288 3buffers=9007200328482864 dense_table_entries=6296489769726178754562
+    H2=750600027373570 H3=1125900041060356 | shell determinant bit bound h=1: log2(bits)=[54.070819887508,54.070819891787] (approx 1.892e+16 bits, 2202666.87 GiB)
+    K: [PROVED-LB] K>=4Y^2=1125900041060356 log2=[50.000000171975,50.000000171989] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[74.626024641388,74.626024641402] loc=[60.098690268642,60.098690268656]
+    N: [PROVED-LB] N>=K+1>=1125900041060357 log2=[50.000000171975,50.000000171989] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=2681662196813825 pair_old=3KJ0(r0=1)=234529349380780237150863036021662227200 log2=[127.463036080939,127.463036080953] pair_new=(2J0-1)K(r0=1)=156352899587186795615005815263936448768 log2=[126.878073580214,126.878073580228] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[48.000000171975,48.000000171989] Y^4=[96.000000343964,96.000000343978] Y^6=[144.000000515938,144.000000515953] Y^8=[192.000000687927,192.000000687942] Y^10=[240.000000859902,240.000000859916] (Y^4 exact=79228181403731957922052177921)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=3087007930 log2=[31.523562042974,31.523562042988] ; N_ord=67914172436 log2=[35.982993618614,35.982993618629] ; sphere_scan=N_C*(J*+1)=4996264039913575315144890 log2=[82.047123999029,82.047123999044]
+      ball_detect=3087007930 log2=[31.523562042974,31.523562042988] ; prefix_per_witness=(a-1)(2R+1)=1770135422 log2=[30.721212590099,30.721212590113] ; ball+one_prefix=4857143352 log2=[32.177460920153,32.177460920168]
+      ball+prefix_all_centers=5464422087974904390 log2=[62.244774633888,62.244774633902] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=22 ; s=a+gd proxy=49 ; intervals d'<=h1<=26 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+  [CM SPECIAL c=24 (j=0/1728 only)]
+    params: a=23 A_rad=4096 B=16777217 d=36 g=1 Y=16777217
+    displayed: long=[240.000000859873,240.000000860018] local=[225.300807529682,225.300807529900] dominant=LONG joint_max=[240.000000859873,240.000000860018] Xn=72.387844283 joint/Xn=3.315473796
+    h1 bound: 12 (CM m_places+1=12; generic d=36) | s_proxy=a+gd=59 [HEURISTIC: constant in s unresolved]
+    J*=1618481116086272 log2(J*+1)=[50.523561956055,50.523561956070] R=40230350 L_mult=5 m_max=L^(a-2)=476837158203125 log2=[48.760489992623,48.760489992637] p>m_max_check=True
+    H1=375300013686785 log2(H1+1)=[48.415037671250,48.415037671264] H1_64bit_buffer_bytes=3002400109494288 3buffers=9007200328482864 dense_table_entries=6296489769726178754562
+    H2=750600027373570 H3=1125900041060356 | shell determinant bit bound h=1: log2(bits)=[54.070819887508,54.070819891787] (approx 1.892e+16 bits, 2202666.87 GiB)
+    K: [PROVED-LB] K>=4Y^2=1125900041060356 log2=[50.000000171975,50.000000171989] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[74.736829824644,74.736829824658] loc=[60.363587418498,60.363587418513]
+    N: [PROVED-LB] N>=K+1>=1125900041060357 log2=[50.000000171975,50.000000171989] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=3126910404038657 pair_old=3KJ0(r0=1)=295300546213335685127623739181402155520 log2=[127.795451630722,127.795451630736] pair_new=(2J0-1)K(r0=1)=196867030808890425272268558631678594560 log2=[127.210489129997,127.210489130011] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[48.000000171975,48.000000171989] Y^4=[96.000000343964,96.000000343978] Y^6=[144.000000515938,144.000000515953] Y^8=[192.000000687927,192.000000687942] Y^10=[240.000000859902,240.000000859916] (Y^4 exact=79228181403731957922052177921)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=3087007930 log2=[31.523562042974,31.523562042988] ; N_ord=67914172436 log2=[35.982993618614,35.982993618629] ; sphere_scan=N_C*(J*+1)=4996264039913575315144890 log2=[82.047123999029,82.047123999044]
+      ball_detect=3087007930 log2=[31.523562042974,31.523562042988] ; prefix_per_witness=(a-1)(2R+1)=1770135422 log2=[30.721212590099,30.721212590113] ; ball+one_prefix=4857143352 log2=[32.177460920153,32.177460920168]
+      ball+prefix_all_centers=5464422087974904390 log2=[62.244774633888,62.244774633902] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=22 ; s=a+gd proxy=59 ; intervals d'<=h1<=12 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+----------------------------------------------------------------------------------------------------
+M = 1024  (n = 1027)
+  [PUBLISHED GENERIC c=12]
+    params: a=33 A_rad=65536 B=4294967297 d=34 g=1 Y=4294967297
+    displayed: long=[320.000000003347,320.000000003492] local=[362.071747929178,362.071747929513] dominant=LOCAL joint_max=[362.071747929178,362.071747929513] Xn=106.287346378 joint/Xn=3.406536716
+    h1 bound: 34 (CM m_places+1=18; generic d=34) | s_proxy=a+gd=67 [HEURISTIC: constant in s unresolved]
+    J*=152185638608103800832 log2(J*+1)=[67.044394119352,67.044394119366] R=12336354348 L_mult=6 m_max=L^(a-2)=1326443518324400147398656 log2=[80.133837522342,80.133837522357] p>m_max_check=True
+    H1=24595658776399314945 log2(H1+1)=[64.415037499944,64.415037499959] H1_64bit_buffer_bytes=196765270211194519568 3buffers=590295810633583558704 dense_table_entries=105637550092806093106273320962
+    H2=49191317552798629890 H3=73786976329197944836 | shell determinant bit bound h=1: log2(bits)=[70.468475524214,70.468475524244] (approx 1.634e+21 bits, 190166942773.32 GiB)
+    K: [PROVED-LB] K>=4Y^2=73786976329197944836 log2=[66.000000000669,66.000000000684] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[91.916813227144,91.916813227159] loc=[76.488342278200,76.488342278215]
+    N: [PROVED-LB] N>=K+1>=73786976329197944837 log2=[66.000000000669,66.000000000684] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=16052265628471297 pair_old=3KJ0(r0=1)=225099992038879610689200219954804074217066240 log2=[147.335402180805,147.335402180819] pair_new=(2J0-1)K(r0=1)=150066661359253069118486101736683815984907520 log2=[146.750439680080,146.750439680094] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[64.000000000669,64.000000000684] Y^4=[128.000000001339,128.000000001353] Y^6=[192.000000002008,192.000000002023] Y^8=[256.000000002678,256.000000002692] Y^10=[320.000000003347,320.000000003361] (Y^4 exact=340282367237851113631112422265381191681)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=1133871366410 log2=[40.044394119686,40.044394119701] ; N_ord=36283883720896 log2=[45.044394119526,45.044394119541] ; sphere_scan=N_C*(J*+1)=172558937996549107149628206219530 log2=[107.088788239053,107.088788239067]
+      ball_detect=1133871366410 log2=[40.044394119686,40.044394119701] ; prefix_per_witness=(a-1)(2R+1)=789526678304 log2=[39.522197059690,39.522197059705] ; ball+one_prefix=1923398044714 log2=[40.806794496079,40.806794496093]
+      ball+prefix_all_centers=895221693546838852735050 log2=[79.566591179391,79.566591179406] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=32 ; s=a+gd proxy=67 ; intervals d'<=h1<=34 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+  [CM SPECIAL c=24 (j=0/1728 only)]
+    params: a=33 A_rad=65536 B=4294967297 d=48 g=1 Y=4294967297
+    displayed: long=[320.000000003347,320.000000003492] local=[312.050645597657,312.050645597919] dominant=LONG joint_max=[320.000000003347,320.000000003492] Xn=106.287346378 joint/Xn=3.010706457
+    h1 bound: 18 (CM m_places+1=18; generic d=48) | s_proxy=a+gd=81 [HEURISTIC: constant in s unresolved]
+    J*=152185638608103800832 log2(J*+1)=[67.044394119352,67.044394119366] R=12336354348 L_mult=6 m_max=L^(a-2)=1326443518324400147398656 log2=[80.133837522342,80.133837522357] p>m_max_check=True
+    H1=24595658776399314945 log2(H1+1)=[64.415037499944,64.415037499959] H1_64bit_buffer_bytes=196765270211194519568 3buffers=590295810633583558704 dense_table_entries=105637550092806093106273320962
+    H2=49191317552798629890 H3=73786976329197944836 | shell determinant bit bound h=1: log2(bits)=[70.468475524214,70.468475524244] (approx 1.634e+21 bits, 190166942773.32 GiB)
+    K: [PROVED-LB] K>=4Y^2=73786976329197944836 log2=[66.000000000669,66.000000000684] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[92.143224379703,92.143224379717] loc=[76.794821973992,76.794821974006]
+    N: [PROVED-LB] N>=K+1>=73786976329197944837 log2=[66.000000000669,66.000000000684] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=21970980278636545 pair_old=3KJ0(r0=1)=360450078521607388827846250624060808568042240 log2=[148.014635638508,148.014635638523] pair_new=(2J0-1)K(r0=1)=240300052347738253749985858326185484995809536 log2=[147.429673137784,147.429673137798] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[64.000000000669,64.000000000684] Y^4=[128.000000001339,128.000000001353] Y^6=[192.000000002008,192.000000002023] Y^8=[256.000000002678,256.000000002692] Y^10=[320.000000003347,320.000000003361] (Y^4 exact=340282367237851113631112422265381191681)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=1133871366410 log2=[40.044394119686,40.044394119701] ; N_ord=36283883720896 log2=[45.044394119526,45.044394119541] ; sphere_scan=N_C*(J*+1)=172558937996549107149628206219530 log2=[107.088788239053,107.088788239067]
+      ball_detect=1133871366410 log2=[40.044394119686,40.044394119701] ; prefix_per_witness=(a-1)(2R+1)=789526678304 log2=[39.522197059690,39.522197059705] ; ball+one_prefix=1923398044714 log2=[40.806794496079,40.806794496093]
+      ball+prefix_all_centers=895221693546838852735050 log2=[79.566591179391,79.566591179406] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=32 ; s=a+gd proxy=81 ; intervals d'<=h1<=18 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+----------------------------------------------------------------------------------------------------
+M = 4096  (n = 4099)
+  [PUBLISHED GENERIC c=12]
+    params: a=65 A_rad=4294967296 B=18446744073709551617 d=62 g=2 Y=340282366920938463500268095579187314689
+    displayed: long=[1280.000000000000,1280.000000000146] local=[1140.032744513592,1140.032744514130] dominant=LONG joint_max=[1280.000000000000,1280.000000000146] Xn=230.839771270 joint/Xn=5.544971705
+    h1 bound: 62 (CM m_places+1=18; generic d=62) | s_proxy=a+gd=189 [HEURISTIC: constant in s unresolved]
+    J*=5529588462465250031279837370766233436160 log2(J*+1)=[132.022367813028,132.022367813042] R=74361202669572592324 L_mult=9 m_max=L^(a-2)=1310020508637620352391208095712502073964245732475093456566329 log2=[199.705275090862,199.705275090877] p>m_max_check=True
+    H1=453709822561251284667024127438916419585 log2(H1+1)=[128.415037499275,128.415037499290] H1_64bit_buffer_bytes=3629678580490010277336193019511331356688 3buffers=10889035741470030832008579058533994070064 dense_table_entries=8369468980515574353142182031960642408742723828023096770562
+    H2=907419645122502569334048254877832839170 H3=1361129467683753854001072382316749258756 | shell determinant bit bound h=1: log2(bits)=[135.442003918087,135.442003918104] (approx 5.917e+40 bits, 6888362523548418471273456205824.00 GiB)
+    K: [PROVED-LB] K>=4Y^2=463168356949264781794717567800938523642619346239987441938884161626618860666884 log2=[258.000000000000,258.000000000015] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[287.777329821431,287.777329821445] loc=[269.358925869150,269.358925869165]
+    N: [PROVED-LB] N>=K+1>=463168356949264781794717567800938523642619346239987441938884161626618860666885 log2=[258.000000000000,258.000000000015] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=392173112839806975954240852369397838136916159585414990452090520877561912005852033489936228454401 pair_old=3KJ0(r0=1)=501426657118235603827708758809492252543131079859213526244332982235947063985195466170091709879769290387968349739998102441224914233364463721594740739010070989798597994183268573033136384 log2=[606.916951965046,606.916951965060] pair_new=(2J0-1)K(r0=1)=334284438078823735885139172539661501695420719906142350829555321490631375990130310780061139919845767396980907485121313828106548765284230888703844245225235595354297578497034041126595328 log2=[606.331989464321,606.331989464335] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[256.000000000000,256.000000000015] Y^4=[512.000000000000,512.000000000015] Y^6=[768.000000000000,768.000000000015] Y^8=[1024.000000000000,1024.000000000015] Y^10=[1280.000000000000,1280.000000000015] (Y^4 exact=13407807929942597105388734792570701252977212457195475070616120726035900663489927931612128161874391969518202836288064033538066070521610387006986506825891841)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=6; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=9592306918328966840842 log2=[73.022367813028,73.022367813042] ; N_ord=613907642773053877797248 log2=[79.022367813028,79.022367813042] ; sphere_scan=N_C*(J*+1)=53041509664017452457298865803511641732402570920179394454487562 log2=[205.044735626056,205.044735626070]
+      ball_detect=9592306918328966840842 log2=[73.022367813028,73.022367813042] ; prefix_per_witness=(a-1)(2R+1)=9518233941705291817536 log2=[73.011183906507,73.011183906521] ; ball+one_prefix=19110540860034258658378 log2=[74.016786697073,74.016786697088]
+      ball+prefix_all_centers=91301821289293262768766845860374859183446154 log2=[146.033551719534,146.033551719549] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=64 ; s=a+gd proxy=189 ; intervals d'<=h1<=62 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+  [CM SPECIAL c=24 (j=0/1728 only)]
+    params: a=65 A_rad=4294967296 B=18446744073709551617 d=87 g=1 Y=18446744073709551617
+    displayed: long=[640.000000000000,640.000000000146] local=[645.022973973246,645.022973973650] dominant=LOCAL joint_max=[645.022973973246,645.022973973650] Xn=230.839771270 joint/Xn=2.794245422
+    h1 bound: 34 (CM m_places+1=34; generic d=87) | s_proxy=a+gd=152 [HEURISTIC: constant in s unresolved]
+    J*=5529588462465250031279837370766233436160 log2(J*+1)=[132.022367813028,132.022367813042] R=74361202669572592324 L_mult=9 m_max=L^(a-2)=1310020508637620352391208095712502073964245732475093456566329 log2=[199.705275090862,199.705275090877] p>m_max_check=True
+    H1=453709822561251284667024127438916419585 log2(H1+1)=[128.415037499275,128.415037499290] H1_64bit_buffer_bytes=3629678580490010277336193019511331356688 3buffers=10889035741470030832008579058533994070064 dense_table_entries=8369468980515574353142182031960642408742723828023096770562
+    H2=907419645122502569334048254877832839170 H3=1361129467683753854001072382316749258756 | shell determinant bit bound h=1: log2(bits)=[135.442003918087,135.442003918104] (approx 5.917e+40 bits, 6888362523548418471273456205824.00 GiB)
+    K: [PROVED-LB] K>=4Y^2=1361129467683753854001072382316749258756 log2=[130.000000000000,130.000000000015] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[158.846794208424,158.846794208439] loc=[141.661110028741,141.661110028756]
+    N: [PROVED-LB] N>=K+1>=1361129467683753854001072382316749258757 log2=[130.000000000000,130.000000000015] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=932310686497767425 pair_old=3KJ0(r0=1)=1837941520083239453872110941844475804054771927660716694186847846400 log2=[220.125345126013,220.125345126027] pair_new=(2J0-1)K(r0=1)=1225294346722159635257612931910664779503980423102563592617884893184 log2=[219.540382625288,219.540382625302] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[128.000000000000,128.000000000015] Y^4=[256.000000000000,256.000000000015] Y^6=[384.000000000000,384.000000000015] Y^8=[512.000000000000,512.000000000015] Y^10=[640.000000000000,640.000000000015] (Y^4 exact=115792089237316195448679391950234630910654836559996860484721040406654715166721)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=9592306918328966840842 log2=[73.022367813028,73.022367813042] ; N_ord=613907642773053877797248 log2=[79.022367813028,79.022367813042] ; sphere_scan=N_C*(J*+1)=53041509664017452457298865803511641732402570920179394454487562 log2=[205.044735626056,205.044735626070]
+      ball_detect=9592306918328966840842 log2=[73.022367813028,73.022367813042] ; prefix_per_witness=(a-1)(2R+1)=9518233941705291817536 log2=[73.011183906507,73.011183906521] ; ball+one_prefix=19110540860034258658378 log2=[74.016786697073,74.016786697088]
+      ball+prefix_all_centers=91301821289293262768766845860374859183446154 log2=[146.033551719534,146.033551719549] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=64 ; s=a+gd proxy=152 ; intervals d'<=h1<=34 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+----------------------------------------------------------------------------------------------------
+M = 16384  (n = 16387)
+  [PUBLISHED GENERIC c=12]
+    params: a=129 A_rad=18446744073709551616 B=340282366920938463463374607431768211457 d=115 g=2 Y=115792089237316195423570985008687907853950549399482440966384333222776666062849
+    displayed: long=[2560.000000000000,2560.000000000146] local=[2341.015188116449,2341.015188117373] dominant=LONG joint_max=[2560.000000000000,2560.000000000146] Xn=495.787252761 joint/Xn=5.163505084
+    h1 bound: 115 (CM m_places+1=34; generic d=115) | s_proxy=a+gd=359 [HEURISTIC: constant in s unresolved]
+    J*=3734294877903447302410164266530185028267957005466908190272507084255198430887936 log2(J*+1)=[261.011227255411,261.011227255425] R=1932432373435988393892446550035432961589 L_mult=12 m_max=L^(a-2)=113767508729161265721769127809141810104125978157095526805891552964945914848888676373940541015672142923467459009773054216386998491003486208 log2=[455.290237591573,455.290237591587] p>m_max_check=True
+    H1=154389452316421593898094646678250543805267399199309921288512444297035554750465 log2(H1+1)=[256.415037499275,256.415037499290] H1_64bit_buffer_bytes=1235115618531372751184757173426004350442139193594479370308099554376284438003728 3buffers=3705346855594118253554271520278013051326417580783438110924298663128853314011184 dense_table_entries=52536008261859305616372053466858151740569487384236527005625341812362380660077615404927214975500546938608504757288962
+    H2=308778904632843187796189293356501087610534798398619842577024888594071109500930 H3=463168356949264781694283940034751631415802197597929763865537332891106664251396 | shell determinant bit bound h=1: log2(bits)=[264.428583713780,264.428583713797] (approx 3.990e+79 bits, 4644570419324917535724690418308064760323836418277822308249070001455104.00 GiB)
+    K: [PROVED-LB] K>=4Y^2=53631231719770388398296099992823384510547895381511885178290710416489353941178242745676639928044952108868267490878383497347489899878307326048549467271987204 log2=[514.000000000000,514.000000000015] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[546.520644500430,546.520644500444] loc=[526.252369767913,526.252369767928]
+    N: [PROVED-LB] N>=K+1>=53631231719770388398296099992823384510547895381511885178290710416489353941178242745676639928044952108868267490878383497347489899878307326048549467271987205 log2=[514.000000000000,514.000000000015] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=2036088810419935443388453720615429280815419454241784412854686850815373020737078025872555225854760951011630872609288009692204652118196444584127880617212378022377542267873673217 pair_old=3KJ0(r0=1)=2018483558186854216251447538798195320291678251209055463745505975965289280144899316795426128684023181628011266009423132444009884123595091205553409721566587927309995160636484001178313576959262534358205255624690954952438700305862529433335599391649502214650528693698077327410660292397382854994668430515785059228713023448031858863996607230597760 log2=[1127.146896002014,1127.146896002028] pair_new=(2J0-1)K(r0=1)=1345655705457902810834298359198796880194452167472703642497003983976859520096599544530284085789348787752007510672948754962673256082396727470368939814377725284873330107090989333788424585740459712734433326786053527143505434854501565408262734629540588098692938179633601215623830906031797637423836544461203342805054773804910501732074910583518080 log2=[1126.561933501303,1126.561933501318] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[512.000000000000,512.000000000015] Y^4=[1024.000000000000,1024.000000000015] Y^6=[1536.000000000000,1536.000000000015] Y^8=[2048.000000000000,2048.000000000015] Y^10=[2560.000000000000,2560.000000000015] (Y^4 exact=179769313486231590772930519078902473366024054143315979244248799437064808657695212247581869349615393119010455171872640538607982163959811488324891233574944665969052284685998475919672421707061892480257100248373310580463352968315627004601184056510236126484200834291941670361939728351814654706672790251098446233601)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=6; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=351171402662408494294202594869584794223626 log2=[138.011227255411,138.011227255425] ; N_ord=44949939540788287269657932143306853660558080 log2=[145.011227255411,145.011227255425] ; sphere_scan=N_C*(J*+1)=1311377570228401057143071012612979754664525143303383160513347210931698323318199582284145054972315828885040937535723799562 log2=[399.022454510836,399.022454510850]
+      ball_detect=351171402662408494294202594869584794223626 log2=[138.011227255411,138.011227255425] ; prefix_per_witness=(a-1)(2R+1)=494702687599613028836466316809070838166912 log2=[138.505613627698,138.505613627713] ; ball+one_prefix=845874090262021523130668911678655632390538 log2=[139.279494822185,139.279494822200]
+      ball+prefix_all_centers=173725436705219384410123260994723519033682873247968689254420228273849653976836086538 log2=[276.516840883123,276.516840883138] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=128 ; s=a+gd proxy=359 ; intervals d'<=h1<=115 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+  [CM SPECIAL c=24 (j=0/1728 only)]
+    params: a=129 A_rad=18446744073709551616 B=340282366920938463463374607431768211457 d=162 g=1 Y=340282366920938463463374607431768211457
+    displayed: long=[1280.000000000000,1280.000000000146] local=[1335.010697716803,1335.010697717480] dominant=LOCAL joint_max=[1335.010697716803,1335.010697717480] Xn=495.787252761 joint/Xn=2.692708799
+    h1 bound: 66 (CM m_places+1=66; generic d=162) | s_proxy=a+gd=291 [HEURISTIC: constant in s unresolved]
+    J*=3734294877903447302410164266530185028267957005466908190272507084255198430887936 log2(J*+1)=[261.011227255411,261.011227255425] R=1932432373435988393892446550035432961589 L_mult=12 m_max=L^(a-2)=113767508729161265721769127809141810104125978157095526805891552964945914848888676373940541015672142923467459009773054216386998491003486208 log2=[455.290237591573,455.290237591587] p>m_max_check=True
+    H1=154389452316421593898094646678250543805267399199309921288512444297035554750465 log2(H1+1)=[256.415037499275,256.415037499290] H1_64bit_buffer_bytes=1235115618531372751184757173426004350442139193594479370308099554376284438003728 3buffers=3705346855594118253554271520278013051326417580783438110924298663128853314011184 dense_table_entries=52536008261859305616372053466858151740569487384236527005625341812362380660077615404927214975500546938608504757288962
+    H2=308778904632843187796189293356501087610534798398619842577024888594071109500930 H3=463168356949264781694283940034751631415802197597929763865537332891106664251396 | shell determinant bit bound h=1: log2(bits)=[264.428583713780,264.428583713797] (approx 3.990e+79 bits, 4644570419324917535724690418308064760323836418277822308249070001455104.00 GiB)
+    K: [PROVED-LB] K>=4Y^2=463168356949264781694283940034751631415802197597929763865537332891106664251396 log2=[258.000000000000,258.000000000015] ; [PROVED-UB] K<=D*Y^2 (D* not set)
+    K proxies [HEURISTIC: H_W=Y,H_C=1,sum b^2=h1*Y^2,s=a+gd]: paper=[289.647038085939,289.647038085954] loc=[270.565221107681,270.565221107696]
+    N: [PROVED-LB] N>=K+1>=463168356949264781694283940034751631415802197597929763865537332891106664251397 log2=[258.000000000000,258.000000000015] ; [PROVED-UB] N<=D*Y^2 ; C9-1 N'<=1+E*+(2J0-1)K r0
+    J0 proxy=45235090852055617537 pair_old=3KJ0(r0=1)=211369996750039224035041530744443356716727344727477377568892472682983516916752932407553697706523317033025280 log2=[356.526076758557,356.526076758571] pair_new=(2J0-1)K(r0=1)=140913331166692816021803453920077571864340602405539518110499964024748432601428881428837053252986062160631040 log2=[355.941114257832,355.941114257846] ratio_bits=0.584963 [HEURISTIC]
+    W: [PROVED-UB] W_new<=sum(u+s)<=(2J0-1)r<=(2/3)W_old, 3J0r<=D* ; e unresolved, M0=p^(e+1) (M0>=p [PROVED-LB])
+    frequencies: Y^2 log2=[256.000000000000,256.000000000015] Y^4=[512.000000000000,512.000000000015] Y^6=[768.000000000000,768.000000000015] Y^8=[1024.000000000000,1024.000000000015] Y^10=[1280.000000000000,1280.000000000015] (Y^4 exact=13407807929942597099574024998205846127636973845377971294572677604122338485294560686419159982011238027217066872719595874336872474969576831512137366817996801)
+    N_f<=D*Y^4 [PROVED-UB]; number of low tables=2g+2=4; table periods<=B^2 n^{O(1)} [PROVED-UB]
+    queries C10-1: N_C<=(8aB+2)=351171402662408494294202594869584794223626 log2=[138.011227255411,138.011227255425] ; N_ord=44949939540788287269657932143306853660558080 log2=[145.011227255411,145.011227255425] ; sphere_scan=N_C*(J*+1)=1311377570228401057143071012612979754664525143303383160513347210931698323318199582284145054972315828885040937535723799562 log2=[399.022454510836,399.022454510850]
+      ball_detect=351171402662408494294202594869584794223626 log2=[138.011227255411,138.011227255425] ; prefix_per_witness=(a-1)(2R+1)=494702687599613028836466316809070838166912 log2=[138.505613627698,138.505613627713] ; ball+one_prefix=845874090262021523130668911678655632390538 log2=[139.279494822185,139.279494822200]
+      ball+prefix_all_centers=173725436705219384410123260994723519033682873247968689254420228273849653976836086538 log2=[276.516840883123,276.516840883138] ; moment mode adds O(sqrt a)c_mom weighted calls [UNVERIFIED evaluator]
+    M0/e/U_Z/D_Z/auxiliary primes: [UNRESOLVED] e and M0=p^(e+1) unspecified by n;
+      D_Z=(m-1)W, U_Z=(2C+1)^s M0^h(mM0)^W, ell>D_Z+sum deg V_j+2; auxiliary-prime count unresolved.
+    interpolation memory: [PROVED-UB] S<=D*(K+N)<=D*Y^2 bits; transposed ~N+1 R-records; radial table (J*+1)(K+1)m log2 M0 bits [UNRESOLVED K,m,M0]
+    lattice dimensions: scalar k0_max=a-1=128 ; s=a+gd proxy=291 ; intervals d'<=h1<=66 ; C10-3 D=p_top+1 unresolved
+    precision: paper extrapolation P=16*l0, l0=1024*Lambda0; C11-10 reduces per-scale-group (see Section 5);
+      node ring modulus M0=p^(e+1) unresolved; C11-04 toy uses e=2,M0=27,dps=120; C11-20 uses E=1/4 or P=32 bits.
+
+====================================================================================================
+SECTION 3. COMPATIBILITY MATRIX (18 OPTIONS; structural, size-independent)
+====================================================================================================
+Legend: C=compatible on shared standing hypotheses; D=row depends on column; d=column depends on row;
+        P=partially/conditionally compatible or cross-combination unverified; X=direct conflict;
+        V=verification-only/preprocessing certificate (no algorithm-state change); -=diagonal.
+
+row\col         C9-1      C9-2     C10-1     C10-2     C10-3     C10-4    C10-E8    C10-E9   C10-E15  C10-E18c    C11-01    C11-04    C11-08    C11-09    C11-10    C11-19   C11-20L  CM-sqrt6
+C9-1               -         C         C         C         C         C         C         C         C         C         d         V         C         V         C         C         C         C
+C9-2               C         -         C         C         C         C         C         P         C         C         C         V         C         P         C         C         C         P
+C10-1              C         C         -         C         P         C         P         C         X         C         D         V         C         V         C         C         P         P
+C10-2              C         C         C         -         C         C         C         C         C         C         C         V         C         V         C         C         C         P
+C10-3              C         C         P         C         -         C         P         C         X         C         P         V         C         V         C         P         P         P
+C10-4              C         C         C         C         C         -         C         C         C         C         C         V         C         V         C         C         C         P
+C10-E8             C         C         P         C         P         C         -         C         C         C         C         V         C         V         C         C         C         C
+C10-E9             C         P         C         C         C         C         C         -         C         C         C         V         C         P         C         C         P         P
+C10-E15            C         C         X         C         X         C         C         C         -         C         D         P         C         V         C         C         C         P
+C10-E18c           C         C         C         C         C         C         C         C         C         -         C         V         C         V         C         C         C         P
+C11-01             D         C         d         C         P         C         C         C         d         C         -         V         P         V         P         P         P         P
+C11-04             V         V         V         V         V         V         V         V         V         V         V         -         V         V         V         V         V         V
+C11-08             C         C         C         C         C         C         C         C         C         C         P         V         -         V         C         C         P         P
+C11-09             V         P         V         V         V         V         V         P         V         V         V         V         V         -         V         V         V         V
+C11-10             C         C         C         C         C         C         C         C         C         C         P         V         C         V         -         C         P         C
+C11-19             C         C         C         C         P         C         C         C         C         C         P         V         C         V         C         -         P         P
+C11-20L            C         C         P         C         P         C         C         P         C         C         P         V         P         V         P         P         -         P
+CM-sqrt6           C         P         P         P         P         P         C         P         P         P         P         V         P         V         C         P         P         -
+
+Explicit conflict/dependency notes (i<j):
+  C9-1     / C11-01   : d/D : C11-01 uses C9-1 positive shifts and group unit undo
+  C9-2     / C10-E9   : P/P : radix changes B,a,H_h; shell-weight construction/e_p must be redone
+  C9-2     / C11-09   : P/P : radix changes H_h and certificate buffer sizes
+  C9-2     / CM-sqrt6 : P/P : CM uses d24=ceil sqrt(24n/L); joint finite-size radix/CM sweep not audited; generic envelope stays sqrt12
+  C10-1    / C10-3    : P/P : cap/full-ellipsoid and prefix/moment mode change verdict; arbitrary centers unproven; moment extraction reverses L=2 conclusion
+  C10-1    / C10-E8   : P/P : rank-2 search sign +1 compatible; rank-1 order ball mixes radii parity; split parity or use exact spheres
+  C10-1    / C10-E15  : X/X : CONFLICT: E15 Q_J=0 fails on ball interior; no nonzero quadratic identity on ball J>=2; only shell-by-shell or C11-01 radial merge
+  C10-1    / C11-01   : D/d : C11-01 is the compatible radial-table merge of C10-1 and E15; fallback plain C10-1
+  C10-1    / C11-20L  : P/P : ball/prefix sum with staged certified precision not tested
+  C10-1    / CM-sqrt6 : P/P : scalar index remains single scalar; rank-4 J_T/M_J factors must be carried; not tested on ball/prefix evaluator
+  C10-2    / CM-sqrt6 : P/P : CM generalized gate allows negative digits, but signed recoding of mixed I/J chain not independently verified
+  C10-3    / C10-E8   : P/P : order-phase parity mixing over weighted/top-digit ball; search sign +1 remains
+  C10-3    / C10-E15  : X/X : CONFLICT: weighted ellipsoid/ball inequality incompatible with E15 exact-sphere identity
+  C10-3    / C11-01   : P/P : C11-01 proven for unweighted R(z)<=J; weighted-ellipsoid extension unverified
+  C10-3    / C11-19   : P/P : dimension D=p+1 changes norms and height bounds; not tested
+  C10-3    / C11-20L  : P/P : weighted top-ball evaluator with staged precision not tested
+  C10-3    / CM-sqrt6 : P/P : rank-4 generalized gate with arbitrary top-digit centers not tested
+  C10-4    / CM-sqrt6 : P/P : pole clearing for generalized rank-4 CM gate not independently verified
+  C10-E9   / C11-09   : P/P : shell certificate verifies candidate R_h; does not construct p-integral weights or e_p=0 at scale
+  C10-E9   / C11-20L  : P/P : e=0 modulus reduction changes staged precision p-adic ledger; not tested together
+  C10-E9   / CM-sqrt6 : P/P : Lemma 6.1 shell system unchanged by rank 4; combined execution not tested
+  C10-E15  / C11-01   : D/d : C11-01 requires E15 reduction; W_eff=W_red+1; reject if W_eff>=W_C9
+  C10-E15  / C11-04   : P/V : C11-04 oracle did not implement E15; verification fixture is independent
+  C10-E15  / CM-sqrt6 : P/P : E15 reduction on rank-4 generalized gate/M_J exponents not verified
+  C10-E18c / CM-sqrt6 : P/P : support-adaptive pruning on CM paired columns not verified; CM note fixes 4 columns
+  C11-01   / C11-08   : P/P : ring-valued node values in transposed accumulator require full M0; interface untested
+  C11-01   / C11-10   : P/P : compressed ring-table geometric sum under optimized extrapolation precision untested
+  C11-01   / C11-19   : P/P : ring table extra degree m-1 and (m M0) factor must be retained in height ledger
+  C11-01   / C11-20L  : P/P : radial ring table with staged certified precision untested
+  C11-01   / CM-sqrt6 : P/P : E15+C10-1 radial table on rank-4 CM scalar query not verified
+  C11-08   / C11-20L  : P/P : staged rejection/coarse acceptance must certify mod-M0 node values; untested
+  C11-08   / CM-sqrt6 : P/P : rank-4 generalized gate node values + branch postmap; transposition algebra independent but untested
+  C11-09   / C10-E9   : P/P : certificate verifies shell weights but still needs H_h dense buffers and e_p construction
+  C11-10   / C11-20L  : P/P : optimized extrapolation precision vs staged coarse levels not tested
+  C11-19   / C11-20L  : P/P : height accounting with staged certificate trace not tested
+  C11-19   / CM-sqrt6 : P/P : CM adds J/M_J fixed bases to height product; not computed
+  C11-20L  / CM-sqrt6 : P/P : localized staged precision on rank-4 CM node evaluator not tested
+
+====================================================================================================
+SECTION 4. PER-SIZE OPTION STATUS AND INVALID/STOPPED CLAIMS
+====================================================================================================
+Status codes: E=exact/parameter-checked at this size; C=conditional/unresolved or cross-combination unverified;
+              S=stopped/invalid claim at scale; V=verification-only fixture (size-independent).
+All six sizes have the same structural statuses; the table records size-specific exact checks where they exist.
+
+option     status                   first unresolved dependency / exclusion note
+----------------------------------------------------------------------------------------------------
+C9-1       E/C                      local algebra proof+toy; N/W/K-pair formulas exact; first unresolved: exact K/e0/s and D* for numeric N; compatible with ball only on full ball-domain bounds
+C9-2       E/C                      exact finite-size sweep charged; public-A configuration exact-inequality valid; non-power-of-two A_rad needs proof-guide check; rounding cliff only, no leading constant
+C10-1      C                        conditional on unproven Section-8 prefix/geometric table sum and moment evaluator; order-phase moment/multiplicity caveat; p>m_max holds at all six sizes (see checks below)
+C10-2      E/C                      signed Prop 3.2 proof+toy; h0<=2d+1, h1<=d unchanged; e0 proxy only; first unresolved: exact s,e0 and D*
+C10-3      C                        coverage/width verified; cap |y|<=Y vs full ellipsoid changes savings; arbitrary-center evaluator compatibility unproven; moment+center elimination tradeoff unresolved
+C10-4      E/C                      local denominators proof+toy; K_loc formula exact relative to K_paper but numerical s=O(a+gd) constant unresolved; H_h,D_w,M0,frequency Y^4 unchanged
+C10-E8     E/C                      exactly one bit branch saving; rank-2 sign +1, rank-1 sphere sign (-1)^(1-C-J); order-phase ball parity needs split/exact spheres
+C10-E9     S                        STOPPED at scale: e_p=0 verified only toy grid B=5,17 h<=3; no uniform construction; H_h dense buffers at B=65537; cannot substitute e=0
+C10-E15    E/X                      exact-sphere proof+toy; conflicts with C10-1 ball and C10-3 ellipsoid; loses to C9-1 whole-pair in many rows; compare B_C9; D* only
+C10-E18c   E/C                      only h=0 W_e=1 removal valid; h0 stays 2t-1 (5, not 3), savings 0.80-1.27 bits not 2.15-2.48; generic rank reduction STOPPED
+C11-01     C/D                      requires E15+C10-1; W_eff=W_red+1; ring-valued table and compressed geometric Fourier sum unproven; improves only if W_eff<W_C9; fallback lambda=0
+C11-04     V                        TOY oracle GR(27,3) 541 assertions; verification only, size-independent; does not verify full paper or rank-4 CM
+C11-08     E/C                      PROOF+toy transposition; N unchanged; weight generation may offset O(N) accumulation; scalar divisibility check weaker on malformed input
+C11-09     V/S                      PROOF+toy block certificate; dense H_h buffers at B=65537 (45.81 GB/buffer, 3 buffers 137.44 GB); STOP practical scalability claim only
+C11-10     E/C                      rigorous conformal-circle extrapolation bounds + exact checks; hidden polynomial factors only; scenarios Lambda0=64,256,1024 exact; no leading change
+C11-19     E/C                      individual/centred/support/degree/term-sum accounting verified toy; joint/ellipsoid STOPPED (0/dominated); shell folding/DP needed; first unresolved scale DP
+C11-20L    C/S                      GENERAL staged refinement STOPPED (P-mode calls worse); retain localized Stage-1 rejection+coarse acceptance in rounding/localized regimes only; interaction with extrapolation unverified
+CM-sqrt6   E-special                PROVED/verified only ordinary j=0/j=1728 families under CM matrix gate, odd-block/admissibility and Zhang Thm 1.2 hypotheses; generic stays sqrt12; no O(n^(1/3)) or practical claim
+
+Size-specific exact checks for C10-1 interiority (require p > m_max; p>2^(M-1) for M-bit prime field):
+  M=256   m_max=30517578125 log2(m_max)=[34.828921423308,34.828921423323] < M-1=255 : True
+  M=384   m_max=3814697265625 log2(m_max)=[41.794705707958,41.794705707973] < M-1=383 : True
+  M=521   m_max=476837158203125 log2(m_max)=[48.760489992623,48.760489992637] < M-1=520 : True
+  M=1024  m_max=1326443518324400147398656 log2(m_max)=[80.133837522342,80.133837522357] < M-1=1023 : True
+  M=4096  m_max=1310020508637620352391208095712502073964245732475093456566329 log2(m_max)=[199.705275090862,199.705275090877] < M-1=4095 : True
+  M=16384 m_max=113767508729161265721769127809141810104125978157095526805891552964945914848888676373940541015672142923467459009773054216386998491003486208 log2(m_max)=[455.290237591573,455.290237591587] < M-1=16383 : True
+
+Invalid/stopped claims explicitly EXCLUDED from the portfolio (do not include or add their bit savings):
+  - E18 original h=t endpoint removal W_(Mv+e)=W_e=1 and W_(Mv+2e)=Z_1: FALSE (counterexample W_10=3, W_11=10); h0 5->3 and 2.15-2.48 bit savings INVALID.
+  - C11-03 leading-constant claim via first-decisive prefix: STOPPED (no cheap simultaneous quadratic encoding; residual comparison not short; w unchanged).
+  - C11-06 orbit-averaged Gamma_0(4B) shell cutoff H_0=h(B+1)/2: only averaged identity; pointwise restoration fails for B=17,37; STOPPED as pointwise shell replacement.
+  - C11-07 separate quotient precision: generic valuations zero, all-middle generic has M_i=K; STOPPED as generic precision saving/2g or Y^4 reduction.
+  - C11-12 fixed/sublinear-h lower bound for radial cutoff: STOPPED (only growing-h coverage bound H_min(h)>=h(sqrt(B)-1)^2/4 proved; no fixed-h Omega(B^2)).
+  - C11-14 exact permutation symmetry of interval scales: genuine fixtures have trivial colored-data automorphism group; STOPPED as generic w reduction.
+  - C11-15 exact Gaussian phase coupling decomposition: cross-block Hessian rank grows with quotient factors; finite-character interface grows as M^r; STOPPED.
+  - C11-16 Walsh support of branch projection: beyond known one-bit parity only C(s,floor((s-1)/2)) for one minimal family (~0.5 log2 s bits), other families full parity class; no exponential sparsity.
+  - C11-18 unrestricted interval approximation lower bound: no theorem without amplification bound; only restricted bounded-amplification Omega(log L) holds; not a general w lower bound.
+  - C11-20 general staged precision: STOPPED (wide +160%/+394% calls; P-mode -34% saved calls; only localized Stage-1 rejection/coarse acceptance retained).
+  - C10-1 weighted moment/prefix Section-8 implementation, C10-3 arbitrary-center evaluator and ~12% saving, C10-4 practical secp256k1 rescue, local shell e=0 at scale, C11-01 unconditional improvement: NOT proved / conditional; treated as unresolved dependencies.
+  - Any O(n^(1/3)), practical-ECDLP, or generic leading-constant improvement claim: NOT verified; only CM special-family j=0/j=1728 sqrt6 theorem is verified (conditional on Zhang framework), generic stays sqrt12.
+
+====================================================================================================
+SECTION 5. OPTION-BY-OPTION CORRECTED FIGURES AND CHARGES
+====================================================================================================
+----------------------------------------------------------------------------------------------------
+C9-1       Interpolation inverse-removal / strict-positivity shifts
+  * PROOF+TOY PASS (472/472 assertions; audit PASS with minor fixes). N'=1+E*+sum K_i(u_i+s_i)<=1+E*+(2J0-1)K r0 vs old 1+E*+3KJ0r0.
+  * Uniform pair-addend ratio (2J0-1)/(3J0): saving log2(3/2)=0.584963 bits on secp256k1-floor subset; old log2 160.024237 -> 159.439274; W old 3J0 log2 85.211116 -> new 84.626153 (2/3).
+  * Audit correction: conservative E*=260944800398526321419117260820, log2=97.719659 (same to 6 decimals); CRT register length O(W^2), not linear; sparse bounds can save more; O(1)-bit claim needs uniform bound.
+  * No leading-constant or Y-power change. Charge: one group-level series inverse, one truncated multiply of K+1 low records, share lift bookkeeping.
+----------------------------------------------------------------------------------------------------
+C9-2       Radix selection (finite-size parameter sweep, rounding cliffs)
+  * EXACT parameter rule (4.1) + sweep PASS (audit PASS). Published baselines: M=256 (17,19,1) joint 172.159811; M=4096 (65,62,2) joint 1280; M=16384 (129,115,2) joint 2560.
+  * Published->g=1 candidate at M=16384: drop 888.98 bits = published excess 900.76 (893.49 g-ceil + 6.52 A_rad + 0.75 shape) minus candidate excess 11.78 (0 + 5.81 + 5.97).
+  * M=4096 published excess 511.68 = 505.39 g-ceil + 5.90 A_rad + 0.40 shape; g=1 min-even gives 768.32. These are finite rounding cliffs, NOT lower asymptotic constant; envelope min sqrt12 at alpha=sqrt12.
+  * Audit corrections: hidden branch-log d log2(2g+4) over all passing rows ranges M256 [4.46,195.0], M4096 [6.64,243.0], M16384 [7.61,483.0]; top-row 345/333.5 values are near-optimal only. Denoms H_h=(4/3)hB^2, not just B^2.
+  * Charge parameter optimization: exact configs/checks printed in Section 1 (tiny vs D*); non-power-of-two A_rad requires independent proof-guide check; published A_rad remains safe fallback.
+----------------------------------------------------------------------------------------------------
+C10-1      Ball aggregation (one-solution balls, multiplicity)
+  * PROOF conditional + TOY (1195 assertions; audit conditional PASS; Section-8 prefix/geometric table sum and weighted moment explicitly UNVERIFIED).
+  * At M=256 (n=259): a=17,B=65537,J*=18,253,611,008 (log2(J*+1)=34.087463), R=135,105,L_mult=5; corrected multiplicity m<=L^(a-2)=5^15=2^34.83 (not 5^16).
+  * Radius query saving = J*+1 factor per center (34.09 bits at 256); prefix extraction <=(a-1)(2R+1)=4,323,376 queries. At upper radix N_C<=65,523: ball+one prefix ~4.39e6 (~22.07 bits) vs sphere ~1.196e15 (~50.09 bits): ~28 bits, not 30-34.
+  * Moment extraction (unverified) gives ~34-bit query saving; worst all-balls prefix ~12 bits/center. Corrected all-ball totals with 4,323,376: 3.85e13 log/order and 6.17e14, not 4.09e13/6.55e14.
+  * Order phase: paper 'only r contributes' is false for high-k0/large-A; least-witness prefix extraction survives; F=0 not nonmembership. Small characteristic fails (F81 p=3,m=3 gives 3*46=0). Log-phase isolation/width<r and nonmembership proved. J*=2^{Theta(sqrt n)} so log2 J*=O(sqrt n)=o(X_n), not J*=o(X_n).
+----------------------------------------------------------------------------------------------------
+C10-2      Signed odd-step annihilator chains
+  * PROOF+TOY PASS (789,444 exhaustive odd inputs + 12,000 random; audit PASS). Signed chain identity exact; t<=d+1 (odd; <=d if d odd), h0=2t-1<=2d+1 (<=2d-1 if d odd), h1<=d UNCHANGED.
+  * Quotient counts never smaller (q_less=0), often larger pointwise; average e0 proxy ratio 0.95-0.99 at d=8,12; >1 in 9/12 exhaustive rows. Worst-case e0 ratio (2d+1+9d)/(4d-1+9d)~0.852; K proxy n=256 57.36->57.13 saves 0.23 bits.
+  * No branch/column/normalization/Y-power change; no leading-constant change. Stopped as leading/practical lever; retain as modest input-dependent recoding.
+----------------------------------------------------------------------------------------------------
+C10-3      Anisotropic top-digit / range-tiling (center elimination)
+  * PROOF coverage/width + TOY 111/111 PASS with audit corrections. Full-ellipsoid RANGE_ALPHA1 saving 6.85% ball queries (not 11.99%); capped |y|<=Y ledger gave 11.99% but cap constraint cost in Section 8 unproven.
+  * L=2 weighted prefix mode is 8.96% worse than published tight (full ellipsoid); L<=256 full-E only 0.04% better than unweighted tuned (not ~1.5%). Combined with C10-1 moment extraction, L=2 becomes ~2+1 calls vs 65,523+1: query-count win but K^4 proxy 4.01-6.72x vs range-tuned and moment evaluator unverified.
+  * Corrected K^4 relative to range-tuned [4.01,6.72] (not [4,7.7]); arbitrary centers (C_l=lP+S) compatibility with Section 8 unproven; vacuous sentinel nonmembership control in toy.
+  * Leading constant sqrt12 unchanged; L=2 weighted center elimination stopped as total-work improvement in prefix-ball mode only.
+----------------------------------------------------------------------------------------------------
+C10-4      Exact pole-divisor local net denominators
+  * PROOF+TOY PASS (36 symbolic W, 6 branch, 6 C, 65 finite-field; audit PASS). Exact e_pq=[v_pv_q]_+ - 1{supp={p,q},v_p=v_q}, e^C_pq=(b^2-1)[v_pv_q]_+; all E_j exponents 0; no s^2 in K_loc.
+  * K_loc=ceil(max(4Y^2,34(e0_loc+1))) vs K_paper=max(4Y^2,128s^2(e0+1)); rho=K_paper/K_loc~128s^2/34=3.7647 s^2; N up to rho^3~s^6; W,D_Z,J0 up to rho^2; CRT register up to rho^4~s^8 (conditional on dominant term).
+  * e0_loc removes only (H_C+2)^2->H_C^2 boundary term; H_W,H_C,h0,h1,b_nu unchanged. H1 secp=5,726,797,825; level-1 determinant bit-length bound ~1.9709e11 bits (~24.64 GB), level-2 ~8.1126e11 (~101.41 GB); unchanged.
+  * Paper's s=O(a+gd) constant is NOT fixed: exact numeric K_loc requires s; audit illustrative s=36 gives rho=4.879e3, K0/rho=6.80e18, Nmin/rho^3=1.28e37 (log2 123.27). Stop at s constant; D_w,M0,Y^4,Y powers,sqrt12 unchanged.
+----------------------------------------------------------------------------------------------------
+C10-E8     Branch negation pairing (C10-6 Part A)
+  * PROOF+TOY PASS (162/162 assertions; audit verified). Exact parity D_v=Q_v-e_2(v); W_v(-R)=(-1)^(1-D_v)W_v(R); Omega(-R)=(-1)^(1-D_v)Omega(R).
+  * Search v=(i,-1): D=i^2+i+1=1 mod2 -> sign +1 for all digits/radii; CM scalar search v=(i,0,-1,0) has D=i^2+i+1=1 mod2. Order v=i: sign (-1)^(1-C-J), constant per exact sphere; ball mixes radius parity.
+  * Pairs 2^s -> 2^(s-1): exactly ONE bit branch-dependent saving; both W_eps,W_-eps still formed; K,N,N_f,Y powers,sqrt12 unchanged. Conflict caveat: order-phase ball needs parity split or exact spheres.
+----------------------------------------------------------------------------------------------------
+C10-E9     Local p-integral Lemma 6.1 shell weights (C10-6 Part B)
+  * PROOF criterion + TOY (162/162; audit verified). HNF coordinate criterion e_p=min=max(0,-v_p(x_i)); all 30 grid cells B=5,17,h=1..3,p=2,3,5,7,11 have e=0 with integer solution.
+  * Example 6.2 published c=(1,-15,1/3) clears to (3,-45,1), e=1/level, two levels D_w=9=3^2, M0=27; integral alternative c=(1,0,1) support 2/67 denominator 1. B=17,h=3,H=1156 witness support 45/1157, max coefficient 2690 bits; pivot det 32, p=2 rank drop 34->30.
+  * Audit correction: p>|pivot det| suffices but gcd-of-minors/pivot-det equivalence is false; no gcd computed. e=0 removes only d_w p-part and late p^e division, not unit/interpolation/node-lift requirements.
+  * STOP at scale: B=65537 H1=5.73e9 dense HNF/preproc prohibitive; size bound ~1.97e11 bits >256 bits does not certify p>|minor|; random heuristic negligible is not proof. Do not substitute e=0.
+----------------------------------------------------------------------------------------------------
+C10-E15    Quadratic exponent reduction on exact scalar sphere
+  * PROOF+TOY PASS (1933 assertions; audit PASS with minor fixes). P'=P-lambda(||z-a||^2-J) valid only on entire exact scalar sphere; integer lambda; breakpoints c_j/q_j.
+  * Strong wins: R2 C3 gamma W 23->6, N 47->13; R3 C3 gamma W 42->16, N 85->33; grid k=2,J=5: beats split 6204/9374, beats strong B_C9 only 2210, ties 1224, loses 5940; coefficient bit growth 5460.
+  * Audit correction: rank-3 D_v=1 trivial-W_v set is six vectors e_i,e_i+e_j (not only basis); shifted linear q_i=1-2a_i needs ||a||^2+J in bit-growth bound; test coverage wording tightened.
+  * CONFLICT with C10-1 ball: ball rank full for k=2,3,J=2 so only zero quadratic vanishes; tiny k=2,J=1 kernel x1x2; interior reps norms 9,11<12. Only exact-sphere or C11-01 radial table. No leading change.
+----------------------------------------------------------------------------------------------------
+C10-E18c   Corrected h0-only column planning (h=t removal excluded)
+  * PROOF+TOY PASS (144/144 W-side net checks; audit found major false identity). Original h=t removal W_(Mv+e)=W_e and W_(Mv+2e)=Z_1 FALSE: W_1=1,W_2=4,W_9=0,W_10=3,W_11=10 on E/F13.
+  * Valid h=0 W_e=1 removal only: per-term h0=[5,3,3], max stays 5; raw->valid proxy drops 0.80-1.27 bits: F13 order 104.140->103.336 (0.804), F101 order 133.170->132.267 (0.903), F13 search 99.775->98.896 (0.879), F101 search 124.621->123.467 (1.154), F1009 order 127.618->126.348 (1.270), F1009 search 138.980->137.786 (1.194).
+  * Corrected best plan deltas: -3.762, 0, -4.425, 0, -2.859, -3.460 (old -4.040,0,-5.576,0,-3.218,-4.096); best/worst plan choices largely survive; C-identity not directly tested by 144 checks.
+  * STOP generic rank-reduction search; load-bearing drops raise H_W/K (+10..+91 bits proxy in controls); retain only support-adaptive boundary-column pruning and h0-only removal. Charge s(s+1)-2 tests and s^2-1 exclusions.
+----------------------------------------------------------------------------------------------------
+C11-01     Radial ball table merging E15 with C10-1
+  * PROOF+TOY PASS (244 assertions, 165 low-coeff equalities, 15 negative controls; no audit yet; conditional). Identity T_j=w_j prod_b V_b^{a_b(j-J)} merges E15 radial factor into ring-valued table; T_j=w_j invalid; node inversion illegal; Horner evaluation of truncated T_j required.
+  * N_rad<=1+E*+K(W_red+1); W_eff=W_red+1; D_Z<=(m-1)(W_red+1); U_Z gains mM0 factor; storage (J+1)(K+1)m log2 M0 bits; compressed geometric Fourier sum O(log J) needed else J-loop erases C10-1 saving.
+  * Toy: F1/F3 W_eff=8 vs W_C9=19 (N 17 vs39); F4 two-base 13 vs24 (N27 vs49); F2 forced 15>5 rejected; embedded J=4 W_eff=22=W_C9 (all saving restored); R3 W_v 17>9 loses.
+  * Conditional only where W_red+1<W_C9; adds one degree/W unit, ring interface and per-node Horner O(#radii*K); no leading change; unverified at scale; fallback lambda=0 plain C10-1.
+----------------------------------------------------------------------------------------------------
+C11-04     Section-8 exact oracle fixture (verification only)
+  * TOY exact oracle PASS (541/541 assertions, 27.45 s, peak 1.155 MiB). Fixture R=GR(27,3), p=3,e=2,m=3,M0=27,D_w=9; K=1,N'=18 (actual deg 16); E*=6; W=21; D_Z=42 (actual deg 33); U_Z_cert=857,263,183,593,750 (log2 49.6067, 50 bits).
+  * 9 auxiliary primes [53,59,61,67,71,73,79,83,89], product log2 55.1015; 43 X-points/prime, 387 total; 11,610 outer support terms fast vs 1,880,820 unfactorized; Fourier 80*80*(ell-1), total 4,006,400 Cartesian tuples; 852,200 exact root-collapse steps.
+  * Damping: h=2,m=4,L'=80,B*=37,500 (16 bits), P_f=60/64, dps=120, radial tail 3.29e-81/1.15e-86, global error 6.11e-45<1/4; failed dps=25 charged (1.19e87). All five evaluations give (0,9,0); H_can mod3=(1,0).
+  * Surrogates: shell/outer decoupling, reconstructed reduced shell vector, finite outer box, no top-ball/scalar-sphere/curve/Tate/interval implementation; verification-only, no asymptotic claim.
+----------------------------------------------------------------------------------------------------
+C11-08     Transposed final specialization functional
+  * PROOF+TOY PASS (391/391 assertions, seed 20261216). Composite functional Y=mu e1^T M_W T diag((D')^-1) div_{p^e}(AH)=div_{p^e}(sum omega_j H_j); lifted numerator functional not k-linear mod p.
+  * Toy GR(27,5), K=4,8,16, N=8,12,20; ranks K+1 and 5(K+1); omega full support N mod27; min support theorem N-K attained (4/8,4/12,4/20) for arbitrary functional family, paper gamma dense N; no node-count reduction.
+  * Node evaluations, input series, lifted precision unchanged. Weight generation naive O(N^2+NK+K^2) or fast O(M(N)log N+K^2) plus O(N) inversions; accumulation N ring mults into one R-record.
+  * Storage: ordinary ~2N+K+1 R-records -> direct low-only N+K+1 -> transposed N+1 records; generation may offset O(N) saving; scalar divisibility check weaker (invalid polynomials pass 3/3 K while ordinary fails). No leading change.
+----------------------------------------------------------------------------------------------------
+C11-09     Shell polynomial identity certificates (verification)
+  * PROOF+TOY PASS (272/272 assertions; 12.71 s). Single-family polarization valid char0 or p>h; block polarization with h variable families equivalent to R_h over every commutative ring; one-sided Schwartz-Zippel error <=(h/|K|)^T.
+  * Toy all 8 fixtures pass; 24/24 perturbations detected; p<=h single-family blind 0/400 vs block 390-398/400; B=17,h=3,H=1156 fixture exact; product-span 340 mults, basis dim 34; all HNF e_p=0 verified.
+  * Cost: block trial O(hH_h+hM(H_h)+s_c); B=65537 H1=5,726,797,825: one 64-bit buffer 45.81 GB, 3 buffers 137.44 GB, lattice scan 1.80e10 pts, dense one-coord table 3.75e14 entries; H2 91.63 GB, H3 137.44 GB/buffer.
+  * STOP practical-scalability claim at B=65537; algebraic certificate valid; no uniform small support cutoff proved (H_min/B^2 ~0.023-0.11); no leading change.
+----------------------------------------------------------------------------------------------------
+C11-10     Adaptive conformal-circle extrapolation (Section 9)
+  * PROOF (Theorem 2 conformal circle) + exact arithmetic/interval checks + empirical tests (1.79 s). M├Âbius map w=z/(z+1/4), circle radius rho=theta*w1, theta=2, adaptive sigma=2^-s; error <=B e^0.02 q^N, weights <=e^0.03(1+theta)((1+theta)/theta)^(N-1).
+  * Scenario Lambda0=64,b+5d=20: paper N=65,537,P=1,048,576,log2 W=655,360,error -1429.6 -> adaptive N=104,P=702,log2 W=61.8,error -644.8 (630x nodes,1494x precision).
+  * Lambda0=256,b+5d=100: 262,145 / 4,194,304 / 2,621,440 / -5713.5 -> 318 / 2,748 / 187.0 / -2574.2 (824x nodes,1527x precision; vs slack 288-469x nodes,404-423x precision).
+  * Lambda0=1024,b+5d=500: 1,048,577 / 16,777,216 / 10,485,760 / -22768.9 -> 1,032 / 10,845 / 604.7 / -10246.9 (1016x nodes,1547x precision). Inner J 2.25e15->1.05e9, l1 1.34e8->9.19e4; adaptive rejects fixed sigma=2^-12 at Lambda0=64 (R0=1807>R_low=707, J x6.5).
+  * All reductions are hidden polynomial factors inside scale groups; leading exponents 2^{O(s+d log log(n+4))} n^{O(1)} unchanged; no leading-constant change. Empirical Gaussian errors and boundary probes are experiments only.
+----------------------------------------------------------------------------------------------------
+C11-19     Base-complexity height accounting (individual/centred/support)
+  * PROOF inequalities + TOY PASS (356/356, 2.15 s). Individual bound ||Z||_1<=sum w(z)prod ||V_i||_1^{e_i(z)}; monomial norm1; centred representative; support-only; exact term-norm sum; individual degree D_max vs D_Z.
+  * Toy fixture GR(27,3): published S0 log2 U=158.9001, D=42, 24 primes, 1032 X-pts, 30,960 terms, CRT reg 7237 bits; C11-04 S1 49.6067, 9 primes, 387 pts, 11,610 terms; best S3e 33.8574, D=27, 7 primes [37..61], 196 pts, 5,880 terms, CRT 1171 bits.
+  * Savings S0->S3e: primes -70.8%, X-pts -81.0%, outer terms -81.0%; vs S1: primes 9->7, X-pts 387->196 (-49.4%). Centered inverse norm 51->3; support eliminates lambda^-1 factor; exact term sum saves 4.40 bits but S1e still needed 9 primes by 0.107-bit margin.
+  * Joint optimization adds exactly 0 bits on actual bases; ellipsoid relaxation worse than individual maxima on two-expensive-base controls; brute 2430-tuple norm enumeration 0.1742 s > 0.0552 s auxiliary saving -> require shell folding/DP; STOP joint/ellipsoid. No leading change.
+----------------------------------------------------------------------------------------------------
+C11-20L    Localized certified Stage-1 rejection / coarse acceptance
+  * PROOF chain + certified interval computation (7050/7050 assertions, 78.61 s). Global ledger A+sum r_i<=E; Stage-1 geometric bound; exact rejection A+B_i^++(n-1)eta_floor<=E; coarse acceptance/final rounding certificate.
+  * MODE R (E=1/4): 65 cases, uniform 4584 calls -> staged 2062, saved calls 0.5502, saved term*dps 0.4084, Stage-1 rejects 3335, recompute 813, failed coarse passes 7.
+  * MODE P (P=32 bits): uniform 4584 -> staged 6143, saved calls -0.3401, saved term*dps -0.3678, rejects 1985, recompute 3544, failed coarse passes 35. Generic P loses 2x calls but saves 42.11% term*dps; wide +160% (R)/+394% (P) calls; cancel P 2x calls.
+  * 130/130 final rounding certificates pass; cert bytes final 1.001x (R)/1.093x (P), full trace 1.59x/2.12x. STOP general staged refinement; retain localized Stage-1 rejection/coarse acceptance only; one-split leaves surrogate, not Zhang one-child recursion.
+----------------------------------------------------------------------------------------------------
+CM-sqrt6   CM matrix gate sqrt6 for ordinary j=0 / j=1728 families
+  * PROVED/verified special-family theorem (note + verify/audit/redteam: audit 55,292 assertions 0 failures; redteam 12,569 gate vectors/5,000 rank-4 vectors/8,587 factor identities 0 failures). Ordinary j=0 (p=1 mod3) and j=1728 (p=1 mod4); T=(A-1)I+BJ kills paired columns; orientation A+B beta=0 mod p; ├®tale at O.
+  * Chain steps Delta_h in {d_h I,d_h J}; h1<=m+1=d/2+O(1) vs d; rank 2->4 for order (P,phi(P)) and search (P,phi(P),Q,phi(Q)); scalar search index (x,0,-1,0); endpoint T kills rational columns; M_J fixed bases and column changes absorbed in D*=2^{O(sqrt n)}.
+  * Cost T<=D*(Y^10+Y^6 n^{d/4}); d=ceil sqrt(24n/L); optimized constant min max{10/alpha,6/alpha+alpha/4}=sqrt6 at alpha=sqrt24=4.898979; outer 10/sqrt24=2.041241<sqrt6. Rank-4 scalar search index parity D=i^2+i+1=1 mod2 keeps branch pairing sign +1.
+  * Verified special family only; generic curves retain sqrt12; conditional on Zhang Thm 1.2 framework, odd-block/admissibility, distinct admissible x coords/nonzero bounded bases; no practical attack, no O(n^(1/3)), no Lean formalization; rank4 cross-combinations with C10-1/E15/E18/C10-4/signed chain not independently verified.
+
+====================================================================================================
+SECTION 6. THREE SEPARATE LEDGERS PER SIZE (STOPPED AT FIRST UNRESOLVED DEPENDENCY)
+====================================================================================================
+Ledger 1 = published proof schedule (generic and CM special family).
+Ledger 2 = conventional random-access implementation (published safe params + compatible local options, exact sphere order + ball search prefix).
+Ledger 3 = optimistic lower-cost implementation with explicit assumptions; D* never set to zero; estimates labelled HEURISTIC.
+----------------------------------------------------------------------------------------------------
+M = 256 (n = 259)
+  LEDGER 1 [published proof schedule]:
+    generic tuple (a,d,g)=(17,19,1), A_rad=256,B=65537,Y=65537; displayed T<=D*(Y^10+Y^6 n^{d/2})
+      exact displayed log terms: long=[160.000220135989,160.000220136135] local=[172.159810814526,172.159810814752] joint_max=[172.159810814526,172.159810814752]; D* NOT set; K in [4Y^2=17180393476, D*Y^2]
+      exact partial certificate: J*=18253611008, J*+1 log2=[34.087462841315,34.087462841329], H1=5726797825, N_C<=8913034, N_ord=142607456, Y^4 log2=[64.000088054439,64.000088054454], N>=17180393477.
+      [UNRESOLVED FIRST] D* unspecified and hidden numeric K,N,W,e,M0,s,V_* not determined by n; row stops; no exact total cost claimed.
+    CM special tuple (j=0/j=1728 only) (a,d24,g)=(17,27,1), A_rad=256,B=65537,Y=65537; h1<=m_places+1=10; displayed T<=D*(Y^10+Y^6 n^{d/4})
+      exact displayed log terms: long=[160.000220135989,160.000220136135] local=[150.113588023414,150.113588023600] joint_max=[160.000220135989,160.000220136135] joint/Xn=3.313976645; leading constant sqrt6 only special family.
+      [UNRESOLVED FIRST] same D*/hidden-factor dependency; row stops; sqrt6 is asymptotic special-family bound, not exact implementation cost.
+  LEDGER 2 [conventional random-access implementation]:
+    stack: published generic params + C9-1 shifts + C10-2 signed chain (worst-case factors) + branch pairing (exact sphere order) +
+           C10-1 ball aggregation in log phase (prefix extraction, not moment) + C11-08 transposed + C11-10 adaptive extrapolation + C11-19 cheap height accounting.
+    exact partial certificate before unresolved dependency:
+      C9-1 pair-addend ratio <=(2J0-1)/(3J0) ~2/3: uniform log2 saving ~0.584963 bits; exact pair proxy log2 [107.432100052611,107.432100052625] -> [106.847137551886,106.847137551900] (r0=1,J0 proxy=416332357042177) [HEURISTIC proxy]. 
+      C10-2: h0<=39 (unsigned proxy), h1<=19; branch pairing halves branch calls 2^s->2^(s-1).
+      C10-1 exact query multiplicity: radius scan/center J*+1=18253611009 (log2 [34.087462841315,34.087462841329]) -> 1 ball query; prefix/witness <=4323376 (log2 [22.043726880860,22.043726880875]);
+        detection saving ~34.087463 bits/center (ball vs sphere); prefix worst-case all-balls saving ~12.043736 bits/center.
+      C11-08: node count unchanged N; accumulator 1 R-record vs N interpolant; weight gen O(N^2+NK+K^2) naive, storage ~N+1 records vs ~2N+K+1.
+      C11-10: scenarios (Lambda0=64/256/1024): paper nodes 65537/262145/1048577 -> adaptive 104/318/1032; precision bits 1048576/4194304/16777216 -> 702/2748/10845.
+      C11-19: toy S0->S3e log2 U 158.9001->33.8574, primes 24->7, X-pts 1032->196, outer terms 30960->5880 (toy fixture; scale DP unproven).
+      [UNRESOLVED FIRST] exact shell denominator e/M0 at target scale (no p-integral shell weights proof) and s=O(a+gd) constant/e0 for K_loc;
+        hence K,N,W,U_Z,D_Z,auxiliary-prime count and interpolation memory remain symbolic/D*-bounded; D* NOT set; row stops; no total cost claimed.
+      [CONFLICT excluded from this stack] C10-1+E15 (ball/sphere identity conflict; C11-01 ring table conditional), C10-3 (cap/moment/center unverified),
+        CM sqrt6 (special family not generic), C11-20 general (stopped), C11-01 unconditional (needs E15+C10-1 and W_eff<W_C9).
+  LEDGER 3 [optimistic lower-cost implementation, explicit assumptions; NOT exact cost]:
+    assumptions: min-even A proof-guide check assumed passed (if better); e=0 with cheap uniform p-integral shell construction assumed;
+      s=a+gd proxy assumed; compressed geometric radial/prefix table sum implemented and charged; C11-10 adaptive extrapolation and C11-19 DP height accounting available;
+      CM sqrt6 j=0/j=1728 and cross-combinations (C10-2/C10-4/E15/C11-01) assumed verified; localized Stage-1 rejection allowed only in rounding/localized regime; D* KEPT SYMBOLIC.
+    best passing finite-size radix tuple (arbitrary even A, conditional): a=20,d=20,g=1,A=90,B=8101; displayed log long=[129.838842921599,129.838842921745] local=[158.071388629731,158.071388629964] joint=[158.071388629731,158.071388629964] (D* excluded; HEURISTIC lower envelope).
+    CM special-family displayed log terms (public parameters): long=[160.000220135989,160.000220136135] local=[150.113588023414,150.113588023600] joint=[160.000220135989,160.000220136135] joint/Xn=3.313976645.
+    resource multipliers (kept separate; DO NOT add as bits across resources):
+      query multiplicity: J*+1=18253611009 replaced by 1 ball query + extraction (C10-1); exact prefix/witness <=4323376; order phase exact spheres or parity split.
+      interpolation pair addend: ratio <=2/3 (C9-1); N_rad adds +K table slot (C11-01) so W_eff=W_red+1 only if <W_C9.
+      K: K_loc ratio ~3.7647 s^2 vs K_paper (C10-4, s proxy=36 -> factor ~4879.0588 [HEURISTIC]);
+      branches: factor 1/2 (one bit, C10-E8); outer samples: C11-10 precision/nodes polynomial reductions (not Y powers).
+      height/auxiliary work: C11-19 toy factor 5.3-24x fewer outer terms (fixture only; scale DP assumed).
+      [UNRESOLVED FIRST] D* remains an unspecified 2^{O(sqrt n)} multiplier; plus unverified compressed table/CM cross-combinations;
+        no additive total cost or exact bit savings is formed; all totals remain D* times the stated separate resource expressions.
+----------------------------------------------------------------------------------------------------
+M = 384 (n = 387)
+  LEDGER 1 [published proof schedule]:
+    generic tuple (a,d,g)=(20,23,1), A_rad=1024,B=1048577,Y=1048577; displayed T<=D*(Y^10+Y^6 n^{d/2})
+      exact displayed log terms: long=[200.000013758545,200.000013758690] local=[218.856190450686,218.856190450941] joint_max=[218.856190450686,218.856190450941]; D* NOT set; K in [4Y^2=4398054899716, D*Y^2]
+      exact partial certificate: J*=5497558138880, J*+1 log2=[42.321928094883,42.321928094898], H1=1466018299905, N_C<=167772322, N_ord=3187672598, Y^4 log2=[80.000005503432,80.000005503447], N>=4398054899717.
+      [UNRESOLVED FIRST] D* unspecified and hidden numeric K,N,W,e,M0,s,V_* not determined by n; row stops; no exact total cost claimed.
+    CM special tuple (j=0/j=1728 only) (a,d24,g)=(20,33,1), A_rad=1024,B=1048577,Y=1048577; h1<=m_places+1=11; displayed T<=D*(Y^10+Y^6 n^{d/4})
+      exact displayed log terms: long=[200.000013758545,200.000013758690] local=[190.918573743245,190.918573743453] joint_max=[200.000013758545,200.000013758690] joint/Xn=3.388857352; leading constant sqrt6 only special family.
+      [UNRESOLVED FIRST] same D*/hidden-factor dependency; row stops; sqrt6 is asymptotic special-family bound, not exact implementation cost.
+  LEDGER 2 [conventional random-access implementation]:
+    stack: published generic params + C9-1 shifts + C10-2 signed chain (worst-case factors) + branch pairing (exact sphere order) +
+           C10-1 ball aggregation in log phase (prefix extraction, not moment) + C11-08 transposed + C11-10 adaptive extrapolation + C11-19 cheap height accounting.
+    exact partial certificate before unresolved dependency:
+      C9-1 pair-addend ratio <=(2J0-1)/(3J0) ~2/3: uniform log2 saving ~0.584963 bits; exact pair proxy log2 [117.800059342029,117.800059342044] -> [117.215096841319,117.215096841333] (r0=1,J0 proxy=1243558723600385) [HEURISTIC proxy]. 
+      C10-2: h0<=47 (unsigned proxy), h1<=23; branch pairing halves branch calls 2^s->2^(s-1).
+      C10-1 exact query multiplicity: radius scan/center J*+1=5497558138881 (log2 [42.321928094883,42.321928094898]) -> 1 ball query; prefix/witness <=89098125 (log2 [26.408891735889,26.408891735904]);
+        detection saving ~42.321928 bits/center (ball vs sphere); prefix worst-case all-balls saving ~15.913036 bits/center.
+      C11-08: node count unchanged N; accumulator 1 R-record vs N interpolant; weight gen O(N^2+NK+K^2) naive, storage ~N+1 records vs ~2N+K+1.
+      C11-10: scenarios (Lambda0=64/256/1024): paper nodes 65537/262145/1048577 -> adaptive 104/318/1032; precision bits 1048576/4194304/16777216 -> 702/2748/10845.
+      C11-19: toy S0->S3e log2 U 158.9001->33.8574, primes 24->7, X-pts 1032->196, outer terms 30960->5880 (toy fixture; scale DP unproven).
+      [UNRESOLVED FIRST] exact shell denominator e/M0 at target scale (no p-integral shell weights proof) and s=O(a+gd) constant/e0 for K_loc;
+        hence K,N,W,U_Z,D_Z,auxiliary-prime count and interpolation memory remain symbolic/D*-bounded; D* NOT set; row stops; no total cost claimed.
+      [CONFLICT excluded from this stack] C10-1+E15 (ball/sphere identity conflict; C11-01 ring table conditional), C10-3 (cap/moment/center unverified),
+        CM sqrt6 (special family not generic), C11-20 general (stopped), C11-01 unconditional (needs E15+C10-1 and W_eff<W_C9).
+  LEDGER 3 [optimistic lower-cost implementation, explicit assumptions; NOT exact cost]:
+    assumptions: min-even A proof-guide check assumed passed (if better); e=0 with cheap uniform p-integral shell construction assumed;
+      s=a+gd proxy assumed; compressed geometric radial/prefix table sum implemented and charged; C11-10 adaptive extrapolation and C11-19 DP height accounting available;
+      CM sqrt6 j=0/j=1728 and cross-combinations (C10-2/C10-4/E15/C11-01) assumed verified; localized Stage-1 rejection allowed only in rounding/localized regime; D* KEPT SYMBOLIC.
+    best passing finite-size radix tuple (arbitrary even A, conditional): a=23,d=23,g=1,A=342,B=116965; displayed log long=[168.357173642289,168.357173642435] local=[199.870486380933,199.870486381187] joint=[199.870486380933,199.870486381187] (D* excluded; HEURISTIC lower envelope).
+    CM special-family displayed log terms (public parameters): long=[200.000013758545,200.000013758690] local=[190.918573743245,190.918573743453] joint=[200.000013758545,200.000013758690] joint/Xn=3.388857352.
+    resource multipliers (kept separate; DO NOT add as bits across resources):
+      query multiplicity: J*+1=5497558138881 replaced by 1 ball query + extraction (C10-1); exact prefix/witness <=89098125; order phase exact spheres or parity split.
+      interpolation pair addend: ratio <=2/3 (C9-1); N_rad adds +K table slot (C11-01) so W_eff=W_red+1 only if <W_C9.
+      K: K_loc ratio ~3.7647 s^2 vs K_paper (C10-4, s proxy=43 -> factor ~6960.9412 [HEURISTIC]);
+      branches: factor 1/2 (one bit, C10-E8); outer samples: C11-10 precision/nodes polynomial reductions (not Y powers).
+      height/auxiliary work: C11-19 toy factor 5.3-24x fewer outer terms (fixture only; scale DP assumed).
+      [UNRESOLVED FIRST] D* remains an unspecified 2^{O(sqrt n)} multiplier; plus unverified compressed table/CM cross-combinations;
+        no additive total cost or exact bit savings is formed; all totals remain D* times the stated separate resource expressions.
+----------------------------------------------------------------------------------------------------
+M = 521 (n = 524)
+  LEDGER 1 [published proof schedule]:
+    generic tuple (a,d,g)=(23,26,1), A_rad=4096,B=16777217,Y=16777217; displayed T<=D*(Y^10+Y^6 n^{d/2})
+      exact displayed log terms: long=[240.000000859873,240.000000860018] local=[261.434499535797,261.434499536073] joint_max=[261.434499535797,261.434499536073]; D* NOT set; K in [4Y^2=1125900041060356, D*Y^2]
+      exact partial certificate: J*=1618481116086272, J*+1 log2=[50.523561956055,50.523561956070], H1=375300013686785, N_C<=3087007930, N_ord=67914172436, Y^4 log2=[96.000000343964,96.000000343978], N>=1125900041060357.
+      [UNRESOLVED FIRST] D* unspecified and hidden numeric K,N,W,e,M0,s,V_* not determined by n; row stops; no exact total cost claimed.
+    CM special tuple (j=0/j=1728 only) (a,d24,g)=(23,36,1), A_rad=4096,B=16777217,Y=16777217; h1<=m_places+1=12; displayed T<=D*(Y^10+Y^6 n^{d/4})
+      exact displayed log terms: long=[240.000000859873,240.000000860018] local=[225.300807529682,225.300807529900] joint_max=[240.000000859873,240.000000860018] joint/Xn=3.315473796; leading constant sqrt6 only special family.
+      [UNRESOLVED FIRST] same D*/hidden-factor dependency; row stops; sqrt6 is asymptotic special-family bound, not exact implementation cost.
+  LEDGER 2 [conventional random-access implementation]:
+    stack: published generic params + C9-1 shifts + C10-2 signed chain (worst-case factors) + branch pairing (exact sphere order) +
+           C10-1 ball aggregation in log phase (prefix extraction, not moment) + C11-08 transposed + C11-10 adaptive extrapolation + C11-19 cheap height accounting.
+    exact partial certificate before unresolved dependency:
+      C9-1 pair-addend ratio <=(2J0-1)/(3J0) ~2/3: uniform log2 saving ~0.584963 bits; exact pair proxy log2 [127.463036080939,127.463036080953] -> [126.878073580214,126.878073580228] (r0=1,J0 proxy=2681662196813825) [HEURISTIC proxy]. 
+      C10-2: h0<=53 (unsigned proxy), h1<=26; branch pairing halves branch calls 2^s->2^(s-1).
+      C10-1 exact query multiplicity: radius scan/center J*+1=1618481116086273 (log2 [50.523561956055,50.523561956070]) -> 1 ball query; prefix/witness <=1770135422 (log2 [30.721212590099,30.721212590113]);
+        detection saving ~50.523562 bits/center (ball vs sphere); prefix worst-case all-balls saving ~19.802349 bits/center.
+      C11-08: node count unchanged N; accumulator 1 R-record vs N interpolant; weight gen O(N^2+NK+K^2) naive, storage ~N+1 records vs ~2N+K+1.
+      C11-10: scenarios (Lambda0=64/256/1024): paper nodes 65537/262145/1048577 -> adaptive 104/318/1032; precision bits 1048576/4194304/16777216 -> 702/2748/10845.
+      C11-19: toy S0->S3e log2 U 158.9001->33.8574, primes 24->7, X-pts 1032->196, outer terms 30960->5880 (toy fixture; scale DP unproven).
+      [UNRESOLVED FIRST] exact shell denominator e/M0 at target scale (no p-integral shell weights proof) and s=O(a+gd) constant/e0 for K_loc;
+        hence K,N,W,U_Z,D_Z,auxiliary-prime count and interpolation memory remain symbolic/D*-bounded; D* NOT set; row stops; no total cost claimed.
+      [CONFLICT excluded from this stack] C10-1+E15 (ball/sphere identity conflict; C11-01 ring table conditional), C10-3 (cap/moment/center unverified),
+        CM sqrt6 (special family not generic), C11-20 general (stopped), C11-01 unconditional (needs E15+C10-1 and W_eff<W_C9).
+  LEDGER 3 [optimistic lower-cost implementation, explicit assumptions; NOT exact cost]:
+    assumptions: min-even A proof-guide check assumed passed (if better); e=0 with cheap uniform p-integral shell construction assumed;
+      s=a+gd proxy assumed; compressed geometric radial/prefix table sum implemented and charged; C11-10 adaptive extrapolation and C11-19 DP height accounting available;
+      CM sqrt6 j=0/j=1728 and cross-combinations (C10-2/C10-4/E15/C11-01) assumed verified; localized Stage-1 rejection allowed only in rounding/localized regime; D* KEPT SYMBOLIC.
+    best passing finite-size radix tuple (arbitrary even A, conditional): a=26,d=26,g=1,A=1082,B=1170725; displayed log long=[201.589707999519,201.589707999665] local=[238.388323819585,238.388323819861] joint=[238.388323819585,238.388323819861] (D* excluded; HEURISTIC lower envelope).
+    CM special-family displayed log terms (public parameters): long=[240.000000859873,240.000000860018] local=[225.300807529682,225.300807529900] joint=[240.000000859873,240.000000860018] joint/Xn=3.315473796.
+    resource multipliers (kept separate; DO NOT add as bits across resources):
+      query multiplicity: J*+1=1618481116086273 replaced by 1 ball query + extraction (C10-1); exact prefix/witness <=1770135422; order phase exact spheres or parity split.
+      interpolation pair addend: ratio <=2/3 (C9-1); N_rad adds +K table slot (C11-01) so W_eff=W_red+1 only if <W_C9.
+      K: K_loc ratio ~3.7647 s^2 vs K_paper (C10-4, s proxy=49 -> factor ~9039.0588 [HEURISTIC]);
+      branches: factor 1/2 (one bit, C10-E8); outer samples: C11-10 precision/nodes polynomial reductions (not Y powers).
+      height/auxiliary work: C11-19 toy factor 5.3-24x fewer outer terms (fixture only; scale DP assumed).
+      [UNRESOLVED FIRST] D* remains an unspecified 2^{O(sqrt n)} multiplier; plus unverified compressed table/CM cross-combinations;
+        no additive total cost or exact bit savings is formed; all totals remain D* times the stated separate resource expressions.
+----------------------------------------------------------------------------------------------------
+M = 1024 (n = 1027)
+  LEDGER 1 [published proof schedule]:
+    generic tuple (a,d,g)=(33,34,1), A_rad=65536,B=4294967297,Y=4294967297; displayed T<=D*(Y^10+Y^6 n^{d/2})
+      exact displayed log terms: long=[320.000000003347,320.000000003492] local=[362.071747929178,362.071747929513] joint_max=[362.071747929178,362.071747929513]; D* NOT set; K in [4Y^2=73786976329197944836, D*Y^2]
+      exact partial certificate: J*=152185638608103800832, J*+1 log2=[67.044394119352,67.044394119366], H1=24595658776399314945, N_C<=1133871366410, N_ord=36283883720896, Y^4 log2=[128.000000001339,128.000000001353], N>=73786976329197944837.
+      [UNRESOLVED FIRST] D* unspecified and hidden numeric K,N,W,e,M0,s,V_* not determined by n; row stops; no exact total cost claimed.
+    CM special tuple (j=0/j=1728 only) (a,d24,g)=(33,48,1), A_rad=65536,B=4294967297,Y=4294967297; h1<=m_places+1=18; displayed T<=D*(Y^10+Y^6 n^{d/4})
+      exact displayed log terms: long=[320.000000003347,320.000000003492] local=[312.050645597657,312.050645597919] joint_max=[320.000000003347,320.000000003492] joint/Xn=3.010706457; leading constant sqrt6 only special family.
+      [UNRESOLVED FIRST] same D*/hidden-factor dependency; row stops; sqrt6 is asymptotic special-family bound, not exact implementation cost.
+  LEDGER 2 [conventional random-access implementation]:
+    stack: published generic params + C9-1 shifts + C10-2 signed chain (worst-case factors) + branch pairing (exact sphere order) +
+           C10-1 ball aggregation in log phase (prefix extraction, not moment) + C11-08 transposed + C11-10 adaptive extrapolation + C11-19 cheap height accounting.
+    exact partial certificate before unresolved dependency:
+      C9-1 pair-addend ratio <=(2J0-1)/(3J0) ~2/3: uniform log2 saving ~0.584963 bits; exact pair proxy log2 [147.335402180805,147.335402180819] -> [146.750439680080,146.750439680094] (r0=1,J0 proxy=16052265628471297) [HEURISTIC proxy]. 
+      C10-2: h0<=69 (unsigned proxy), h1<=34; branch pairing halves branch calls 2^s->2^(s-1).
+      C10-1 exact query multiplicity: radius scan/center J*+1=152185638608103800833 (log2 [67.044394119352,67.044394119366]) -> 1 ball query; prefix/witness <=789526678304 (log2 [39.522197059690,39.522197059705]);
+        detection saving ~67.044394 bits/center (ball vs sphere); prefix worst-case all-balls saving ~27.522197 bits/center.
+      C11-08: node count unchanged N; accumulator 1 R-record vs N interpolant; weight gen O(N^2+NK+K^2) naive, storage ~N+1 records vs ~2N+K+1.
+      C11-10: scenarios (Lambda0=64/256/1024): paper nodes 65537/262145/1048577 -> adaptive 104/318/1032; precision bits 1048576/4194304/16777216 -> 702/2748/10845.
+      C11-19: toy S0->S3e log2 U 158.9001->33.8574, primes 24->7, X-pts 1032->196, outer terms 30960->5880 (toy fixture; scale DP unproven).
+      [UNRESOLVED FIRST] exact shell denominator e/M0 at target scale (no p-integral shell weights proof) and s=O(a+gd) constant/e0 for K_loc;
+        hence K,N,W,U_Z,D_Z,auxiliary-prime count and interpolation memory remain symbolic/D*-bounded; D* NOT set; row stops; no total cost claimed.
+      [CONFLICT excluded from this stack] C10-1+E15 (ball/sphere identity conflict; C11-01 ring table conditional), C10-3 (cap/moment/center unverified),
+        CM sqrt6 (special family not generic), C11-20 general (stopped), C11-01 unconditional (needs E15+C10-1 and W_eff<W_C9).
+  LEDGER 3 [optimistic lower-cost implementation, explicit assumptions; NOT exact cost]:
+    assumptions: min-even A proof-guide check assumed passed (if better); e=0 with cheap uniform p-integral shell construction assumed;
+      s=a+gd proxy assumed; compressed geometric radial/prefix table sum implemented and charged; C11-10 adaptive extrapolation and C11-19 DP height accounting available;
+      CM sqrt6 j=0/j=1728 and cross-combinations (C10-2/C10-4/E15/C11-01) assumed verified; localized Stage-1 rejection allowed only in rounding/localized regime; D* KEPT SYMBOLIC.
+    best passing finite-size radix tuple (arbitrary even A, conditional): a=35,d=35,g=1,A=26094,B=680896837; displayed log long=[293.428609904804,293.428609904950] local=[351.131024103204,351.131024103546] joint=[351.131024103204,351.131024103546] (D* excluded; HEURISTIC lower envelope).
+    CM special-family displayed log terms (public parameters): long=[320.000000003347,320.000000003492] local=[312.050645597657,312.050645597919] joint=[320.000000003347,320.000000003492] joint/Xn=3.010706457.
+    resource multipliers (kept separate; DO NOT add as bits across resources):
+      query multiplicity: J*+1=152185638608103800833 replaced by 1 ball query + extraction (C10-1); exact prefix/witness <=789526678304; order phase exact spheres or parity split.
+      interpolation pair addend: ratio <=2/3 (C9-1); N_rad adds +K table slot (C11-01) so W_eff=W_red+1 only if <W_C9.
+      K: K_loc ratio ~3.7647 s^2 vs K_paper (C10-4, s proxy=67 -> factor ~16899.7647 [HEURISTIC]);
+      branches: factor 1/2 (one bit, C10-E8); outer samples: C11-10 precision/nodes polynomial reductions (not Y powers).
+      height/auxiliary work: C11-19 toy factor 5.3-24x fewer outer terms (fixture only; scale DP assumed).
+      [UNRESOLVED FIRST] D* remains an unspecified 2^{O(sqrt n)} multiplier; plus unverified compressed table/CM cross-combinations;
+        no additive total cost or exact bit savings is formed; all totals remain D* times the stated separate resource expressions.
+----------------------------------------------------------------------------------------------------
+M = 4096 (n = 4099)
+  LEDGER 1 [published proof schedule]:
+    generic tuple (a,d,g)=(65,62,2), A_rad=4294967296,B=18446744073709551617,Y=340282366920938463500268095579187314689; displayed T<=D*(Y^10+Y^6 n^{d/2})
+      exact displayed log terms: long=[1280.000000000000,1280.000000000146] local=[1140.032744513592,1140.032744514130] joint_max=[1280.000000000000,1280.000000000146]; D* NOT set; K in [4Y^2=463168356949264781794717567800938523642619346239987441938884161626618860666884, D*Y^2]
+      exact partial certificate: J*=5529588462465250031279837370766233436160, J*+1 log2=[132.022367813028,132.022367813042], H1=453709822561251284667024127438916419585, N_C<=9592306918328966840842, N_ord=613907642773053877797248, Y^4 log2=[512.000000000000,512.000000000015], N>=463168356949264781794717567800938523642619346239987441938884161626618860666885.
+      [UNRESOLVED FIRST] D* unspecified and hidden numeric K,N,W,e,M0,s,V_* not determined by n; row stops; no exact total cost claimed.
+    CM special tuple (j=0/j=1728 only) (a,d24,g)=(65,87,1), A_rad=4294967296,B=18446744073709551617,Y=18446744073709551617; h1<=m_places+1=34; displayed T<=D*(Y^10+Y^6 n^{d/4})
+      exact displayed log terms: long=[640.000000000000,640.000000000146] local=[645.022973973246,645.022973973650] joint_max=[645.022973973246,645.022973973650] joint/Xn=2.794245422; leading constant sqrt6 only special family.
+      [UNRESOLVED FIRST] same D*/hidden-factor dependency; row stops; sqrt6 is asymptotic special-family bound, not exact implementation cost.
+  LEDGER 2 [conventional random-access implementation]:
+    stack: published generic params + C9-1 shifts + C10-2 signed chain (worst-case factors) + branch pairing (exact sphere order) +
+           C10-1 ball aggregation in log phase (prefix extraction, not moment) + C11-08 transposed + C11-10 adaptive extrapolation + C11-19 cheap height accounting.
+    exact partial certificate before unresolved dependency:
+      C9-1 pair-addend ratio <=(2J0-1)/(3J0) ~2/3: uniform log2 saving ~0.584963 bits; exact pair proxy log2 [606.916951965046,606.916951965060] -> [606.331989464321,606.331989464335] (r0=1,J0 proxy=392173112839806975954240852369397838136916159585414990452090520877561912005852033489936228454401) [HEURISTIC proxy]. 
+      C10-2: h0<=125 (unsigned proxy), h1<=62; branch pairing halves branch calls 2^s->2^(s-1).
+      C10-1 exact query multiplicity: radius scan/center J*+1=5529588462465250031279837370766233436161 (log2 [132.022367813028,132.022367813042]) -> 1 ball query; prefix/witness <=9518233941705291817536 (log2 [73.011183906507,73.011183906521]);
+        detection saving ~132.022368 bits/center (ball vs sphere); prefix worst-case all-balls saving ~59.011184 bits/center.
+      C11-08: node count unchanged N; accumulator 1 R-record vs N interpolant; weight gen O(N^2+NK+K^2) naive, storage ~N+1 records vs ~2N+K+1.
+      C11-10: scenarios (Lambda0=64/256/1024): paper nodes 65537/262145/1048577 -> adaptive 104/318/1032; precision bits 1048576/4194304/16777216 -> 702/2748/10845.
+      C11-19: toy S0->S3e log2 U 158.9001->33.8574, primes 24->7, X-pts 1032->196, outer terms 30960->5880 (toy fixture; scale DP unproven).
+      [UNRESOLVED FIRST] exact shell denominator e/M0 at target scale (no p-integral shell weights proof) and s=O(a+gd) constant/e0 for K_loc;
+        hence K,N,W,U_Z,D_Z,auxiliary-prime count and interpolation memory remain symbolic/D*-bounded; D* NOT set; row stops; no total cost claimed.
+      [CONFLICT excluded from this stack] C10-1+E15 (ball/sphere identity conflict; C11-01 ring table conditional), C10-3 (cap/moment/center unverified),
+        CM sqrt6 (special family not generic), C11-20 general (stopped), C11-01 unconditional (needs E15+C10-1 and W_eff<W_C9).
+  LEDGER 3 [optimistic lower-cost implementation, explicit assumptions; NOT exact cost]:
+    assumptions: min-even A proof-guide check assumed passed (if better); e=0 with cheap uniform p-integral shell construction assumed;
+      s=a+gd proxy assumed; compressed geometric radial/prefix table sum implemented and charged; C11-10 adaptive extrapolation and C11-19 DP height accounting available;
+      CM sqrt6 j=0/j=1728 and cross-combinations (C10-2/C10-4/E15/C11-01) assumed verified; localized Stage-1 rejection allowed only in rounding/localized regime; D* KEPT SYMBOLIC.
+    best passing finite-size radix tuple (arbitrary even A, conditional): a=64,d=64,g=1,A=4365311624,B=19055945574629517377; displayed log long=[640.468750007130,640.468750007276] local=[768.315050792502,768.315050793055] joint=[768.315050792502,768.315050793055] (D* excluded; HEURISTIC lower envelope).
+    CM special-family displayed log terms (public parameters): long=[640.000000000000,640.000000000146] local=[645.022973973246,645.022973973650] joint=[645.022973973246,645.022973973650] joint/Xn=2.794245422.
+    resource multipliers (kept separate; DO NOT add as bits across resources):
+      query multiplicity: J*+1=5529588462465250031279837370766233436161 replaced by 1 ball query + extraction (C10-1); exact prefix/witness <=9518233941705291817536; order phase exact spheres or parity split.
+      interpolation pair addend: ratio <=2/3 (C9-1); N_rad adds +K table slot (C11-01) so W_eff=W_red+1 only if <W_C9.
+      K: K_loc ratio ~3.7647 s^2 vs K_paper (C10-4, s proxy=189 -> factor ~134479.0588 [HEURISTIC]);
+      branches: factor 1/2 (one bit, C10-E8); outer samples: C11-10 precision/nodes polynomial reductions (not Y powers).
+      height/auxiliary work: C11-19 toy factor 5.3-24x fewer outer terms (fixture only; scale DP assumed).
+      [UNRESOLVED FIRST] D* remains an unspecified 2^{O(sqrt n)} multiplier; plus unverified compressed table/CM cross-combinations;
+        no additive total cost or exact bit savings is formed; all totals remain D* times the stated separate resource expressions.
+----------------------------------------------------------------------------------------------------
+M = 16384 (n = 16387)
+  LEDGER 1 [published proof schedule]:
+    generic tuple (a,d,g)=(129,115,2), A_rad=18446744073709551616,B=340282366920938463463374607431768211457,Y=115792089237316195423570985008687907853950549399482440966384333222776666062849; displayed T<=D*(Y^10+Y^6 n^{d/2})
+      exact displayed log terms: long=[2560.000000000000,2560.000000000146] local=[2341.015188116449,2341.015188117373] joint_max=[2560.000000000000,2560.000000000146]; D* NOT set; K in [4Y^2=53631231719770388398296099992823384510547895381511885178290710416489353941178242745676639928044952108868267490878383497347489899878307326048549467271987204, D*Y^2]
+      exact partial certificate: J*=3734294877903447302410164266530185028267957005466908190272507084255198430887936, J*+1 log2=[261.011227255411,261.011227255425], H1=154389452316421593898094646678250543805267399199309921288512444297035554750465, N_C<=351171402662408494294202594869584794223626, N_ord=44949939540788287269657932143306853660558080, Y^4 log2=[1024.000000000000,1024.000000000015], N>=53631231719770388398296099992823384510547895381511885178290710416489353941178242745676639928044952108868267490878383497347489899878307326048549467271987205.
+      [UNRESOLVED FIRST] D* unspecified and hidden numeric K,N,W,e,M0,s,V_* not determined by n; row stops; no exact total cost claimed.
+    CM special tuple (j=0/j=1728 only) (a,d24,g)=(129,162,1), A_rad=18446744073709551616,B=340282366920938463463374607431768211457,Y=340282366920938463463374607431768211457; h1<=m_places+1=66; displayed T<=D*(Y^10+Y^6 n^{d/4})
+      exact displayed log terms: long=[1280.000000000000,1280.000000000146] local=[1335.010697716803,1335.010697717480] joint_max=[1335.010697716803,1335.010697717480] joint/Xn=2.692708799; leading constant sqrt6 only special family.
+      [UNRESOLVED FIRST] same D*/hidden-factor dependency; row stops; sqrt6 is asymptotic special-family bound, not exact implementation cost.
+  LEDGER 2 [conventional random-access implementation]:
+    stack: published generic params + C9-1 shifts + C10-2 signed chain (worst-case factors) + branch pairing (exact sphere order) +
+           C10-1 ball aggregation in log phase (prefix extraction, not moment) + C11-08 transposed + C11-10 adaptive extrapolation + C11-19 cheap height accounting.
+    exact partial certificate before unresolved dependency:
+      C9-1 pair-addend ratio <=(2J0-1)/(3J0) ~2/3: uniform log2 saving ~0.584963 bits; exact pair proxy log2 [1127.146896002014,1127.146896002028] -> [1126.561933501303,1126.561933501318] (r0=1,J0 proxy=2036088810419935443388453720615429280815419454241784412854686850815373020737078025872555225854760951011630872609288009692204652118196444584127880617212378022377542267873673217) [HEURISTIC proxy]. 
+      C10-2: h0<=231 (unsigned proxy), h1<=115; branch pairing halves branch calls 2^s->2^(s-1).
+      C10-1 exact query multiplicity: radius scan/center J*+1=3734294877903447302410164266530185028267957005466908190272507084255198430887937 (log2 [261.011227255411,261.011227255425]) -> 1 ball query; prefix/witness <=494702687599613028836466316809070838166912 (log2 [138.505613627698,138.505613627713]);
+        detection saving ~261.011227 bits/center (ball vs sphere); prefix worst-case all-balls saving ~122.505614 bits/center.
+      C11-08: node count unchanged N; accumulator 1 R-record vs N interpolant; weight gen O(N^2+NK+K^2) naive, storage ~N+1 records vs ~2N+K+1.
+      C11-10: scenarios (Lambda0=64/256/1024): paper nodes 65537/262145/1048577 -> adaptive 104/318/1032; precision bits 1048576/4194304/16777216 -> 702/2748/10845.
+      C11-19: toy S0->S3e log2 U 158.9001->33.8574, primes 24->7, X-pts 1032->196, outer terms 30960->5880 (toy fixture; scale DP unproven).
+      [UNRESOLVED FIRST] exact shell denominator e/M0 at target scale (no p-integral shell weights proof) and s=O(a+gd) constant/e0 for K_loc;
+        hence K,N,W,U_Z,D_Z,auxiliary-prime count and interpolation memory remain symbolic/D*-bounded; D* NOT set; row stops; no total cost claimed.
+      [CONFLICT excluded from this stack] C10-1+E15 (ball/sphere identity conflict; C11-01 ring table conditional), C10-3 (cap/moment/center unverified),
+        CM sqrt6 (special family not generic), C11-20 general (stopped), C11-01 unconditional (needs E15+C10-1 and W_eff<W_C9).
+  LEDGER 3 [optimistic lower-cost implementation, explicit assumptions; NOT exact cost]:
+    assumptions: min-even A proof-guide check assumed passed (if better); e=0 with cheap uniform p-integral shell construction assumed;
+      s=a+gd proxy assumed; compressed geometric radial/prefix table sum implemented and charged; C11-10 adaptive extrapolation and C11-19 DP height accounting available;
+      CM sqrt6 j=0/j=1728 and cross-combinations (C10-2/C10-4/E15/C11-01) assumed verified; localized Stage-1 rejection allowed only in rounding/localized regime; D* KEPT SYMBOLIC.
+    best passing finite-size radix tuple (arbitrary even A, conditional): a=119,d=119,g=1,A=533090058848590489564,B=284185010843193671319948128402469192910097; displayed log long=[1377.058823529369,1377.058823529514] local=[1659.251010516382,1659.251010517335] joint=[1659.251010516382,1659.251010517335] (D* excluded; HEURISTIC lower envelope).
+    CM special-family displayed log terms (public parameters): long=[1280.000000000000,1280.000000000146] local=[1335.010697716803,1335.010697717480] joint=[1335.010697716803,1335.010697717480] joint/Xn=2.692708799.
+    resource multipliers (kept separate; DO NOT add as bits across resources):
+      query multiplicity: J*+1=3734294877903447302410164266530185028267957005466908190272507084255198430887937 replaced by 1 ball query + extraction (C10-1); exact prefix/witness <=494702687599613028836466316809070838166912; order phase exact spheres or parity split.
+      interpolation pair addend: ratio <=2/3 (C9-1); N_rad adds +K table slot (C11-01) so W_eff=W_red+1 only if <W_C9.
+      K: K_loc ratio ~3.7647 s^2 vs K_paper (C10-4, s proxy=359 -> factor ~485199.0588 [HEURISTIC]);
+      branches: factor 1/2 (one bit, C10-E8); outer samples: C11-10 precision/nodes polynomial reductions (not Y powers).
+      height/auxiliary work: C11-19 toy factor 5.3-24x fewer outer terms (fixture only; scale DP assumed).
+      [UNRESOLVED FIRST] D* remains an unspecified 2^{O(sqrt n)} multiplier; plus unverified compressed table/CM cross-combinations;
+        no additive total cost or exact bit savings is formed; all totals remain D* times the stated separate resource expressions.
+
+====================================================================================================
+SECTION 7. CORRECTED SAVINGS SUMMARY AND BEST VALID FALLBACK PER SIZE
+====================================================================================================
+Real (audit-corrected) savings that may be combined subject to the matrix:
+  * C9-1: uniform pair-addend ratio 2/3 -> 0.584963 bits; W ratio 2/3; exact node-count formula N'<=1+E*+(2J0-1)Kr0.
+  * C9-2: finite-size rounding cliff only (M=16384 published->candidate -888.98 displayed bits: 900.76=893.49+6.52+0.75 vs 11.78=0+5.81+5.97);
+          M=4096 drop 1280->768.32 min-even (or 774.03 public-A best); no leading-constant change.
+  * C10-1: removes radius multiplicity J*+1 (34.09 bits at M=256); prefix extraction leaves ~28 bits at upper radix (4.39e6 vs 1.196e15 calls);
+          moment extraction ~34 bits but UNVERIFIED; all-ball prefix worst ~12 bits/center; order-phase least-witness only.
+  * C10-2: h0 4d-1 -> 2d+1 (worst ~1/2), h1=d unchanged; e0/K worst proxy saves only ~0.23 bits at n=256; typical e0 ratio 0.95-0.99.
+  * C10-4: K_loc removes 128s^2 ->34 factor (rho~3.7647s^2; up to s^6 nodes, s^8 CRT only conditional); H1=5.727e9 and ~1.97e11-bit denom untouched.
+  * Branch pairing: exactly one bit 2^s->2^(s-1).
+  * Local shell weights: e=0 on 30/30 toy cells, would reduce M0=p^{e+1}->p; STOPPED at scale (dense H_h; no uniform proof).
+  * E15: exact-sphere only; strong wins (R2 C3 W23->6,N47->13; R3 C3 W42->16,N85->33); beats B_C9 in only 2210/9374 grid cases, loses 5940;
+          coefficient bit growth 5460/9374.
+  * E18 corrected: only h=0 W_e=1 removal; max h0 stays 5; savings 0.80-1.27 bits (not 2.15-2.48); generic rank reduction STOPPED.
+  * C11-01: W_eff=W_red+1; toy F1/F3 8 vs19, F4 13 vs24; rejected when W_eff>=W_C9; ring table interface + compressed Fourier sum required.
+  * C11-04: exact oracle 541 assertions; C11-08: no N reduction, min support N-K, dense paper weights; C11-09: dense H_h certificate, stop scale.
+  * C11-10: adaptive extrapolation 630-1016x fewer nodes, 1494-1547x fewer precision bits vs paper exact; hidden polynomial factors only.
+  * C11-19: toy S0->S3e 24->7 primes, 1032->196 X-points, 30960->5880 terms (-81%); joint optimization 0 bits; shell folding required.
+  * C11-20 localized: R-mode -55.02% calls / -40.84% term*dps; P-mode +34.01% calls; general staged STOPPED; defect/failed passes charged.
+  * CM sqrt6: verified special family j=0/j=1728 only; h1<=d/2+O(1); leading constant sqrt6 vs generic sqrt12; rank 4; no practical/ECDLP/O(n^(1/3)).
+
+Best valid fallback per size (all exact parameter-rule arithmetic; D* NOT included):
+M      published generic (a,d,g,A)        long         local        CM special d24 tuple               CM joint    
+------------------------------------------------------------------------------------------------------------------------
+256    (17,19,1,256)                      160.0002     172.1598     (17,27,1,A=256)                    160.0002    
+384    (20,23,1,1024)                     200.0000     218.8562     (20,33,1,A=1024)                   200.0000    
+521    (23,26,1,4096)                     240.0000     261.4345     (23,36,1,A=4096)                   240.0000    
+1024   (33,34,1,65536)                    320.0000     362.0717     (33,48,1,A=65536)                  320.0000    
+4096   (65,62,2,4294967296)               1280.0000    1140.0327    (65,87,1,A=4294967296)             645.0230    
+16384  (129,115,2,18446744073709551616)   2560.0000    2341.0152    (129,162,1,A=18446744073709551616) 1335.0107   
+Safe published fallback = (4.1) tuple with public A_rad; finite-size C9-2 public-A improved tuples are exact-inequality valid but
+do not change the asymptotic envelope (generic sqrt12; CM special sqrt6). Non-power-of-two A_rad is conditional on proof-guide check.
+No exact implementation total cost is asserted at any size: D* and the listed hidden/unresolved quantities remain unresolved.
+
+====================================================================================================
+SECTION 8. VERDICT AND NON-CLAIMS
+====================================================================================================
+1. Compatibility: verified local algebraic/evaluation options are largely compatible on shared standing hypotheses, with explicit exceptions:
+   - C10-1 ball vs C10-E15 exact-sphere identity: CONFLICT (C11-01 radial table is the conditional merge, not universal).
+   - C10-1/C11-01 vs C10-3 weighted ellipsoid: unverified extension; cap/full-ellipsoid and prefix/moment change the tradeoff.
+   - C10-1 order-phase rank-1 ball vs branch pairing: parity varies with radius; split parity or use exact spheres.
+   - C10-4 pole clearing vs local shell weights: different denominators, compatible but no double-counting; both preprocessing charged.
+   - CM sqrt6 vs signed chain/E15/E18/pole/ball cross-combinations: not independently verified; mark conditional, do not add savings.
+2. No leading-constant change from any finite option: generic stays L[1/2,sqrt12]; only CM matrix gate j=0/j=1728 special family
+   reaches verified sqrt6 under Zhang Thm 1.2 framework and odd-block/admissibility hypotheses. No O(n^(1/3)), practical-ECDLP,
+   or exact total-cost claim is made. D* is never zero/one; additive bit savings across resource ledgers are misleading and not used.
+3. Best valid fallback per size: published (4.1) schedule (safe public A_rad) and, for ordinary j=0/j=1728 families only, the CM d24 schedule.
+4. Rigorous partial certificate preserved: exact parameter tuples, exact integer J*,H_h,query counts,Y powers; proved bounds on K,N,W,N_f,
+   D_Z,U_Z,memory; cert log intervals; explicit first unresolved dependency per ledger; toy measurements and heuristic estimates separated.
+
+Elapsed seconds: 0.238
+Assertions/checks: internal exact-integer parameter checks executed; log2 intervals certified by exact integer squaring (width 2^-36).

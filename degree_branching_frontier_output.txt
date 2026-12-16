@@ -1,0 +1,250 @@
+
+========================================================================================
+1. Exact rational exponent frontier scan (c in [0,1], s in [0,1/2])
+========================================================================================
+Definitions:  M=n^c,  K0=L D B^(h+r)=n^s,  Kfull=(2 sqrt(p)+1) K0;
+p=n^(1+o(1)); exponents (ignoring o(1) and constants):
+  e_M   = c - 1                 (M/n term)
+  e_D   = lambda - 1 <= s - 1   (LD/n term; lambda=log_n(LD)<=s)
+  e_K   = s + c/2 - 1/2         (main KS term)
+  delta_bg(c,s) = -e_K = 1/2 - s - c/2  (guaranteed success exponent).
+  excluded for P<=n^(-delta): c + 2s <= 1 - 2 delta
+  constant-success excluded:  c + 2s < 1
+Exact grid checks passed: 13 x 13 = 169 points.
+Points with e_K=e_M: [('1', '0')] (expected only (c,s)=(1,0) on grid)
+
+Table 1. Boundary s_*(c,delta) = (1 - c - 2 delta)/2 (max s for target exponent delta; none if negative).
+For constant success replace delta by 0+ (strict): s < (1-c)/2.
+      c |  s_const=(1-c)/2 |  s*(d=1/6) |  s*(d=1/12) |  s*(d=1/24) | delta_bg at s=0
+----------------------------------------------------------------------------------------
+      0 |              1/2 |        1/3 |        5/12 |       11/24 |             1/2
+   1/12 |            11/24 |       7/24 |         3/8 |        5/12 |           11/24
+    1/6 |             5/12 |        1/4 |         1/3 |         3/8 |            5/12
+    1/4 |              3/8 |       5/24 |        7/24 |         1/3 |             3/8
+    1/3 |              1/3 |        1/6 |         1/4 |        7/24 |             1/3
+    1/2 |              1/4 |       1/12 |         1/6 |        5/24 |             1/4
+    2/3 |              1/6 |          0 |        1/12 |         1/8 |             1/6
+    3/4 |              1/8 |       none |        1/24 |        1/12 |             1/8
+    5/6 |             1/12 |       none |           0 |        1/24 |            1/12
+  11/12 |             1/24 |       none |        none |           0 |            1/24
+      1 |                0 |       none |        none |        none |               0
+
+Table 2. Excluded c-region for each s: constant success c < 1-2s;
+target delta: c <= 1-2s-2delta (equality gives n^(-delta+o(1))).
+     s |   constant success |          delta=1/6 |         delta=1/12 |         delta=1/24
+----------------------------------------------------------------------------------------
+     0 |              c < 1 |           c <= 2/3 |           c <= 5/6 |         c <= 11/12
+  1/24 |          c < 11/12 |          c <= 7/12 |           c <= 3/4 |           c <= 5/6
+  1/12 |            c < 5/6 |           c <= 1/2 |           c <= 2/3 |           c <= 3/4
+   1/6 |            c < 2/3 |           c <= 1/3 |           c <= 1/2 |          c <= 7/12
+   1/4 |            c < 1/2 |           c <= 1/6 |           c <= 1/3 |          c <= 5/12
+   1/3 |            c < 1/3 |         c=0 (o(1)) |           c <= 1/6 |           c <= 1/4
+  5/12 |            c < 1/6 |               none |         c=0 (o(1)) |          c <= 1/12
+   1/2 |         c=0 (o(1)) |               none |               none |               none
+
+Table 3. Candidate-size regimes M=n^c: max s for constant success,
+guaranteed exponent at s=0, and max s for target delta=1/6 and 1/12.
+       c |      candidate M |  s_const | delta_bg(s=0) | s*(d=1/6) | s*(d=1/12)
+----------------------------------------------------------------------------------------
+       0 |              M=1 |      1/2 |           1/2 |       1/3 |       5/12
+     1/4 |            n^1/4 |      3/8 |           3/8 |      5/24 |       7/24
+     1/3 |            n^1/3 |      1/3 |           1/3 |       1/6 |        1/4
+     1/2 |            n^1/2 |      1/4 |           1/4 |      1/12 |        1/6
+     2/3 |            n^2/3 |      1/6 |           1/6 |         0 |       1/12
+     3/4 |            n^3/4 |      1/8 |           1/8 |      none |       1/24
+     5/6 |  n^5/6 (eps=1/6) |     1/12 |          1/12 |      none |          0
+   11/12 |       n^(1-1/12) |     1/24 |          1/24 |      none |       none
+  99/100 |      n^(1-1/100) |    1/200 |         1/200 |      none |       none
+       1 |    M=n (trivial) |        0 |             0 |      none |       none
+
+Table 4. Balance point M_bal: e_M=e_K => c_bal=1+2s,
+M_bal=n^(1+2s), P_bal exponent=2s.  Best bound over M: M=1,
+delta_max(s)=1/2-s.  Also c_max(s,delta=1/6)=1-2s-1/3.
+     s |   c_bal | P_bal exp | delta_max(s) | c_max(d=1/6) | c_max(d=1/12)
+----------------------------------------------------------------------------------------
+     0 |       1 |         0 |          1/2 |          2/3 |           5/6
+  1/24 |   13/12 |      1/12 |        11/24 |         7/12 |           3/4
+  1/12 |     7/6 |       1/6 |         5/12 |          1/2 |           2/3
+   1/6 |     4/3 |       1/3 |          1/3 |          1/3 |           1/2
+   1/4 |     3/2 |       1/2 |          1/4 |          1/6 |           1/3
+   1/3 |     5/3 |       2/3 |          1/6 |   c=0 (o(1)) |           1/6
+  5/12 |    11/6 |       5/6 |         1/12 |         none |    c=0 (o(1))
+   1/2 |       2 |         1 |            0 |         none |          none
+
+========================================================================================
+2. Constants B=4+2 ln p, Fourier l1 bounds, and natural-log scaling
+========================================================================================
+Check B > 3+2 ln p > 2+ln p for every prime (natural logs).
+          p |       ln p |           B |     2+ln p |     3+2ln p | B-(3+2lnp) |  lnB/lnlnp
+----------------------------------------------------------------------------------------
+          2 |   0.693147 |    5.386294 |   2.693147 |    4.386294 |   1.000000 |        nan
+          3 |   1.098612 |    6.197225 |   3.098612 |    5.197225 |   1.000000 |  19.395467
+          5 |   1.609438 |    7.218876 |   3.609438 |    6.218876 |   1.000000 |   4.153733
+          7 |   1.945910 |    7.891820 |   3.945910 |    6.891820 |   1.000000 |   3.103101
+         11 |   2.397895 |    8.795791 |   4.397895 |    7.795791 |   1.000000 |   2.486045
+         13 |   2.564949 |    9.129899 |   4.564949 |    8.129899 |   1.000000 |   2.347875
+        101 |   4.615121 |   13.230241 |   6.615121 |   12.230241 |   1.000000 |   1.688643
+       1009 |   6.916715 |   17.833430 |   8.916715 |   16.833430 |   1.000000 |   1.489743
+      10007 |   9.211040 |   22.422080 |  11.211040 |   21.422080 |   1.000000 |   1.400668
+    1000003 |  13.815514 |   31.631027 |  15.815514 |   30.631027 |   1.000000 |   1.315465
+ 1000000007 |  20.723266 |   45.446532 |  22.723266 |   44.446532 |   1.000000 |   1.259061
+Asymptotically ln B = ln(4+2 ln p) = ln ln p + ln 2 + o(1) ~ ln ln n,
+so log_n B -> 0 like ln ln n / ln n; B itself grows like 2 ln n.
+
+Table 5. Finite-n natural-log threshold for h+r = floor(alpha*ln n/ln ln n),
+D=1, p=n.  s_exact = [h ln2 + (h+r) ln B]/ln n.  Split h=t,r=0 (L=2^t)
+vs h=0,r=t (L=1) shows the finite-n L contribution.
+     n |     ln n | ln n/lnln n | lnB/lnln n | t(a=1/6) |   s_h(t) |   s_r(t) | t_max(c=2/3,d=0) |  t_asym
+----------------------------------------------------------------------------------------------------
+1e6     |    13.82 |      5.2615 |     1.3155 |        0 |   0.0000 |   0.0000 |                0 |       0
+1e12    |    27.63 |      8.3253 |     1.2299 |        1 |   0.1728 |   0.1477 |                0 |       1
+1e18    |    41.45 |     11.1284 |     1.1988 |        1 |   0.1244 |   0.1077 |                1 |       1
+1e24    |    55.26 |     13.7739 |     1.1816 |        2 |   0.1967 |   0.1716 |                1 |       2
+1e36    |    82.89 |     18.7645 |     1.1623 |        3 |   0.2109 |   0.1858 |                2 |       3
+1e48    |   110.52 |     23.4896 |     1.1511 |        3 |   0.1658 |   0.1470 |                3 |       3
+Finite-n correction: lnB/lnln n = 1 + ln2/lnln n + o(1/lnln n) > 1, so
+t=floor(alpha ln n/lnln n) often has s_exact > alpha; at n=1e12 the
+h+r=1, c=2/3, D=1 point is already slightly beyond the asymptotic boundary.
+As n grows, s_exact -> alpha and the boundary s=alpha is recovered.
+
+Table 6. Linear h+r: t=ceil(beta ln n), D=1, h=t,r=0 (p=n).
+s_exact = t(ln2+lnB)/ln n = beta(lnB+ln2) -> theta(log log n).
+     n |     ln n |  s(t=0.1 ln n) |  s(t=1.0 ln n) |  2s>=1 (vacuous even c=0)?
+----------------------------------------------------------------------------------------
+1e6     |    13.82 |         0.6004 |         4.2027 |                   True
+1e12    |    27.63 |         0.5185 |         4.8389 |                   True
+1e18    |    41.45 |         0.6222 |         5.2267 |                   True
+1e24    |    55.26 |         0.5900 |         5.5065 |                   True
+1e36    |    82.89 |         0.6327 |         5.8352 |                   True
+1e48    |   110.52 |         0.6633 |         6.1358 |                   True
+Once 2s>=1 even M=1 (c=0) is not excluded; s grows like beta loglog n.
+
+Table 7. B-sharpness sensitivity at n=1e12, c=2/3, delta=0, D=1, h=t,r=0:
+  B=4+2 ln n (proof)              : lnB=4.0820, s(t=1)=0.1728, t_max(c=2/3,d=0)=0, boundary asymptotic t*=1.3875
+  B'=3+2 ln n (lift)              : lnB=4.0650, s(t=1)=0.1722, t_max(c=2/3,d=0)=0, boundary asymptotic t*=1.3875
+  B''=2+ln n (p=n interval only)  : lnB=3.3888, s(t=1)=0.1477, t_max(c=2/3,d=0)=1, boundary asymptotic t*=1.3875
+
+========================================================================================
+3. Finite Fourier l1 checks on tiny primes (interval and lift factors)
+========================================================================================
+  p= 2: all    6 intervals/complements max l1=1.000000 <= 2+ln p=2.693147 < B=5.386294
+  p= 3: all   12 intervals/complements max l1=1.333333 <= 2+ln p=3.098612 < B=6.197225
+  p= 5: all   30 intervals/complements max l1=1.600000 <= 2+ln p=3.609438 < B=7.218876
+  p= 7: all   56 intervals/complements max l1=1.714286 <= 2+ln p=3.945910 < B=7.891820
+  p=11: all  132 intervals/complements max l1=1.913941 <= 2+ln p=4.397895 < B=8.795791
+  p=13: all  182 intervals/complements max l1=1.981202 <= 2+ln p=4.564949 < B=9.129899
+  p=17: all  306 intervals/complements max l1=2.087447 <= 2+ln p=4.833213 < B=9.666427
+  p=19: all  380 intervals/complements max l1=2.136462 <= 2+ln p=4.944439 < B=9.888878
+  p=23: all  552 intervals/complements max l1=2.214640 <= 2+ln p=5.135494 < B=10.270988
+  Global max interval l1=2.214640: all pass.
+  lift (p,n)=( 2, 3), all a=1..n-1: max l1=1.366025; <=3+2lnp=4.386294<B=5.386294
+  lift (p,n)=( 3, 2), all a=1..n-1: max l1=1.666667; <=3+2lnp=5.197225<B=6.197225
+  lift (p,n)=( 5, 7), all a=1..n-1: max l1=1.966062; <=3+2lnp=6.218876<B=7.218876
+  lift (p,n)=( 7, 5), all a=1..n-1: max l1=2.147302; <=3+2lnp=6.891820<B=7.891820
+  lift (p,n)=(11,13), all a=1..n-1: max l1=2.479184; <=3+2lnp=7.795791<B=8.795791
+  lift (p,n)=(13,19), all a=1..n-1: max l1=2.590517; <=3+2lnp=8.129899<B=9.129899
+  lift (p,n)=(17,23), all a=1..n-1: max l1=2.762434; <=3+2lnp=8.666427<B=9.666427
+  lift (p,n)=(19,23), all a=1..n-1: max l1=2.833047; <=3+2lnp=8.888878<B=9.888878
+  lift (p,n)=(23,31), all a=1..n-1: max l1=2.956318; <=3+2lnp=9.270988<B=10.270988
+  lift (p,n)=(11,11), all a=1..n-1: max l1=1.000000; p=n: l1=1
+  Global max lift l1=2.956318: all pass; no hidden p-power factor.
+
+========================================================================================
+4. Full formula checks: valid toy trees, fixture relation p~n, large-n constants
+========================================================================================
+Fixtures (prime-order #E(F_p)=n; Hasse |p-n|<=2 sqrt(n)+1):
+   name |   p |   n |      p/n | |p-n| | 2sqrt(n)+1
+------------------------------------------------------------
+ E11_13 |  11 |  13 |   0.8462 |     2 |     8.2111
+ E13_19 |  13 |  19 |   0.6842 |     6 |     9.7178
+ E17_23 |  17 |  23 |   0.7391 |     6 |    10.5917
+ E19_23 |  19 |  23 |   0.8261 |     4 |    10.5917
+ E23_31 |  23 |  31 |   0.7419 |     8 |    12.1355
+In all fixtures p=n^(1+o(1)); Hasse forces p/n->1 for prime #E(F_p)=n,
+whereas a proper prime-order subgroup need not satisfy p=n^(1+o(1)).
+
+Single leaf, fixed C={0,1,2} on E11_13: h=0,D=0,r=0,M=3,
+  terms M/n=0.230769, LD/n=0.000000, main=0.000000, RHS=0.230769;
+  actual P=3/13=0.230769; equality (bound valid, zero-frequency term only).
+
+Valid depth-1 tree on E11_13: test x(P)<=4 (deg_inf x=2), leaves C0={0,1},
+  C1={2,3}, h=1,L=2,D=2,r=0,M=2; good inputs=12, pole inputs=1<=D=2,
+  successes on good inputs=3; terms: M/n=0.153846, LD/n=0.307692,
+  main=29.215679, RHS=29.677217; actual good-input P=0.230769 <= RHS.
+  Note D includes output degrees; LD/n uses D directly (not B^(h+r)); M/n is
+  not LM/n.  Tiny n makes the +1/(2sqrt(p)+1) constants dominate (RHS>1).
+
+Synthetic exact-formula evaluation at n=p=10^60 (not a claimed algorithm;
+checks factors/constants against asymptotic n^(-delta_bg)).
+B=4+2 ln n=280.3102, ln B=5.635897
+ h  r     c |  s_exact | delta_bg |       M/n |     LD/n |  RHS(cap1) | 2 n^-delta |  ratio
+------------------------------------------------------------------------------------------
+ 0  0  0.00 |   0.0000 |   0.5000 |  1.00e-60 | 1.00e-60 |      2e-30 |  2.000e-30 | 1.00000
+ 0  0  0.67 |   0.0000 |   0.1667 |  1.00e-20 | 1.00e-60 |      2e-10 |  2.000e-10 | 1.00000
+ 0  1  0.67 |   0.0408 |   0.1259 |  1.00e-20 | 1.00e-60 |  5.606e-08 |  5.606e-08 | 1.00000
+ 1  1  0.67 |   0.0866 |   0.0801 |  1.00e-20 | 2.00e-60 |  3.143e-05 |  3.143e-05 | 1.00000
+ 0  2  0.67 |   0.0816 |   0.0851 |  1.00e-20 | 1.00e-60 |  1.571e-05 |  1.571e-05 | 1.00000
+ 0  2  0.50 |   0.0816 |   0.1684 |  1.00e-30 | 1.00e-60 |  1.571e-10 |  1.571e-10 | 1.00000
+ 0  2  0.99 |   0.0816 |  -0.0766 |  2.51e-01 | 1.00e-60 |          1 |    vacuous |      -
+ 0  3  0.67 |   0.1224 |   0.0443 |  1.00e-20 | 1.00e-60 |   0.004405 |  4.405e-03 | 1.00000
+For non-vacuous rows main = (2+1/sqrt(n)) n^(-delta_bg) (ratio -> 1), confirming
+that (2 sqrt(p)+1), sqrt(M), and B^(h+r) are placed with no extra/missing factor.
+
+========================================================================================
+5. Candidate algorithms vs the bound (BSGS, Pollard rho, trivial enumeration)
+========================================================================================
+Actual toy runs (deterministic; k=7 or smaller nonzero):
+fixture |   n | m=floor(sqrt n)+1 | BSGS baby | BSGS giant | BSGS k | rho steps | rho k
+--------------------------------------------------------------------------------------------
+ E11_13 |  13 |                 4 |         4 |          2 |      7 |         9 |     7
+ E13_19 |  19 |                 5 |         5 |          2 |      7 |         8 |     7
+ E17_23 |  23 |                 5 |         5 |          2 |      7 |        15 |     7
+ E19_23 |  23 |                 5 |         5 |          2 |      7 |         5 |     7
+ E23_31 |  31 |                 6 |         6 |          2 |      7 |         6 |     7
+Both BSGS and rho succeed on all fixtures; their cost is ~O(sqrt n) group ops.
+
+Embeddings into the comparison-tree model and the resulting RHS:
+(RHS(h,D,r,M) = M/n + 2^h D/n + 2^h(2sqrt(p)+1)D B^(h+r) sqrt(M)/n)
+fixture |                          embedding |  h |  D |    M |          RHS | P_alg
+--------------------------------------------------------------------------------------------
+ E11_13 |         trivial enum (fixed C=Z_n) |  0 |  0 |   13 |            1 |   1.0
+ E11_13 | BSGS naive single-leaf M=m [INVALID] |  0 |  0 |    4 |      INVALID |   1.0
+ E11_13 |           BSGS tree L>=m, D=1, M=m |  2 |  1 |    4 |          364 |   1.0
+ E11_13 |      BSGS/rho depth L>=n, D=1, M=1 |  4 |  1 |    1 |    5.623e+04 |   1.0
+ E13_19 |         trivial enum (fixed C=Z_n) |  0 |  0 |   19 |            1 |   1.0
+ E13_19 | BSGS naive single-leaf M=m [INVALID] |  0 |  0 |    5 |      INVALID |   1.0
+ E13_19 |           BSGS tree L>=m, D=1, M=m |  3 |  1 |    5 |         5884 |   1.0
+ E13_19 |      BSGS/rho depth L>=n, D=1, M=1 |  5 |  1 |    1 |    8.773e+05 |   1.0
+ E17_23 |         trivial enum (fixed C=Z_n) |  0 |  0 |   23 |            1 |   1.0
+ E17_23 | BSGS naive single-leaf M=m [INVALID] |  0 |  0 |    5 |      INVALID |   1.0
+ E17_23 |           BSGS tree L>=m, D=1, M=m |  3 |  1 |    5 |         6496 |   1.0
+ E17_23 |      BSGS/rho depth L>=n, D=1, M=1 |  5 |  1 |    1 |    1.086e+06 |   1.0
+ E19_23 |         trivial enum (fixed C=Z_n) |  0 |  0 |   23 |            1 |   1.0
+ E19_23 | BSGS naive single-leaf M=m [INVALID] |  0 |  0 |    5 |      INVALID |   1.0
+ E19_23 |           BSGS tree L>=m, D=1, M=m |  3 |  1 |    5 |         7310 |   1.0
+ E19_23 |      BSGS/rho depth L>=n, D=1, M=1 |  5 |  1 |    1 |    1.279e+06 |   1.0
+ E23_31 |         trivial enum (fixed C=Z_n) |  0 |  0 |   31 |            1 |   1.0
+ E23_31 | BSGS naive single-leaf M=m [INVALID] |  0 |  0 |    6 |      INVALID |   1.0
+ E23_31 |           BSGS tree L>=m, D=1, M=m |  3 |  1 |    6 |         7255 |   1.0
+ E23_31 |      BSGS/rho depth L>=n, D=1, M=1 |  5 |  1 |    1 |     1.25e+06 |   1.0
+Model-valid embeddings all have RHS>=1 (trivial), hence no violation.
+The 'INVALID' naive BSGS row has RHS=m/n<1 while BSGS succeeds with P=1:
+it fails the model because its candidate set depends on Q/coordinates and on
+table lookup, not on a fixed leaf residual set C_l plus affine lifts.
+A full-depth tree needs L~n leaves (LD/n>=1) and/or h~log n makes B^h
+super-polynomial; a depth-(1/2)log2 n tree is already killed by B^h.
+
+Toy counterexample to UNRESTRICTED nonlinear/coordinate-dependent leaf output:
+E11_13: Phi(P)=DL_table(P), one leaf, M=1, h=D=r=0: success=13/13, P=1 > RHS=0.076923=M/n.
+This is outside the verified model (C_l must be fixed; outputs only affine lifts).
+It shows any extension to unrestricted Phi is FALSE without restricting/charging
+the description/evaluation cost of the coordinate-dependent generator.
+
+========================================================================================
+6. Summary of deterministic checks
+========================================================================================
+All assertions passed: exact exponent/region identities; B/log inequalities;
+finite Fourier l1 norms; toy model-valid embeddings have RHS>=1; invalid BSGS
+embedding and lookup-table counterexample correctly flagged outside model.
+Runtime (script timer): 0.061 s
+No existing workspace file was modified.  No O(n^(1/3))/ECDLP claim.

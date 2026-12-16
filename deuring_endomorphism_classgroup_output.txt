@@ -1,0 +1,39 @@
+Deuring / endomorphism-ring / class-group obstruction toy
+Ordinary prime-order curves E/F_p: D=t^2-4p, Cl(D) vs E(F_p).
+
+--- T101 p=101 a=59 b=6 n=107 G=(78, 4) ---
+  trace t=-5, D=t^2-4p=-379, fundamental D_K=-379, conductor f=1
+  h(D)=3 (reduced forms), h(D_K)=3; n prime=True; h(D)<n=True, h(D_K)<n=True, n divides h? False
+  pi=identity on 10 random P in E(F_p): True; (a+b*pi)P=[a+b]P: True
+  random trace controls (t',D',h(D'),h<n): [(7, -355, 4, True), (11, -283, 3, True), (17, -115, 2, True), (-11, -283, 3, True), (9, -323, 4, True)]
+  obstruction: group orders n=107 prime and |Cl|<=max(h,hK)=3<n;
+    no nontrivial homomorphism E(F_p) -> Cl(D) (Lagrange/triviality).
+
+--- T211 p=211 a=166 b=158 n=227 G=(155, 121) ---
+  trace t=-15, D=t^2-4p=-619, fundamental D_K=-619, conductor f=1
+  h(D)=5 (reduced forms), h(D_K)=5; n prime=True; h(D)<n=True, h(D_K)<n=True, n divides h? False
+  pi=identity on 10 random P in E(F_p): True; (a+b*pi)P=[a+b]P: True
+  random trace controls (t',D',h(D'),h<n): [(-1, -843, 6, True), (3, -835, 6, True), (3, -835, 6, True), (-21, -403, 2, True), (15, -619, 5, True)]
+  obstruction: group orders n=227 prime and |Cl|<=max(h,hK)=5<n;
+    no nontrivial homomorphism E(F_p) -> Cl(D) (Lagrange/triviality).
+
+--- T1009 p=1009 a=1 b=14 n=1013 G=(0, 425) ---
+  trace t=-3, D=t^2-4p=-4027, fundamental D_K=-4027, conductor f=1
+  h(D)=9 (reduced forms), h(D_K)=9; n prime=True; h(D)<n=True, h(D_K)<n=True, n divides h? False
+  pi=identity on 10 random P in E(F_p): True; (a+b*pi)P=[a+b]P: True
+  random trace controls (t',D',h(D'),h<n): [(5, -4011, 20, True), (-21, -3595, 8, True), (-27, -3307, 9, True), (-39, -2515, 6, True), (-5, -4011, 20, True)]
+  obstruction: group orders n=1013 prime and |Cl|<=max(h,hK)=9<n;
+    no nontrivial homomorphism E(F_p) -> Cl(D) (Lagrange/triviality).
+
+--- J0_67 CM j=0 p=67 a=0 b=7 n=79 G=(2, 22) ---
+  trace t=-11, D=-147, D_K=-3, conductor f=7, h(D)=2, h(D_K)=1<n? True
+  automorphism omega=29 (omega^2+omega+1=0 mod p), scalar lambda=23 on E(F_p), lambda^2+lambda+1=0 mod n: True
+  CM extra endomorphism acts as scalar [lambda] on cyclic E(F_p);
+  it gives GLV scalar-mult speedup only, not an independent point action.
+
+Conclusion: class group Cl(O) lives on the isogeny class of curves,
+not on E(F_p) points; |Cl|=O(sqrt(p)log p)=o(n), so no nontrivial group
+homomorphism E(F_p)->Cl(O). Generic End(E)=Z[pi] acts on E(F_p) as
+[a+b] (already integer scalar multiplication); CM extra automorphisms
+act as known scalars [lambda]. No point-DLP transfer to class group/
+endomorphism lattice; no sub-rho or n^(1/3) algorithm follows.

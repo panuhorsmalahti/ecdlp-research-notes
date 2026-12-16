@@ -1,0 +1,191 @@
+====================================================================================================
+SINGLE-FREQUENCY COMPLEX PHASE RECOVERY (Codex priority 2) - small-field diagnostic
+Ordinary prime-field curves, prime n, G generator; toy known-label diagnostics only.
+No O(n^(1/3)) or ECDLP claim; tests whether preregistered features exhibit coherence.
+====================================================================================================
+
+[A] Fixtures and preregistered features
+  Features F(P)=exp(2*pi*i*f(P)/p), F=0 at poles/O:
+    x (D=2), y (D=3),
+    orbit-pole f=y*sum_{j=1}^M w_j/(x-x([j]G)) with M=floor(n^(1/3)/2), D=2M+1,
+    residues w_j = j (lin), j^2 (quad), 1 (unif; log derivative), 1/j (invj).
+  Controls per fixture: 8 random residues on same orbit poles (RW),
+                        8 random pole locations J with w_j=j (RP).
+  Frequencies: xi=1 primary; xi=0 and all-frequency max also recorded.
+  KS ceiling: |mu_xi| <= 2*D*sqrt(p)/n  =>  |mu_xi|*sqrt(n)/D <= 2*sqrt(p/n).
+
+    fixture         p         n         M         D   n^(1/3)  n^(-1/6) sqrt(p/n)      KS_R  order_ok  count_ok
+       T101       101       107         2         5     4.747    0.4590    0.9716    1.9431       yes       yes
+       T211       211       227         3         7     6.100    0.4049    0.9641    1.9282       yes       yes
+      T1009      1009      1013         5        11    10.043    0.3155    0.9980    1.9960       yes       yes
+      T2003      2003      2039         6        13    12.681    0.2808    0.9911    1.9823       yes       yes
+      T3001      3001      3019         7        15    14.453    0.2630    0.9970    1.9940       yes       yes
+      T4001      4001      3917         7        15    15.763    0.2519    1.0107    2.0213       yes       yes
+      T8009      8009      7963         9        19    19.969    0.2238    1.0029    2.0058       yes       yes
+     T16001     16001     16193        12        25    25.299    0.1988    0.9941    1.9881       yes       yes
+     T32003     32003     31699        15        31    31.648    0.1778    1.0048    2.0096       yes       yes
+     T64007     64007     64153        20        41    40.032    0.1581    0.9989    1.9977       yes       yes
+
+[B] Numerator construction, direct sums and coherence
+  (Direct sums: mu0=mean F, mu1=mean F*exp(-2*pi*i*a/n); FFT for full spectrum.)
+
+  Numerator/sample verification (all fixtures, each orbit-pole feature):
+    H(x_j)=0, A(x_j)=w_j*H'(x_j), deg H=M, deg A<=M-1, support=n-D,
+    and rational evaluation equals partial fractions on sampled points: ALL PASS.
+    (Build cost in toy: naive O(M^2) polynomial ops; M<=20 here.)
+
+[C] Coherence measurements at frequency xi=1
+  R(F)=|mu_1|*sqrt(n)/D(F); D(x)=2, D(y)=3, D(orbit-pole)=2M+1.
+  R_rand~0.886/D is the Rayleigh random-phase mean with std 1/sqrt(n).
+  Hypothesis |mu|>=n^{-1/6} means R >= n^{1/3}/D ~ 1; random means R ~ 1/D.
+
+   fixture        n        D   n^-1/6      R_x      R_y    R_lin   R_quad   R_unif   R_invj   RW_med   RW_max   RP_med   RP_max   R_rand     R_KS
+      T101      107        5   0.4590   0.5244   0.3550   0.3799   0.0992   0.1043   0.1549   0.2037   0.3535   0.0767   0.2218   0.1772   1.9431
+      T211      227        7   0.4049   0.4371   0.4275   0.0424   0.0095   0.1007   0.0065   0.0925   0.2976   0.1557   0.3255   0.1266   1.9282
+     T1009     1013       11   0.3155   0.1382   0.0381   0.1869   0.0136   0.0801   0.0319   0.0100   0.1769   0.0406   0.1500   0.0806   1.9960
+     T2003     2039       13   0.2808   0.5178   0.3035   0.0422   0.0254   0.0538   0.0936   0.0399   0.1522   0.0673   0.1704   0.0682   1.9823
+     T3001     3019       15   0.2630   0.4845   0.3304   0.0300   0.1046   0.0216   0.0091   0.0544   0.1250   0.0447   0.0946   0.0591   1.9940
+     T4001     3917       15   0.2519   0.5573   0.3678   0.0584   0.0009   0.0213   0.0086   0.0630   0.1612   0.0477   0.1303   0.0591   2.0213
+     T8009     7963       19   0.2238   0.3936   0.0019   0.0284   0.0880   0.0181   0.0203   0.0361   0.1236   0.0326   0.1280   0.0466   2.0058
+    T16001    16193       25   0.1988   0.3180   0.0040   0.0291   0.0031   0.0529   0.0197   0.0198   0.0461   0.0118   0.0355   0.0354   1.9881
+    T32003    31699       31   0.1778   0.3958   0.3010   0.0058   0.0040   0.0001   0.0107   0.0285   0.0680   0.0315   0.0655   0.0286   2.0096
+    T64007    64153       41   0.1581   0.6000   0.2569   0.0439   0.0396   0.0179   0.0327   0.0084   0.0332   0.0127   0.0341   0.0216   1.9977
+
+  Raw |mu_1| (frequency xi=1):
+   fixture       n    |mu_x|    |mu_y|  |mu_lin| |mu_quad| |mu_unif| |mu_invj|    RW_med    RP_med 1/sqrt(n)    n^-1/6
+      T101     107    0.1014    0.1029    0.1837    0.0479    0.0504    0.0749    0.0985    0.0371    0.0967    0.4590
+      T211     227    0.0580    0.0851    0.0197    0.0044    0.0468    0.0030    0.0430    0.0723    0.0664    0.4049
+     T1009    1013    0.0087    0.0036    0.0646    0.0047    0.0277    0.0110    0.0034    0.0140    0.0314    0.3155
+     T2003    2039    0.0229    0.0202    0.0121    0.0073    0.0155    0.0270    0.0115    0.0194    0.0221    0.2808
+     T3001    3019    0.0176    0.0180    0.0082    0.0286    0.0059    0.0025    0.0148    0.0122    0.0182    0.2630
+     T4001    3917    0.0178    0.0176    0.0140    0.0002    0.0051    0.0021    0.0151    0.0114    0.0160    0.2519
+     T8009    7963    0.0088    0.0001    0.0061    0.0187    0.0038    0.0043    0.0077    0.0069    0.0112    0.2238
+    T16001   16193    0.0050    0.0001    0.0057    0.0006    0.0104    0.0039    0.0039    0.0023    0.0079    0.1988
+    T32003   31699    0.0044    0.0051    0.0010    0.0007    0.0000    0.0019    0.0050    0.0055    0.0056    0.1778
+    T64007   64153    0.0047    0.0030    0.0071    0.0064    0.0029    0.0053    0.0014    0.0021    0.0039    0.1581
+
+[D] Frequency xi=0 and all-frequency Kohel-Shparlinski checks
+  K-S (ANTS 2000 Thm 1/Cor 1): |sum_{P in H} omega(P) e_p(f(P))| <= 2*deg(f)*sqrt(p).
+  Thus for every xi: |mu_xi| <= 2*D*sqrt(p)/n, i.e. R(F,xi) <= R_KS.
+
+     fixture     R0_lin    R0_quad    R0_unif    R0_invj       R0_x       R0_y  max_R0_RW  max_R0_RP max_R_anyfreq       R_KS       pass
+        T101     0.1252     0.2825     0.1795     0.2862     0.1777     0.0780     0.3766     0.2528     0.9565     1.9431        yes
+        T211     0.1059     0.1063     0.1273     0.0594     0.4302     0.0874     0.2588     0.2043     1.1099     1.9282        yes
+       T1009     0.0048     0.0576     0.1837     0.0767     0.2055     0.3560     0.1312     0.1849     1.3117     1.9960        yes
+       T2003     0.0502     0.0698     0.1386     0.0129     0.3907     0.1950     0.1774     0.1481     1.2588     1.9823        yes
+       T3001     0.0474     0.0574     0.0486     0.0493     0.7215     0.0627     0.1383     0.1689     1.3170     1.9940        yes
+       T4001     0.0995     0.0103     0.0618     0.0044     0.5649     0.8498     0.0722     0.1638     1.3468     2.0213        yes
+       T8009     0.0549     0.0073     0.0750     0.0365     0.3907     0.4186     0.1155     0.0655     1.3495     2.0058        yes
+      T16001     0.0169     0.0287     0.0600     0.0099     0.5298     0.5449     0.0574     0.0796     1.4016     1.9881        yes
+      T32003     0.0791     0.0036     0.0478     0.0493     0.5527     0.5193     0.0650     0.0426     1.3972     2.0096        yes
+      T64007     0.0060     0.0360     0.0043     0.0059     0.3278     0.1977     0.0394     0.0347     1.4436     1.9977        yes
+
+  All-frequency maxima Rmax/ R_KS:
+        T101: max_R=0.9565  KS_R=1.9431  ratio=0.4922
+        T211: max_R=1.1099  KS_R=1.9282  ratio=0.5756
+       T1009: max_R=1.3117  KS_R=1.9960  ratio=0.6571
+       T2003: max_R=1.2588  KS_R=1.9823  ratio=0.6350
+       T3001: max_R=1.3170  KS_R=1.9940  ratio=0.6605
+       T4001: max_R=1.3468  KS_R=2.0213  ratio=0.6663
+       T8009: max_R=1.3495  KS_R=2.0058  ratio=0.6728
+      T16001: max_R=1.4016  KS_R=1.9881  ratio=0.7050
+      T32003: max_R=1.3972  KS_R=2.0096  ratio=0.6953
+      T64007: max_R=1.4436  KS_R=1.9977  ratio=0.7226
+  Observed all-frequency max/KS ratio range: 0.4922..0.7226 (all below 1; no violation of the proved K-S bound).
+
+[E] Log-log scaling across the ten sizes (n=107..64153)
+      x: slope log|mu| vs log n = -0.4787 (random -0.5, hypothesis -0.167); slope log R vs log n = +0.0213 (D fixed: random R slope ~0, hypothesis R slope ~+0.167)
+      y: slope log|mu| vs log n = -0.7860 (random -0.5, hypothesis -0.167); slope log R vs log n = -0.2860 (D fixed: random R slope ~0, hypothesis R slope ~+0.167)
+    lin: slope log|mu| vs log n = -0.5696 (random -0.5, hypothesis -0.167); slope log R vs log n = -0.3840 (D~n^(1/3): random R slope ~-0.333, hypothesis R slope ~0)
+   quad: slope log|mu| vs log n = -0.3741 (random -0.5, hypothesis -0.167); slope log R vs log n = -0.1885 (D~n^(1/3): random R slope ~-0.333, hypothesis R slope ~0)
+   unif: slope log|mu| vs log n = -0.7911 (random -0.5, hypothesis -0.167); slope log R vs log n = -0.6055 (D~n^(1/3): random R slope ~-0.333, hypothesis R slope ~0)
+   invj: slope log|mu| vs log n = -0.3274 (random -0.5, hypothesis -0.167); slope log R vs log n = -0.1418 (D~n^(1/3): random R slope ~-0.333, hypothesis R slope ~0)
+     RW median: slope log|mu| vs log n = -0.5223
+     RP median: slope log|mu| vs log n = -0.5080
+
+[F] Shifted-mean Monte-Carlo estimator (exact shift identity + RMSE)
+  Exact shifted-mean identity mu_1(Q)=exp(2*pi*i*k/n) mu_1 verified for k in {1,7,37} on all 10 fixtures; max error = 6.99e-17.
+
+  Monte-Carlo estimator RMSE on T211 / T1009 (lin feature, k=37, 300 trials):
+  (Estimator hat_mu=(1/r) sum_t F(P_{a_t}+Q) exp(-2*pi*i*a_t/n), a_t uniform.)
+   fixture      r     emp_RMSE  theory_RMSE    ratio
+      T211     64      0.12368      0.12303    1.005
+      T211    256      0.06364      0.06152    1.035
+      T211   1024      0.03148      0.03076    1.024
+      T211   4096      0.01618      0.01538    1.052
+     T1009     64      0.12433      0.12406    1.002
+     T1009    256      0.06009      0.06203    0.969
+     T1009   1024      0.03022      0.03101    0.974
+     T1009   4096      0.01555      0.01551    1.003
+
+  Required samples r_req=(1-|mu|^2)/(2*eps^2*|mu|^2) for phase std eps=0.1 rad
+  (lin feature, measured |mu_1|; compare with n and n^(1/3)):
+   fixture       n   |mu_lin|        r_req    r_req/n  r_req/n^(1/3)  hyp_r_req/n^(1/3)
+      T101     107     0.1837       1432.4      13.39         301.72              39.47
+      T211     227     0.0197     128759.4     567.22       21107.51              41.80
+     T1009    1013     0.0646      11936.2      11.78        1188.49              45.02
+     T2003    2039     0.0121     338911.5     166.21       26726.81              46.06
+     T3001    3019     0.0082     746727.9     247.34       51666.38              46.54
+     T4001    3917     0.0140     255033.7      65.11       16178.80              46.83
+     T8009    7963     0.0061    1362999.7     171.17       68255.38              47.50
+    T16001   16193     0.0057    1534747.9      94.78       60663.57              48.02
+    T32003   31699     0.0010   48534262.0    1531.10     1533556.95              48.42
+    T64007   64153     0.0071     988541.0      15.41       24693.86              48.75
+
+[G] Phase unwrapping / bit recovery (conditional pipeline test)
+  Synthetic estimator model: complex Gaussian errors variance 1/(2 r0) per
+  coordinate, r0=ceil(C/|mu|^2), C=128, so ratio-phase std ~1/(2*pi*sqrt(C))
+  =0.0141 cycles.  Hypothesis |mu|=n^{-1/6}; tol=0.075 cycles (5.3 sigma).
+
+  Adaptive residual phase unwrapping (growing multipliers, O(log n) means):
+   fixture       n  |mu|=n^-1/6   r0/mean     r0/n  trials  success avg_rounds  tot_samp/n
+      T101     107       0.4590       608   5.6822      12  12/12        1.33      13.259
+      T211     227       0.4049       781   3.4405      12  12/12        1.42       8.315
+     T1009    1013       0.3155      1286   1.2695      12  12/12        1.92       3.703
+     T2003    2039       0.2808      1624   0.7965      12  12/12        2.92       3.120
+     T3001    3019       0.2630      1850   0.6128      12  12/12        3.08       2.502
+     T4001    3917       0.2519      2018   0.5152      12  12/12        3.42       2.275
+     T8009    7963       0.2238      2557   0.3211      12  12/12        3.83       1.552
+    T16001   16193       0.1988      3239   0.2000      12  12/12        4.08       1.017
+    T32003   31699       0.1778      4051   0.1278      12  12/12        4.42       0.692
+    T64007   64153       0.1581      5125   0.0799      12  12/12        5.25       0.499
+
+  Non-adaptive [2^i]Q doubling-map interval unwrapping (backward branches):
+   fixture       n L_obs   r0/mean  trials  unique_k mean_cands  tot_samp/n
+      T101     107     9       608      12  12/12        1.00      56.822
+      T211     227    10       781      12  12/12        1.00      37.846
+     T1009    1013    12      1286      12  12/12        1.00      16.503
+     T2003    2039    13      1624      12  12/12        1.00      11.151
+     T3001    3019    14      1850      12  12/12        1.00       9.192
+     T4001    3917    14      2018      12  12/12        1.00       7.728
+     T8009    7963    15      2557      12  12/12        1.00       5.138
+    T16001   16193    16      3239      12  12/12        1.00       3.400
+    T32003   31699    17      4051      12  12/12        1.00       2.300
+    T64007   64153    18      5125      12  12/12        1.00       1.518
+
+  End-to-end planted-feature test (actual Monte-Carlo sampling, no Gaussian model):
+  F_plant[a]=u*exp(2*pi*i*a/n)+sqrt(1-u^2)*exp(2*pi*i*phi_a), u=n^{-1/6},
+  phi_a uniform random; measured |mu_1| and adaptive decoder on actual samples.
+   fixture      n       u |mu_plant|      r0  trials   success avg_rounds
+      T101    107  0.4590     0.4973     518       8   8/8         1.25
+      T211    227  0.4049     0.4391     664       8   8/8         1.38
+     T1009   1013  0.3155     0.3190    1258       8   8/8         2.62
+
+[H] Summary and verdict
+  Preregistered orbit-pole R=|mu|*sqrt(n)/D over all 10 fixtures:
+    range 0.0001..0.3799, median 0.0295
+  All 160 random controls R range 0.0001..0.3535, median 0.0370
+  Hypothesis threshold |mu|>=n^(-1/6) corresponds to R~1; observed max R=0.3799.
+  KS ceiling R_KS=2*sqrt(p/n) ranges 1.928..2.021; observed all-frequency max R/KS <= 0.723.
+  Proved: K-S bound applies to every scalar frequency (unramified character);
+          exact shifted-mean phase identity; Monte-Carlo variance <= 1/r;
+          conditional sample complexity soft-O(build + D + |mu|^{-2}).
+  Empirical: no preregistered feature or random control approaches |mu|~n^{-1/6}
+             or R~1; |mu| decays at the random -1/2 slope, R at the -1/3 slope.
+             Orbit-pole nonuniform residues give no visible advantage over controls.
+  Open: whether any public bounded feature (outside tested families) attains
+        n^{-1/6-o(1)} coherence at a known frequency; no construction known.
+  Cost (conditional): O~(build + D + |mu|^{-2}) time/memory, no n-table;
+        under |mu|>=n^{-1/6-o(1)} this would be O~(n^{1/3}) conditional, NOT claimed.
+
+  Runtime: 1.71 s

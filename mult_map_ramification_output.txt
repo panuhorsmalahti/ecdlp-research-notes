@@ -1,0 +1,280 @@
+Idea 19 toy: ramification, critical values, monodromy and low-degree
+resolvents of x([k]P) = phi_k(x(P)) on short Weierstrass curves.
+Python 3.13.14; sympy 1.14.0; deterministic seed=20261216
+No ECDLP/O(n^(1/3)) claim: this is an exact small-k diagnostic study.
+
+==============================================================================
+SECTION 1. Curves, point counts, rational 2-torsion, generators
+==============================================================================
+E_A: E: y^2 = x^3 + (-1)x + (0) over F_43; #E(F_p)=44=4*11, n=11 prime
+   2-division polynomial x^3+ax+b factor degrees [1^3]; rational roots e_i in F_p: [0, 1, 42]
+   prime-order generator G = (24, 30); [n]G=O; affine points enumerated: 43 (+O)
+E_B: E: y^2 = x^3 + (1)x + (4) over F_23; #E(F_p)=29=1*29, n=29 prime
+   2-division polynomial x^3+ax+b factor degrees [3]; rational roots e_i in F_p: []
+   prime-order generator G = (0, 2); [n]G=O; affine points enumerated: 28 (+O)
+E_C: E: y^2 = x^3 + (1)x + (6) over F_29; #E(F_p)=38=2*19, n=19 prime
+   2-division polynomial x^3+ax+b factor degrees [1,2]; rational roots e_i in F_p: [16]
+   prime-order generator G = (23, 25); [n]G=O; affine points enumerated: 37 (+O)
+
+==============================================================================
+SECTION 2. Verify phi_k = A_k/B_k, deg = k^2, on F_p and F_{p^2}
+==============================================================================
+Theory: x([k]P)=x - psi_{k-1}psi_{k+1}/psi_k^2; for p not | k,
+A_k monic deg k^2, B_k deg k^2-1 (leading coeff k^2), gcd(A_k,B_k)=1.
+Infinity is a simple pole of phi_k (deg A - deg B = 1); finite poles are k-torsion x-values.
+
+Curve E_A (p=43):
+  k | degA (k^2) | degB (k^2-1) | lc(A) lc(B) | gcd=1 | matches on E(F_p) | matches on 8 E(F_p^2) points
+  1 |    1 (  1) |    0 (  0) |  1    1 | YES | 43/43 | 8/8
+  2 |    4 (  4) |    3 (  3) |  1    4 | YES | 43/43 | 8/8
+  3 |    9 (  9) |    8 (  8) |  1    9 | YES | 43/43 | 8/8
+  4 |   16 ( 16) |   15 ( 15) |  1   16 | YES | 43/43 | 8/8
+  5 |   25 ( 25) |   24 ( 24) |  1   25 | YES | 43/43 | 8/8
+  6 |   36 ( 36) |   35 ( 35) |  1   36 | YES | 43/43 | 8/8
+  7 |   49 ( 49) |   48 ( 48) |  1    6 | YES | 43/43 | 8/8
+
+Curve E_B (p=23):
+  k | degA (k^2) | degB (k^2-1) | lc(A) lc(B) | gcd=1 | matches on E(F_p) | matches on 8 E(F_p^2) points
+  1 |    1 (  1) |    0 (  0) |  1    1 | YES | 28/28 | 8/8
+  2 |    4 (  4) |    3 (  3) |  1    4 | YES | 28/28 | 8/8
+  3 |    9 (  9) |    8 (  8) |  1    9 | YES | 28/28 | 8/8
+  4 |   16 ( 16) |   15 ( 15) |  1   16 | YES | 28/28 | 8/8
+  5 |   25 ( 25) |   24 ( 24) |  1    2 | YES | 28/28 | 8/8
+  6 |   36 ( 36) |   35 ( 35) |  1   13 | YES | 28/28 | 8/8
+  7 |   49 ( 49) |   48 ( 48) |  1    3 | YES | 28/28 | 8/8
+
+Curve E_C (p=29):
+  k | degA (k^2) | degB (k^2-1) | lc(A) lc(B) | gcd=1 | matches on E(F_p) | matches on 8 E(F_p^2) points
+  1 |    1 (  1) |    0 (  0) |  1    1 | YES | 37/37 | 8/8
+  2 |    4 (  4) |    3 (  3) |  1    4 | YES | 37/37 | 8/8
+  3 |    9 (  9) |    8 (  8) |  1    9 | YES | 37/37 | 8/8
+  4 |   16 ( 16) |   15 ( 15) |  1   16 | YES | 37/37 | 8/8
+  5 |   25 ( 25) |   24 ( 24) |  1   25 | YES | 37/37 | 8/8
+  6 |   36 ( 36) |   35 ( 35) |  1    7 | YES | 37/37 | 8/8
+  7 |   49 ( 49) |   48 ( 48) |  1   20 | YES | 37/37 | 8/8
+
+All phi_k shape/degree/gcd and point-formula checks passed (including non-F_p points).
+
+==============================================================================
+SECTION 3. Critical points, ramification, critical values
+==============================================================================
+For phi_k=A/B: finite critical points = roots of C=A'B-AB' (plus included multiple poles),
+C has degree 2k^2-2 = total ramification (domain infinity unramified).
+Expected branch values over alg closure: {e_1,e_2,e_3} for k=2; {e_1,e_2,e_3,infinity} for k>=3,
+where e_i are the three roots of x^3+ax+b (2-torsion x-coordinates).
+All critical values lie in E[2] x-coordinates or infinity: postcritically finite and k-independent set.
+
+Curve E_A (p=43), 2-division factor degrees [1^3]:
+  k=2: d= 4 degC= 6=RH  6 [OK]; C squarefree=True, all local e=2; C factor degrees=[2^3] (#irreducible factors=3); #crit pts=6 (poles over inf: 0, nonpole: 6); 2-division factors hit 3/3; infinity critical value=False (expected False); 2-torsion: poles->inf [OK]
+        E_A linear factors of C (F_p-rational critical points) by critical value e_i: {}; non-rational critical factors total degree 6
+  k=3: d= 9 degC=16=RH 16 [OK]; C squarefree=True, all local e=2; C factor degrees=[2^8] (#irreducible factors=8); #crit pts=16 (poles over inf: 4, nonpole: 12); 2-division factors hit 3/3; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+        E_A linear factors of C (F_p-rational critical points) by critical value e_i: {}; non-rational critical factors total degree 16
+  k=4: d=16 degC=30=RH 30 [OK]; C squarefree=True, all local e=2; C factor degrees=[2^3,4^6] (#irreducible factors=9); #crit pts=30 (poles over inf: 6, nonpole: 24); 2-division factors hit 3/3; infinity critical value=True (expected True); 2-torsion: poles->inf [OK]
+        E_A linear factors of C (F_p-rational critical points) by critical value e_i: {}; non-rational critical factors total degree 30
+  k=5: d=25 degC=48=RH 48 [OK]; C squarefree=True, all local e=2; C factor degrees=[4^12] (#irreducible factors=12); #crit pts=48 (poles over inf: 12, nonpole: 36); 2-division factors hit 3/3; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+        E_A linear factors of C (F_p-rational critical points) by critical value e_i: {}; non-rational critical factors total degree 48
+  k=6: d=36 degC=70=RH 70 [OK]; C squarefree=True, all local e=2; C factor degrees=[2^11,4^12] (#irreducible factors=23); #crit pts=70 (poles over inf: 16, nonpole: 54); 2-division factors hit 3/3; infinity critical value=True (expected True); 2-torsion: poles->inf [OK]
+        E_A linear factors of C (F_p-rational critical points) by critical value e_i: {}; non-rational critical factors total degree 70
+  k=7: d=49 degC=96=RH 96 [OK]; C squarefree=True, all local e=2; C factor degrees=[2^48] (#irreducible factors=48); #crit pts=96 (poles over inf: 24, nonpole: 72); 2-division factors hit 3/3; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+        E_A linear factors of C (F_p-rational critical points) by critical value e_i: {}; non-rational critical factors total degree 96
+
+Curve E_B (p=23), 2-division factor degrees [3]:
+  k=2: d= 4 degC= 6=RH  6 [OK]; C squarefree=True, all local e=2; C factor degrees=[6] (#irreducible factors=1); #crit pts=6 (poles over inf: 0, nonpole: 6); 2-division factors hit 1/1; infinity critical value=False (expected False); 2-torsion: poles->inf [OK]
+  k=3: d= 9 degC=16=RH 16 [OK]; C squarefree=True, all local e=2; C factor degrees=[4,12] (#irreducible factors=2); #crit pts=16 (poles over inf: 4, nonpole: 12); 2-division factors hit 1/1; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+  k=4: d=16 degC=30=RH 30 [OK]; C squarefree=True, all local e=2; C factor degrees=[6,12^2] (#irreducible factors=3); #crit pts=30 (poles over inf: 6, nonpole: 24); 2-division factors hit 1/1; infinity critical value=True (expected True); 2-torsion: poles->inf [OK]
+  k=5: d=25 degC=48=RH 48 [OK]; C squarefree=True, all local e=2; C factor degrees=[4^3,12^3] (#irreducible factors=6); #crit pts=48 (poles over inf: 12, nonpole: 36); 2-division factors hit 1/1; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+  k=6: d=36 degC=70=RH 70 [OK]; C squarefree=True, all local e=2; C factor degrees=[4,6,12,24^2] (#irreducible factors=5); #crit pts=70 (poles over inf: 16, nonpole: 54); 2-division factors hit 1/1; infinity critical value=True (expected True); 2-torsion: poles->inf [OK]
+  k=7: d=49 degC=96=RH 96 [OK]; C squarefree=True, all local e=2; C factor degrees=[12^8] (#irreducible factors=8); #crit pts=96 (poles over inf: 24, nonpole: 72); 2-division factors hit 1/1; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+
+Curve E_C (p=29), 2-division factor degrees [1,2]:
+  k=2: d= 4 degC= 6=RH  6 [OK]; C squarefree=True, all local e=2; C factor degrees=[2^3] (#irreducible factors=3); #crit pts=6 (poles over inf: 0, nonpole: 6); 2-division factors hit 2/2; infinity critical value=False (expected False); 2-torsion: poles->inf [OK]
+  k=3: d= 9 degC=16=RH 16 [OK]; C squarefree=True, all local e=2; C factor degrees=[4^4] (#irreducible factors=4); #crit pts=16 (poles over inf: 4, nonpole: 12); 2-division factors hit 2/2; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+  k=4: d=16 degC=30=RH 30 [OK]; C squarefree=True, all local e=2; C factor degrees=[2^3,4^6] (#irreducible factors=9); #crit pts=30 (poles over inf: 6, nonpole: 24); 2-division factors hit 2/2; infinity critical value=True (expected True); 2-torsion: poles->inf [OK]
+  k=5: d=25 degC=48=RH 48 [OK]; C squarefree=True, all local e=2; C factor degrees=[6^8] (#irreducible factors=8); #crit pts=48 (poles over inf: 12, nonpole: 36); 2-division factors hit 2/2; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+  k=6: d=36 degC=70=RH 70 [OK]; C squarefree=True, all local e=2; C factor degrees=[2^3,4^4,8^6] (#irreducible factors=13); #crit pts=70 (poles over inf: 16, nonpole: 54); 2-division factors hit 2/2; infinity critical value=True (expected True); 2-torsion: poles->inf [OK]
+  k=7: d=49 degC=96=RH 96 [OK]; C squarefree=True, all local e=2; C factor degrees=[3^16,6^8] (#irreducible factors=24); #crit pts=96 (poles over inf: 24, nonpole: 72); 2-division factors hit 2/2; infinity critical value=True (expected True); 2-torsion: fixed [OK]
+
+==============================================================================
+SECTION 4. Abstract geometric monodromy group of phi_k(x)-t
+==============================================================================
+Over the algebraic closure (p not | 2k), Galois closure is kbar(E)/kbar(t) with
+group E[k] x| {+-1} (translations and inversion), acting on x-values ~ E[k].
+Permutation monodromy group on the k^2 roots:
+  k=2: V4 of order 4 (inversion acts trivially on E[2]);
+  k>=3: generalized dihedral E[k] |x {+-1} of order 2k^2 (core of {+-1} is trivial).
+Branch cycles: 3 finite reflections S->C-S (over e_1,e_2,e_3) and one over infinity;
+their product is 1; cycle deficits sum to 2k^2-2 (Riemann-Hurwitz).
+
+  k | |monodromy| (formula) | transitive | branch cycle types: finite x3 ; infinity | product=1 | RH sum=2k^2-2
+  2 |   4 (  4) | YES | 1^0 2^2, 1^0 2^2, 1^0 2^2 ; 1^4 2^0 | YES | 6
+  3 |  18 ( 18) | YES | 1^1 2^4, 1^1 2^4, 1^1 2^4 ; 1^1 2^4 | YES | 16
+  4 |  32 ( 32) | YES | 1^0 2^8, 1^0 2^8, 1^0 2^8 ; 1^4 2^6 | YES | 30
+  5 |  50 ( 50) | YES | 1^1 2^12, 1^1 2^12, 1^1 2^12 ; 1^1 2^12 | YES | 48
+  6 |  72 ( 72) | YES | 1^0 2^18, 1^0 2^18, 1^0 2^18 ; 1^4 2^16 | YES | 70
+  7 |  98 ( 98) | YES | 1^1 2^24, 1^1 2^24, 1^1 2^24 ; 1^1 2^24 | YES | 96
+
+Geometric monodromy structure is the same affine/dihedral family for every k; only the
+rank-2 abelian normal group E[k] ~ (Z/k)^2 (and order 2k^2) grows with k.
+
+==============================================================================
+SECTION 5. Specialized factorization patterns and Q-independence controls
+==============================================================================
+Let Q in <G> have odd prime order n>2, gcd(j,n)=1. There is rational P0 with [j]P0=Q.
+Roots of phi_j(x)-x(Q) are x(P0+T), T in E[j]; Frobenius fixes P0 and sends T -> pi(T).
+Hence factor degrees = orbit sizes of Frobenius pi on E[j] (including {0} -> one linear root x(P0)).
+The degree pattern is independent of Q (only the linear root value x(P0)=x([j^-1]Q) depends on Q).
+For odd primes j<=7 with separable char poly X^2-tX+p mod j, orbits are computed via companion matrix of pi.
+
+Curve E_A (p=43, n=11, G=(24, 30), x(G)=24):
+  Base patterns for phi_j(x)-x(Q0) with Q0=[3]G (depend on curve and j only, NOT on Q):
+    j : pattern
+    2 : [1^4] (sum=4)  [matches pi-orbit prediction on E[2]: YES]
+    3 : [1,4^2] (sum=9)  [matches pi-orbit prediction on E[3]: YES]
+    4 : [1^4,2^6] (sum=16)
+    5 : [1,8^3] (sum=25)  [matches pi-orbit prediction on E[5]: YES]
+    6 : [1^4,4^8] (sum=36)
+    7 : [1,4^12] (sum=49)  [matches pi-orbit prediction on E[7]: YES]
+  true k=2: pattern=[1^4] (sum=4=k^2) = base[2]:YES, squarefree:YES; #linear roots in F_p=4; x(G) root:YES; linear root x([k^-1]Q)=x(G)=24
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [2] (expected j=+-k mod n: [2]) [OK]
+  true k=3: pattern=[1,4^2] (sum=9=k^2) = base[3]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=24
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [3] (expected j=+-k mod n: [3]) [OK]
+  true k=4: pattern=[1^4,2^6] (sum=16=k^2) = base[4]:YES, squarefree:YES; #linear roots in F_p=4; x(G) root:YES; linear root x([k^-1]Q)=x(G)=24
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [4, 7] (expected j=+-k mod n: [4, 7]) [OK]
+  true k=5: pattern=[1,8^3] (sum=25=k^2) = base[5]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=24
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [5, 6] (expected j=+-k mod n: [5, 6]) [OK]
+  true k=6: pattern=[1^4,4^8] (sum=36=k^2) = base[6]:YES, squarefree:YES; #linear roots in F_p=4; x(G) root:YES; linear root x([k^-1]Q)=x(G)=24
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [5, 6] (expected j=+-k mod n: [5, 6]) [OK]
+  true k=7: pattern=[1,4^12] (sum=49=k^2) = base[7]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=24
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [4, 7] (expected j=+-k mod n: [4, 7]) [OK]
+  Summary E_A: for every j=2..7 the pattern of phi_j(x)-x(Q) is independent of Q in <G>;
+  root x(G) appears among j=2..7 exactly for j=+-k mod n = {2: [2], 3: [3], 4: [4, 7], 5: [5, 6], 6: [5, 6], 7: [4, 7]}.
+
+Curve E_B (p=23, n=29, G=(0, 2), x(G)=0):
+  Base patterns for phi_j(x)-x(Q0) with Q0=[3]G (depend on curve and j only, NOT on Q):
+    j : pattern
+    2 : [1,3] (sum=4)  [matches pi-orbit prediction on E[2]: YES]
+    3 : [1,8] (sum=9)  [matches pi-orbit prediction on E[3]: YES]
+    4 : [1,3,6^2] (sum=16)
+    5 : [1,8^3] (sum=25)  [matches pi-orbit prediction on E[5]: YES]
+    6 : [1,3,8,24] (sum=36)
+    7 : [1,24^2] (sum=49)  [matches pi-orbit prediction on E[7]: YES]
+  true k=2: pattern=[1,3] (sum=4=k^2) = base[2]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=0
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [2] (expected j=+-k mod n: [2]) [OK]
+  true k=3: pattern=[1,8] (sum=9=k^2) = base[3]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=0
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [3] (expected j=+-k mod n: [3]) [OK]
+  true k=4: pattern=[1,3,6^2] (sum=16=k^2) = base[4]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=0
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [4] (expected j=+-k mod n: [4]) [OK]
+  true k=5: pattern=[1,8^3] (sum=25=k^2) = base[5]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=0
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [5] (expected j=+-k mod n: [5]) [OK]
+  true k=6: pattern=[1,3,8,24] (sum=36=k^2) = base[6]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=0
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [6] (expected j=+-k mod n: [6]) [OK]
+  true k=7: pattern=[1,24^2] (sum=49=k^2) = base[7]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=0
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [7] (expected j=+-k mod n: [7]) [OK]
+  Summary E_B: for every j=2..7 the pattern of phi_j(x)-x(Q) is independent of Q in <G>;
+  root x(G) appears among j=2..7 exactly for j=+-k mod n = {2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7]}.
+
+Curve E_C (p=29, n=19, G=(23, 25), x(G)=23):
+  Base patterns for phi_j(x)-x(Q0) with Q0=[3]G (depend on curve and j only, NOT on Q):
+    j : pattern
+    2 : [1^2,2] (sum=4)  [matches pi-orbit prediction on E[2]: YES]
+    3 : [1,8] (sum=9)  [matches pi-orbit prediction on E[3]: YES]
+    4 : [1^2,2,4^3] (sum=16)
+    5 : [1,12^2] (sum=25)  [matches pi-orbit prediction on E[5]: YES]
+    6 : [1^2,2,8^4] (sum=36)
+    7 : [1,3^16] (sum=49)  [matches pi-orbit prediction on E[7]: YES]
+  true k=2: pattern=[1^2,2] (sum=4=k^2) = base[2]:YES, squarefree:YES; #linear roots in F_p=2; x(G) root:YES; linear root x([k^-1]Q)=x(G)=23
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [2] (expected j=+-k mod n: [2]) [OK]
+  true k=3: pattern=[1,8] (sum=9=k^2) = base[3]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=23
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [3] (expected j=+-k mod n: [3]) [OK]
+  true k=4: pattern=[1^2,2,4^3] (sum=16=k^2) = base[4]:YES, squarefree:YES; #linear roots in F_p=2; x(G) root:YES; linear root x([k^-1]Q)=x(G)=23
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [4] (expected j=+-k mod n: [4]) [OK]
+  true k=5: pattern=[1,12^2] (sum=25=k^2) = base[5]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=23
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [5] (expected j=+-k mod n: [5]) [OK]
+  true k=6: pattern=[1^2,2,8^4] (sum=36=k^2) = base[6]:YES, squarefree:YES; #linear roots in F_p=2; x(G) root:YES; linear root x([k^-1]Q)=x(G)=23
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [6] (expected j=+-k mod n: [6]) [OK]
+  true k=7: pattern=[1,3^16] (sum=49=k^2) = base[7]:YES, squarefree:YES; #linear roots in F_p=1; x(G) root:YES; linear root x([k^-1]Q)=x(G)=23
+        random-target controls: 2/2 same pattern, x(G) not root, linear root x([k^-1]Q_rand) present; wrong j in 2..7 with x(G) root: [7] (expected j=+-k mod n: [7]) [OK]
+  Summary E_C: for every j=2..7 the pattern of phi_j(x)-x(Q) is independent of Q in <G>;
+  root x(G) appears among j=2..7 exactly for j=+-k mod n = {2: [2], 3: [3], 4: [4], 5: [5], 6: [6], 7: [7]}.
+
+Total factorizations over F_p performed in Section 5: 72
+
+Permuted-curve (admissible coordinate change) control:
+  x' = u^2 x, y' = u^3 y with u=2: E -> E': y'^2 = x'^3 + (a u^4) x' + (b u^6).
+  E_A k=2: E' coeffs (a',b')=(27,0); G'=(10, 25); pattern on E'=[1^4] == pattern on E:YES; x'(G') root:YES
+  E_A k=5: E' coeffs (a',b')=(27,0); G'=(10, 25); pattern on E'=[1,8^3] == pattern on E:YES; x'(G') root:YES
+  E_B k=2: E' coeffs (a',b')=(16,3); G'=(0, 16); pattern on E'=[1,3] == pattern on E:YES; x'(G') root:YES
+  E_B k=5: E' coeffs (a',b')=(16,3); G'=(0, 16); pattern on E'=[1,8^3] == pattern on E:YES; x'(G') root:YES
+  E_C k=2: E' coeffs (a',b')=(16,7); G'=(5, 26); pattern on E'=[1^2,2] == pattern on E:YES; x'(G') root:YES
+  E_C k=5: E' coeffs (a',b')=(16,7); G'=(5, 26); pattern on E'=[1,12^2] == pattern on E:YES; x'(G') root:YES
+Permuted-curve control all passed: True
+
+Special-target control (branch value / 2-torsion target, NOT in odd prime subgroup):
+  E_A target T=(0,0) (order 2, x(T)=0 branch value): phi_2(x)-x(T) factors (deg,mult)=[(2, 2)]; deg gcd(F,F')=2 -> NOT squarefree.
+  For Q in the odd prime subgroup <G> (order 11), 2Q != O, and all tested F were squarefree;
+  in general if 2Q=O the target is a 2-torsion x-coordinate/critical value (or O), excluded by hypotheses.
+
+==============================================================================
+SECTION 6. Low-degree resolvents
+==============================================================================
+6a. k=2: quartic phi_2(x)-x(Q) is a Galois V4 cover over kbar(t) (deck transformations
+    x -> x(P+T_i), T_i in E[2]).  Its cubic resolvent factorization is controlled solely by
+    the Frobenius permutation on the three nonzero 2-torsion points / roots of x^3+ax+b.
+    Curve   f-pattern  quartic-pattern  cubic-resolvent-pattern  match(f,R)
+    E_A     [1^3]       [1^4]            [1^3]                    YES
+            (full Q-dependent check: F=phi_2(x)-x(Q) with Q=[3]G; factorization matches public 2-torsion data)
+    E_B     [3]         [1,3]            [3]                      YES
+            (full Q-dependent check: F=phi_2(x)-x(Q) with Q=[3]G; factorization matches public 2-torsion data)
+    E_C     [1,2]       [1^2,2]          [1,2]                    YES
+            (full Q-dependent check: F=phi_2(x)-x(Q) with Q=[3]G; factorization matches public 2-torsion data)
+
+6b. Minimal nontrivial block/resolvent degree for k=2..7:
+    Blocks of E[k] under G=E[k]|x{+-1} correspond to subgroups L<=E[k];
+    resolvent degree = number of blocks = [G:<L,+-1>] = k^2/|L|.  Minimal nontrivial
+    index is the smallest prime divisor ell of k; there are ell+1 such block systems.
+    k | factorization | smallest prime ell(k) | min resolvent degree | # minimal block systems (ell+1)
+    2 | {2: 1} | 2 | 2 | 3
+    3 | {3: 1} | 3 | 3 | 4
+    4 | {2: 2} | 2 | 2 | 3
+    5 | {5: 1} | 5 | 5 | 6
+    6 | {2: 1, 3: 1} | 2 | 2 | 3
+    7 | {7: 1} | 7 | 7 | 8
+  For prime k, minimal nontrivial resolvent degree is k (no constant degree independent of k);
+  for k=2 there are 3 quadratic subfields / cubic resolvent; for even k there is always a degree-2 resolvent
+  (k=2,4,6: ell=2).  For odd composite k the minimal degree is its smallest odd prime factor.
+  No low-degree resolvent is both (a) uniform constant degree and (b) dependent on the unknown k:
+  all such degrees are at least the smallest prime factor of k (so ~k for prime k~n).
+
+==============================================================================
+SECTION 7. Cost summary and stopping rule
+==============================================================================
+Construction: division-polynomial recursion builds psi_m up to m=k; output phi_k=A_k/B_k has
+deg A_k=k^2 (k^2+1 coefficients), deg B_k=k^2-1.  Storage/readout is Theta(k^2) field elements;
+naive polynomial arithmetic in the recursion is O(k^4), fast multiplication O~(k^2) field ops.
+Factoring F=phi_k(x)-x(Q) of degree D=k^2 over F_p costs at least Omega(D) work and standard
+Cantor-Zassenhaus-type factoring O~(D log p) field ops / O(D) memory (randomized) or comparable
+deterministic cost.  A trial scalar check [k']G = +-Q costs O(log k') group ops (O(log k') field ops).
+Exhaustive small-candidate trial k'=2..K costs O(K log n) group ops; full k'=2..n-1 trial via
+scalar multiplication is O(n log n) group ops, and via the Lattes polynomial would be O(n^3)
+field ops for sum_{k<n} k^2 plus factorization, enormously worse than O(sqrt(n)) BSGS/rho.
+For n ~ 2^256: deg phi_k ~ k^2 ~ 2^512 for k~n; storing O(2^512) field elements is impossible
+(over 2^520 bits of memory), and factoring degree 2^512 is impossible; the polynomial cannot be built.
+Stopping rule: if a method needs the degree-k^2 polynomial/factorization for a single unknown k~n,
+it is stopped/excluded; small k<=7 toys can only test the structural claims, not solve large instances.
+Nuances: (i) p | k makes [k] inseparable with wild/non-etale E[k]; all toys have p>7>k, so excluded.
+(ii) 2-power k: phi_{2^a}=phi_2 iterated a times (imprimitive, quadratic resolvents, non-cyclic 2-adic
+     module subtleties seen at k=4,6); degree still 4^a, cost worse than a doublings.
+(iii) CM/special curves (e.g. E_A is j=1728 supersingular over F_43): branch values are still the
+     three 2-torsion x-values (and infinity for k>=3); factorization follows Frobenius pi on E[k],
+     not a uniform low-degree function of k; no sublinear scalar leak appears in toys.
+(iv) cofactor/prime subgroup: all targets Q are in the prime subgroup of order n>7 and candidates
+     j=2..7 are coprime to n, so rational P0 exists and the pattern is Q-independent; a non-prime
+     group order or Q with 2Q=O adds Kummer/affine terms or repeated roots, not a faster attack.
+(v) scalar k is defined mod n by (G,Q); phi_k depends on the integer lift k (degree k^2), so every
+     k+mn gives the same Q on E(F_p) but a different degree; this alone shows degree/factorization
+     of phi_k cannot be inferred from the single pair without already knowing/bounding k.
+
+==============================================================================
+DONE. Total deterministic runtime: 1.796 s (target < 120 s).
+All logs above are exact small-curve results; no ECDLP/O(n^(1/3)) claim.
+==============================================================================

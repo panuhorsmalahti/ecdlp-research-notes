@@ -1,0 +1,391 @@
+
+====================================================================================================
+SECTION 1. SYMBOLIC SUPPORT INCIDENCE, COMPLETION COUNTS, AND DEGREE BOUNDS [PROVED/EXACT]
+====================================================================================================
+Three disjoint lists of b points each on an elliptic curve E; moving input v=list0[0].
+Hit support e=(e0,e1,e2), ej in C([b],2): D_e={sum of six selected points = O}.
+S=|supports|=C(b,2)^3.  Supports containing v: N1=(b-1)C(b,2)^2.
+Support not containing v: S_not=C(b-1,2)C(b,2)^2.  Identity: N1=2S/b (integer for even b).
+
+b=2: M=C(b,2)=1, S=1, N1=(b-1)M^2=1, S_not=0, 3b=6, 3b-1=5
+  formal supports distinct=1; contain-v remainders distinct=1; base remainders distinct=0 [OK]
+  all 0 unordered support pairs have identity 2x2 minor => D_e cap D_e' smooth codim2 [OK]
+  completion-collision hyperplanes T_e=T_e': Z-distinct=0; mod 2/3/5/101 distinct={2: 0, 3: 0, 5: 0, 101: 0}
+  completion-at-O forms T_e=0: distinct=1 (all p).  sign-pair forms T_e+T_e'=0: Z=1, F2=0 nonzero + 1 identically-0 diagonal (2=0)
+  completion=fixed-input forms T_e+x_q=0: Z-distinct=5; mod 2/3/5/101 distinct={2: 5, 3: 5, 5: 5, 101: 5}
+  closed forms: odd-char collision forms (up to +/-)= (P0*P1^2-1)/2 = 0;
+    F2 collision forms = Q0*Q1^2-1 = 0 (signs collapse; weight-4 pair differences
+    identify with 4-subsets). Leading odd-char count ~ b^10/32 ~ N1^2/2.
+b=3: M=C(b,2)=3, S=27, N1=(b-1)M^2=18, S_not=9, 3b=9, 3b-1=8
+  formal supports distinct=27; contain-v remainders distinct=18; base remainders distinct=9 [OK]
+  all 351 unordered support pairs have identity 2x2 minor => D_e cap D_e' smooth codim2 [OK]
+  completion-collision hyperplanes T_e=T_e': Z-distinct=73; mod 2/3/5/101 distinct={2: 31, 3: 73, 5: 73, 101: 73}
+  completion-at-O forms T_e=0: distinct=18 (all p).  sign-pair forms T_e+T_e'=0: Z=108, F2=31 nonzero + 18 identically-0 diagonal (2=0)
+  completion=fixed-input forms T_e+x_q=0: Z-distinct=111; mod 2/3/5/101 distinct={2: 66, 3: 111, 5: 111, 101: 111}
+  closed forms: odd-char collision forms (up to +/-)= (P0*P1^2-1)/2 = 73;
+    F2 collision forms = Q0*Q1^2-1 = 31 (signs collapse; weight-4 pair differences
+    identify with 4-subsets). Leading odd-char count ~ b^10/32 ~ N1^2/2.
+b=4: M=C(b,2)=6, S=216, N1=(b-1)M^2=108, S_not=108, 3b=12, 3b-1=11
+  formal supports distinct=216; contain-v remainders distinct=108; base remainders distinct=108 [OK]
+  all 23220 unordered support pairs have identity 2x2 minor => D_e cap D_e' smooth codim2 [OK]
+  completion-collision hyperplanes T_e=T_e': Z-distinct=1263; mod 2/3/5/101 distinct={2: 255, 3: 1263, 5: 1263, 101: 1263}
+  completion-at-O forms T_e=0: distinct=108 (all p).  sign-pair forms T_e+T_e'=0: Z=2166, F2=255 nonzero + 108 identically-0 diagonal (2=0)
+  completion=fixed-input forms T_e+x_q=0: Z-distinct=792; mod 2/3/5/101 distinct={2: 432, 3: 792, 5: 792, 101: 792}
+  closed forms: odd-char collision forms (up to +/-)= (P0*P1^2-1)/2 = 1263;
+    F2 collision forms = Q0*Q1^2-1 = 255 (signs collapse; weight-4 pair differences
+    identify with 4-subsets). Leading odd-char count ~ b^10/32 ~ N1^2/2.
+
+Exact degree consequences for generic slice (N1 distinct affine completions):
+  pole degree m_v of nonzero restricted rational function on E: m_v >= N1
+  nonzero affine polynomial in (x_v,y_v) total degree d_v: d_v >= ceil(N1/3)
+  polynomial in x_v only of degree e_v: e_v >= ceil(N1/2)  [factor 2 map x:E->P1]
+  rational P/Q with deg_v(P)+deg_v(Q)=d: d >= ceil(N1/3)  [pole deg <= sum weights]
+  multihomogeneous block degrees w_1..w_{3b}: each w_i>=ceil(N1/3), sum>=3b*ceil(N1/3)
+b        M   3b         S       N1    S_not  ceilN/3  ceilN/2 3b*ceil/3   log2 N1    log2 S
+2        1    6         1        1        0        1        1        6     0.000     0.000
+3        3    9        27       18        9        6        9       54     4.170     4.755
+4        6   12       216      108      108       36       54      432     6.755     7.755
+
+Asymptotic integer projection at b=ceil(r^(1/6)), N=b^2 (audit only; no algorithm claim):
+r           log2 r          b    log2 N   log2 S         N1    log2 N1  ceil(N1/3) log2 ceil/3
+2^61-1       61.00       1150     20.33    58.00 501528682513125      48.83 167176227504375      47.25
+2^127-1     127.00    2353974     42.33   124.00 18069567744963882218761754301573     103.83 6023189248321294072920584767191     102.25
+2^255-19    255.00 6219777023951     85.00   252.00 2327094861909357110979727762341201886557983438924807080244968750     210.50 775698287303119036993242587447067295519327812974935693414989584     208.92
+
+====================================================================================================
+SECTION 2. ABSTRACT ADDITIVE F_p: EXACT SMALL-FIELD ENUMERATION AND RANDOM/REPEATED SLICES [EXACT/TOY]
+====================================================================================================
+Exact enumeration over ALL p^(3b-1) fixed-other tuples in additive group F_p.
+N1=(b-1)C(b,2)^2; base_hit = fixed tuple already contains a mixed hit not using v;
+allD_nonhit = (not base_hit and distinct completions == N1); affine_gen additionally excludes O completion.
+p     b    N1      tuples    avgD    maxD   p>N1?   base_hit   allD_nh   aff_gen     compO
+2     2     1          32  1.0000       1     YES          0        32        16        16
+      distinct-count histogram: {1: 32}
+2     3    18         256  1.9688       2      NO        248         0         0       252
+      distinct-count histogram: {1: 8, 2: 248}
+2     4   108        2048  1.9961       2      NO       2048         0         0      2044
+      distinct-count histogram: {1: 8, 2: 2040}
+3     2     1         243  1.0000       1     YES          0       243       162        81
+      distinct-count histogram: {1: 243}
+3     3    18        6561  2.9342       3      NO       6183         0         0      6417
+      distinct-count histogram: {1: 27, 2: 378, 3: 6156}
+3     4   108      177147  2.9963       3      NO     176931         0         0    176931
+      distinct-count histogram: {1: 27, 2: 594, 3: 176526}
+5     2     1        3125  1.0000       1     YES          0      3125      2500       625
+5     3    18      390625  4.7338       5      NO     330125         0         0    369825
+7     2     1       16807  1.0000       1     YES          0     16807     14406      2401
+
+Key exact observations [EXACT]:
+  b=2,N1=1: every fixed 5-tuple has exactly one completion; compO=(p^(3b-1))/p exact (e.g. 16/32 for p=2) [OK]
+  p=2,b=3 (2|18): max distinct=2 <=p=2; base_hit=248/256=0.96875; allD_nonhit=0; compO=252.
+  p=2,b=4 (2|108): max distinct=2; base_hit=2048/2048=1.000 (EVERY fixed tuple already hits without v);
+    allD_nonhit=0; full incidence product restricted to every F_2-slice is identically zero.
+  p=3,b=3 (3|18): max distinct=3<=3; base_hit=6183/6561=0.94239; avgD=2.9342; allD_nonhit=0.
+  p=3,b=4 (3|108): max distinct=3<=3; allD_nonhit=0 (pigeonhole N1=108>3); base_hit=176931/177147=0.99878.
+  p=5,b=3 (p=5<N1=18): allD_nonhit=0; base_hit=330125/390625=0.84512; avgD=4.7338.
+  p=7,b=2: compO=2401/16807=1/7 exact.
+  Characteristic dividing N1 (2,3) does NOT merge symbolic generic completions over F_p(u);
+  on F_p-points it only caps distinct completions by p and creates collision/base-hit exceptions.
+
+Sampling additive F_p random slices as p grows (b=3,4; 1200 trials each; finite-field transition):
+p        b trials       N1    avgD    maxD   allD_nh   aff_gen  base_hit     compO
+11       3   1200       18   8.812      11    0.0000    0.0000    0.5825    0.8025
+23       3   1200       18  12.626      18    0.0017    0.0008    0.3383    0.5367
+43       3   1200       18  14.708      18    0.0975    0.0525    0.1625    0.3233
+67       3   1200       18  15.885      18    0.2575    0.1758    0.1342    0.2592
+101      3   1200       18  16.490      18    0.3925    0.3142    0.0992    0.1608
+211      3   1200       18  17.236      18    0.6600    0.5983    0.0442    0.0933
+509      3   1200       18  17.708      18    0.8550    0.8183    0.0167    0.0417
+1009     3   1200       18  17.852      18    0.9225    0.9042    0.0092    0.0217
+5003     3   1500       18  17.969      18    0.9827    0.9793    0.0013    0.0040
+10007    3   1500       18  17.989      18    0.9940    0.9907    0.0007    0.0033
+100003   3   1500       18  17.993      18    0.9973    0.9967    0.0000    0.0007
+5        4   1000      108   4.988       5    0.0000    0.0000    0.9980    0.9990
+11       4   1000      108  10.927      11    0.0000    0.0000    0.9920    0.9920
+23       4   1000      108  22.511      23    0.0000    0.0000    0.9850    0.9830
+43       4   1000      108  38.990      43    0.0000    0.0000    0.9050    0.9180
+67       4   1000      108  52.935      65    0.0000    0.0000    0.7700    0.8010
+101      4   1000      108  66.482      90    0.0000    0.0000    0.6690    0.6740
+211      4   1000      108  84.816     107    0.0000    0.0000    0.3790    0.4080
+509      4   1000      108  97.545     108    0.0490    0.0370    0.1800    0.2020
+1009     4   1000      108 102.429     108    0.2290    0.2080    0.0920    0.1000
+5003     4   2000      108 106.867     108    0.7640    0.7480    0.0180    0.0175
+10007    4   2000      108 107.489     108    0.8715    0.8605    0.0125    0.0125
+100003   4   2000      108 107.919     108    0.9835    0.9820    0.0020    0.0015
+
+Mode comparison in additive F_p (random vs repeated/degenerate fixed inputs):
+Modes: random, identical_per_color, copy_colors, dup_within, small_subgroup, forced_base_hit, all_zero.
+
+  F_23, b=4, N1=108, trials=800:
+  mode                     avgD   maxD   allD_nh   aff_gen  base_hit     compO     eqfix
+  random                 22.391     23    0.0000    0.0000    0.9850    0.9650    0.9988
+  identical_per_color     1.000      1    0.0000    0.0000    0.0387    0.0488    0.1275
+  copy_colors            17.747     23    0.0000    0.0000    0.7662    0.7625    0.8950
+  dup_within              7.912      9    0.0000    0.0000    0.3212    0.3362    0.7812
+  small_subgroup          6.707     11    0.0000    0.0000    0.9413    0.9563    0.9862
+  forced_base_hit        22.457     23    0.0000    0.0000    1.0000    0.9775    1.0000
+  all_zero                1.000      1    0.0000    0.0000    1.0000    1.0000    1.0000
+
+  F_10007, b=3, N1=18, trials=800:
+  mode                     avgD   maxD   allD_nh   aff_gen  base_hit     compO     eqfix
+  random                 17.983     18    0.9850    0.9838    0.0025    0.0013    0.0063
+  identical_per_color     1.000      1    0.0000    0.0000    0.0000    0.0013    0.0000
+  copy_colors             9.000      9    0.0000    0.0000    0.0000    0.0013    0.0000
+  dup_within              1.000      1    0.0000    0.0000    0.0000    0.0000    0.0000
+  small_subgroup          4.388      7    0.0000    0.0000    0.6250    0.7837    0.8938
+  forced_base_hit        17.992     18    0.0000    0.0000    1.0000    0.0013    1.0000
+  all_zero                1.000      1    0.0000    0.0000    1.0000    1.0000    1.0000
+
+  F_100003, b=4, N1=108, trials=800:
+  mode                     avgD   maxD   allD_nh   aff_gen  base_hit     compO     eqfix
+  random                107.964    108    0.9900    0.9900    0.0013    0.0000    0.0037
+  identical_per_color     1.000      1    0.0000    0.0000    0.0000    0.0000    0.0000
+  copy_colors            33.994     34    0.0000    0.0000    0.0000    0.0000    0.0000
+  dup_within              9.000      9    0.0000    0.0000    0.0000    0.0000    0.0000
+  small_subgroup          6.644     11    0.0000    0.0000    0.9125    0.9387    0.9762
+  forced_base_hit       107.935    108    0.0000    0.0000    1.0000    0.0000    1.0000
+  all_zero                1.000      1    0.0000    0.0000    1.0000    1.0000    1.0000
+Repeated inputs collapse completion diversity, often force base_hit (slice subset H, product
+identically zero) or O completion; they are not generic slices.
+
+Slice product/incidence polynomial controls in additive F_p [EXACT]:
+  generic p=10007,b=4: base_hit=False distinct D=108 deg Q_contain=108; 108 distinct roots, multiplicities [1]; derivative_zero=False
+      Q_contain(z)=prod_{S containing v}(z+T_S) has degree 108; root count distinct=108.
+      base-support factor product C0=7935 (nonzero => full product C0*Q_contain nonzero)
+  char3 p=3,b=4: base_hit=False distinct D=2 deg Q_contain=108; root multiplicities {0: 54, 2: 54}; derivative_zero=True
+      Q_contain(z)=prod_{S containing v}(z+T_S) has degree 108; root count distinct=2.
+      base-support factor product C0=1 (nonzero => full product C0*Q_contain nonzero)
+  char2 p=2,b=3: base_hit=False distinct D=2 deg Q_contain=18; root multiplicities {0: 9, 1: 9}; derivative_zero=False
+      Q_contain(z)=prod_{S containing v}(z+T_S) has degree 18; root count distinct=2.
+      base-support factor product C0=1 (nonzero => full product C0*Q_contain nonzero)
+  Note p=2,b=4: exact enumeration shows base_hit in ALL 2048 fixed tuples, so every F_2-slice is
+  contained in H and every universal vanishing certificate restricts to the zero polynomial.
+  A zero polynomial/constant-zero function is identically zero on every slice (control, no bound).
+  forced_base_hit slice (p=10007,b=4): base_hit=True, D=108; full incidence product constant C0=0 =>
+  restriction is the ZERO polynomial identically on E (slice contained in H); zero count gives no degree info.
+
+Small-field zero-on-all-points controls and low-degree candidate tests [EXACT]:
+  In additive F_p, z^p-z vanishes at every field element with degree p (zero as a function on F_p).
+  Verified z^p-z=0 for all x in F_p for p=2,3,5,7. If completions cover all F_p (e.g. p=3,b=4),
+  a nonzero degree-p polynomial vanishes on them even though N1=108>p; only D<=p distinct points exist.
+  On E(F_p), x^p-x vanishes at every affine F_p-point of E (x in F_p), degree p, pole order 2p;
+  number of affine F_p-points is N_E-1 <= 2p by Hasse (checked on tiny curves in Section 3).
+  Candidate low-degree polynomials on a generic additive slice with D=N1=108<p=10007:
+  product over 107 of 108 completion factors: degree=107, misses=1 completion(s) [fails universal vanish].
+  single linear factor z-c_0: degree=1, misses=107/108 completions [fails].
+  product over all 108 distinct completions: degree=108, vanishes at all; any nonzero degree<108
+  polynomial over F_10007 cannot (at most degree roots).  Lower bound tight on this slice.
+
+====================================================================================================
+SECTION 3. ACTUAL ELLIPTIC CURVES: TORSION, EXACT TINY CURVES, AND PRIME-ORDER CURVES [EXACT/TOY]
+====================================================================================================
+Tiny ordinary curves over F_p with full real group law table; structure from element orders.
+p    curve       N trace  expon   cyclic   orders notes       
+5    y^2=x^3+4x+0    8    -2      4    False {1: 1, 2: 3, 4: 4} full 2-torsion Z/2xZ/4
+7    y^2=x^3+1x+1    5     3      5     True {1: 1, 5: 4} 
+11   y^2=x^3+1x+1   14    -2     14     True {1: 1, 2: 1, 7: 6, 14: 6} 
+13   y^2=x^3+1x+1   18    -4     18     True {1: 1, 2: 1, 3: 2, 6: 2, 9: 6, 18: 6} 
+17   y^2=x^3+1x+2   24    -6     24     True {1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 8: 4, 12: 4, 24: 8} 
+19   y^2=x^3+1x+1   21    -1     21     True {1: 1, 3: 2, 7: 6, 21: 12} 
+23   y^2=x^3+1x+1   28    -4     28     True {1: 1, 2: 1, 4: 2, 7: 6, 14: 6, 28: 12} 
+29   y^2=x^3+1x+1   36    -6     36     True {1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 9: 6, 12: 4, 18: 6, 36: 12} 
+37   y^2=x^3+1x+1   48   -10     48     True {1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 8: 4, 12: 4, 16: 8, 24: 8, 48: 16} 
+43   y^2=x^3+1x+1   34    10     34     True {1: 1, 2: 1, 17: 16, 34: 16} 
+53   y^2=x^3+1x+1   58    -4     58     True {1: 1, 2: 1, 29: 28, 58: 28} 
+67   y^2=x^3+1x+1   56    12     28    False {1: 1, 2: 3, 4: 4, 7: 6, 14: 18, 28: 24} 
+83   y^2=x^3+1x+1   90    -6     90     True {1: 1, 2: 1, 3: 2, 5: 4, 6: 2, 9: 6, 10: 4, 15: 8, 18: 6, 30: 8, 45: 24, 90: 24} 
+97   y^2=x^3+1x+1   97     1     97     True {1: 1, 97: 96} 
+
+Exact b=2 actual-curve base enumeration over ALL N_E^5 fixed-other tuples [EXACT]:
+N1=1 for b=2; one completion always exists in E(F_p) including O; count completion=O and collision with fixed inputs.
+p    curve          N_E     tuples    compO  compO/N^5   eq_fixed   sum_ok
+5    y^2=x^3+4x+0     8      32768     4096    0.12500      15964     True
+7    y^2=x^3+1x+1     5       3125      625    0.20000       2101     True
+
+Random slices on tiny actual curves (300 trials/b; N1=18 for b=3, N1=108 for b=4):
+p    N_E trace struct        b   avgD    maxD allD_nh base_hit    compO    eqfix
+5      8    -2 noncyc        3  7.053      8  0.0000  0.6700   0.8833   1.0000
+5      8    -2 noncyc        4  7.976      8  0.0000  0.9960   0.9960   1.0000
+7      5     3 cyc           3  4.670      5  0.0000  0.8133   0.9367   0.9967
+7      5     3 cyc           4  4.988      5  0.0000  1.0000   0.9960   1.0000
+11    14    -2 cyc           3 10.267     14  0.0000  0.4833   0.7533   0.9900
+11    14    -2 cyc           4 13.844     14  0.0000  0.9960   0.9960   1.0000
+13    18    -4 cyc           3 11.503     16  0.0000  0.4033   0.6733   0.9833
+13    18    -4 cyc           4 17.612     18  0.0000  0.9560   0.9720   1.0000
+17    24    -6 cyc           3 12.817     18  0.0000  0.3500   0.5200   0.9600
+17    24    -6 cyc           4 23.368     24  0.0000  0.9920   0.9880   1.0000
+19    21    -1 cyc           3 12.220     18  0.0033  0.3433   0.5567   0.9867
+19    21    -1 cyc           4 20.508     21  0.0000  0.9880   0.9720   1.0000
+23    28    -4 cyc           3 13.443     18  0.0267  0.2700   0.4867   0.9700
+23    28    -4 cyc           4 26.920     28  0.0000  0.9440   0.9720   1.0000
+29    36    -6 cyc           3 13.970     18  0.0467  0.1767   0.4000   0.9300
+29    36    -6 cyc           4 32.940     36  0.0000  0.9200   0.9240   0.9960
+37    48   -10 cyc           3 15.067     18  0.1100  0.1633   0.3333   0.8467
+37    48   -10 cyc           4 42.144     48  0.0000  0.8960   0.9040   1.0000
+43    34    10 cyc           3 13.967     18  0.0333  0.2133   0.4500   0.9667
+43    34    10 cyc           4 32.012     34  0.0000  0.9280   0.9520   1.0000
+53    58    -4 cyc           3 15.527     18  0.1900  0.1133   0.2900   0.8267
+53    58    -4 cyc           4 48.440     58  0.0000  0.8680   0.8360   1.0000
+67    56    12 noncyc        3 15.670     18  0.2067  0.1733   0.3267   0.8500
+67    56    12 noncyc        4 47.196     56  0.0000  0.8240   0.8440   1.0000
+83    90    -6 cyc           3 16.380     18  0.3900  0.1233   0.2067   0.7400
+83    90    -6 cyc           4 61.704     82  0.0000  0.6880   0.7040   0.9960
+97    97     1 cyc           3 16.377     18  0.3533  0.0767   0.1800   0.6633
+97    97     1 cyc           4 65.344     88  0.0000  0.6840   0.6680   1.0000
+On these tiny fields N_E < N1 (or N_E comparable to N1), so N1 distinct completions cannot occur;
+distinct counts are capped by N_E; base-hit slices are common and make the restriction identically zero.
+Torsion-only slice p=5,b=4 on 2-torsion subgroup of size 4: entries from [0, 1, 2, 7], distinct completions=4<=4,
+  base_hit=True, completion_O=True, N1=108; torsion confinement crushes completion diversity.
+
+Frobenius control x^p-x on tiny actual curves: vanishes at every affine F_p-point (degree p, pole 2p O).
+p      N_E   affine       2p Hasse_ok  x^p-x=0
+5        8        7       10     True     True
+7        5        4       14     True     True
+11      14       13       22     True     True
+13      18       17       26     True     True
+17      24       23       34     True     True
+19      21       20       38     True     True
+
+Synthetic ordinary prime-order curves verified by Legendre point counting and generator order [EXACT]:
+  E: y^2=x^3+3x+5 over F_1709: #E=r=1783 (prime), trace=-73 (ordinary), discrim!=0, P=(0, 508), rP=O [OK]
+  E: y^2=x^3+7x+9 over F_8009: #E=r=8087 (prime), trace=-77 (ordinary), discrim!=0, P=(0, 3), rP=O [OK]
+  E: y^2=x^3+9x+4 over F_26003: #E=r=26111 (prime), trace=-107 (ordinary), discrim!=0, P=(0, 2), rP=O [OK]
+Prime-order group E(F_p) is cyclic of order r; scalar index mod r is exact group law [PROVED/EXACT].
+
+Random slices on prime-order ordinary curves (scalar group law mod r; 1200-1800 trials):
+r        p     b trials       N1   avgD    maxD allD_nh   aff_gen  base_hit     compO    eqfix
+1783   1709     2   1200        1  1.000       1  1.0000    1.0000    0.0000    0.0000   0.0017
+1783   1709     3   1200       18 17.898      18  0.9500    0.9375    0.0050    0.0125   0.0717
+1783   1709     4   1800      108 104.901     108  0.4428    0.4139    0.0600    0.0600   0.3533
+8087   8009     2   1200        1  1.000       1  1.0000    1.0000    0.0000    0.0000   0.0008
+8087   8009     3   1200       18 17.992      18  0.9908    0.9883    0.0025    0.0025   0.0192
+8087   8009     4   1800      108 107.187     108  0.8411    0.8289    0.0122    0.0133   0.0950
+26111  26003     2   1200        1  1.000       1  1.0000    1.0000    0.0000    0.0000   0.0000
+26111  26003     3   1200       18 17.989      18  0.9950    0.9950    0.0000    0.0000   0.0042
+26111  26003     4   1800      108 107.770     108  0.9444    0.9417    0.0061    0.0033   0.0322
+
+Finite-field generic-existence union bound [PROVED]: exceptional conditions on fixed u are nonzero
+homomorphisms G^{3b-1}->G with coefficients in {-1,0,1,2}; each has prob 1/|G| on a finite group G.
+Counts: pair collisions C(N1,2), base-hit S_not, completion O N1, completion=fixed N1(3b-1);
+also distinct collision hyperplanes and distinct eqfix hyperplanes in odd char (<= raw counts).
+b      N1   S_not  C(N1,2)   N1(3b-1) total_no_fixed total_with_fixed coll_forms distinct_total
+2       1       0        0          5            1              6          0            6
+3      18       9      153        144          180            324         73          211
+4     108     108     5778       1188         5994           7182       1263         2271
+At b=4, r=8087 > 7182 (raw) and > 2271 (distinct odd-char hyperplanes): a generic fixed tuple
+with 108 distinct completions, no base hit, no O, and no completion=fixed collision exists on E(F_8087).
+Random slices still hit collision/base/O exceptions with noticeable probability at p~N1^2 arithmetic
+size: for b=4 p=10007, 1263 distinct collision forms give ~1-exp(-1263/p)~12% collision rate.
+At target r~b^6, distinct collision forms ~ N1^2/2 ~ r^(5/3)/32 >> r; union bound fails, and
+random base collision probability ->1 even though geometric degree lower bound holds over F_p(u).
+
+Repeated/degenerate inputs vs random on actual prime-order groups (scalar=actual group law):
+
+  curve p=26003,r=26111, b=4,N1=108,trials=1000:
+  mode                     avgD   maxD   allD_nh   aff_gen  base_hit     compO     eqfix   signpr
+  random                107.754    108    0.9430    0.9400    0.0040    0.0030    0.0310    0.197
+  identical_per_color     1.000      1    0.0000    0.0000    0.0010    0.0000    0.0010    0.000
+  copy_colors            33.997     34    0.0000    0.0000    0.0010    0.0010    0.0020    0.009
+  dup_within              9.000      9    0.0000    0.0000    0.0000    0.0000    0.0020    0.001
+  small_subgroup          6.605     11    0.0000    0.0000    0.9300    0.9480    0.9830    1.910
+  forced_base_hit       107.826    108    0.0000    0.0000    1.0000    0.0040    1.0000    0.208
+  all_zero                1.000      1    0.0000    0.0000    1.0000    1.0000    1.0000    0.000
+
+  curve p=1709,r=1783, b=3,N1=18,trials=1000:
+  mode                     avgD   maxD   allD_nh   aff_gen  base_hit     compO     eqfix   signpr
+  random                 17.903     18    0.9410    0.9280    0.0080    0.0130    0.0590    0.082
+  identical_per_color     1.000      1    0.0000    0.0000    0.0000    0.0000    0.0000    0.000
+  copy_colors             8.980      9    0.0000    0.0000    0.0030    0.0050    0.0110    0.025
+  dup_within              1.000      1    0.0000    0.0000    0.0000    0.0000    0.0010    0.000
+  small_subgroup          4.465      7    0.0000    0.0000    0.6400    0.7920    0.9080    0.793
+  forced_base_hit        17.896     18    0.0000    0.0000    1.0000    0.0100    1.0000    0.106
+  all_zero                1.000      1    0.0000    0.0000    1.0000    1.0000    1.0000    0.000
+Generic random slices have sign-pair collisions only as another special hyperplane condition; repeated
+inputs create many duplicates, base hits, O completions, and sign-paired completions.
+
+====================================================================================================
+SECTION 4. EXACT POLE-BOUND VERIFICATION BY RIEMANN-ROCH LINEAR ALGEBRA ON AN ACTUAL CURVE [EXACT]
+====================================================================================================
+Curve E: y^2=x^3+3x+5 / F_1709, r=1783; actual coordinates via multiple table of P.
+For distinct affine completions P_1..P_D, L(mO) has basis 1 and pole order q=2..m (dim=m).
+Kernel of evaluation at D points = {f in L(mO): f(P_i)=0 all i}; nonzero kernel iff
+some nonzero f with pole degree <=m vanishes at all completions. Riemann-Roch predicts:
+  m=D-1: kernel 0 (no function pole<=D-1);  m=D: kernel 1 iff sum P_i=O else 0;
+  m=D+1: kernel 1 always (a function exists with pole degree exactly D+1, generically D).
+
+b=3: N1=D=18; generic non-hit affine slice found after 1 random tries (base_hit=False, compO=False).
+  and sum(completions)=293 mod r => predicted m=D kernel=0.
+  L(mO) matrix evaluation (D rows, m cols) over F_1709:
+    m= 17: rank= 17, cols= 17, kernel_dim=0 [expected 0]
+    m= 18: rank= 18, cols= 18, kernel_dim=0 [expected 0]
+    m= 19: rank= 18, cols= 19, kernel_dim=1 [expected 1]
+  x-coordinate-only: distinct x-values nx=18 (>=ceil(D/2)=9); no x-polynomial deg<=8 vanishes all D
+    (full column rank 9/9); product over nx x-values has x-degree 18 and vanishes all completions.
+  random affine line candidate: max zeros among completions=2 <=3 (Bezout); degree-1 fails for D=18.
+  explicit kernel vector for m=D+1 gives nonzero f in L((D+1)O) vanishing at all 18 points [verified].
+b=4: N1=D=108; generic non-hit affine slice found after 1 random tries (base_hit=False, compO=False).
+  and sum(completions)=1064 mod r => predicted m=D kernel=0.
+  L(mO) matrix evaluation (D rows, m cols) over F_1709:
+    m=107: rank=107, cols=107, kernel_dim=0 [expected 0]
+    m=108: rank=108, cols=108, kernel_dim=0 [expected 0]
+    m=109: rank=108, cols=109, kernel_dim=1 [expected 1]
+  x-coordinate-only: distinct x-values nx=102 (>=ceil(D/2)=54); no x-polynomial deg<=53 vanishes all D
+    (full column rank 54/54); product over nx x-values has x-degree 102 and vanishes all completions.
+  random affine line candidate: max zeros among completions=1 <=3 (Bezout); degree-1 fails for D=108.
+  explicit kernel vector for m=D+1 gives nonzero f in L((D+1)O) vanishing at all 108 points [verified].
+
+Scalar-model spot checks using actual EC arithmetic (six-point sums on curve):
+  p=1709,r=1783: 4 random support completions checked by actual 6-point EC sum = O [OK]
+  p=8009,r=8087: 4 random support completions checked by actual 6-point EC sum = O [OK]
+  p=26003,r=26111: 4 random support completions checked by actual 6-point EC sum = O [OK]
+
+====================================================================================================
+SECTION 5. COST ACCOUNTING, REPRESENTATION SIZE, BUDGET PROJECTION, AND CEILING
+====================================================================================================
+b=2: supports S=1; generic slice completions N1=1; pole>=1; poly deg>=1; x-only deg>=1;
+     S_not(base-hit conditions)=0; collision conditions=C(N1,2)=0; O=1; fixed=5; total=6.
+b=3: supports S=27; generic slice completions N1=18; pole>=18; poly deg>=6; x-only deg>=9;
+     S_not(base-hit conditions)=9; collision conditions=C(N1,2)=153; O=18; fixed=144; total=324.
+b=4: supports S=216; generic slice completions N1=108; pole>=108; poly deg>=36; x-only deg>=54;
+     S_not(base-hit conditions)=108; collision conditions=C(N1,2)=5778; O=108; fixed=1188; total=7182.
+
+Asymptotic at b=ceil(r^(1/6)), N=b^2 (integer b; audit only, NO algorithm or ECDLP claim):
+r           log2 r        b     log2 N         N1     log2 N1    ceil(N1/3)  log2 ceil/3
+2^61-1       61.00     1150      20.33 501528682513125       48.83 167176227504375        47.25
+2^127-1     127.00  2353974      42.33 18069567744963882218761754301573      103.83 6023189248321294072920584767191       102.25
+2^255-19    255.00 6219777023951      85.00 2327094861909357110979727762341201886557983438924807080244968750      210.50 775698287303119036993242587447067295519327812974935693414989584       208.92
+
+Resource ledger (public construction charged; all bit lengths actual log2 r ~ log2 p):
+  * Exception/genericity charge: generic-slice theorem excludes base_hit (S_not~r/8 conditions,
+    probability ~1/8 for random base at target b), completion collisions C(N1,2)~r^(5/3)/32,
+    completion O (N1 conditions), completion=fixed N1(3b-1). Over F_p target-scale random base
+    has ~r^(2/3)/32 expected completion collisions and ~11.7% base-hit slices; function-field
+    generic base avoids them symbolically. Repeated inputs force even more degeneracy.
+  * Per-variable degree: pole>=N1~r^(5/6)/4; affine polynomial deg>=ceil(N1/3)~0.083 N1;
+    x-only deg>=ceil(N1/2)~0.125 N1; rational P/Q sum of degs>=ceil(N1/3).
+  * Total/block degree: simple total degree>=ceil(N1/3); multihomogeneous block sum>=3b*ceil(N1/3)~r/4.
+  * Representation size: dense expanded polynomial with 6b affine variables and per-variable
+    degree d~N1/3 has at least (d+1)^(3b)-scale monomial box (astronomically larger than N);
+    factored exact product H=prod_e 1/x(s_e) stores S~r/8 factors (indices O(S log b) bits),
+    plus arithmetic for addition chains; zero-set exactly H, pole degree 2N1 (factor 2 above
+    pole bound; no extra zeros because 1/x vanishes only when sum=O).
+  * Evaluation: dense expansion evaluation >monomial count; factored product requires S factor
+    checks ~r (or pair formation 3M pair sums + M^2 hash join ~r^(2/3)); naive product is NOT
+    near-linear in M=N/2. A low-degree compression below pole N1 would need per-slice degree
+    <ceil(N1/3) (or <ceil(N1/2) x-only) and is rejected on any generic slice.
+  * Exception: slice with base_hit makes every vanishing certificate restrict identically
+    zero; zero/omitted-variable/Frobenius (x^p-x) functions also vanish on all F_p-points or
+    all affine points, so small-field pointwise counts cap at D and cannot enforce N1.
+  * Small-field cap: D(u)<=#E(F_p) generally; for random base E[D collisions]~C(N1,2)/|E|.
+    At target |E|~r, C(N1,2)~r^(5/3)>>r, so no random slice can realize N1 distinct completions,
+    while the degree bound on a geometric universal certificate survives via generic base over
+    F_p(u) (function-field/kbar argument), independent of characteristic dividing N1.
+
+STOP / CEILING: this is a rejection rule for low-degree polynomial/rational compression at the
+original 3b inputs, before pair formation. It does NOT bound arithmetic-circuit time (powering
+is cheap; x^p-x or exponentiation can compute high-degree functions fast), does NOT prove a
+near-linear M detector or one-target budget N^(1+o(1)) algorithm, and makes NO O(n^(1/3)) or
+practical-ECDLP claim. Status of actual subquadratic detector remains [UNRESOLVED].
+
+Elapsed seconds: 7.138
+Seed: 20261216. Standard library only. All assertions passed.

@@ -1,0 +1,42 @@
+Scalar-indexed coordinate sequence / Berlekamp-Massey toy
+s_m=x([m]G), t_m=y([m]G); minimal linear complexity over F_p.
+Positive controls validate BM; uniform random controls set L/2 baseline.
+
+--- T101 p=101 a=59 b=6 n=107 G=(78, 4) L=53 ---
+  BM complexity: x-sequence d=27, y-sequence d=27; L/2=26.5
+  random controls d=[27, 27, 27, 27, 27], mean=27.0
+  time (generation + 7 BM runs + point count)=0.002s
+
+--- T211 p=211 a=166 b=158 n=227 G=(155, 121) L=113 ---
+  BM complexity: x-sequence d=57, y-sequence d=57; L/2=56.5
+  random controls d=[57, 57, 57, 57, 57], mean=57.0
+  time (generation + 7 BM runs + point count)=0.007s
+
+--- T1009 p=1009 a=1 b=14 n=1013 G=(0, 425) L=506 ---
+  BM complexity: x-sequence d=253, y-sequence d=253; L/2=253.0
+  random controls d=[253, 253, 253, 253, 253], mean=253.0
+  time (generation + 7 BM runs + point count)=0.119s
+
+--- T2003 p=2003 a=896 b=1219 n=2039 G=(1, 46) L=1000 ---
+  BM complexity: x-sequence d=500, y-sequence d=500; L/2=500.0
+  random controls d=[500, 500, 500, 500, 500], mean=500.0
+  time (generation + 7 BM runs + point count)=0.439s
+
+--- T3001 p=3001 a=1159 b=1467 n=3019 G=(1, 714) L=1000 ---
+  BM complexity: x-sequence d=500, y-sequence d=500; L/2=500.0
+  random controls d=[500, 500, 500, 500, 500], mean=500.0
+  time (generation + 7 BM runs + point count)=0.407s
+
+--- T4001 p=4001 a=2763 b=1486 n=3917 G=(3, 1329) L=1000 ---
+  BM complexity: x-sequence d=500, y-sequence d=500; L/2=500.0
+  random controls d=[500, 500, 500, 500, 500], mean=500.0
+  time (generation + 7 BM runs + point count)=0.354s
+
+Positive BM controls (p=101): geometric order1 -> d=1 (expect 1); recurrence order3 -> d=3 (expect 3)
+
+Conclusion: tested finite coordinate prefixes have typical linear
+complexity d ~ L/2, matching uniform random controls at every tested size;
+no low-order linear recurrence/rational generating function shortcut.
+Cost: O(L) EC additions and O(L^2) field ops for BM, O(L) memory;
+no preprocessing table/LA/per-target DLP solver beyond sequence test.
+No sub-rho/n^(1/3) algorithm; practical objective unmet.

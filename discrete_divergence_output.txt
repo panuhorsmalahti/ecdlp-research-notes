@@ -1,0 +1,236 @@
+==============================================================================
+DISCRETE DIVERGENCE CERTIFICATES -- EXACT TOY DIAGNOSTIC
+==============================================================================
+Command: python discrete_divergence_toy.py
+Python: 3.13.14  Platform: Windows-11-10.0.26300-SP0
+Seed: 20261215
+Status: full-orbit diagnostic only; NOT an ECDLP solver; NO O(n^(1/3)) claim.
+Coefficient field: F_n (n prime); additive notation; O = point at infinity.
+
+------------------------------------------------------------------------------
+1. FIXTURE VERIFICATION (direct point count #E, orbit order, prime n)
+------------------------------------------------------------------------------
+E11_13   p=   11 a=   1 b=   6 n=   13  #E=   13  G=(2, 4)     n prime=yes  G on curve=yes  [n]G=O=yes  orbit distinct=13  prime_target_k=4
+E17_11   p=   17 a=   2 b=   6 n=   11  #E=   11  G=(1, 3)     n prime=yes  G on curve=yes  [n]G=O=yes  orbit distinct=11  prime_target_k=4
+T101     p=  101 a=  59 b=   6 n=  107  #E=  107  G=(78, 4)    n prime=yes  G on curve=yes  [n]G=O=yes  orbit distinct=107  prime_target_k=40
+T211     p=  211 a= 166 b= 158 n=  227  #E=  227  G=(155, 121) n prime=yes  G on curve=yes  [n]G=O=yes  orbit distinct=227  prime_target_k=86
+T1009    p= 1009 a=   1 b=  14 n= 1013  #E= 1013  G=(0, 425)   n prime=yes  G on curve=yes  [n]G=O=yes  orbit distinct=1013  prime_target_k=385
+T2003    p= 2003 a= 896 b=1219 n= 2039  #E= 2039  G=(1, 46)    n prime=yes  G on curve=yes  [n]G=O=yes  orbit distinct=2039  prime_target_k=776
+T3001    p= 3001 a=1159 b=1467 n= 3019  #E= 3019  G=(1, 714)   n prime=yes  G on curve=yes  [n]G=O=yes  orbit distinct=3019  prime_target_k=1150
+T4001    p= 4001 a=2763 b=1486 n= 3917  #E= 3917  G=(3, 1329)  n prime=yes  G on curve=yes  [n]G=O=yes  orbit distinct=3917  prime_target_k=1492
+
+------------------------------------------------------------------------------
+2. EXACT ALGEBRA VERIFICATION (full-space D_G, D_Q, gauge K0, mass)
+   D_G and D_Q are n x n; A=[D_G|-D_Q].  Predicted for Q!=O:
+   rank D_G=rank D_Q=rank A=n-1, nullity=n+1, gauge=n-1, quotient=2,
+   info_dim=1, ker(V)=n, ker(V)/gauge=1.
+------------------------------------------------------------------------------
+E11_13 n=  13 k=   4 [primary Q!=O        ]  rankDG=  12 rankDQ=  12 rankDO=   0 rankA=  12 nullity=  14 gauge=  12 quotient= 2 info_dim=1 kerV=  13 kerV/gauge= 1 identity_ok=True path_ok=True k_rec=4
+E11_13 n=  13 k=   0 [exceptional Q=O (k=0)]  rankDG=  12 rankDQ=   0 rankDO=   0 rankA=  12 nullity=  14 gauge=  12 quotient= 2 info_dim=1 kerV=  13 kerV/gauge= 1 identity_ok=True path_ok=True k_rec=0
+E17_11 n=  11 k=   4 [primary Q!=O        ]  rankDG=  10 rankDQ=  10 rankDO=   0 rankA=  10 nullity=  12 gauge=  10 quotient= 2 info_dim=1 kerV=  11 kerV/gauge= 1 identity_ok=True path_ok=True k_rec=4
+E17_11 n=  11 k=   0 [exceptional Q=O (k=0)]  rankDG=  10 rankDQ=   0 rankDO=   0 rankA=  10 nullity=  12 gauge=  10 quotient= 2 info_dim=1 kerV=  11 kerV/gauge= 1 identity_ok=True path_ok=True k_rec=0
+T101   n= 107 k=  40 [primary Q!=O        ]  rankDG= 106 rankDQ= 106 rankDO=   0 rankA= 106 nullity= 108 gauge= 106 quotient= 2 info_dim=1 kerV= 107 kerV/gauge= 1 identity_ok=True path_ok=True k_rec=40
+T101   n= 107 k=   0 [exceptional Q=O (k=0)]  rankDG= 106 rankDQ=   0 rankDO=   0 rankA= 106 nullity= 108 gauge= 106 quotient= 2 info_dim=1 kerV= 107 kerV/gauge= 1 identity_ok=True path_ok=True k_rec=0
+
+   Explicit exceptional checks: D_O=0 has rank 0; Q=O gives rank(D_Q)=0
+   but nullity n+1, quotient 2 and V-mass informative (recovery k=0).
+   Explicit path certificate (u=1 on {0,...,k-1}, v=delta_O) satisfies
+   D_G u=D_Q v and U=k, V=1 on every row above (path_ok=True).
+   Odd-prime arithmetic: 2 is invertible mod n, so I_R(P)=R-P has the
+   unique fixed point [inv2]R, inv2=(n+1)/2.
+
+   Structural check: F=Z (all zero-sum functions, dim n-1, translation-
+   invariant ideal (T_G-I)).  All masses are identically 0, so no
+   informative vector can exist; kernel is nonempty (gauge + constants).
+   E11_13 n=  13 dim F=  12 rankA=  11 nullity=  13 gauge=  12 extra_nullity= 1 inc_v=0 identity_ok=True
+   T101   n= 107 dim F= 106 rankA= 105 nullity= 107 gauge= 106 extra_nullity= 1 inc_v=0 identity_ok=True
+
+------------------------------------------------------------------------------
+3. BASELINE: Codex simple mask f_j=1[(y+jx) mod p <= p//2], f_j(O)=1,
+   M=ceil(n^(1/3)), A=[D_G F|-D_Q F]; targets k1=floor(0.381n),
+   k2=floor(0.271n).  Reproduces the 12/12 full-column-rank diagnostic.
+------------------------------------------------------------------------------
+T101   n=  107 M= 5 cols= 10 target=k1 k=   40  rank= 10 nullity=  0 rank_Av= 10 inc_v=0 inc_u=0 identity_ok=True
+T101   n=  107 M= 5 cols= 10 target=k2 k=   28  rank= 10 nullity=  0 rank_Av= 10 inc_v=0 inc_u=0 identity_ok=True
+T211   n=  227 M= 7 cols= 14 target=k1 k=   86  rank= 14 nullity=  0 rank_Av= 14 inc_v=0 inc_u=0 identity_ok=True
+T211   n=  227 M= 7 cols= 14 target=k2 k=   61  rank= 14 nullity=  0 rank_Av= 14 inc_v=0 inc_u=0 identity_ok=True
+T1009  n= 1013 M=11 cols= 22 target=k1 k=  385  rank= 22 nullity=  0 rank_Av= 22 inc_v=0 inc_u=0 identity_ok=True
+T1009  n= 1013 M=11 cols= 22 target=k2 k=  274  rank= 22 nullity=  0 rank_Av= 22 inc_v=0 inc_u=0 identity_ok=True
+T2003  n= 2039 M=13 cols= 26 target=k1 k=  776  rank= 26 nullity=  0 rank_Av= 26 inc_v=0 inc_u=0 identity_ok=True
+T2003  n= 2039 M=13 cols= 26 target=k2 k=  552  rank= 26 nullity=  0 rank_Av= 26 inc_v=0 inc_u=0 identity_ok=True
+T3001  n= 3019 M=15 cols= 30 target=k1 k= 1150  rank= 30 nullity=  0 rank_Av= 30 inc_v=0 inc_u=0 identity_ok=True
+T3001  n= 3019 M=15 cols= 30 target=k2 k=  818  rank= 30 nullity=  0 rank_Av= 30 inc_v=0 inc_u=0 identity_ok=True
+T4001  n= 3917 M=16 cols= 32 target=k1 k= 1492  rank= 32 nullity=  0 rank_Av= 32 inc_v=0 inc_u=0 identity_ok=True
+T4001  n= 3917 M=16 cols= 32 target=k2 k= 1061  rank= 32 nullity=  0 rank_Av= 32 inc_v=0 inc_u=0 identity_ok=True
+   Baseline full-column-rank count: 12/12
+
+------------------------------------------------------------------------------
+4. COUPLED FAMILIES (primary target k=floor(0.381 n))
+   INV1: centers R in {O,G,Q,G+Q,G-Q} x ordering lex_xy + delta_fix.
+   INV2: same centers x 4 coordinate orderings + delta_fix.
+   INV_T: translated involutions a[R,c](P-A), A in {O,G,Q},
+          c=lex_xy + fixed-point delta at R/2+A.
+   COUPLED_CMP: antisymmetrized translate comparisons
+          sign(c(P-A)-c(P-B)) - sign(c(I(P)-A)-c(I(P)-B)),
+          I(P)=A+B-P, for 7 pairs incl. (G,Q), 2 orderings, + delta_mid.
+   COORD_PART: signed slabs L_j(P)=(y+jx) mod p <= t, j in {1,2,3},
+          t in {p//3,p//2}, translations A in {O,G,Q}, + delta_exc;
+          masses computed publicly via curve point counts.
+   ALL: deduplicated union of INV2, INV_T, COUPLED_CMP, COORD_PART.
+------------------------------------------------------------------------------
+T101   INV1        M= 10 cols= 20 rank= 20 nullity=  0 gauge=  0 extra=  0 rankAv= 20 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=10 mass_bad=0 dup=0 nz_mass_cols=5 (0.00s)
+T101   INV2        M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 rankAv= 48 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=24 mass_bad=0 dup=1 nz_mass_cols=5 (0.02s)
+T101   INV_T       M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 rankAv= 48 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=29 mass_bad=0 dup=0 nz_mass_cols=14 (0.02s)
+T101   COUPLED_CMP M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 rankAv= 40 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=20 mass_bad=0 dup=0 nz_mass_cols=6 (0.02s)
+T101   COORD_PART  M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 rankAv= 35 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=21 mass_bad=0 dup=0 nz_mass_cols=21 (0.02s)
+T101   ALL         M= 76 cols=152 rank=106 nullity= 46 gauge= 39 extra=  7 rankAv=107 inc_v=1 inc_u=1 info_inc=1 k_rec=40 id_ok=True mass_chk=76 mass_bad=0 dup=18 nz_mass_cols=33 (0.22s)
+       INFORMATIVE: U=4 V=75 k_rec=40 |supp u|=106 |supp v|=105 nnz_coeffs=106 cert_ok=True
+   T101 coordinate-partition public count/mass check (j,t,N_aff,#L=t,known_mass):
+      [(1, 33, 35, 1, 72), (1, 50, 55, 0, 5), (2, 33, 34, 0, 70), (2, 50, 52, 1, 106), (3, 33, 35, 1, 72), (3, 50, 53, 0, 1)]
+T101   INV2        [k2=  28] M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T101   INV_T       [k2=  28] M= 29 cols= 58 rank= 47 nullity= 11 gauge= 11 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T101   COUPLED_CMP [k2=  28] M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T101   COORD_PART  [k2=  28] M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T211   INV1        M= 10 cols= 20 rank= 20 nullity=  0 gauge=  0 extra=  0 rankAv= 20 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=10 mass_bad=0 dup=0 nz_mass_cols=5 (0.01s)
+T211   INV2        M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 rankAv= 48 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=24 mass_bad=0 dup=1 nz_mass_cols=5 (0.04s)
+T211   INV_T       M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 rankAv= 48 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=29 mass_bad=0 dup=0 nz_mass_cols=14 (0.05s)
+T211   COUPLED_CMP M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 rankAv= 40 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=20 mass_bad=0 dup=0 nz_mass_cols=6 (0.03s)
+T211   COORD_PART  M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 rankAv= 35 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=21 mass_bad=0 dup=0 nz_mass_cols=21 (0.03s)
+T211   ALL         M= 76 cols=152 rank=126 nullity= 26 gauge= 21 extra=  5 rankAv=126 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=76 mass_bad=0 dup=18 nz_mass_cols=33 (0.49s)
+T211   INV2        [k2=  61] M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T211   INV_T       [k2=  61] M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T211   COUPLED_CMP [k2=  61] M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T211   COORD_PART  [k2=  61] M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T1009  INV1        M= 10 cols= 20 rank= 20 nullity=  0 gauge=  0 extra=  0 rankAv= 20 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=10 mass_bad=0 dup=0 nz_mass_cols=5 (0.04s)
+T1009  INV2        M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 rankAv= 48 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=24 mass_bad=0 dup=1 nz_mass_cols=5 (0.36s)
+T1009  INV_T       M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 rankAv= 48 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=29 mass_bad=0 dup=0 nz_mass_cols=14 (0.33s)
+T1009  COUPLED_CMP M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 rankAv= 40 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=20 mass_bad=0 dup=0 nz_mass_cols=6 (0.21s)
+T1009  COORD_PART  M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 rankAv= 35 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=21 mass_bad=0 dup=0 nz_mass_cols=21 (0.25s)
+T1009  ALL         M= 76 cols=152 rank=126 nullity= 26 gauge= 21 extra=  5 rankAv=126 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=76 mass_bad=0 dup=18 nz_mass_cols=33 (3.58s)
+T1009  INV2        [k2= 274] M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T1009  INV_T       [k2= 274] M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T1009  COUPLED_CMP [k2= 274] M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T1009  COORD_PART  [k2= 274] M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+T2003  INV1        M= 10 cols= 20 rank= 20 nullity=  0 gauge=  0 extra=  0 rankAv= 20 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=10 mass_bad=0 dup=0 nz_mass_cols=5 (0.10s)
+T2003  INV2        M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 rankAv= 48 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=24 mass_bad=0 dup=1 nz_mass_cols=5 (0.81s)
+T2003  INV_T       M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 rankAv= 48 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=29 mass_bad=0 dup=0 nz_mass_cols=14 (0.72s)
+T2003  COUPLED_CMP M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 rankAv= 40 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=20 mass_bad=0 dup=0 nz_mass_cols=6 (0.43s)
+T2003  COORD_PART  M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 rankAv= 35 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=21 mass_bad=0 dup=0 nz_mass_cols=21 (0.66s)
+T2003  ALL         M= 76 cols=152 rank=126 nullity= 26 gauge= 21 extra=  5 rankAv=126 inc_v=0 inc_u=0 info_inc=0 k_rec=None id_ok=True mass_chk=76 mass_bad=0 dup=18 nz_mass_cols=33 (7.69s)
+
+------------------------------------------------------------------------------
+5. CONTROLS
+------------------------------------------------------------------------------
+5a. RANDOM POINT ENCODING / RANDOM ORDERING (same dictionary sizes)
+  T101   RANDOM_MASK M= 5 cols=10 rank=10 nullity= 0 gauge= 0 inc_v=0 info_inc=0 id_ok=True
+  T101   INV_RAND_ORD M=25 cols=50 rank=50 nullity= 0 gauge= 0 extra= 0 inc_v=0 info_inc=0 id_ok=True
+  T211   RANDOM_MASK M= 7 cols=14 rank=14 nullity= 0 gauge= 0 inc_v=0 info_inc=0 id_ok=True
+  T211   INV_RAND_ORD M=25 cols=50 rank=50 nullity= 0 gauge= 0 extra= 0 inc_v=0 info_inc=0 id_ok=True
+  T1009  RANDOM_MASK M=11 cols=22 rank=22 nullity= 0 gauge= 0 inc_v=0 info_inc=0 id_ok=True
+  T1009  INV_RAND_ORD M=25 cols=50 rank=50 nullity= 0 gauge= 0 extra= 0 inc_v=0 info_inc=0 id_ok=True
+
+5b. NEGATION-COMPATIBLE RANDOM ENCODING (4 random pair-compatible orders)
+  T101   INV_NEG_COMPAT M=25 cols=50 rank=50 nullity= 0 gauge= 0 extra= 0 inc_v=0 info_inc=0 id_ok=True
+  T211   INV_NEG_COMPAT M=25 cols=50 rank=50 nullity= 0 gauge= 0 extra= 0 inc_v=0 info_inc=0 id_ok=True
+  T1009  INV_NEG_COMPAT M=25 cols=50 rank=50 nullity= 0 gauge= 0 extra= 0 inc_v=0 info_inc=0 id_ok=True
+
+5c. GENERATOR CHANGE G'=[7]G (same k, Q'=[k]G') AND RANDOM TARGET k'
+    Families: BASELINE_MASK, INV2, INV_T, COUPLED_CMP, COORD_PART
+  T101   gen_change    k=  40 BASELINE_MASK M=  5 cols= 10 rank= 10 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   gen_change    k=  40 INV2         M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   gen_change    k=  40 INV_T        M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   gen_change    k=  40 COUPLED_CMP  M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   gen_change    k=  40 COORD_PART   M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   random_target k=  25 BASELINE_MASK M=  5 cols= 10 rank= 10 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   random_target k=  25 INV2         M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   random_target k=  25 INV_T        M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   random_target k=  25 COUPLED_CMP  M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   random_target k=  25 COORD_PART   M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   gen_change    k=  86 BASELINE_MASK M=  7 cols= 14 rank= 14 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   gen_change    k=  86 INV2         M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   gen_change    k=  86 INV_T        M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   gen_change    k=  86 COUPLED_CMP  M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   gen_change    k=  86 COORD_PART   M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   random_target k=  22 BASELINE_MASK M=  7 cols= 14 rank= 14 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   random_target k=  22 INV2         M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   random_target k=  22 INV_T        M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   random_target k=  22 COUPLED_CMP  M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   random_target k=  22 COORD_PART   M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  gen_change    k= 385 BASELINE_MASK M= 11 cols= 22 rank= 22 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  gen_change    k= 385 INV2         M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  gen_change    k= 385 INV_T        M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  gen_change    k= 385 COUPLED_CMP  M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  gen_change    k= 385 COORD_PART   M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  random_target k= 753 BASELINE_MASK M= 11 cols= 22 rank= 22 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  random_target k= 753 INV2         M= 24 cols= 48 rank= 48 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  random_target k= 753 INV_T        M= 29 cols= 58 rank= 48 nullity= 10 gauge= 10 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  random_target k= 753 COUPLED_CMP  M= 20 cols= 40 rank= 40 nullity=  0 gauge=  0 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  random_target k= 753 COORD_PART   M= 21 cols= 42 rank= 35 nullity=  7 gauge=  7 extra=  0 inc_v=0 info_inc=0 k_rec=None id_ok=True
+
+5d. PLANTED CONTROLS (base family = INV1; distinguishes kernel vs informative)
+    common-potential: random h, add u=D_Q h, v=D_G h (zero masses).
+    informative path: add u=1_{0,...,k-1}, v=delta_O (U=k, V=1).
+  T101   base INV1 M=10 cols=20 rank=20 nullity=0 gauge=0 extra=0 inc_v=0 info_inc=0 id_ok=True
+  T101   +PLANT_COMMON M=12 cols=24 rank=23 nullity=1 gauge=1 extra=0 rankAv=23 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T101   +PLANT_PATH   M=11 cols=22 rank=21 nullity=1 gauge=0 extra=1 rankAv=22 inc_v=1 info_inc=1 k_rec=40 id_ok=True
+       recovered U=40 V=1 k_rec=40 |supp u|=40 |supp v|=1 nnz_coeffs=2 cert_ok=True
+  T211   base INV1 M=10 cols=20 rank=20 nullity=0 gauge=0 extra=0 inc_v=0 info_inc=0 id_ok=True
+  T211   +PLANT_COMMON M=12 cols=24 rank=23 nullity=1 gauge=1 extra=0 rankAv=23 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T211   +PLANT_PATH   M=11 cols=22 rank=21 nullity=1 gauge=0 extra=1 rankAv=22 inc_v=1 info_inc=1 k_rec=86 id_ok=True
+       recovered U=86 V=1 k_rec=86 |supp u|=86 |supp v|=1 nnz_coeffs=2 cert_ok=True
+  T1009  base INV1 M=10 cols=20 rank=20 nullity=0 gauge=0 extra=0 inc_v=0 info_inc=0 id_ok=True
+  T1009  +PLANT_COMMON M=12 cols=24 rank=23 nullity=1 gauge=1 extra=0 rankAv=23 inc_v=0 info_inc=0 k_rec=None id_ok=True
+  T1009  +PLANT_PATH   M=11 cols=22 rank=21 nullity=1 gauge=0 extra=1 rankAv=22 inc_v=1 info_inc=1 k_rec=385 id_ok=True
+       recovered U=385 V=1 k_rec=385 |supp u|=385 |supp v|=1 nnz_coeffs=2 cert_ok=True
+
+5e. PLANTED INFORMATIVE VARIANTS (arbitrary v mass and shifted path)
+  T101   A=  97 c=  82 U=  70 V=  82 ratio=  40 (true k=40) equality_ok=True
+  T211   A= 193 c= 163 U= 171 V= 163 ratio=  86 (true k=86) equality_ok=True
+
+5f. DIMENSION-THRESHOLD CONTROL: generic random Boolean masks on full orbit
+    A has 2M columns in the zero-sum subspace of dimension n-1, so
+    nullity >= 2M-(n-1) whenever 2M > n-1.  The mass row is then generically
+    nonzero on the forced kernel.  Check M=(n-1)//2 (2M=n-1) vs
+    M=(n-1)//2+1 (2M=n+1), 3 deterministic trials each.
+  T101   n= 107 k=  40 M= 53 2M= 106 n-1= 106 cols= 106 info_hits=0/3 rank=106..106 nullity=0..0 k_recs_ok=True
+  T101   n= 107 k=  40 M= 54 2M= 108 n-1= 106 cols= 108 info_hits=3/3 rank=106..106 nullity=2..2 k_recs_ok=True
+  T211   n= 227 k=  86 M=113 2M= 226 n-1= 226 cols= 226 info_hits=0/3 rank=226..226 nullity=0..0 k_recs_ok=True
+  T211   n= 227 k=  86 M=114 2M= 228 n-1= 226 cols= 228 info_hits=3/3 rank=226..226 nullity=2..2 k_recs_ok=True
+
+5g. T101 ALL PREFIX SWEEP (fixed order; shows linear dictionary size needed)
+  T101 prefix M=20 cols= 40 rank= 40 nullity= 0 gauge= 0 extra= 0 inc_v=0 k_rec=None
+  T101 prefix M=40 cols= 80 rank= 73 nullity= 7 gauge= 7 extra= 0 inc_v=0 k_rec=None
+  T101 prefix M=53 cols=106 rank= 90 nullity=16 gauge=13 extra= 3 inc_v=0 k_rec=None
+  T101 prefix M=54 cols=108 rank= 90 nullity=18 gauge=14 extra= 4 inc_v=0 k_rec=None
+  T101 prefix M=60 cols=120 rank=100 nullity=20 gauge=15 extra= 5 inc_v=0 k_rec=None
+  T101 prefix M=65 cols=130 rank=106 nullity=24 gauge=17 extra= 7 inc_v=1 k_rec=40
+  T101 prefix M=70 cols=140 rank=106 nullity=34 gauge=27 extra= 7 inc_v=1 k_rec=40
+  T101 prefix M=76 cols=152 rank=106 nullity=46 gauge=39 extra= 7 inc_v=1 k_rec=40
+
+------------------------------------------------------------------------------
+6. VERDICT / STOPPING RULES
+------------------------------------------------------------------------------
+  INV1         : fixtures=4 ANY_INFO=False max_nullity=0 max_extra_nullity=0 max_M=10 -> STOP (all kernel vectors zero v-mass)
+  INV2         : fixtures=4 ANY_INFO=False max_nullity=0 max_extra_nullity=0 max_M=24 -> STOP (all kernel vectors zero v-mass)
+  INV_T        : fixtures=4 ANY_INFO=False max_nullity=10 max_extra_nullity=0 max_M=29 -> STOP (all kernel vectors zero v-mass)
+  COUPLED_CMP  : fixtures=4 ANY_INFO=False max_nullity=0 max_extra_nullity=0 max_M=20 -> STOP (all kernel vectors zero v-mass)
+  COORD_PART   : fixtures=4 ANY_INFO=False max_nullity=7 max_extra_nullity=0 max_M=21 -> STOP (all kernel vectors zero v-mass)
+  ALL          : fixtures=4 info_fixtures=['T101'] max_nullity=46 max_M=76 -> informational only at linear dictionary dimension M>n/2 (STOP rules 2 and 3)
+  BASELINE_MASK: full column rank 12/12 -> STOP (rule 1/2)
+  Controls: random and negation-compatible encodings match coordinate
+  orderings (full rank for M << n/2); generator change and random target
+  reproduce the same zero-information picture; planted common-potential
+  grows kernel with info=0; planted path gives info=1 and k_rec=k.
+  CRITICAL HONEST FINDING: on T101, ALL (M=76, 0.71n) has a genuine
+  informative kernel vector (rankA=n-1=106 saturated, U/V=40=k, cert_ok),
+  but M=76 > n/2 and rankA reaches the row bound; generic random masks at
+  M=(n-1)/2+1=54 already succeed, and prefix sweep needs M>=65 (<76).
+  This is full-orbit dense linear algebra at linear dictionary dimension,
+  not a compact certificate (stopping rules 2, 3, 5; support u,v ~ n).
+  No family gave a compact informative certificate with M << n/2.
+  Explicit orbit-matrix construction is Omega(nd) (diagnostic only);
+  dense cubic elimination budget d<=n^(1/9); symbolic compact certificate
+  is necessary for any sub-rho use.  No O(n^(1/3)) or ECDLP solver claim.
+
+Total runtime: 39.09 s
+==============================================================================

@@ -1,0 +1,183 @@
+FORMAL-GROUP JET ORBIT TOY (exact finite field, no p-adic lifting)
+Deterministic seed: 20261216; Python 3.13.14; start perf_counter=89544.735354
+Conventions: E/F_p: y^2=x^3+ax+b, p>3; t=-x/y at O; omega=dx/(2y); L=integral omega; F(t1,t2)=E(L(t1)+L(t2)) truncated mod total degree M.
+No ECDLP/O(n^(1/3)) claim.  M < p for T101/T211; M>=p control is F_7.
+
+==========================================================================
+FIXTURE T101: p=101, a=59, b=6, claimed n=107, G=(78, 4), k=53, Q=(16, 20), M=16
+==========================================================================
+curve checks: p prime=True, disc=45 (nonzero=True), #E(F_p)=107 (matches claimed=True), n prime=True
+point checks: G on curve=True, [n]G=O:True, [k]G==Q:True, Q on curve=True
+orbit: 106 distinct nonzero points=True; all y_k!=0=True; claimed t(P) nonzero for all finite orbit points=False
+  NOTE: t(kG)=0 at finite orbit indices k=[3, 104] (x=0 points, since b is a nonzero square mod p); t=0 also at O.  Thus t=-x/y is a degree-3 map and does not separate these points from O.
+t-fibers on orbit (k=1..n-1): distinct values=65, colliding values=21, colliding unordered pairs=61, max fiber size=3
+  examples (t value -> k indices): 31:[1, 21, 85]; 0:[3, 104]; 73:[4, 40, 63]; 7:[7, 48, 52]
+
+formal local series: x(t)=t^-2*u(t^2), y(t)=-t^-3*u(t^2), terms through t^56; u solved through s^33; curve equation y^2=x^3+ax+b mod t^51: True
+omega = dx/(2y): first nonzero terms t^0..t^9 = [1, 0, 0, 0, 17, 0, 18, 0, 80, 0]; matches Laurent dx/(2y): True
+formal logarithm L(t)=integral omega up to degree M=16: exists in F_p[[t]]/(t^M+1) = True (p=101, M<p: True, denominator failures=[])
+log/exp: L odd with L[1]=1: True; L(E(s))=s and E(L(t))=t mod t^17: True
+  L nonzero coefficients = [(1, 1), (5, 64), (7, 17), (9, 65), (11, 56), (13, 89), (15, 55)]
+  E nonzero coefficients = [(1, 1), (5, 37), (7, 84), (9, 13), (11, 72), (13, 81), (15, 37)]
+formal group law F(t1,t2) mod total degree M=16: #coeffs=54; F(0,0)=0:True, F(t,0)=t:True, F(0,t)=t:True, symmetric:True, associative:True, F(t,-t)=0:True, L(F)=L1+L2:True, iota(t)=-t:True
+  first nonlinear F terms (degree,i,j,coeff): [(5, 1, 4, 84), (5, 2, 3, 67), (5, 3, 2, 67), (5, 4, 1, 84), (7, 1, 6, 83), (7, 2, 5, 47), (7, 3, 4, 11), (7, 4, 3, 11)]
+  dependence check: F coefficients involve only (a,b); independent of G,n,k,Q
+
+multiples [m]_F(t) mod t^17: iteration vs E(m*L(t)) for m in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 100, 101, 102, 106, 107]: agree=True
+  direct rational group-law series (Laurent x(t),y(t)) [m]_F vs iterated F for m=2..7: {2: True, 3: True, 4: True, 5: True, 6: True, 7: True}
+  [m]_F has only odd powers up to M: True; coeff(t)=m mod p: True; [p]_F(t)=0 mod t^17 (true since M<p and [p] starts in degree >=p): True; [m+p]_F=[m]_F mod t^17 for m=1..5: True
+  [n]_F(t) mod t^17: linear coeff = n mod p = 6 (nonzero=True); formal [n]_F is nonzero as a series=True, while [n]G=O on the rational orbit (local jet at O is not a global function)
+  [n]_F nonzero coefficients = [(1, 6), (5, 44), (7, 7), (9, 83), (11, 8), (13, 74), (15, 69)]
+
+NAIVE truncated evaluation [m]_F,M(t_G) vs actual t(mG): matches 2/106 (indices [1, 35])
+  at m=n: [n]_F,M(t_G)=34 vs actual t(nG)=0 -> equal=False
+truncated-log linearization tests L_M(t_{mk}) == m*L_M(t_k) mod p:
+  m=2: equality holds for 2/106 orbit k (failures=104)
+  m=3: equality holds for 0/106 orbit k (failures=106)
+  m=5: equality holds for 0/106 orbit k (failures=106)
+truncated addition F_M(t_P,t_Q) vs actual t(P+Q) on 20x20 orbit pairs: matches 2/400 (mismatches=398)
+
+translation jets J_k(s)=t(kG + X(s)) at X=O, s=t(X), through s^16:
+  computed 106 jets; constant term J_k(0)=t_k verified for 106/106
+  negation symmetry J_{-P}(s) = -J_P(-s) coefficientwise, all k and r=0..16: True
+  truncated F_M(t_k,s) coeff vs actual jet coefficient: matches per s-degree r=0..16:
+    [106, 0, 4, 0, 2, 0, 0, 4, 2, 6, 0, 0, 2, 2, 0, 2, 0]   (total coordinates matched: 130/1802)
+  all 106 actual jets nonzero as sequences; r=1 truncated match count=0, first mismatch degree r_mismatch=1
+
+Berlekamp-Massey over F_p on scalar-indexed sequences k=1..L (L=53, typical random d=ceil(L/2)=27):
+  coordinates: d(x_k)=27, d(y_k)=27, d(t_k=-x_k/y_k)=27
+  actual translation-jet coefficients j_{k,r}, r=0..16:
+    [27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27]
+  truncated-F_M evaluation coeffs at t_k, r=0..16:
+    [27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 27, 0, 0]
+  truncated log polynomial P_deg(t_k), deg in 1,5,7,9,M: {1: 27, 5: 27, 7: 27, 9: 26, 16: 27}
+  controls: geometric(order1)->1; planted order-3 recurrence->3; polynomial k^4->5; scalar-index sequence k mod p->2; shuffled t_k labels->27; 5 uniform random length-53->[27, 27, 27, 27, 27] (mean=27.00)
+
+multiplier-index formal jets (m is the multiplier, not an orbit point):
+  d([t^j][m]_F(t) as sequence m=1..53) for j=1..16: {1: 2, 2: 0, 3: 0, 4: 0, 5: 6, 6: 0, 7: 8, 8: 0, 9: 10, 10: 0, 11: 12, 12: 0, 13: 14, 14: 0, 15: 16, 16: 0}
+  d([m]_F,M(t_G) as sequence m=1..53) = 16 (observed degree <= 15; odd-t-degree bound <= M=16, so BM <= M+1=17); coeffs periodic under m->m+p mod p checked for m=1..5: True
+  compare orbit coordinate BM (L=53) d(x)=27,d(y)=27,d(t)=27; the low complexity is in the unknown multiplier variable m, not in public orbit labels
+
+low-degree polynomial relation search in (m=k mod p, t=t_k) on all 106 orbit points:
+  D  #monomials  rank(actual)  rank(random_label_control)  defect(actual)
+   1       3            3                3                    0
+   2       6            6                6                    0
+   3      10           10               10                    0
+   4      15           15               15                    0
+   5      21           21               21                    0
+   6      28           28               28                    0
+   8      45           45               45                    0
+  10      66           66               66                    0
+  full column rank (no nonzero polynomial relation of total degree <=10) on actual labels: True
+
+fixture T101 done; elapsed so far 0.122s
+
+==========================================================================
+FIXTURE T211: p=211, a=166, b=158, claimed n=227, G=(155, 121), k=89, Q=(77, 93), M=16
+==========================================================================
+curve checks: p prime=True, disc=202 (nonzero=True), #E(F_p)=227 (matches claimed=True), n prime=True
+point checks: G on curve=True, [n]G=O:True, [k]G==Q:True, Q on curve=True
+orbit: 226 distinct nonzero points=True; all y_k!=0=True; claimed t(P) nonzero for all finite orbit points=True
+  (b is a non-square mod p, so no finite orbit point has x=0 and t_k!=0 for k=1..n-1.)
+t-fibers on orbit (k=1..n-1): distinct values=146, colliding values=40, colliding unordered pairs=120, max fiber size=3
+  examples (t value -> k indices): 201:[1, 74, 152]; 100:[2, 26, 199]; 12:[3, 5, 219]; 30:[6, 51, 170]
+
+formal local series: x(t)=t^-2*u(t^2), y(t)=-t^-3*u(t^2), terms through t^56; u solved through s^33; curve equation y^2=x^3+ax+b mod t^51: True
+omega = dx/(2y): first nonzero terms t^0..t^9 = [1, 0, 0, 0, 121, 0, 52, 0, 123, 0]; matches Laurent dx/(2y): True
+formal logarithm L(t)=integral omega up to degree M=16: exists in F_p[[t]]/(t^M+1) = True (p=211, M<p: True, denominator failures=[])
+log/exp: L odd with L[1]=1: True; L(E(s))=s and E(L(t))=t mod t^17: True
+  L nonzero coefficients = [(1, 1), (5, 193), (7, 128), (9, 84), (11, 78), (13, 69), (15, 96)]
+  E nonzero coefficients = [(1, 1), (5, 18), (7, 83), (9, 59), (11, 126), (13, 61), (15, 133)]
+formal group law F(t1,t2) mod total degree M=16: #coeffs=54; F(0,0)=0:True, F(t,0)=t:True, F(0,t)=t:True, symmetric:True, associative:True, F(t,-t)=0:True, L(F)=L1+L2:True, iota(t)=-t:True
+  first nonlinear F terms (degree,i,j,coeff): [(5, 1, 4, 90), (5, 2, 3, 180), (5, 3, 2, 180), (5, 4, 1, 90), (7, 1, 6, 159), (7, 2, 5, 55), (7, 3, 4, 162), (7, 4, 3, 162)]
+  dependence check: F coefficients involve only (a,b); independent of G,n,k,Q
+
+multiples [m]_F(t) mod t^17: iteration vs E(m*L(t)) for m in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 210, 211, 212, 226, 227]: agree=True
+  direct rational group-law series (Laurent x(t),y(t)) [m]_F vs iterated F for m=2..7: {2: True, 3: True, 4: True, 5: True, 6: True, 7: True}
+  [m]_F has only odd powers up to M: True; coeff(t)=m mod p: True; [p]_F(t)=0 mod t^17 (true since M<p and [p] starts in degree >=p): True; [m+p]_F=[m]_F mod t^17 for m=1..5: True
+  [n]_F(t) mod t^17: linear coeff = n mod p = 16 (nonzero=True); formal [n]_F is nonzero as a series=True, while [n]G=O on the rational orbit (local jet at O is not a global function)
+  [n]_F nonzero coefficients = [(1, 16), (5, 130), (7, 163), (9, 52), (11, 1), (13, 151), (15, 119)]
+
+NAIVE truncated evaluation [m]_F,M(t_G) vs actual t(mG): matches 2/226 (indices [1, 120])
+  at m=n: [n]_F,M(t_G)=132 vs actual t(nG)=0 -> equal=False
+truncated-log linearization tests L_M(t_{mk}) == m*L_M(t_k) mod p:
+  m=2: equality holds for 2/226 orbit k (failures=224)
+  m=3: equality holds for 4/226 orbit k (failures=222)
+  m=5: equality holds for 2/226 orbit k (failures=224)
+truncated addition F_M(t_P,t_Q) vs actual t(P+Q) on 20x20 orbit pairs: matches 0/400 (mismatches=400)
+
+translation jets J_k(s)=t(kG + X(s)) at X=O, s=t(X), through s^16:
+  computed 226 jets; constant term J_k(0)=t_k verified for 226/226
+  negation symmetry J_{-P}(s) = -J_P(-s) coefficientwise, all k and r=0..16: True
+  truncated F_M(t_k,s) coeff vs actual jet coefficient: matches per s-degree r=0..16:
+    [226, 0, 0, 0, 2, 2, 4, 2, 2, 0, 0, 2, 2, 2, 0, 0, 0]   (total coordinates matched: 244/3842)
+  all 226 actual jets nonzero as sequences; r=1 truncated match count=0, first mismatch degree r_mismatch=1
+
+Berlekamp-Massey over F_p on scalar-indexed sequences k=1..L (L=113, typical random d=ceil(L/2)=57):
+  coordinates: d(x_k)=57, d(y_k)=57, d(t_k=-x_k/y_k)=57
+  actual translation-jet coefficients j_{k,r}, r=0..16:
+    [57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57]
+  truncated-F_M evaluation coeffs at t_k, r=0..16:
+    [57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 0, 0]
+  truncated log polynomial P_deg(t_k), deg in 1,5,7,9,M: {1: 57, 5: 57, 7: 57, 9: 57, 16: 57}
+  controls: geometric(order1)->1; planted order-3 recurrence->3; polynomial k^4->5; scalar-index sequence k mod p->2; shuffled t_k labels->57; 5 uniform random length-113->[57, 57, 57, 57, 57] (mean=57.00)
+
+multiplier-index formal jets (m is the multiplier, not an orbit point):
+  d([t^j][m]_F(t) as sequence m=1..113) for j=1..16: {1: 2, 2: 0, 3: 0, 4: 0, 5: 6, 6: 0, 7: 8, 8: 0, 9: 10, 10: 0, 11: 12, 12: 0, 13: 14, 14: 0, 15: 16, 16: 0}
+  d([m]_F,M(t_G) as sequence m=1..113) = 16 (observed degree <= 15; odd-t-degree bound <= M=16, so BM <= M+1=17); coeffs periodic under m->m+p mod p checked for m=1..5: True
+  compare orbit coordinate BM (L=113) d(x)=57,d(y)=57,d(t)=57; the low complexity is in the unknown multiplier variable m, not in public orbit labels
+
+low-degree polynomial relation search in (m=k mod p, t=t_k) on all 226 orbit points:
+  D  #monomials  rank(actual)  rank(random_label_control)  defect(actual)
+   1       3            3                3                    0
+   2       6            6                6                    0
+   3      10           10               10                    0
+   4      15           15               15                    0
+   5      21           21               21                    0
+   6      28           28               28                    0
+   8      45           45               45                    0
+  10      66           66               66                    0
+  full column rank (no nonzero polynomial relation of total degree <=10) on actual labels: True
+
+fixture T211 done; elapsed so far 0.334s
+
+==========================================================================
+SMALL-FIELD DENOMINATOR CONTROL: p=7, a=1, b=6, #E=11 (prime), M=9 >= p
+==========================================================================
+#E(F_7)=11 (n=11), G=(1, 1), [11]G=O:True, Q=[5]G=(3, 1)
+omega(t) coeffs t^0..t^8 = [1, 0, 0, 0, 2, 0, 4, 0, 6]
+formal log in F_7[[t]]/(t^10): integration failures (degree, nonzero coeff) = [(7, 4)]
+  first failure at degree k=7: coefficient 4 != 0 mod 7 cannot be divided by 7; logarithm does NOT exist past degree 6 in F_7[[t]].
+integral lift of F via exact Q log/exp truncated to degree 9: #coeffs=18, non-integer coefficients=0
+F mod 7 axioms mod total degree 9: F(0,0)=0:True, axes:True, symmetric:True, associative:True, F(t,-t)=0:True, #coeffs=18
+  first nonlinear F mod 7 terms: [(5, 1, 4, 5), (5, 2, 3, 3), (5, 3, 2, 3), (5, 4, 1, 5), (7, 1, 6, 3)]
+[7]_F(t) mod t^10 nonzero terms (j, coeff) = [(7, 4)]
+  only degree 7 (i.e. [p]_F(t)=g(t^p)) up to degree 9: True; leading degree 7 (ordinary height 1): True
+[14]_F vs [2]_F*[7]_F leading terms: [14] nonzero terms=[(7, 1)]; [49]_F zero mod t^10=True (leading [49] has degree 49 > 9)
+  [m+7]_F - [m]_F for m=1: agrees through degree 6=True, difference terms=[(7, 4)]
+  [m+7]_F - [m]_F for m=2: agrees through degree 6=True, difference terms=[(7, 4)]
+  [m+7]_F - [m]_F for m=3: agrees through degree 6=True, difference terms=[(7, 4)]
+  linear coeff [m]_F = m mod 7 for m=1..6: True; [11]_F linear coeff=4 (11 mod 7=4); [11]_F nonzero terms=[(1, 4), (5, 5), (7, 3), (9, 4)]
+  t_G=6; truncated [11]_F,M(t_G)=5 vs actual t(11G)=0: equal=False
+
+==========================================================================
+SUMMARY
+==========================================================================
+- t=-x/y is a degree-3 rational function (local uniformizer at O, not a global coordinate).
+- F(t1,t2) exists over F_p[[t1,t2]] and equals E(L(t1)+L(t2)) mod total degree M when
+  all odd denominators <=M are invertible (p>M).  It is the local Taylor expansion of
+  addition at (O,O), depending only on (a,b), not on G,n or k.
+- When p<=M, the formal logarithm integration hits division by p and fails; the integral
+  group law F still exists (integral coefficients reduced mod p) and [p]_F(t) starts in degree p.
+- Truncated evaluation at nonzero finite-field t-values is not a valid evaluation of the
+  formal series: it mismatches actual rational group-law values/Jets except at trivial axes.
+- Actual translation jets J_P(s) at finite points are rational functions of P=(x_P,y_P);
+  along the orbit their BM complexity equals the generic ceil(L/2), like x,y,t.
+- In the multiplier variable m, [m]_F coefficients are low-degree polynomials in m mod p
+  (BM <= M+1), but m is the secret scalar and these jets are not observable from Q=kG.
+- No low-degree polynomial relation between k mod p and t_k up to degree 10 was found;
+  the naive truncated-log linearization fails on rational orbit points.
+- Stopping rule triggered: equivalence to rational coordinate functions/linear recurrences,
+  planted polynomial-in-m control, denominator failure at p, no faster scalar extraction.
+
+TOTAL RUNTIME: 0.338 s (deterministic; < 120 s required)

@@ -1,0 +1,289 @@
+====================================================================================================
+STRUCTURED ALGEBRAIC FACTOR-BASE SCAN (TOY, PRIME-FIELD CURVES)
+====================================================================================================
+Families: multiplicative subgroup / Mobius image / Dickson fiber /
+Chebyshev fiber / division-poly torsion / Lattes pullback / rational-map
+fiber / j=0 CM-GLV coset / T_2 torus projection + random factor base +
+random-PGL2-encoding control.
+All curves have prime order n = #E(F_p) (cofactor 1), so on-curve x
+orbits are exactly the factor-base x-orbits.
+
+Fixtures:
+  name        p     a     b     n  alpha   |X|
+  T101      101    59     6   107     37    53
+  T211      211   166   158   227     73   113
+  T1009    1009     1    14  1013    701   506
+  J0_67      67     0     7    79     37    39
+  J0_103    103     0     5    97     37    48
+  J0_109    109     0    11   127     37    63
+  (# x-orbits = (n-1)/2; target Q = alpha*G verified in all fixtures)
+
+####################################################################################################
+SECTION 1. CONSTRUCTION / DEFINING-POLYNOMIAL STATISTICS
+####################################################################################################
+nat_deg/nat_terms = degree/#nonzero terms of the family's natural
+defining polynomial; exact = natural F_p roots are exactly the B chosen
+on-curve roots; L_terms = #terms of L_S(z)=prod(z-x).
+
+--- T101 (p=101,a=59,b=6,n=107), B=2..5 ---
+ B family                   nat_deg nat_nt nat_Fp exact L_nt  natural description
+ 2 mult_subgroup                  4      2      4 False    3  F_p^* subgroup H of order 4, x^4=1 (2 on curve/4)
+ 2 mobius_subgroup                2      3      2  True    3  M(H), |H|=2, M=(79x+75)/(71x+5), 2 on curve/2
+ 2 dickson_fiber                  2      2      2  True    2  D_2(x,1)=2 (2 on curve/2 F_p roots)
+ 2 chebyshev_fiber                2      2      2  True    2  T_2(x)=7 (2 on curve/2 F_p roots)
+ 2 lattes_pullback                8      9      2  True    3  k=2 Lattes pullback of 2 target x's (natural deg=8, 2 F_p roots)
+ 2 rational_fiber                 2      2      2  True    2  R=(x^2+1)/(x+2), targets [51] (deg=2, nat_deg=2, 2 F_p roots)
+ 2 torus_projection               6      4      4 False    3  T_2 norm-1 torus subgroup r=6 | (p+1), a=(u+u^-1)/2; 2 on curve/4 projected values; nat T_r(x)-1
+ 2 random_factor_base             2      3      2  True    3  random 2 x-orbits (seed=random_factor_base)
+ 2 random_encoding_control        2      3      2  True    3  random PGL2(46,76,43,6) encoding of chebyshev_fiber x-set
+ 2 division_poly_torsion     n/a  [division polynomial roots (psi_3:deg=4,F_p_roots=0,on_E=0; psi_4/y(g):deg=6,F_p_roots=0,on_E=0; psi_5:deg=12,F_p_roots=0,on_E=0) -> only 0 on-curve torsion x's (<B=2)]
+ 2 cm_glv_j0                 n/a  [requires j=0 curve (a=0)]
+ 3 mult_subgroup                 10      2     10 False    4  F_p^* subgroup H of order 10, x^10=1 (5 on curve/10)
+ 3 mobius_subgroup                4      4      4 False    3  M(H), |H|=4, M=(26x+75)/(99x+82), 3 on curve/4
+ 3 dickson_fiber                  3      2      3  True    2  D_3(x,2)=0 (3 on curve/3 F_p roots)
+ 3 chebyshev_fiber                3      3      3  True    3  T_3(x)=93 (3 on curve/3 F_p roots)
+ 3 lattes_pullback               12     13      3  True    4  k=2 Lattes pullback of 3 target x's (natural deg=12, 3 F_p roots)
+ 3 rational_fiber                 3      3      3  True    3  R=x^3+x, targets [71] (deg=3, nat_deg=3, 3 F_p roots)
+ 3 torus_projection              17     10      9 False    4  T_2 norm-1 torus subgroup r=17 | (p+1), a=(u+u^-1)/2; 3 on curve/9 projected values; nat T_r(x)-1
+ 3 random_factor_base             3      4      3  True    4  random 3 x-orbits (seed=random_factor_base)
+ 3 random_encoding_control        3      4      3  True    4  random PGL2(34,89,21,6) encoding of dickson_fiber x-set
+ 3 division_poly_torsion     n/a  [division polynomial roots (psi_3:deg=4,F_p_roots=0,on_E=0; psi_4/y(g):deg=6,F_p_roots=0,on_E=0; psi_5:deg=12,F_p_roots=0,on_E=0) -> only 0 on-curve torsion x's (<B=3)]
+ 3 cm_glv_j0                 n/a  [requires j=0 curve (a=0)]
+ 4 mult_subgroup                 10      2     10 False    4  F_p^* subgroup H of order 10, x^10=1 (5 on curve/10)
+ 4 mobius_subgroup                4      5      4  True    5  M(H), |H|=4, M=(88x+63)/(11x+18), 4 on curve/4
+ 4 dickson_fiber                  4      3      4  True    3  D_4(x,2)=60 (4 on curve/4 F_p roots)
+ 4 chebyshev_fiber                5      4      5 False    5  T_5(x)=46 (4 on curve/5 F_p roots)
+ 4 lattes_pullback               16     17      4  True    5  k=2 Lattes pullback of 4 target x's (natural deg=16, 4 F_p roots)
+ 4 rational_fiber                 4      3      4  True    3  R=x+2/x, targets [34, 67] (deg=2, nat_deg=4, 4 F_p roots)
+ 4 torus_projection              34     18     18 False    5  T_2 norm-1 torus subgroup r=34 | (p+1), a=(u+u^-1)/2; 10 on curve/18 projected values; nat T_r(x)-1
+ 4 random_factor_base             4      5      4  True    5  random 4 x-orbits (seed=random_factor_base)
+ 4 random_encoding_control        4      5      4  True    5  random PGL2(71,44,51,77) encoding of dickson_fiber x-set
+ 4 division_poly_torsion     n/a  [division polynomial roots (psi_3:deg=4,F_p_roots=0,on_E=0; psi_4/y(g):deg=6,F_p_roots=0,on_E=0; psi_5:deg=12,F_p_roots=0,on_E=0) -> only 0 on-curve torsion x's (<B=4)]
+ 4 cm_glv_j0                 n/a  [requires j=0 curve (a=0)]
+ 5 mult_subgroup                 10      2     10 False    6  F_p^* subgroup H of order 10, x^10=1 (5 on curve/10)
+ 5 mobius_subgroup                5      5      5  True    5  M(H), |H|=5, M=(14x+87)/(53x+96), 5 on curve/5
+ 5 dickson_fiber                  5      4      5  True    4  D_5(x,3)=53 (5 on curve/5 F_p roots)
+ 5 chebyshev_fiber                6      4      6 False    6  T_6(x)=97 (5 on curve/6 F_p roots)
+ 5 lattes_pullback               20     21      5  True    6  k=2 Lattes pullback of 5 target x's (natural deg=20, 5 F_p roots)
+ 5 rational_fiber                 6      6      5  True    6  R=(x^3+x+1)/(x+2), targets [16, 19] (deg=3, nat_deg=6, 5 F_p roots)
+ 5 torus_projection              34     18     18 False    6  T_2 norm-1 torus subgroup r=34 | (p+1), a=(u+u^-1)/2; 10 on curve/18 projected values; nat T_r(x)-1
+ 5 random_factor_base             5      6      5  True    6  random 5 x-orbits (seed=random_factor_base)
+ 5 random_encoding_control        5      6      5  True    6  random PGL2(63,58,40,93) encoding of dickson_fiber x-set
+ 5 division_poly_torsion     n/a  [division polynomial roots (psi_3:deg=4,F_p_roots=0,on_E=0; psi_4/y(g):deg=6,F_p_roots=0,on_E=0; psi_5:deg=12,F_p_roots=0,on_E=0) -> only 0 on-curve torsion x's (<B=5)]
+ 5 cm_glv_j0                 n/a  [requires j=0 curve (a=0)]
+
+--- T1009 (p=1009,a=1,b=14,n=1013), B=3 (construction for sumset/DLP) ---
+family                   nat_deg nat_nt nat_Fp exact L_nt  natural description
+mult_subgroup                  4      2      4 False    4  F_p^* subgroup H of order 4, x^4=1 (4 on curve/4)
+mobius_subgroup                3      3      3  True    3  M(H), |H|=3, M=(192x+600)/(467x+246), 3 on curve/3
+dickson_fiber                  3      3      3  True    3  D_3(x,1)=676 (3 on curve/3 F_p roots)
+chebyshev_fiber                3      3      3  True    3  T_3(x)=123 (3 on curve/3 F_p roots)
+division_poly_torsion     n/a  [division polynomial roots (psi_3:deg=4,F_p_roots=0,on_E=0; psi_4/y(g):deg=6,F_p_roots=0,on_E=0; psi_5:deg=12,F_p_roots=0]
+lattes_pullback               12     13      3  True    4  k=2 Lattes pullback of 3 target x's (natural deg=12, 3 F_p roots)
+rational_fiber                 3      2      3  True    2  R=x^3+x, targets [0] (deg=3, nat_deg=3, 3 F_p roots)
+cm_glv_j0                 n/a  [requires j=0 curve (a=0)]
+torus_projection              10      6      6 False    4  T_2 norm-1 torus subgroup r=10 | (p+1), a=(u+u^-1)/2; 3 on curve/6 projected val
+random_factor_base             3      4      3  True    4  random 3 x-orbits (seed=random_factor_base)
+random_encoding_control        3      4      3  True    4  random PGL2(748,483,484,878) encoding of rational_fiber x-set
+
+--- J0_67 (j=0, p=67, b=7, n=79), B=3: CM record nat_deg=3, nat_nt=2, exact=True, L_nt=2, lambda=23 ---
+--- J0_103 (j=0, p=103, b=5, n=97), B=3: CM record nat_deg=3, nat_nt=2, exact=True, L_nt=2, lambda=61 ---
+--- J0_109 (j=0, p=109, b=11, n=127), B=3: CM record nat_deg=3, nat_nt=2, exact=True, L_nt=2, lambda=107 ---
+
+####################################################################################################
+SECTION 2. EXACT SIGNED m-SUM COVERAGE ON T1009 (n=1013, |X|=506)
+####################################################################################################
+Coverage = fraction of the 506 x-orbits of E(F_p) hit by signed m-sums
+of the B factor-base x-orbits (repetition/signs allowed).
+Entry format: coverage (ratio to random-control mean).
+
+family                    m3B2         m3B3         m3B4         m3B5         m4B2         m4B3       
+random control mean+/-std:  0.016+/-0.000  0.043+/-0.000  0.094+/-0.002  0.164+/-0.015  0.024+/-0.000  0.081+/-0.003
+mult_subgroup             0.016(1.00)  0.043(1.00)  0.091(0.97)  0.170(1.03)  0.024(1.00)  0.083(1.02)
+mobius_subgroup           0.016(1.00)  0.043(1.00)  0.091(0.97)  0.154(0.94)  0.024(1.00)  0.083(1.02)
+dickson_fiber             0.016(1.00)  0.043(1.00)  0.095(1.01)  0.168(1.02)  0.024(1.00)  0.083(1.02)
+chebyshev_fiber           0.016(1.00)  0.043(1.00)  0.095(1.01)  0.168(1.02)  0.024(1.00)  0.075(0.92)
+division_poly_torsion     n/a            n/a            n/a            n/a            n/a            n/a          
+lattes_pullback           0.016(1.00)  0.043(1.00)  0.095(1.01)  0.174(1.06)  0.024(1.00)  0.083(1.02)
+rational_fiber            0.016(1.00)  0.036(0.82)  0.087(0.93)  0.168(1.02)  0.024(1.00)  0.059(0.73)
+cm_glv_j0                 n/a            n/a            n/a            n/a            n/a            n/a          
+torus_projection          0.016(1.00)  0.042(0.95)  0.095(1.01)  0.178(1.08)  0.024(1.00)  0.073(0.90)
+random_factor_base        0.016(1.00)  0.043(1.00)  0.095(1.01)  0.172(1.05)  0.024(1.00)  0.083(1.02)
+random_encoding_control   0.016(1.00)  0.043(1.00)  0.095(1.01)  0.178(1.08)  0.024(1.00)  0.083(1.02)
+
+Raw reachable x-orbit counts on T1009 (m=3):
+family                   B2     B3     B4     B5    
+mult_subgroup                8     22     46     86  
+mobius_subgroup              8     22     46     78  
+dickson_fiber                8     22     48     85  
+chebyshev_fiber              8     22     48     85  
+division_poly_torsion      n/a    n/a    n/a    n/a  
+lattes_pullback              8     22     48     88  
+rational_fiber               8     18     44     85  
+cm_glv_j0                  n/a    n/a    n/a    n/a  
+torus_projection             8     21     48     90  
+random_factor_base           8     22     48     87  
+random_encoding_control      8     22     48     90  
+
+CM / GLV sumset coverage on j=0 fixtures, B=3 (m=3 and m=4):
+  J0_67  m=3: CM coset coverage=0.462 (3 x's) vs random mean=0.446 ratio=1.03
+  J0_67  m=4: CM coset coverage=0.769 (3 x's) vs random mean=0.662 ratio=1.16
+  J0_109 m=3: CM coset coverage=0.286 (3 x's) vs random mean=0.260 ratio=1.10
+  J0_109 m=4: CM coset coverage=0.476 (3 x's) vs random mean=0.422 ratio=1.13
+  J0_103 m=3: CM coset coverage=0.375 (3 x's) vs random mean=0.392 ratio=0.96
+  J0_103 m=4: CM coset coverage=0.625 (3 x's) vs random mean=0.596 ratio=1.05
+
+####################################################################################################
+SECTION 3. S3-CHAIN LEX GROEBNER ELIMINATION (SymPy, per-job timeout)
+####################################################################################################
+Chain: S3(x1,x2,s1), S3(s1,x3,s2), ... , S3(...,xm,T) plus exact
+L_S(x_i)=0; fixed reachable target T=x(R).  Times are GB-only seconds.
+TO = timeout.  elim_deg = degree of univariate last-variable eliminant;
+terms = total terms in lex basis (sparsity/density proxy).
+
+--- T101 (p=101), B=2 and B=3 ---
+ B  m family                     status    gb_t   wall polys maxdeg elimdeg  terms maxnt
+ 2  3 mult_subgroup                  ok   0.012   3.71     5      3       3     19     5
+ 2  3 mobius_subgroup                ok   0.011   2.98     5      3       3     21     6
+ 2  3 dickson_fiber                  ok   0.035   4.42     5      2       2     16     4
+ 2  3 chebyshev_fiber                ok   0.015   4.90     5      3       3     21     6
+ 2  3 lattes_pullback                ok   0.020   3.35     5      3       3     21     6
+ 2  3 rational_fiber                 ok   0.006   3.59     5      3       3     18     5
+ 2  3 torus_projection               ok   0.008   2.10     5      3       3     22     6
+ 2  3 random_factor_base             ok   0.006   1.03     4      1       1      8     2
+ 2  3 random_encoding_control        ok   0.009   1.45     5      2       2     17     4
+ 2  4 mult_subgroup                  ok   0.091   1.28     7      2       2     25     5
+ 2  4 mobius_subgroup                ok   0.077   1.11     9      4       4     84    14
+ 2  4 dickson_fiber                  ok   0.089   1.29     9      4       4     80    12
+ 2  4 chebyshev_fiber                ok   0.112   1.20    11      4       4     70    10
+ 2  4 lattes_pullback                ok   0.098   2.69     9      4       3     71    13
+ 2  4 rational_fiber                 ok   0.150   2.78    11      4       4     70    10
+ 2  4 torus_projection               ok   0.079   1.38     9      4       4     84    14
+ 2  4 random_factor_base             ok   0.099   1.56     9      4       4     84    14
+ 2  4 random_encoding_control        ok   0.081   1.55     9      4       4     82    14
+ 3  3 mult_subgroup                  ok   0.047   1.46     4      3       3     20     7
+ 3  3 mobius_subgroup                ok   0.029   1.56     5      5       5     38    10
+ 3  3 dickson_fiber                  ok   0.027   1.44     7      3       3     22     5
+ 3  3 chebyshev_fiber                ok   0.049   2.54     5      2       2     17     4
+ 3  3 lattes_pullback                ok   0.031   1.44     5      5       5     38    10
+ 3  3 rational_fiber                 ok   0.041   1.94     5      5       5     38    10
+ 3  3 torus_projection               ok   0.056   1.58     4      3       3     20     7
+ 3  3 random_factor_base             ok   0.032   1.45     5      5       5     38    10
+ 3  3 random_encoding_control        ok   0.051   1.54     4      3       3     20     7
+ 3  4 mult_subgroup                  ok   2.817   4.82    10      6       6    203    34
+ 3  4 mobius_subgroup                ok   1.960   3.24    10      6       6    182    29
+ 3  4 dickson_fiber                  ok   4.179   5.59    16      7       6    348    35
+ 3  4 chebyshev_fiber                ok   3.192   4.32    14      7       6    326    36
+ 3  4 lattes_pullback                ok   2.290   4.49    10      5       5    140    19
+ 3  4 rational_fiber                 ok   2.831   4.07    10      6       6    203    34
+ 3  4 torus_projection               ok   2.101   3.53    10      6       6    203    34
+ 3  4 random_factor_base             ok   2.761   4.54    10      6       6    201    34
+ 3  4 random_encoding_control        ok   4.042   6.06    10      6       6    200    33
+
+--- J0_67 (j=0, p=67,a=0,b=7,n=79), B=3 ---
+ m family                     status    gb_t   wall polys maxdeg elimdeg  terms maxnt
+ 3 mult_subgroup                  ok   0.066   2.02     4      3       3     20     7
+ 3 mobius_subgroup                ok   0.063   1.79     5      5       5     38    10
+ 3 dickson_fiber                  ok   0.018   1.30     5      5       5     38    10
+ 3 chebyshev_fiber                ok   0.093   1.73     5      2       2     17     4
+ 3 lattes_pullback                ok   0.048   1.50     4      3       3     20     7
+ 3 rational_fiber                 ok   0.055   1.68     4      3       3     20     7
+ 3 cm_glv_j0                      ok   0.027   1.37     5      4       4     28     6
+ 3 torus_projection               ok   0.033   1.06     8      5       5     73    13
+ 3 random_factor_base             ok   0.022   2.52     8      5       5     71    13
+ 3 random_encoding_control        ok   0.016   1.72     5      5       5     38    10
+ 4 dickson_fiber                  ok   3.553   5.76    10      6       6    198    33
+ 4 cm_glv_j0                      ok   2.459   3.43    10      6       6    187    31
+ 4 random_factor_base             ok   5.847   7.94    21      7       6    543    41
+ 4 random_encoding_control        ok   3.025   4.36    16      7       5    377    42
+
+--- CM-GLV vs controls on J0_103 (p=103,n=97) and J0_109 (p=109,n=127), B=3,m=3 ---
+J0_103 cm_glv_j0                gb=0.046s polys=5 maxdeg=4 elimdeg=4 terms=28
+J0_103 random_factor_base       gb=0.032s polys=5 maxdeg=5 elimdeg=5 terms=38
+J0_103 random_encoding_control  gb=0.034s polys=5 maxdeg=5 elimdeg=5 terms=38
+J0_109 cm_glv_j0                gb=0.074s polys=5 maxdeg=4 elimdeg=4 terms=28
+J0_109 random_factor_base       gb=0.044s polys=5 maxdeg=2 elimdeg=2 terms=17
+J0_109 random_encoding_control  gb=0.037s polys=5 maxdeg=5 elimdeg=5 terms=38
+
+--- Raw natural equation vs exact L_S on T101, B=3, m=3 (timeout 10s) ---
+  torus_projection: natural deg=17, F_p roots=9, on-curve roots=3; exact L_S(m3)=0.056s; natural-equation(m3)=TO(>10s)
+  lattes_pullback: natural deg=12, F_p roots=3, on-curve roots=3; exact L_S(m3)=0.031s; natural-equation(m3)=TO(>10s)
+  mult_subgroup: natural deg=10, F_p roots=10, on-curve roots=3; exact L_S(m3)=0.047s; natural-equation(m3)=6.095s polys=4 maxdeg=1 terms=8
+
+####################################################################################################
+SECTION 4. DIRECT-TABLE DLP RECOVERY (relation rank and alpha recovery)
+####################################################################################################
+--- T1009 (p=1009, n=1013), B=3, m=3 ---
+family                   attempts decomps    rank solved  time_s p_dec_emp p_coverage
+mult_subgroup                  96       4     4/4   True   0.003     0.042      0.043
+mobius_subgroup                84       4     4/4   True   0.002     0.048      0.043
+dickson_fiber                  41       4     4/4   True   0.001     0.098      0.043
+chebyshev_fiber               117       4     4/4   True   0.002     0.034      0.043
+lattes_pullback                89       4     4/4   True   0.001     0.045      0.043
+rational_fiber                 74       4     4/4   True   0.002     0.054      0.036
+torus_projection               99       4     4/4   True   0.002     0.040      0.042
+random_factor_base             59       4     4/4   True   0.001     0.068      0.043
+random_encoding_control        78       4     4/4   True   0.001     0.051      0.043
+
+--- T211 (p=211, n=227), B=3, m=3 ---
+family                   attempts decomps    rank solved  time_s p_dec_emp p_coverage
+mult_subgroup                  31       4     4/4   True   0.001     0.129      0.195
+mobius_subgroup                38       4     4/4   True   0.001     0.105      0.124
+dickson_fiber                  13       4     4/4   True   0.000     0.308      0.195
+chebyshev_fiber                13       4     4/4   True   0.000     0.308      0.195
+lattes_pullback                14       4     4/4   True   0.000     0.286      0.195
+rational_fiber                 13       4     4/4   True   0.000     0.308      0.195
+torus_projection               34       4     4/4   True   0.001     0.118      0.195
+random_factor_base             25       5     4/4   True   0.001     0.200      0.195
+random_encoding_control        12       4     4/4   True   0.000     0.333      0.195
+
+--- CM-GLV vs random on j=0 fixtures, B=3, m=3 ---
+  J0_67  CM: attempts=8 rank=4/4 solved=True cov=0.462; GLV-folded: rows=2 rank=2/2 solved=True (unknowns r=1+alpha); random: attempts=13 solved=True cov=0.359
+  J0_109 CM: attempts=21 rank=4/4 solved=True cov=0.286; GLV-folded: rows=2 rank=2/2 solved=True (unknowns r=1+alpha); random: attempts=14 solved=True cov=0.349
+  J0_103 CM: attempts=12 rank=4/4 solved=True cov=0.375; GLV-folded: rows=2 rank=2/2 solved=True (unknowns r=1+alpha); random: attempts=18 solved=True cov=0.417
+
+####################################################################################################
+SECTION 5. SCORING TABLE (B=3, m=3; T101 elimination on T1009 coverage)
+####################################################################################################
+p_dec = exact signed 3-sum coverage fraction on T1009 (control for a
+random target).  GB_rel = GB_m3_time / p_dec = proxy seconds per
+accepted relation (ignores defining-poly cost and target generation).
+Direct table build T_m = sum_{j=1..m} (2B)^j group additions = 258 for
+B=3,m=3; direct_rel = T_m/(B+1) + 1/p_dec = amortized group-add proxy
+per independent relation (B+1 relations needed, one hash lookup/target).
+
+family                   nat_deg/nt exact L_nt  cov_m3 rnd_r   GB_m3   GB_rel  dir_rel   DLP
+mult_subgroup                  10/2 False    4   0.043  1.00   0.047     1.08     87.5     Y
+mobius_subgroup                 4/4 False    3   0.043  1.00   0.029     0.67     87.5     Y
+dickson_fiber                   3/2  True    2   0.043  1.00   0.027     0.63     87.5     Y
+chebyshev_fiber                 3/3  True    3   0.043  1.00   0.049     1.12     87.5     Y
+lattes_pullback               12/13  True    4   0.043  1.00   0.031     0.70     87.5     Y
+rational_fiber                  3/3  True    3   0.036  0.82   0.041     1.16     92.6     Y
+torus_projection              17/10 False    4   0.042  0.95   0.056     1.35     88.6     Y
+random_factor_base              3/4  True    4   0.043  1.00   0.032     0.75     87.5     Y
+random_encoding_control         3/4  True    4   0.043  1.00   0.051     1.18     87.5     Y
+
+CM-GLV scoring on J0_67 (B=3,m=3):
+  nat_deg=3 nat_nt=2 exact=True L_nt=2 cov=0.462 GB=0.027308499993523583s GB/relation=0.05916841665263443 GLV-folded unknowns=1+alpha (vs 3+alpha), solved=True
+
+====================================================================================================
+SUMMARY OF SYMBOLIC VERDICTS (details in STRUCTURED_FACTOR_BASE_SCAN_TOY.md)
+====================================================================================================
+- mult_subgroup: x^k-1 sparse binomial; on-curve intersection ~k/2 splits E/twist; exact L_S degree B is a factor, dense; elimination/sumset generic.
+- mobius_subgroup: (b-dx)^k-(cx-a)^k degree k; birational PGL2 change does not preserve E group law; roots split curve/twist; no gain over random.
+- dickson_fiber: D_n(u+c/u,c)=u^n+(c/u)^n; sparse parity polynomial degree n; generic fibres have ~n/2 curve roots; exact L_S degree B loses sparsity; sumset generic.
+- chebyshev_fiber: T_n(cos)=cos(n theta)=D_n(2x,1)/2; same degree/sparsity mechanism as Dickson; critical fibres have repeated roots and still need QR filter.
+- division_poly_torsion: psi_k degree ~k^2/2; prime-order E(F_p) has no rational k-torsion for gcd(k,n)=1; F_p roots lie off E/twist; no factor base.
+- lattes_pullback: [k] bijective on prime-order E(F_p): pullback of s target x's has exactly s on-curve x's and natural degree k^2*s (4B/9B); worse than generic.
+- rational_fiber: degree-d map fibre has <=d roots; defining degree |T|d>=B; unrelated to E addition; roots split curve/twist; exact L_S dense; sumset generic.
+- cm_glv_j0: j=0 coset x^3=c is entirely on E or twist (since y^2=c+b); exact poly in x^3, B/3+1 terms (only B=3 single coset is 2-term); GLV folds unknowns 3x, constant factors only; no exponent gain.
+- torus_projection: T_2 norm-1 subgroup projection a=(u+u^-1)/2 gives critical Chebyshev fibres T_r(a)=1 (squarefree degree ~r/2); reduces to Chebyshev and needs QR filter.
+- random_factor_base: control: dense L_S degree B, generic signed-m-sum coverage.
+- random_encoding_control: control: random PGL2 image of a structured set; tests invariance of any gain under coordinate change; behaves like random factor base.
+
+No family beats the random factor base in sumset coverage or elimination
+degree; exact L_S is always degree B and generically dense, except the
+CM j=0 coset polynomial in x^3 (degree B, B/3+1 terms, asymptotic density 1/3).
+A sparse defining polynomial alone does not reduce Bezout/solution count
+~2^(m-1) B^m or the generic Groebner/resultant cost; no bounded-
+decomposition oracle is obtained.  Toy measurements only.

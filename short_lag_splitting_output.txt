@@ -1,0 +1,153 @@
+short_lag_splitting_toy.py -- exact finite diagnostics
+python run; start elapsed=0.00s
+Hypothesis regime in all tests: p != n, D < 2n, nonconstant f.
+==============================================================================
+PART 1: additive convolution identity and quadratic bound checks
+==============================================================================
+convolution identity checks: 8924, mismatches: 0
+quadratic-bound checks: 36; max (K_quad - sqrt(2Dn))/((Dn)^(1/4)+1) = 1.1427
+  attained near n=10007, D=8, H=595: K_quad=420.503, sqrt(2Dn)=400.140, err=17.821
+  quadratic formula used: K <= (alpha + sqrt(alpha^2 + 4 beta))/2,
+  alpha=(n+H-1)/H, beta=2 D alpha (H-1); proof gives O(1) error constant.
+
+==============================================================================
+PART 2: exhaustive L(D[O]) checks on small ordinary curves
+==============================================================================
+  checks: all nonconstant f in L(D[O]), all k=0..n-1, every h=1..n-1;
+  r_ord(h)<=2D, short-lag inequality at H=ceil(n^{3/4}D^{-1/4}),
+  Abel congruence on any saturated h (r_ord(h)=2D).
+E11_13  p= 11 n=13 Dmax=4 funcs=16060 time= 0.10s
+  max K by D: D2:5, D3:5, D4:7; max r_ord=4; sat events=0 max sat lags/func=0; Abel sat checks=0 failures=0; ineq failures=0; max short-lag weight ratio=0.4500
+E13_19  p= 13 n=19 Dmax=3 funcs= 2340 time= 0.02s
+  max K by D: D2:6, D3:6; max r_ord=3; sat events=0 max sat lags/func=0; Abel sat checks=0 failures=0; ineq failures=0; max short-lag weight ratio=0.3393
+E17_23  p= 17 n=23 Dmax=3 funcs= 5168 time= 0.06s
+  max K by D: D2:6, D3:7; max r_ord=3; sat events=0 max sat lags/func=0; Abel sat checks=0 failures=0; ineq failures=0; max short-lag weight ratio=0.3095
+E23_31  p= 23 n=31 Dmax=3 funcs=12650 time= 0.17s
+  max K by D: D2:6, D3:8; max r_ord=3; sat events=0 max sat lags/func=0; Abel sat checks=0 failures=0; ineq failures=0; max short-lag weight ratio=0.2815
+  Constant f=c agreement bound (nonconstant-free control):
+    E11_13: n=13, p=11, max_c #{k mod p=c}=2, ceil(n/p)=2
+    E13_19: n=19, p=13, max_c #{k mod p=c}=2, ceil(n/p)=2
+    E17_23: n=23, p=17, max_c #{k mod p=c}=2, ceil(n/p)=2
+    E23_31: n=31, p=23, max_c #{k mod p=c}=2, ceil(n/p)=2
+
+==============================================================================
+PART 3: short-lag root counts on candidate families
+==============================================================================
+  z(h)=#{k in Z/n: g_h(kG)=0}, r(h)=ordinary non-wrapped agreement pairs;
+  lags h=1..Hcap-1, Hcap=min(n,64).  Known-label diagnostics only.
+  uniform-c mean = sum_h (#finite pairs)/p (off-diagonal monodromy control).
+
+Fixture T101: p=101, n=107, Hcap=64
+  functions=39, lags=2457, mean z(h)=1.140, max z=6, mean r(h)=0.137, max r=3
+  uniform-c control mean=1.030, ratio mean_z/control=1.107; saturated r(h)=2D events=0, z(h)=2D events=28; ineq failures=0
+  dyadic lag blocks (h range: mean z / mean r / max z):
+    [ 1, 1]: mean_z=1.128, mean_r=0.179, max_z=4
+    [ 2, 3]: mean_z=1.231, mean_r=0.192, max_z=4
+    [ 4, 7]: mean_z=1.154, mean_r=0.160, max_z=6
+    [ 8,15]: mean_z=1.115, mean_r=0.173, max_z=6
+    [16,31]: mean_z=1.144, mean_r=0.163, max_z=6
+    [32,63]: mean_z=1.137, mean_r=0.107, max_z=6
+  family summary (funcs, D range, max K, mean z, mean r, max z, max r, ratio diag/control):
+    random_L               n=14 D=2-10 maxK= 5 mean_z=1.035 mean_r=0.017 max_z= 6 max_r= 1 diag/control=1.00
+    interp_L               n=14 D=2-10 maxK=11 mean_z=1.269 mean_r=0.290 max_z= 6 max_r= 3 diag/control=1.22
+    power_ax^d+b           n= 4 D=2-8 maxK= 2 mean_z=1.032 mean_r=0.004 max_z= 4 max_r= 1 diag/control=0.99
+    orbit-pole_logderiv    n= 4 D=3-9 maxK= 1 mean_z=1.028 mean_r=0.000 max_z= 6 max_r= 0 diag/control=1.09
+    known_best             n= 2 D=2-3 maxK= 8 mean_z=1.294 mean_r=0.294 max_z= 6 max_r= 2 diag/control=1.24
+    mobius_in_x            n= 1 D=2-2 maxK= 9 mean_z=1.381 mean_r=0.429 max_z= 4 max_r= 2 diag/control=1.30
+  per-D summary for random_L and interp_L (funcs, max K, mean z, max z, mean r):
+    randL   D= 2: n= 2 maxK= 1 mean_z=0.921 max_z= 4 mean_r=0.000
+    randL   D= 3: n= 2 maxK= 2 mean_z=1.143 max_z= 4 mean_r=0.008
+    randL   D= 4: n= 2 maxK= 2 mean_z=1.071 max_z= 6 mean_r=0.000
+    randL   D= 5: n= 2 maxK= 5 mean_z=1.032 max_z= 4 mean_r=0.063
+    randL   D= 6: n= 2 maxK= 2 mean_z=1.071 max_z= 4 mean_r=0.008
+    randL   D= 8: n= 2 maxK= 3 mean_z=0.992 max_z= 5 mean_r=0.024
+    randL   D=10: n= 2 maxK= 2 mean_z=1.016 max_z= 4 mean_r=0.016
+    interpL D= 2: n= 2 maxK= 5 mean_z=0.976 max_z= 4 mean_r=0.087
+    interpL D= 3: n= 2 maxK= 4 mean_z=1.151 max_z= 4 mean_r=0.071
+    interpL D= 4: n= 2 maxK= 5 mean_z=1.040 max_z= 4 mean_r=0.159
+    interpL D= 5: n= 2 maxK= 7 mean_z=1.254 max_z= 4 mean_r=0.262
+    interpL D= 6: n= 2 maxK= 7 mean_z=1.302 max_z= 4 mean_r=0.230
+    interpL D= 8: n= 2 maxK= 9 mean_z=1.492 max_z= 6 mean_r=0.429
+    interpL D=10: n= 2 maxK=11 mean_z=1.667 max_z= 6 mean_r=0.794
+
+Fixture T211: p=211, n=227, Hcap=64
+  functions=39, lags=2457, mean z(h)=1.115, max z=8, mean r(h)=0.086, max r=2
+  uniform-c control mean=1.062, ratio mean_z/control=1.050; saturated r(h)=2D events=0, z(h)=2D events=17; ineq failures=0
+  dyadic lag blocks (h range: mean z / mean r / max z):
+    [ 1, 1]: mean_z=1.026, mean_r=0.154, max_z=4
+    [ 2, 3]: mean_z=1.154, mean_r=0.077, max_z=4
+    [ 4, 7]: mean_z=1.135, mean_r=0.122, max_z=4
+    [ 8,15]: mean_z=1.199, mean_r=0.103, max_z=8
+    [16,31]: mean_z=1.173, mean_r=0.077, max_z=6
+    [32,63]: mean_z=1.062, mean_r=0.080, max_z=6
+  family summary (funcs, D range, max K, mean z, mean r, max z, max r, ratio diag/control):
+    random_L               n=14 D=2-10 maxK= 4 mean_z=1.062 mean_r=0.014 max_z= 5 max_r= 1 diag/control=1.00
+    interp_L               n=14 D=2-10 maxK=11 mean_z=1.179 mean_r=0.170 max_z= 5 max_r= 2 diag/control=1.11
+    power_ax^d+b           n= 5 D=2-8 maxK= 8 mean_z=1.092 mean_r=0.041 max_z= 4 max_r= 2 diag/control=1.02
+    orbit-pole_logderiv    n= 4 D=3-9 maxK= 2 mean_z=1.000 mean_r=0.000 max_z= 8 max_r= 0 diag/control=0.98
+    known_best             n= 1 D=3-3 maxK=10 mean_z=1.524 mean_r=0.317 max_z= 6 max_r= 2 diag/control=1.43
+    mobius_in_x            n= 1 D=2-2 maxK=10 mean_z=1.111 mean_r=0.254 max_z= 4 max_r= 2 diag/control=1.03
+  per-D summary for random_L and interp_L (funcs, max K, mean z, max z, mean r):
+    randL   D= 2: n= 2 maxK= 1 mean_z=0.960 max_z= 4 mean_r=0.000
+    randL   D= 3: n= 2 maxK= 4 mean_z=1.095 max_z= 4 mean_r=0.048
+    randL   D= 4: n= 2 maxK= 1 mean_z=0.944 max_z= 4 mean_r=0.000
+    randL   D= 5: n= 2 maxK= 3 mean_z=1.214 max_z= 4 mean_r=0.032
+    randL   D= 6: n= 2 maxK= 3 mean_z=1.032 max_z= 4 mean_r=0.008
+    randL   D= 8: n= 2 maxK= 1 mean_z=1.127 max_z= 5 mean_r=0.000
+    randL   D=10: n= 2 maxK= 2 mean_z=1.063 max_z= 5 mean_r=0.008
+    interpL D= 2: n= 2 maxK= 6 mean_z=0.952 max_z= 4 mean_r=0.056
+    interpL D= 3: n= 2 maxK= 3 mean_z=1.246 max_z= 4 mean_r=0.016
+    interpL D= 4: n= 2 maxK= 4 mean_z=1.230 max_z= 4 mean_r=0.056
+    interpL D= 5: n= 2 maxK= 7 mean_z=1.095 max_z= 4 mean_r=0.151
+    interpL D= 6: n= 2 maxK= 8 mean_z=1.087 max_z= 4 mean_r=0.159
+    interpL D= 8: n= 2 maxK=11 mean_z=1.254 max_z= 4 mean_r=0.302
+    interpL D=10: n= 2 maxK=11 mean_z=1.389 max_z= 5 mean_r=0.452
+
+Fixture T1009: p=1009, n=1013, Hcap=64
+  functions=22, lags=1386, mean z(h)=1.030, max z=8, mean r(h)=0.014, max r=2
+  uniform-c control mean=1.000, ratio mean_z/control=1.030; saturated r(h)=2D events=0, z(h)=2D events=7; ineq failures=0
+  dyadic lag blocks (h range: mean z / mean r / max z):
+    [ 1, 1]: mean_z=0.864, mean_r=0.000, max_z=3
+    [ 2, 3]: mean_z=0.955, mean_r=0.000, max_z=4
+    [ 4, 7]: mean_z=1.091, mean_r=0.023, max_z=6
+    [ 8,15]: mean_z=1.080, mean_r=0.006, max_z=6
+    [16,31]: mean_z=0.986, mean_r=0.009, max_z=8
+    [32,63]: mean_z=1.043, mean_r=0.018, max_z=6
+  family summary (funcs, D range, max K, mean z, mean r, max z, max r, ratio diag/control):
+    random_L               n= 7 D=2-10 maxK= 2 mean_z=0.952 mean_r=0.002 max_z= 5 max_r= 1 diag/control=0.95
+    interp_L               n= 7 D=2-10 maxK=12 mean_z=1.036 mean_r=0.041 max_z= 5 max_r= 2 diag/control=1.03
+    power_ax^d+b           n= 4 D=2-8 maxK= 2 mean_z=1.044 mean_r=0.000 max_z= 5 max_r= 0 diag/control=1.04
+    orbit-pole_logderiv    n= 4 D=3-9 maxK= 2 mean_z=1.143 mean_r=0.000 max_z= 8 max_r= 0 diag/control=1.15
+  per-D summary for random_L and interp_L (funcs, max K, mean z, max z, mean r):
+    randL   D= 2: n= 1 maxK= 2 mean_z=1.032 max_z= 4 mean_r=0.016
+    randL   D= 3: n= 1 maxK= 0 mean_z=0.937 max_z= 4 mean_r=0.000
+    randL   D= 4: n= 1 maxK= 2 mean_z=0.889 max_z= 4 mean_r=0.000
+    randL   D= 5: n= 1 maxK= 0 mean_z=1.079 max_z= 4 mean_r=0.000
+    randL   D= 6: n= 1 maxK= 1 mean_z=0.921 max_z= 5 mean_r=0.000
+    randL   D= 8: n= 1 maxK= 0 mean_z=0.889 max_z= 4 mean_r=0.000
+    randL   D=10: n= 1 maxK= 1 mean_z=0.921 max_z= 3 mean_r=0.000
+    interpL D= 2: n= 1 maxK= 4 mean_z=0.952 max_z= 4 mean_r=0.016
+    interpL D= 3: n= 1 maxK= 4 mean_z=0.889 max_z= 4 mean_r=0.016
+    interpL D= 4: n= 1 maxK= 6 mean_z=1.206 max_z= 5 mean_r=0.032
+    interpL D= 5: n= 1 maxK= 6 mean_z=1.016 max_z= 5 mean_r=0.048
+    interpL D= 6: n= 1 maxK= 8 mean_z=0.889 max_z= 3 mean_r=0.032
+    interpL D= 8: n= 1 maxK= 9 mean_z=1.143 max_z= 4 mean_r=0.079
+    interpL D=10: n= 1 maxK=12 mean_z=1.159 max_z= 4 mean_r=0.063
+
+==============================================================================
+PART 4: exponent constants and cost arithmetic (asymptotic, no run)
+==============================================================================
+  Leading bound sqrt(2 D n); at D=n^(1/3): 2/3 exponent, constant sqrt(2).
+  If mean short-lag root count <= C D^(1-delta):
+    K = O(n^(1/2) D^((1-delta)/2) + (Dn)^(1/4)+1)
+      = O(n^(2/3 - delta/6) + n^(1/3))  at D=n^(1/3).
+    delta=0.00: K exponent=0.6667 (reference n^(1/3) exponent=0.3333)
+    delta=0.25: K exponent=0.6250 (reference n^(1/3) exponent=0.3333)
+    delta=0.50: K exponent=0.5833 (reference n^(1/3) exponent=0.3333)
+    delta=1.00: K exponent=0.5000 (reference n^(1/3) exponent=0.3333)
+  At D=n^(1/3): H*=n^(2/3), H*D=n, soft-O(H*D)=soft-O(n);
+  streaming one lag uses O(D) space; sampling t lags costs soft-O(t D).
+  Stopping: reject if error term exceeds H D scale or mean-root saving is
+  only constant (no delta>0), or if denominator/constant improvement only.
+
+DONE in 0.81s

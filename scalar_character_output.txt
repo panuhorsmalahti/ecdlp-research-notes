@@ -1,0 +1,57 @@
+Priority 7 restricted-order toy: scalar multiplicative-character reconstruction
+Exact linear-span tests over F_ell for ell | (n-1); affine constant column included.
+Dictionary: residue/Jacobi/ell-th symbols + Euclidean stats + reciprocity factors.
+
+=== T101: p=101 a=59 b=6 n=107 N=106=2*53; g=2; n^(2/3)=22.5 ===
+  ell=   2 R=72 rankPhi=58 exact=False contra=  59 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=60.0 | ctl_neg: incons=6/6 med=59.0 | cov2=0.623[eu(p,y)_neven] (null95=0.642,p=0.429) cov3=0.660(null95=0.698,p=0.952) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=53.0 ell>=n^(2/3):False
+    quadratic corr: best |corr|=0.1132 on resp_x+y; random-label max|corr| over 200 perms: mean=0.2453, 95%=0.3208, max=0.3774, emp_p=1.0000
+  ell=  53 R=61 rankPhi=59 exact=False contra=  60 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=60.0 | ctl_neg: incons=6/6 med=60.0 | cov2=0.283[leg3_x] (null95=0.303,p=0.524) cov3=0.057(null95=0.058,p=0.143) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=2.0 ell>=n^(2/3):True
+  fixture time=0.33s
+
+=== T211: p=211 a=166 b=158 n=227 N=226=2*113; g=2; n^(2/3)=37.2 ===
+  ell=   2 R=72 rankPhi=57 exact=False contra=  56 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=56.0 | ctl_neg: incons=6/6 med=58.0 | cov2=0.584[resn_x] (null95=0.593,p=0.238) cov3=0.628(null95=0.700,p=1.000) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=113.0 ell>=n^(2/3):False
+    quadratic corr: best |corr|=0.1504 on eu(max(x,y),min)_q1; random-label max|corr| over 200 perms: mean=0.1681, 95%=0.2217, max=0.2832, emp_p=0.7413
+  ell= 113 R=61 rankPhi=59 exact=False contra=  60 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=60.0 | ctl_neg: incons=6/6 med=60.0 | cov2=0.274[leg3_y] (null95=0.283,p=0.238) cov3=0.027(null95=0.031,p=0.286) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=2.0 ell>=n^(2/3):True
+  fixture time=0.29s
+
+=== T1009: p=1009 a=1 b=14 n=1013 N=1012=2^2*11*23; g=3; n^(2/3)=100.9 ===
+  ell=   2 R=72 rankPhi=56 exact=False contra=  56 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=56.5 | ctl_neg: incons=6/6 med=56.0 | cov2=0.545[eu(p,x)_none] (null95=0.558,p=0.190) cov3=0.534(null95=0.546,p=0.571) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=506.0 ell>=n^(2/3):False
+    quadratic corr: best |corr|=0.0751 on eu(n,x)_none; random-label max|corr| over 200 perms: mean=0.0789, 95%=0.1107, max=0.1304, emp_p=0.5920
+  ell=  11 R=61 rankPhi=59 exact=False contra=  59 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=59.0 | ctl_neg: incons=6/6 med=59.0 | cov2=0.650[swap_jac(p,y)] (null95=0.661,p=0.333) cov3=0.250(null95=0.255,p=0.619) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=92.0 ell>=n^(2/3):False
+  ell=  23 R=61 rankPhi=59 exact=False contra=  58 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=58.0 | ctl_neg: incons=6/6 med=58.0 | cov2=0.055[resn_p-x] (null95=0.059,p=0.429) cov3=0.250(null95=0.257,p=0.429) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=44.0 ell>=n^(2/3):False
+  fixture time=0.68s
+
+=== T2003: p=2003 a=896 b=1219 n=2039 N=2038=2*1019; g=7; n^(2/3)=160.8 ===
+  ell=   2 R=72 rankPhi=57 exact=False contra=  63 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=56.5 | ctl_neg: incons=6/6 med=56.0 | cov2=0.640[swap_jac(p,y)] (null95=0.658,p=0.952) cov3=0.645(null95=0.658,p=0.810) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=1019.0 ell>=n^(2/3):False
+    quadratic corr: best |corr|=0.0471 on eu(max(x,y),min)_len; random-label max|corr| over 200 perms: mean=0.0563, 95%=0.0726, max=0.1001, emp_p=0.8955
+  ell=1019 R=61 rankPhi=59 exact=False contra=  60 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=60.0 | ctl_neg: incons=6/6 med=60.0 | cov2=0.002[resn_xy] (null95=0.002,p=0.476) cov3=0.002(null95=0.003,p=0.667) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=2.0 ell>=n^(2/3):True
+  fixture time=0.69s
+
+=== T3001: p=3001 a=1159 b=1467 n=3019 N=3018=2*3*503; g=2; n^(2/3)=208.9 ===
+  ell=   2 R=72 rankPhi=57 exact=False contra=  55 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=55.0 | ctl_neg: incons=6/6 med=56.0 | cov2=0.520[eu(max(x,y),min)_sum] (null95=0.524,p=0.381) cov3=0.528(null95=0.525,p=0.095) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=1509.0 ell>=n^(2/3):False
+    quadratic corr: best |corr|=0.0404 on leg7_y; random-label max|corr| over 200 perms: mean=0.0451, 95%=0.0570, max=0.0769, emp_p=0.7612
+  ell=   3 R=72 rankPhi=65 exact=False contra=  66 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=65.0 | ctl_neg: incons=6/6 med=65.0 | cov2=0.365[resp_x] (null95=0.357,p=0.048) cov3=0.630(null95=0.641,p=0.810) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=1006.0 ell>=n^(2/3):False
+  ell= 503 R=61 rankPhi=59 exact=False contra=  59 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=59.0 | ctl_neg: incons=6/6 med=59.0 | cov2=0.245[leg5_x] (null95=0.254,p=0.857) cov3=0.003(null95=0.005,p=0.524) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=6.0 ell>=n^(2/3):True
+  fixture time=1.70s
+
+=== T4001: p=4001 a=2763 b=1486 n=3917 N=3916=2^2*11*89; g=2; n^(2/3)=248.5 ===
+  ell=   2 R=72 rankPhi=55 exact=False contra=  57 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=55.0 | ctl_neg: incons=6/6 med=55.0 | cov2=0.518[resn_x] (null95=0.525,p=0.333) cov3=0.525(null95=0.522,p=0.048) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=1958.0 ell>=n^(2/3):False
+    quadratic corr: best |corr|=0.0582 on eu(p,x)_none; random-label max|corr| over 200 perms: mean=0.0405, 95%=0.0521, max=0.0623, emp_p=0.0199
+  ell=  11 R=61 rankPhi=59 exact=False contra=  60 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=60.0 | ctl_neg: incons=6/6 med=60.0 | cov2=0.245[leg7_y] (null95=0.250,p=0.762) cov3=0.102(null95=0.102,p=0.190) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=356.0 ell>=n^(2/3):False
+  ell=  89 R=61 rankPhi=59 exact=False contra=  60 sf_affine=0 | pos: exact=True  supp=3 verify=True sf1=1 cov=True | ctl_rand: incons=12/12 med=60.0 | ctl_neg: incons=6/6 med=60.0 | cov2=0.245[leg7_y] (null95=0.252,p=0.714) cov3=0.015(null95=0.015,p=0.143) target_cov=True gen_shift_exact=False | enum=(n-1)/ell=44.0 ell>=n^(2/3):False
+  fixture time=1.94s
+
+Summary across all fixture/order pairs:
+  pairs=15; exact dictionary representations (real labels): 0/15
+  single-feature affine exact hits (real labels): 0/15
+  positive synthetic combo exact+verified: 15/15; max synthetic support=3
+  positive single-feature synthetic detected: 15/15
+  positive generator-change coefficient covariance passes: 15/15
+  real target not in span on all 15 pairs; generator-decimated target also not in span on all: 15/15
+  target multiplicative covariance L(mP)=L(P)+L(m) holds all pairs: 15/15
+  random-label controls ever consistent: 0/180
+  negation-preserving controls ever consistent: 0/90
+  contradiction sample (real): min=55 median=59 max=66; vs random-control median-of-medians=59.0
+  feature covariance max fractions: cov2 max over pairs=0.650, cov3 max=0.660 (true-character positive=1.000); nominal p<0.05: 1/15 cov2, 1/15 cov3
+  orders satisfying ell>=n^(2/3) (direct enumeration condition): 4/15 pairs, yet 0 exact representations at any order
+  total wall time: 5.63s

@@ -1,0 +1,221 @@
+==============================================================================
+interval_product_fast_toy: exact elliptic interval product comparison
+==============================================================================
+Scope: ordinary prime-field y^2=x^3+a x+b, p>3, prime order n, G of order n;
+S=[s0,s0+M^3-1], s0=1+M+M^2, indices < n; exact mod-p arithmetic; signs x(P)=x(-P).
+Fixtures:
+  T101    p=101   a=59    b=6     n=107   G=(78,4)
+  T211    p=211   a=166   b=158   n=227   G=(155,121)
+  T1009   p=1009  a=1     b=14    n=1013  G=(0,425)
+  T2003   p=2003  a=896   b=1219  n=2039  G=(1,46)
+  T4001   p=4001  a=2763  b=1486  n=3917  G=(3,1329)
+  GEN10   p=1013  a=95    b=550   n=1031  G=(1,82) [independently generated, seed=20261215, attempts=10]
+
+------------------------------------------------------------------------------
+Fixture T101   biquadratic identity checks passed: 32/32
+  Exact-target checks (4 targets/M: plus root, extraneous minus root, 2 generic):
+    M   L    s0   end  all_ok  c_plus c_minus c_gen  two_b two_I tail Krem  deg_hI deg_DJ deg_EJ deg_RBC deg_EBC  nzE3/coeff  nzRBC/coeff  ok_targets
+    2  8    7    14    True    True   True    True   1     2     2    4     2      2      2      4       8           9/9         5/5      4/4
+    3  27   13   39    True    True   True    True   2     5     2    7     5      4      4      9       18         19/19       10/10     4/4
+    4  64   21   84    True    True   True    True   4     7     1    8     7      8      8      16      32         33/33       17/17     4/4
+  Intermediate / cost comparison (representative generic target):
+    M   Li=K |J|=b Krem  deg hI deg DJ deg EJ |M^2 pairs deg RBC deg EBC(T) | direct_tgt 2lvl_tgt 3lvl_tgt | 2lvl_pre 3lvl_pre | 2lvl_mem 3lvl_mem(field_elems)
+    2   2     1    4     2      2      2       4        4       8         | 16         25       145      | 33       73       | 5        16      
+    3   5     2    7     5      4      4       9        9       18        | 54         96       596      | 144      261      | 10       36      
+    4   7     4    8     7      8      8       16       16      32        | 128        256      1607     | 332      617      | 17       64      
+  Product-tree / resultant breakdown (generic target):
+    M  2lvl: ops_hI ops_DJ ops_Delta ops_EJ ops_res ops_rem peak2 | 3lvl: ops_hA ops_RBC ops_Delta ops_EBC ops_res peakE peakRBC ecAddsPre
+    2   8       8      17        0      17      8       5     | 8       34      31        86      59      12    8       4         
+    3   54      26     64        18     64      14      10    | 20      154     87        436     160     27    18      9         
+    4   94      84     154       86     154     16      17    | 34      398     185       1246    361     48    32      16        
+  Log-log slopes vs M (finite-toy, schoolbook poly ops vs object-size/degree):
+    direct_tgt=3.00 (theory 3); 2lvl_tgt=3.35 (schoolbook; fast-model theory 1.5); 3lvl_tgt=3.47 (schoolbook; fast-model theory 2); 3lvl_pre=3.08 (schoolbook); 3lvl_peakE=2.00 (object size theory 2);
+    2lvl_peak=1.76 (object size theory 1.5); 3lvl_mem=2.00 (object size theory 2); degree_proxy_2lvl=1.02 (theory 1.5); degree_proxy_3lvl=2.33 (theory 2)
+
+------------------------------------------------------------------------------
+Fixture T211   biquadratic identity checks passed: 32/32
+  Exact-target checks (4 targets/M: plus root, extraneous minus root, 2 generic):
+    M   L    s0   end  all_ok  c_plus c_minus c_gen  two_b two_I tail Krem  deg_hI deg_DJ deg_EJ deg_RBC deg_EBC  nzE3/coeff  nzRBC/coeff  ok_targets
+    2  8    7    14    True    True   True    True   1     2     2    4     2      2      2      4       8           9/9         5/5      4/4
+    3  27   13   39    True    True   True    True   2     5     2    7     5      4      4      9       18         18/19       10/10     4/4
+    4  64   21   84    True    True   True    True   4     7     1    8     7      8      8      16      32         33/33       17/17     4/4
+    5  125  31   155   True    True   True    True   7     8     5    13    8      14     14     25      50         51/51       26/26     4/4
+  Intermediate / cost comparison (representative generic target):
+    M   Li=K |J|=b Krem  deg hI deg DJ deg EJ |M^2 pairs deg RBC deg EBC(T) | direct_tgt 2lvl_tgt 3lvl_tgt | 2lvl_pre 3lvl_pre | 2lvl_mem 3lvl_mem(field_elems)
+    2   2     1    4     2      2      2       4        4       8         | 16         25       145      | 33       73       | 5        16      
+    3   5     2    7     5      4      4       9        9       18        | 54         96       604      | 144      261      | 10       36      
+    4   7     4    8     7      8      8       16       16      32        | 128        256      1607     | 332      617      | 17       64      
+    5   8     7    13    8      14     14      25       25      50        | 250        559      3586     | 627      1283     | 29       100     
+  Product-tree / resultant breakdown (generic target):
+    M  2lvl: ops_hI ops_DJ ops_Delta ops_EJ ops_res ops_rem peak2 | 3lvl: ops_hA ops_RBC ops_Delta ops_EBC ops_res peakE peakRBC ecAddsPre
+    2   8       8      17        0      17      8       5     | 8       34      31        86      59      12    8       4         
+    3   54      26     64        18     64      14      10    | 20      154     87        436     168     27    18      9         
+    4   94      84     154       86     154     16      17    | 34      398     185       1246    361     48    32      16        
+    5   118     222    287       260    273     26      29    | 54      892     337       2936    650     75    50      25        
+  Log-log slopes vs M (finite-toy, schoolbook poly ops vs object-size/degree):
+    direct_tgt=3.00 (theory 3); 2lvl_tgt=3.39 (schoolbook; fast-model theory 1.5); 3lvl_tgt=3.49 (schoolbook; fast-model theory 2); 3lvl_pre=3.11 (schoolbook); 3lvl_peakE=2.00 (object size theory 2);
+    2lvl_peak=1.89 (object size theory 1.5); 3lvl_mem=2.00 (object size theory 2); degree_proxy_2lvl=1.26 (theory 1.5); degree_proxy_3lvl=2.27 (theory 2)
+
+------------------------------------------------------------------------------
+Fixture T1009   biquadratic identity checks passed: 32/32
+  Exact-target checks (4 targets/M: plus root, extraneous minus root, 2 generic):
+    M   L    s0   end  all_ok  c_plus c_minus c_gen  two_b two_I tail Krem  deg_hI deg_DJ deg_EJ deg_RBC deg_EBC  nzE3/coeff  nzRBC/coeff  ok_targets
+    2  8    7    14    True    True   True    True   1     2     2    4     2      2      2      4       8           9/9         5/5      4/4
+    3  27   13   39    True    True   True    True   2     5     2    7     5      4      4      9       18         19/19       10/10     4/4
+    4  64   21   84    True    True   True    True   4     7     1    8     7      8      8      16      32         33/33       17/17     4/4
+    5  125  31   155   True    True   True    True   7     8     5    13    8      14     14     25      50         51/51       26/26     4/4
+    6  216  43   258   True    True   True    True   9     11    7    18    11     18     18     36      72         73/73       37/37     4/4
+    7  343  57   399   True    True   True    True   9     18    1    19    18     18     18     49      98         99/99       50/50     4/4
+    8  512  73   584   True    True   True    True   11    22    6    28    22     22     22     64      128       129/129      65/65     4/4
+  Intermediate / cost comparison (representative generic target):
+    M   Li=K |J|=b Krem  deg hI deg DJ deg EJ |M^2 pairs deg RBC deg EBC(T) | direct_tgt 2lvl_tgt 3lvl_tgt | 2lvl_pre 3lvl_pre | 2lvl_mem 3lvl_mem(field_elems)
+    2   2     1    4     2      2      2       4        4       8         | 16         25       145      | 33       73       | 5        16      
+    3   5     2    7     5      4      4       9        9       18        | 54         96       604      | 144      261      | 10       36      
+    4   7     4    8     7      8      8       16       16      32        | 128        256      1607     | 332      617      | 17       64      
+    5   8     7    13    8      14     14      25       25      50        | 250        573      3598     | 627      1283     | 29       100     
+    6   11    9    18    11     18     18      36       36      72        | 432        952      7021     | 1044     2365     | 37       144     
+    7   18    9    19    18     18     18      49       49      98        | 686        1227     12348    | 1615     3973     | 37       196     
+    8   22    11   28    22     22     22      64       64      128       | 1024       1773     20243    | 2303     6281     | 45       256     
+  Product-tree / resultant breakdown (generic target):
+    M  2lvl: ops_hI ops_DJ ops_Delta ops_EJ ops_res ops_rem peak2 | 3lvl: ops_hA ops_RBC ops_Delta ops_EBC ops_res peakE peakRBC ecAddsPre
+    2   8       8      17        0      17      8       5     | 8       34      31        86      59      12    8       4         
+    3   54      26     64        18     64      14      10    | 20      154     87        436     168     27    18      9         
+    4   94      84     154       86     154     16      17    | 34      398     185       1246    361     48    32      16        
+    5   118     222    287       260    287     26      29    | 54      892     337       2936    662     75    50      25        
+    6   210     354    480       436    480     36      37    | 72      1738    555       5926    1095    108   72      36        
+    7   508     354    753       436    753     38      37    | 94      3028    851       10664   1684    147   98      49        
+    8   708     498    1097      620    1097    56      45    | 118     4926    1237      17790   2453    192   128     64        
+  Log-log slopes vs M (finite-toy, schoolbook poly ops vs object-size/degree):
+    direct_tgt=3.00 (theory 3); 2lvl_tgt=3.11 (schoolbook; fast-model theory 1.5); 3lvl_tgt=3.56 (schoolbook; fast-model theory 2); 3lvl_pre=3.21 (schoolbook); 3lvl_peakE=2.00 (object size theory 2);
+    2lvl_peak=1.63 (object size theory 1.5); 3lvl_mem=2.00 (object size theory 2); degree_proxy_2lvl=1.36 (theory 1.5); degree_proxy_3lvl=2.18 (theory 2)
+
+------------------------------------------------------------------------------
+Fixture T2003   biquadratic identity checks passed: 32/32
+  Exact-target checks (4 targets/M: plus root, extraneous minus root, 2 generic):
+    M   L    s0   end  all_ok  c_plus c_minus c_gen  two_b two_I tail Krem  deg_hI deg_DJ deg_EJ deg_RBC deg_EBC  nzE3/coeff  nzRBC/coeff  ok_targets
+    2  8    7    14    True    True   True    True   1     2     2    4     2      2      2      4       8           9/9         5/5      4/4
+    3  27   13   39    True    True   True    True   2     5     2    7     5      4      4      9       18         19/19       10/10     4/4
+    4  64   21   84    True    True   True    True   4     7     1    8     7      8      8      16      32         33/33       17/17     4/4
+    5  125  31   155   True    True   True    True   7     8     5    13    8      14     14     25      50         51/51       26/26     4/4
+    6  216  43   258   True    True   True    True   9     11    7    18    11     18     18     36      72         73/73       37/37     4/4
+    7  343  57   399   True    True   True    True   9     18    1    19    18     18     18     49      98         99/99       50/50     4/4
+    8  512  73   584   True    True   True    True   11    22    6    28    22     22     22     64      128       129/129      65/65     4/4
+  Intermediate / cost comparison (representative generic target):
+    M   Li=K |J|=b Krem  deg hI deg DJ deg EJ |M^2 pairs deg RBC deg EBC(T) | direct_tgt 2lvl_tgt 3lvl_tgt | 2lvl_pre 3lvl_pre | 2lvl_mem 3lvl_mem(field_elems)
+    2   2     1    4     2      2      2       4        4       8         | 16         25       145      | 33       73       | 5        16      
+    3   5     2    7     5      4      4       9        9       18        | 54         96       604      | 144      261      | 10       36      
+    4   7     4    8     7      8      8       16       16      32        | 128        256      1607     | 332      617      | 17       64      
+    5   8     7    13    8      14     14      25       25      50        | 250        573      3598     | 627      1283     | 29       100     
+    6   11    9    18    11     18     18      36       36      72        | 432        952      7021     | 1044     2365     | 37       144     
+    7   18    9    19    18     18     18      49       49      98        | 686        1227     12348    | 1615     3973     | 37       196     
+    8   22    11   28    22     22     22      64       64      128       | 1024       1773     20243    | 2303     6281     | 45       256     
+  Product-tree / resultant breakdown (generic target):
+    M  2lvl: ops_hI ops_DJ ops_Delta ops_EJ ops_res ops_rem peak2 | 3lvl: ops_hA ops_RBC ops_Delta ops_EBC ops_res peakE peakRBC ecAddsPre
+    2   8       8      17        0      17      8       5     | 8       34      31        86      59      12    8       4         
+    3   54      26     64        18     64      14      10    | 20      154     87        436     168     27    18      9         
+    4   94      84     154       86     154     16      17    | 34      398     185       1246    361     48    32      16        
+    5   118     222    287       260    287     26      29    | 54      892     337       2936    662     75    50      25        
+    6   210     354    480       436    480     36      37    | 72      1738    555       5926    1095    108   72      36        
+    7   508     354    753       436    753     38      37    | 94      3028    851       10664   1684    147   98      49        
+    8   708     498    1097      620    1097    56      45    | 118     4926    1237      17790   2453    192   128     64        
+  Log-log slopes vs M (finite-toy, schoolbook poly ops vs object-size/degree):
+    direct_tgt=3.00 (theory 3); 2lvl_tgt=3.11 (schoolbook; fast-model theory 1.5); 3lvl_tgt=3.56 (schoolbook; fast-model theory 2); 3lvl_pre=3.21 (schoolbook); 3lvl_peakE=2.00 (object size theory 2);
+    2lvl_peak=1.63 (object size theory 1.5); 3lvl_mem=2.00 (object size theory 2); degree_proxy_2lvl=1.36 (theory 1.5); degree_proxy_3lvl=2.18 (theory 2)
+
+------------------------------------------------------------------------------
+Fixture T4001   biquadratic identity checks passed: 32/32
+  Exact-target checks (4 targets/M: plus root, extraneous minus root, 2 generic):
+    M   L    s0   end  all_ok  c_plus c_minus c_gen  two_b two_I tail Krem  deg_hI deg_DJ deg_EJ deg_RBC deg_EBC  nzE3/coeff  nzRBC/coeff  ok_targets
+    2  8    7    14    True    True   True    True   1     2     2    4     2      2      2      4       8           9/9         5/5      4/4
+    3  27   13   39    True    True   True    True   2     5     2    7     5      4      4      9       18         19/19       10/10     4/4
+    4  64   21   84    True    True   True    True   4     7     1    8     7      8      8      16      32         33/33       17/17     4/4
+    5  125  31   155   True    True   True    True   7     8     5    13    8      14     14     25      50         51/51       26/26     4/4
+    6  216  43   258   True    True   True    True   9     11    7    18    11     18     18     36      72         73/73       37/37     4/4
+    7  343  57   399   True    True   True    True   9     18    1    19    18     18     18     49      98         99/99       50/50     4/4
+    8  512  73   584   True    True   True    True   11    22    6    28    22     22     22     64      128       129/129      65/65     4/4
+  Intermediate / cost comparison (representative generic target):
+    M   Li=K |J|=b Krem  deg hI deg DJ deg EJ |M^2 pairs deg RBC deg EBC(T) | direct_tgt 2lvl_tgt 3lvl_tgt | 2lvl_pre 3lvl_pre | 2lvl_mem 3lvl_mem(field_elems)
+    2   2     1    4     2      2      2       4        4       8         | 16         25       145      | 33       73       | 5        16      
+    3   5     2    7     5      4      4       9        9       18        | 54         96       604      | 144      261      | 10       36      
+    4   7     4    8     7      8      8       16       16      32        | 128        256      1607     | 332      617      | 17       64      
+    5   8     7    13    8      14     14      25       25      50        | 250        573      3598     | 627      1283     | 29       100     
+    6   11    9    18    11     18     18      36       36      72        | 432        952      7021     | 1044     2365     | 37       144     
+    7   18    9    19    18     18     18      49       49      98        | 686        1227     12348    | 1615     3973     | 37       196     
+    8   22    11   28    22     22     22      64       64      128       | 1024       1773     20243    | 2303     6281     | 45       256     
+  Product-tree / resultant breakdown (generic target):
+    M  2lvl: ops_hI ops_DJ ops_Delta ops_EJ ops_res ops_rem peak2 | 3lvl: ops_hA ops_RBC ops_Delta ops_EBC ops_res peakE peakRBC ecAddsPre
+    2   8       8      17        0      17      8       5     | 8       34      31        86      59      12    8       4         
+    3   54      26     64        18     64      14      10    | 20      154     87        436     168     27    18      9         
+    4   94      84     154       86     154     16      17    | 34      398     185       1246    361     48    32      16        
+    5   118     222    287       260    287     26      29    | 54      892     337       2936    662     75    50      25        
+    6   210     354    480       436    480     36      37    | 72      1738    555       5926    1095    108   72      36        
+    7   508     354    753       436    753     38      37    | 94      3028    851       10664   1684    147   98      49        
+    8   708     498    1097      620    1097    56      45    | 118     4926    1237      17790   2453    192   128     64        
+  Log-log slopes vs M (finite-toy, schoolbook poly ops vs object-size/degree):
+    direct_tgt=3.00 (theory 3); 2lvl_tgt=3.11 (schoolbook; fast-model theory 1.5); 3lvl_tgt=3.56 (schoolbook; fast-model theory 2); 3lvl_pre=3.21 (schoolbook); 3lvl_peakE=2.00 (object size theory 2);
+    2lvl_peak=1.63 (object size theory 1.5); 3lvl_mem=2.00 (object size theory 2); degree_proxy_2lvl=1.36 (theory 1.5); degree_proxy_3lvl=2.18 (theory 2)
+
+------------------------------------------------------------------------------
+Fixture GEN10   biquadratic identity checks passed: 32/32
+  Exact-target checks (4 targets/M: plus root, extraneous minus root, 2 generic):
+    M   L    s0   end  all_ok  c_plus c_minus c_gen  two_b two_I tail Krem  deg_hI deg_DJ deg_EJ deg_RBC deg_EBC  nzE3/coeff  nzRBC/coeff  ok_targets
+    2  8    7    14    True    True   True    True   1     2     2    4     2      2      2      4       8           9/9         5/5      4/4
+    3  27   13   39    True    True   True    True   2     5     2    7     5      4      4      9       18         19/19       10/10     4/4
+    4  64   21   84    True    True   True    True   4     7     1    8     7      8      8      16      32         33/33       17/17     4/4
+    5  125  31   155   True    True   True    True   7     8     5    13    8      14     14     25      50         51/51       26/26     4/4
+    6  216  43   258   True    True   True    True   9     11    7    18    11     18     18     36      72         73/73       37/37     4/4
+    7  343  57   399   True    True   True    True   9     18    1    19    18     18     18     49      98         99/99       50/50     4/4
+    8  512  73   584   True    True   True    True   11    22    6    28    22     22     22     64      128       129/129      65/65     4/4
+  Intermediate / cost comparison (representative generic target):
+    M   Li=K |J|=b Krem  deg hI deg DJ deg EJ |M^2 pairs deg RBC deg EBC(T) | direct_tgt 2lvl_tgt 3lvl_tgt | 2lvl_pre 3lvl_pre | 2lvl_mem 3lvl_mem(field_elems)
+    2   2     1    4     2      2      2       4        4       8         | 16         25       145      | 33       73       | 5        16      
+    3   5     2    7     5      4      4       9        9       18        | 54         96       604      | 144      261      | 10       36      
+    4   7     4    8     7      8      8       16       16      32        | 128        256      1607     | 332      617      | 17       64      
+    5   8     7    13    8      14     14      25       25      50        | 250        573      3598     | 627      1283     | 29       100     
+    6   11    9    18    11     18     18      36       36      72        | 432        952      7021     | 1044     2365     | 37       144     
+    7   18    9    19    18     18     18      49       49      98        | 686        1227     12348    | 1615     3973     | 37       196     
+    8   22    11   28    22     22     22      64       64      128       | 1024       1773     20243    | 2303     6263     | 45       256     
+  Product-tree / resultant breakdown (generic target):
+    M  2lvl: ops_hI ops_DJ ops_Delta ops_EJ ops_res ops_rem peak2 | 3lvl: ops_hA ops_RBC ops_Delta ops_EBC ops_res peakE peakRBC ecAddsPre
+    2   8       8      17        0      17      8       5     | 8       34      31        86      59      12    8       4         
+    3   54      26     64        18     64      14      10    | 20      154     87        436     168     27    18      9         
+    4   94      84     154       86     154     16      17    | 34      398     185       1246    361     48    32      16        
+    5   118     222    287       260    287     26      29    | 54      892     337       2936    662     75    50      25        
+    6   210     354    480       436    480     36      37    | 72      1738    555       5926    1095    108   72      36        
+    7   508     354    753       436    753     38      37    | 94      3028    851       10664   1684    147   98      49        
+    8   708     498    1097      620    1097    56      45    | 118     4926    1219      17790   2453    192   128     64        
+  Log-log slopes vs M (finite-toy, schoolbook poly ops vs object-size/degree):
+    direct_tgt=3.00 (theory 3); 2lvl_tgt=3.11 (schoolbook; fast-model theory 1.5); 3lvl_tgt=3.56 (schoolbook; fast-model theory 2); 3lvl_pre=3.21 (schoolbook); 3lvl_peakE=2.00 (object size theory 2);
+    2lvl_peak=1.63 (object size theory 1.5); 3lvl_mem=2.00 (object size theory 2); degree_proxy_2lvl=1.36 (theory 1.5); degree_proxy_3lvl=2.18 (theory 2)
+
+==============================================================================
+Exact translation identity check (T1009):
+  single-translation biquadratic norm identity: 3/3 exact
+  S4 homogeneous-resultant formula vs generic resultant: 50/50 exact
+  product-tree multiplicativity F_I=F_I1*F_I2: 3/3 exact
+
+==============================================================================
+S4 nested-resultant intermediate T1(V,W)=prod_a S4(x_Aa,V,W,alpha)
+  (exact bivariate interpolation on T1009; fixed generic alpha)
+    M   D=4M  grid_max=(4M+1)^2  nonzero_terms  degV degW  interp_checks
+    2   8     81                81             8    8     2/2
+    3   12    169               169            12   12    2/2
+    4   16    289               289            16   16    2/2
+    5   20    441               439            20   20    2/2
+    6   24    625               625            24   24    2/2
+    7   28    841               841            28   28    2/2
+    8   32    1089              1089           32   32    2/2
+  slope of nonzero T1 terms vs M: 1.88 (theory 2)
+
+==============================================================================
+Summary and accounting
+==============================================================================
+Fixtures: 5 (+1 independently generated).  M-cases: 35.  Exact target+control passes: 35/35.
+Biquadratic checks total: 192.
+Translation identity checks: 3/3; product-tree checks: 3/3.
+Key sizes (M=4..8):
+  two-level:  |I|=K~sqrt(L/2), |J|=b~sqrt(L/2), E_J degree 2b, all O(sqrt L)
+  three-level: x_pairs M^2, R_BC degree M^2, E_BC(alpha,Z) degree 2M^2, T1 terms ~(4M)^2
+  i.e. three-level balanced intermediate is Theta(M^2)=Theta(L^(2/3)), not Theta(M).
+No O(n^(1/3)) algorithm is claimed or implemented; toy only, M<=8, exact arithmetic.
+Runtime (script-reported, not a field-op count): 0.19 s

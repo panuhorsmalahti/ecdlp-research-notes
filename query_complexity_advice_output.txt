@@ -1,0 +1,193 @@
+==============================================================================
+SECTION 1. SGGM Theorem 3.2 exact bound algebra (prime order q)
+f_{delta,q}(T) = delta*(3T+2) + ((3T+1)^2+1)/q ; eps = 1/2
+==============================================================================
+      q  bits  Tcrit(1/q)   RHS(T=0)   RHS(T=1)  explicit_lb  Tcrit/q^1/3
+      5     3           0     0.8000     4.4000       0.2500       0.0000
+      7     3           0     0.5714     3.1429       0.3208       0.0000
+     11     4           1     0.3636     2.0000       0.4022       0.4496
+     23     5           1     0.1739     0.9565       0.5816       0.3516
+     53     6           2     0.0755     0.4151       0.8828       0.5324
+    101     7           2     0.0396     0.2178       1.2187       0.4295
+   1009    10           7     0.0040     0.0218       3.8520       0.6979
+
+q=101, eps=1/2, delta scan (exact Tcrit; 'vacuous at T=0' means RHS(0)>=eps):
+  delta=1/101 RHS(0)=0.0396 Tcrit=2
+  delta=1/100 RHS(0)=0.0398 Tcrit=2
+  delta=1/50  RHS(0)=0.0598 Tcrit=2
+  delta=1/20  RHS(0)=0.1198 Tcrit=2
+  delta=1/10  RHS(0)=0.2198 Tcrit=1
+  delta=1/5   RHS(0)=0.4198 Tcrit=1
+  delta=1/2   RHS(0)=1.0198 Tcrit=0
+  delta=1/1   RHS(0)=2.0198 Tcrit=0
+  Section 1 exact checks performed: 75
+
+==============================================================================
+SECTION 2. SGGM Theorem B.1 proxy ST^2/q + delta*T (polylogs hidden)
+==============================================================================
+
+2.1 T threshold at constant advantage eps=1/2, delta=1/q
+S_bits modes: ceil(q^(1/3)) bits; ceil(q^(1/3))*ceil(log2 q) bits
+(= ceil(q^(1/3)) table entries at ceil(log2 q) bits each).
+                   q       cbrt         mode           S_bits        Tcrit  Tcrit/q^1/3    S*T^2/q
+                 101          5    bits=cbrt                5            4       0.8589     0.7921
+                 101          5 bits=cbrt*logq               35            2       0.4295     1.3861
+                1009         11    bits=cbrt               11            7       0.6979     0.5342
+                1009         11 bits=cbrt*logq              110            3       0.2991     0.9812
+             1000003        101    bits=cbrt              101           71       0.7100     0.5091
+             1000003        101 bits=cbrt*logq             2020           16       0.1600     0.5171
+ 2305843009213693951    1321123    bits=cbrt          1321123       934176       0.7071     0.5000
+ 2305843009213693951    1321123 bits=cbrt*logq         80588503       119609       0.0905     0.5000
+
+2.2 Exact boundary S = T = ceil(q^(1/3)) (delta=1/q):
+  q=101: proxy=1.287129 (eps=0.5), S*T^2/q=1.237624; B.1 uses O-tilde(polylog) so this exact boundary is not decisive
+  q=1009: proxy=1.330030 (eps=0.5), S*T^2/q=1.319128; B.1 uses O-tilde(polylog) so this exact boundary is not decisive
+  q=1000003: proxy=1.030399 (eps=0.5), S*T^2/q=1.030298; B.1 uses O-tilde(polylog) so this exact boundary is not decisive
+  q=2305843009213693951: proxy=1.000000 (eps=0.5), S*T^2/q=1.000000; B.1 uses O-tilde(polylog) so this exact boundary is not decisive
+
+2.3 Delta term check at T=ceil(q^(1/3)): delta*T for delta=1/q:
+  q=101: delta*T = 4.950e-02 (1/T = 2.000e-01)
+  q=1009: delta*T = 1.090e-02 (1/T = 9.091e-02)
+  q=1000003: delta*T = 1.010e-04 (1/T = 9.901e-03)
+  q=2305843009213693951: delta*T = 5.729e-13 (1/T = 7.569e-07)
+
+2.4 Split-bound checks on a grid (q, S, delta, T):
+  Grid points checked: 315 (0 violations)
+  Note: delta=1/2 points are for algebra verification only (dense star;
+  finite-size/vacuity caveats from SGGM_APPLICABILITY_ANALYSIS apply).
+
+2.5 Explicit proof-line inequality algebra check (diagnostic):
+  Algebra equivalences checked: 160, max abs diff 4.55e-13, 0 violations
+  Conditions from B.1 proof NOT checked here: kT=o(eps q/log q),
+  q large enough, O(1) rounding, log(1/eps)<=log q. The displayed
+  inequality is an algebra check of the proof line, not a new theorem.
+  sample q=1009 S=10 T=3 delta=0.00099 eps=0.5: explicit_rhs=39.9346 >= eps
+  sample q=1009 S=0 T=1 delta=0.00099 eps=0.5: explicit_rhs=1.2857 >= eps
+  sample q=101 S=50 T=5 delta=0.10000 eps=0.5: explicit_rhs=2854.5269 >= eps
+
+2.6 Required advice bits for target T=q^alpha (proxy S*T^2/q = eps, delta T<eps):
+  exponent relation: S_req = Theta(eps*q^(1-2 alpha)) bits (polylog ignored)
+  T=q^1/2: S_req = Theta(q^0) bits
+  T=q^1/3: S_req = Theta(q^1/3) bits
+  T=q^1/4: S_req = Theta(q^1/2) bits
+  T=q^1/6: S_req = Theta(q^2/3) bits
+  numeric at q=2^61-1:
+    T=sqrt q   ~ q^0.5000: S_req=1 bits (log2 S_req=0.00; q^(1/3) log2=20.33)
+    T=cbrt q   ~ q^0.3333: S_req=660562 bits (log2 S_req=19.33; q^(1/3) log2=20.33)
+    T=q^1/4    ~ q^0.2500: S_req=759247738 bits (log2 S_req=29.50; q^(1/3) log2=20.33)
+    T=q^1/6    ~ q^0.1667: S_req=871774294599 bits (log2 S_req=39.67; q^(1/3) log2=20.33)
+
+2.7 Distinguished-point table scaling (M entries; precomp P=sqrt(qM),
+    online T=sqrt(q/M); S_bits=M*ceil(log2 q); heuristic, constants omitted):
+                   q           mode           S_bits     M_entries     T_online   T/q^1/3      P_precomp   P/q^2/3    S*T^2/q
+             1000003    S_bits=cbrt              100             5          448    4.4800           2237    0.2237      20.07
+             1000003   entries=cbrt             2020           101          100    1.0000          10050    1.0050      20.20
+ 2305843009213693951    S_bits=cbrt          1321077         21657     10318480    7.8104   223467317635    0.1280      61.00
+ 2305843009213693951   entries=cbrt         80588503       1321123      1321123    1.0000  1745365931220    1.0000      61.00
+
+2.8 Bit-size comparisons at q = 2^61 - 1:
+  one scalar answer x: log2 q = 61 bits
+  q^(1/3) advice bits: S = 1321123 bits (log2 S = 20.33)
+  q^(1/3) table entries at 61 bits each: S_bits = 80588503 (log2 = 26.26)
+  full table of all q discrete logs: 140656423562035331011 bits (log2 = 66.93)
+  ratio full_table_bits / q^(1/3)_bits = 1.065e+14
+  Section 2 exact checks performed: 21
+
+==============================================================================
+SECTION 3. Bounded-degree coordinate zero-test model, toy E/F_41
+E: y^2 = x^3 + x + 20 over F_41, curve order 53 (prime)
+==============================================================================
+  #E(F_41) = 53 (including O), #affine (non-identity inputs) = 52, #distinct x = 26
+  x-fiber sizes: [2] (each x has 1 or 2 points); input space for queries is the 52 affine points
+
+3.1 x-only zero-set bound: nonzero deg<=D polynomial on E has <=2D zeros
+  D=1: 1680 nonzero polynomials checked exhaustively, max zeros=2, bound=2D=2, violations=0
+  D=2: 68920 nonzero polynomials checked exhaustively, max zeros=4, bound=2D=4, violations=0
+
+3.2 bivariate polynomial zero-set bound: nonzero deg<=D on E has <=3D zeros
+  D=1: 1723 projective nonzero linear forms checked exhaustively, max zeros=3, bound 3D=3, violations=0
+  D=2: 2000 seeded random polynomials; max zeros=6, bound 3D=6, violations=0
+  D=3: 600 seeded random polynomials; multiples of curve eq: 0 (zeros=N_aff=52, constant test on E); non-multiples max zeros=6, bound 3D=9, violations=0; explicit F zeros=52, 2F zeros=52
+
+3.3 Peeling bound: depth-T tree with each query yes-set size <=K has
+    at most 1 + sum_{j=0}^{T-1} min(K, 2^j) <= K*T+1 correct inputs.
+  N=10 K=1 T=2: random trees=150 max correct=3 <= refined=3 <= K*T+1=3, violations=0
+  N=10 K=2 T=3: random trees=150 max correct=6 <= refined=6 <= K*T+1=7, violations=0
+  N=20 K=3 T=4: random trees=150 max correct=9 <= refined=10 <= K*T+1=13, violations=0
+  N=52 K=3 T=4: random trees=150 max correct=8 <= refined=10 <= K*T+1=13, violations=0
+  explicit optimal peeling tree N=20 K=3 T=4: correct inputs=10 = refined_bound=10 (<= K*T+1=13)
+
+3.4 Tiny tradeoff N_aff=52, eps=1/2: constant success needs
+    1+sum min(3D,2^j) >= 26.0 (upper bound 3DT+1 >= 26.0 -> D*T >= 8.33)
+  D=1: K=3D= 3, min T=10, D*T=10, success bound=0.538
+  D=2: K=3D= 6, min T= 6, D*T=12, success bound=0.500
+  D=3: K=3D= 9, min T= 6, D*T=18, success bound=0.654
+  D=4: K=3D=12, min T= 5, D*T=20, success bound=0.538
+  D=5: K=3D=15, min T= 5, D*T=25, success bound=0.596
+  D=6: K=3D=18, min T= 5, D*T=30, success bound=0.615
+  D=9: K=3D=27, min T= 5, D*T=45, success bound=0.615
+  (finite toy: degree-D query can peel at most 3D affine points per query)
+
+3.5 Table-augmented bound success <= (L + 3DT + 1)/N_aff; S bits encode L
+    (point,log) pairs at ceil(log2 N) bits per output.
+  (ceil(log2 53) = 6 bits per output value)
+  N_aff=52 T=4 D=1 K=3 L=0: success <= 13/52 = 0.250
+  N_aff=52 T=4 D=1 K=3 L=10: success <= 23/52 = 0.442
+  N_aff=52 T=0 D=1 K=3 L=0: success <= 1/52 = 0.019
+  N_aff=52 T=0 D=1 K=3 L=20: success <= 21/52 = 0.404
+  Large-N scaling at q=2^61-1 (log2 q=61):
+    S = q^(1/3) bits: L <= S/61 = 21657 entries, L/q = 9.392e-15 (negligible) -> T alone cannot be 0
+    To reach success 1/2 by table alone (T=0): need S ~ (q/2)*61 bits (log2 ~ 65.93); q^(1/3) bits log2 ~ 20.33
+
+==============================================================================
+SECTION 4. Sample-complexity lemma: verification and advice accounting
+Lemma: fixed rows a_i in F^D; S uniform s-subset, i uniform outside S:
+  Pr[a_i not in span{a_j:j in S}] <= D/(s+1), 0 <= s <= N-1.
+==============================================================================
+  Exhaustive F_2 (N<=4,D<=3 plus N<=3,D=4) and F_3 (N<=3,D<=3):
+  matrices=30699, (matrix,s) comparisons=95200, exact (S,i) tests=445893, violations=0
+
+  Adaptive dictionary counterexample (F_2,N=4,s=1,D=1): failure=12/12=1.000 vs non-adaptive bound D/(s+1)=1/2
+
+  Advice/training accounting at D = n^(1/9), s = 2D (oversampling factor 2):
+    failure bound D/(2D+1) -> 1/2; kernel vector advice = D*log2 n bits;
+    training rows advice = s*D*log2 n = 2*D^2*log2 n bits.
+   log2 n  log2 D  s=2D log2 fail_bound  kernel_bits log2  train_bits log2  n^1/3 bits log2 full_table log2
+       61    6.78       7.78     0.4977             12.71            20.49            20.33           66.93
+      256   28.44      29.44     0.5000             36.44            65.89            85.33          264.00
+  For log2 n=256: kernel-vector advice ~2^36.4 bits, training rows ~2^65.9 bits,
+  both below n^(1/3) bits ~2^85.3 (asymptotically O(n^(2/9) log n) = o(n^(1/3)));
+  at log2 n=61 training-row bits ~n^(1/3) bits up to the log factor.
+  Lemma gives ONLY: held-out row lies in span(S) with prob >= 1-D/(s+1);
+  it does not supply the feature space, nonzero kernel relation, extraction,
+  or robustness to adaptive feature selection.
+
+==============================================================================
+SECTION 5. Finite-group labeling family enumeration (q=5, Lemma B.3)
+Labels 0..4 with identity label 0; p[label] = discrete log in Z_5.
+Star: identity row plus extra defined products (symmetric closure).
+==============================================================================
+  All bijections Z_5 -> L: 120 (=5!)
+
+  star: identity row only
+    #defined pairs=9, constrained |C_a|=1, |C_b|=0, |C|=1, delta=1/5
+    #valid bijections with p[0]=0: 24; Lemma B.3 family size (q-k)!=24; family sizes from refs=[24]; all valid=True; constrained logs fixed=True
+
+  star: id + 1*1=2
+    #defined pairs=10, constrained |C_a|=2, |C_b|=1, |C|=3, delta=3/5
+    #valid bijections with p[0]=0: 8; Lemma B.3 family size (q-k)!=2; family sizes from refs=[2]; all valid=True; constrained logs fixed=True
+
+  star: id + 1*2=3
+    #defined pairs=11, constrained |C_a|=3, |C_b|=1, |C|=4, delta=4/5
+    #valid bijections with p[0]=0: 8; Lemma B.3 family size (q-k)!=1; family sizes from refs=[1]; all valid=True; constrained logs fixed=True
+
+  star: id + 1*1=2, 1*2=3, 1*3=4
+    #defined pairs=14, constrained |C_a|=4, |C_b|=3, |C|=5, delta=1
+    #valid bijections with p[0]=0: 4; Lemma B.3 family size (q-k)!=1; family sizes from refs=[1]; all valid=True; constrained logs fixed=True
+
+  negative control star id + 1*1=1: valid labelings = 0 (consistent with zero; outside Lemma B.3/B.1 existence hypothesis)
+
+==============================================================================
+TOTAL VIOLATIONS: 0
+Elapsed (script internal, time.perf_counter): 3.124 s
+==============================================================================

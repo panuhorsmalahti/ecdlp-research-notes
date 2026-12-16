@@ -1,0 +1,115 @@
+==============================================================================
+0. Fixtures and finite-model sanity
+==============================================================================
+  E11_13: p=11, n=13, #E(F_p)=13, G=(2, 4), [n]G=O, order(G)=13: OK
+  E13_19: p=13, n=19, #E(F_p)=19, G=(1, 4), [n]G=O, order(G)=19: OK
+  E17_23: p=17, n=23, #E(F_p)=23, G=(1, 3), [n]G=O, order(G)=23: OK
+  E19_23: p=19, n=23, #E(F_p)=23, G=(0, 3), [n]G=O, order(G)=23: OK
+  E23_31: p=23, n=31, #E(F_p)=31, G=(0, 20), [n]G=O, order(G)=31: OK
+  E5_9_subgroup: p=5, #E(F_p)=9, G=(2, 1) has order 3 (proper subgroup H of order n=3): OK
+
+==============================================================================
+1. Interval-indicator Fourier expansion and l1 constant on F_p
+==============================================================================
+  p=  2: intervals(+complements) tested=   6, max l1=1.000000 <= 2+ln p=2.693147 < B=5.386294; max recon err=6.12e-17
+  p=  3: intervals(+complements) tested=  12, max l1=1.333333 <= 2+ln p=3.098612 < B=6.197225; max recon err=3.80e-16
+  p=  5: intervals(+complements) tested=  30, max l1=1.600000 <= 2+ln p=3.609438 < B=7.218876; max recon err=3.14e-16
+  p=  7: intervals(+complements) tested=  56, max l1=1.714286 <= 2+ln p=3.945910 < B=7.891820; max recon err=4.94e-16
+  p= 11: intervals(+complements) tested= 132, max l1=1.913941 <= 2+ln p=4.397895 < B=8.795791; max recon err=3.23e-15
+  p= 13: intervals(+complements) tested= 182, max l1=1.981202 <= 2+ln p=4.564949 < B=9.129899; max recon err=3.93e-15
+  p= 17: intervals(+complements) tested= 306, max l1=2.087447 <= 2+ln p=4.833213 < B=9.666427; max recon err=6.13e-15
+  p= 19: intervals(+complements) tested= 380, max l1=2.136462 <= 2+ln p=4.944439 < B=9.888878; max recon err=5.58e-15
+  p= 23: intervals(+complements) tested= 552, max l1=2.214640 <= 2+ln p=5.135494 < B=10.270988; max recon err=7.58e-15
+  p= 29: intervals(+complements) tested= 870, max l1=2.305028 <= 2+ln p=5.367296 < B=10.734592; max recon err=1.11e-14
+  p= 31: intervals(+complements) tested=  20, max l1=2.317236 <= 2+ln p=5.433987 < B=10.867974; max recon err=7.20e-15
+  p=101: intervals(+complements) tested=  20, max l1=2.736774 <= 2+ln p=6.615121 < B=13.230241; max recon err=8.19e-14
+  Overall: max l1=2.736774, max err=8.19e-14, max l1/(2+ln p)=0.443282 (all pass)
+  Bound used in proof: l1(interval or complement) <= 2 + ln p < B.
+
+==============================================================================
+2. Canonical-lift factor x -> exp(2*pi*i*a*x/n) on F_p: Fourier l1
+==============================================================================
+  (p,n)=(  2,  3): tested a count= 2, recon err=1.6e-16; max l1=1.366025 <= 3+2ln p=4.386294 < B=5.386294
+  (p,n)=(  3,  2): tested a count= 1, recon err=2.6e-16; max l1=1.666667 <= 3+2ln p=5.197225 < B=6.197225
+  (p,n)=(  5,  7): tested a count= 6, recon err=2.2e-15; max l1=1.966062 <= 3+2ln p=6.218876 < B=7.218876
+  (p,n)=(  7,  5): tested a count= 4, recon err=2.0e-15; max l1=2.147302 <= 3+2ln p=6.891820 < B=7.891820
+  (p,n)=( 11, 13): tested a count=12, recon err=6.6e-15; max l1=2.479184 <= 3+2ln p=7.795791 < B=8.795791
+  (p,n)=( 13, 19): tested a count=18, recon err=8.9e-15; max l1=2.590517 <= 3+2ln p=8.129899 < B=9.129899
+  (p,n)=( 17, 23): tested a count=22, recon err=1.2e-14; max l1=2.762434 <= 3+2ln p=8.666427 < B=9.666427
+  (p,n)=( 19, 23): tested a count=22, recon err=1.4e-14; max l1=2.833047 <= 3+2ln p=8.888878 < B=9.888878
+  (p,n)=( 23, 31): tested a count=30, recon err=2.1e-14; max l1=2.956318 <= 3+2ln p=9.270988 < B=10.270988
+  (p,n)=( 11, 11): tested a count=10, recon err=6.9e-15; p=n: single additive character, l1=1
+  (p,n)=(101,107): tested a count= 7, recon err=1.2e-13; max l1=3.741446 <= 3+2ln p=12.230241 < B=13.230241
+  Overall max l1 over tested lift factors = 3.741446 (proof bound 3+2ln p < B for p!=n; l1=1 for p=n).
+
+==============================================================================
+3. Normalized Fourier expansion on Z_n, Parseval and Cauchy-Schwarz
+==============================================================================
+  52 deterministic (n,C) pairs over n in [5,7,11,13,17,19,23,31,107]:
+    max |sum_xi |W(xi)|^2 - n|C|| = 5.46e-12
+    max reconstruction error of 1_C = 3.50e-14
+    max CS ratio |sum_(xi!=0) W T| / (n*C0*sqrt(|C|)) = 0.461154 <= 1
+
+==============================================================================
+4. Kohel-Shparlinski character-sum bound on tiny curves/groups
+==============================================================================
+  E11_13: tested x, y, all 120 nonconstant ux+vy, 11 functions 1/(x-t), x^2, x^2+y; max |S|/(2D sqrt p)=0.477360 on this curve
+    constant f: |S(xi=0)|=13.0=n (not KS; xi=0 handled by main term), max |S(xi!=0)|=1.4e-14 (exact zero as used)
+  E13_19: tested x, y, all 120 nonconstant ux+vy, 11 functions 1/(x-t), x^2, x^2+y; max |S|/(2D sqrt p)=0.575240 on this curve
+    constant f: |S(xi=0)|=19.0=n (not KS; xi=0 handled by main term), max |S(xi!=0)|=2.8e-14 (exact zero as used)
+  E17_23: tested x, y, all 120 nonconstant ux+vy, 11 functions 1/(x-t), x^2, x^2+y; max |S|/(2D sqrt p)=0.606237 on this curve
+    constant f: |S(xi=0)|=23.0=n (not KS; xi=0 handled by main term), max |S(xi!=0)|=2.6e-14 (exact zero as used)
+  E19_23: tested x, y, all 120 nonconstant ux+vy, 11 functions 1/(x-t), x^2, x^2+y; max |S|/(2D sqrt p)=0.606237 on this curve
+    constant f: |S(xi=0)|=23.0=n (not KS; xi=0 handled by main term), max |S(xi!=0)|=2.6e-14 (exact zero as used)
+  E23_31: tested x, y, all 120 nonconstant ux+vy, 11 functions 1/(x-t), x^2, x^2+y; max |S|/(2D sqrt p)=0.718141 on this curve
+    constant f: |S(xi=0)|=31.0=n (not KS; xi=0 handled by main term), max |S(xi!=0)|=4.3e-14 (exact zero as used)
+  Proper subgroup H=< (2,1)> of order n=3 in E(F_5), #E=9: x ratio=0.223607, y ratio=0.145814; all xi in Z_3, alpha!=0 pass.
+  Total nonconstant function/curve/groups tests: 1569; overall max |S|/(2D sqrt p)=0.718141 <= 1.
+
+==============================================================================
+5. Exact toy decision trees and lifted outputs on E11_13 (p=11, n=13)
+==============================================================================
+  Config A: h=0, r=0, fixed residual set C={0,3}
+    h=0, L=1, r=0, M=2, D=0, D<p=True, B=8.795791, (2sqrt p+1)D B^(h+r)=0.0000
+    exact good-success count=2, good bound M+L*C*sqrt(M)=2.0000; exact bad count=0 <= LD=0; count<= 2.0000, P<=0.153846
+    leaf good inputs=[13], path degrees=[0]: OK
+  Config B: h=0, r=1, output c0+c1*lift(x), f_out=x
+    h=0, L=1, r=1, M=2, D=2, D<p=True, B=8.795791, (2sqrt p+1)D B^(h+r)=134.2809
+    exact good-success count=6, good bound M+L*C*sqrt(M)=191.9019; exact bad count=1 <= LD=2; count<= 193.9019, P<=14.915532
+    leaf good inputs=[12], path degrees=[2]: OK
+  Config C: h=1, r=0, test lift(x)<=4, fixed leaf candidate sets
+    h=1, L=2, r=0, M=2, D=2, D<p=True, B=8.795791, (2sqrt p+1)D B^(h+r)=134.2809
+    exact good-success count=4, good bound M+L*C*sqrt(M)=381.8038; exact bad count=1 <= LD=4; count<= 385.8038, P<=29.677217
+    leaf good inputs=[4, 8], path degrees=[2, 2]: OK
+  Config D: h=1, r=1, test lift(x)<=4, output c0+c1*lift(y)
+    h=1, L=2, r=1, M=2, D=5, D<p=True, B=8.795791, (2sqrt p+1)D B^(h+r)=2952.7673
+    exact good-success count=7, good bound M+L*C*sqrt(M)=8353.6872; exact bad count=1 <= LD=10; count<= 8363.6872, P<=643.360551
+    leaf good inputs=[4, 8], path degrees=[5, 5]: OK
+  Config D full Fourier identity (both leaves, all xi, p^2=121 tuples):
+    max |T_direct(xi) - T_expanded(xi)| = 2.00e-14
+    max |T_leaf(xi)| = 8.0000 <= (2sqrt p+1)D B^2 = 2952.7673
+    max (l1(interval)*l1(lift))/B^(h+r) = 0.055909 <= 1
+  Config E: h=2, r=1, adaptive x then y thresholds, output lift(x)
+    h=2, L=4, r=1, M=2, D=7, D<p=True, B=8.795791, (2sqrt p+1)D B^(h+r)=36360.6920
+    exact good-success count=8, good bound M+L*C*sqrt(M)=205689.1348; exact bad count=1 <= LD=28; count<= 205717.1348, P<=15824.394985
+    leaf good inputs=[2, 2, 4, 4], path degrees=[7, 7, 7, 7]: OK
+  Note: on n=13 the numerical RHS is far above 1 because the error term has the constant (2sqrt p+1) D B^(h+r); these toy checks verify the proof's intermediate identities/inequalities, not tightness.
+
+==============================================================================
+6. Consequence algebra and parameter scaling
+==============================================================================
+  Write E0 = L D B^(h+r), sqrt(p)=n^(1/2+eps_p), sqrt(M)=n^(1/3+eps_M), E0=n^(eps_E):
+    main term / n = E0*(2sqrt p+1)*sqrt(M)/n
+                  = n^(-1/6) * n^(eps_p+eps_M+eps_E+o(1)).
+    M/n = n^(-1/3+o(1)); LD/n <= E0/n = n^(-1+o(1)).
+    Hence E0=n^o(1), M<=n^(2/3+o(1)), p=n^(1+o(1)) => P_success<=n^(-1/6+o(1)).
+  Algebraic exponent for main term: 1/2 + 1/3 - 1 = -1/6. OK
+  Exact rational exponent check: main=-1/6, M/n=-1/3; -1/3 <= -1/6. OK
+  Example n=10^100 (p~n): h=r=6, L=2^h=64, D~exp(sqrt(ln n))=3.891e+06; ln(L)/ln(n)=0.0181, ln(D)/ln(n)=0.0659, ln(E0)/ln(n)=0.4040; bound exponent -1/6+ln(E0)/ln(n)=0.2373
+  Example n=10^10000 (p~n): h=r=47, L=2^h=140737488355328, D~exp(sqrt(ln n))=7.962e+65; ln(L)/ln(n)=0.0014, ln(D)/ln(n)=0.0066, ln(E0)/ln(n)=0.0518; bound exponent -1/6+ln(E0)/ln(n)=-0.1148
+  Nontrivial regime: h+r=o(log n/log log n), D=n^o(1), L=2^h => E0=n^o(1).
+  Consequence needs p=n^(1+o(1)); automatic if #E(F_p)=n is prime (Hasse), not automatic if n is only a small prime-order subgroup.
+
+==============================================================================
+ALL DETERMINISTIC CHECKS PASSED (runtime 1.589 s)
+==============================================================================

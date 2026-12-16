@@ -1,0 +1,104 @@
+Scalar-space certified local search: exact toy falsification
+Command: python scalar_space_descent_toy.py
+Seed for random forward permutations: 20261216
+
+==============================================================================
+A. FIXTURES, FULL SCALAR GRAPHS, FEATURE DICTIONARIES
+==============================================================================
+T101: p=101 a=59 n=107 (prime order) G=(78, 4) b=ceil(log2 n)=7 L=ceil(log2 p)=7
+  full orbit verified length 107; graph symmetric with |N(z)| min/mean/max = 14/20.69/22 (Delta=22)
+  graph eccentricity over all n targets min/mean/max = 3/3.00/3
+  feature dimensions M: full=54 [scalar bits 7 + adjAND 6 + residual 3 + coords 6 + trace 3*7 + carries 7 + limbs 4]
+  ablations: compact=25, tiny=20, point-only(no scalar bits)=41
+
+T211: p=211 a=166 n=227 (prime order) G=(155, 121) b=ceil(log2 n)=8 L=ceil(log2 p)=8
+  full orbit verified length 227; graph symmetric with |N(z)| min/mean/max = 14/25.30/27 (Delta=27)
+  graph eccentricity over all n targets min/mean/max = 3/3.00/3
+  feature dimensions M: full=60 [scalar bits 8 + adjAND 7 + residual 3 + coords 6 + trace 3*8 + carries 8 + limbs 4]
+  ablations: compact=26, tiny=21, point-only(no scalar bits)=45
+
+==============================================================================
+B. UNRESTRICTED FITTING / MEMORIZATION DIAGNOSTICS
+==============================================================================
+T101: scalar-bit memorized witness W_i=1-2*k_i for all n=107 targets:
+  EXACT SAT 107/107; H range 6..7 (<=b=7 for these n); coeff bits=1; support=7; direct graph check 0.04s
+  target k=53: H=7
+  target k=89: H=7
+T211: scalar-bit memorized witness W_i=1-2*k_i for all n=227 targets:
+  EXACT SAT 227/227; H range 7..8 (<=b=8 for these n); coeff bits=1; support=8; direct graph check 0.19s
+  target k=137: H=8
+  target k=73: H=8
+  Interpretation: every per-target instance with scalar-bit features is trivially
+  certifiable using the hidden scalar bits k; this is label memorization, not discovery.
+T101 point-only dictionary (M=41, no scalar bits, trained using k=53):
+  EXACT SAT on k=53: local_minima=0 mindrop=17 H=708 coeff_bits=7 support=33
+  held-out same-G targets 1..106: certified 1/106 (good=[53]), failed 105, mean local minima 3.08 [0.31s]
+T101 random-forward-permutation control (1 seeded perm fixing target k=53):
+  scalar-bit witness TRUE map: EXACT SAT lms=0 H=7 mindrop=1
+  scalar-bit witness PERM map: EXACT SAT lms=0 H=7 mindrop=1
+T211 random-forward-permutation control (1 seeded perm fixing target k=137):
+  scalar-bit witness TRUE map: EXACT SAT lms=0 H=8 mindrop=1
+  scalar-bit witness PERM map: EXACT SAT lms=0 H=8 mindrop=1
+T101 point-only k=53 witness on random forward permutation:
+  EXACT FAIL lms=2 at [35, 82] mindrop=-34 H=645
+T101 unrestricted free-vertex potential (one-hot, n=107 free weights; known k=53):
+  EXACT SAT V(z)=dist(z,k): local_minima=0 H=eccentricity=3; requires n=107 free parameters and full graph/label training (pure memorization).
+
+==============================================================================
+C. SHARED WEIGHT VECTORS ACROSS TARGETS / GENERATORS
+==============================================================================
+C.1 Target-independent scalar-only dictionary (bits + adjacent AND): EXACT UNSAT for any
+    two distinct targets k1!=k2 with one shared W. Proof: if W certifies k1, the
+    decreasing path from k2 to k1 gives V(k2)>=V(k1)+1; if W certifies k2, similarly
+    V(k1)>=V(k2)+1; adding gives 0>=2, contradiction. (V is target-independent here.)
+
+T101 full M=54 SHARED W for targets [53, 89] (generator G):
+  EXACT SAT: per-target local_minima=[0, 0], mindrop=[315, 75], H=[9188, 9509], coeff_bits=10, support=50
+  held-out all targets 1..106 under same G: certified 14/106, failed 92; training-target status [(53, True), (89, True)]; good[:20]=[32, 33, 40, 48, 49, 50, 51, 52, 53, 59, 60, 63, 88, 89]
+  held-out all targets 1..106 under replacement G'=2G: certified 16/106, failed 90; training-target status [(53, False), (89, False)]; good[:20]=[32, 36, 40, 44, 46, 48, 49, 50, 51, 54, 56, 57, 58, 60, 62, 64]
+T211 tiny M=21 SHARED W for targets [137, 73] (generator G):
+  EXACT SAT: per-target local_minima=[0, 0], mindrop=[1, 16], H=[207, 221], coeff_bits=5, support=19
+  held-out all targets 1..226 under same G: certified 2/226, failed 224; training-target status [(137, True), (73, True)]; good=[73, 137]
+  held-out all targets 1..226 under replacement G'=2G: certified 3/226, failed 223; training-target status [(137, False), (73, True)]; good=[65, 72, 73]
+T101 full M=54 SHARED W for 2 targets x 2 generators (k in {53,89}, G and G'=2G):
+  EXACT SAT 4/4: local_minima=[0, 0, 0, 0], mindrop=[228, 343, 275, 235], H=[6801, 7949, 7928, 7642], coeff_bits=10, support=53
+  held-out all targets 1..106 under G: certified 8/106, failed 98; good[:20]=[21, 29, 51, 53, 59, 65, 69, 89]
+  held-out all targets 1..106 under G'=2G: certified 11/106, failed 95; good[:20]=[5, 48, 49, 50, 52, 53, 57, 83, 85, 89, 91]
+T101 fixed-target shared W across 3 generators G,2G,3G (k=53, scalar-bit witness M=54):
+  EXACT SAT 3/3: local_minima=[0, 0, 0], H=[7, 7, 7], coeff_bits=1, support=7 (works for every generator).
+
+==============================================================================
+D. CONTROLS: PLANTED DESCENDING POTENTIAL AND DICTIONARY ABLATIONS
+==============================================================================
+T101 planted positive control Phi_plant(z)=dist_graph(z,k), k=53, W=[1]:
+  EXACT SAT: local_minima=0 mindrop=1 H=3=eccentricity coeff_bits=1 support=1
+T211 planted positive control Phi_plant(z)=dist_graph(z,k), k=137, W=[1]:
+  EXACT SAT: local_minima=0 mindrop=1 H=3=eccentricity coeff_bits=1 support=1
+  Positive control confirms the exact checker detects genuine descending potentials.
+
+Dictionary ablations / hardness notes:
+  * Full dictionary (M=54/60) per-target: EXACT SAT via scalar-bit witness (memorization).
+  * Point-only full-feature dictionary (T101 M=41): EXACT SAT on trained target k=53,
+    but only 1/106 targets certified (and fails random forward permutation).
+  * Scalar-only shared weights across two distinct targets: EXACT UNSAT by ordering
+    contradiction above.
+  * Shared full dictionary can be overfitted to 2 targets (T101 M=54; T211 tiny M=21;
+    T101 full also jointly to 2 targets x 2 generators), exact certificates verified,
+    but held-out certification rates are tiny (see Sec.C).
+  * Joint 2-target x 2-generator shared fitting for T211 (full/tiny) and T101 tiny:
+    z3 QF_LRA and scipy/HiGHS MILP with big-M timed out/unknown in exploratory runs;
+    deterministic hill-climb found no zero-local-minimum witness. Marked HARD/UNKNOWN
+    (no UNSAT claim; not needed for the stopping verdict).
+
+==============================================================================
+E. COST / STOPPING VERDICT
+==============================================================================
+  Cost identity: T = C_training + C_construction + O(H * Delta * C_V).
+  Delta=22 (T101) / 27 (T211); H=6..8 for memorized bit witness, but coeff bits=1
+  require knowing k (training on labels; discovery from Q alone is ECDLP). Learned
+  shared/point-only witnesses have H=207..9509 and coeff bits=5..10, were trained with
+  hidden k labels/random restarts, and fail almost all held-out targets; no public
+  discovery or bounded-range global certificate was found. Strict decrease with large H
+  also permits descent paths up to H steps, not logarithmic paths. Full graph/orbit
+  enumeration is diagnostic only; no O(n^(1/3))/ECDLP claim.
+Total runtime: 4.29s

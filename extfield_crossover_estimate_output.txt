@@ -1,0 +1,263 @@
+Extension-field index-calculus crossover/resources: E(F_{q^d}), d=2..6
+Gaudry-Diem/Joux-Vitse family; FACTOR BASE x in F_q (needs subfield).
+NOT prime-field ECDLP; no practical attack claim. All exponents are
+heuristic/conditional accounting identities, not ECDLP theorems.
+Constants: C_ADD(d)=12 d^2 F_q ops/group add; C_LA(d)=2d; kappa_LP=1;
+rho=sqrt(pi n/2) group adds; dense solver proxy S=Froberg_maxcols^3 F_q ops.
+
+== 1. Heuristic exponent model (n = q^d; BSGS/rho exponent 1/2) ==
+ d  m option                     q-exp    n-exp beats rho?       D=2^(m-1)   sym_supp     Frob_cols
+---------------------------------------------------------------------------------------------------
+ 2  2 balanced m=d plain whole  2.0000   1.0000 NO (worse)               2          6             4
+ 2  2 balanced m=d plain subset      --   0.6667 NO (worse)               2          6             4
+ 2  2 balanced m=d double-LP    1.0000   0.5000 tie (no gain)            2          6             4
+ 2  1 reduced m=1 (degenerate)      --       -- degenerate                                         
+ 3  3 balanced m=d plain whole  2.0000   0.6667 NO (worse)               4         35            66
+ 3  3 balanced m=d plain subset      --   0.5000 tie (no gain)            4         35            66
+ 3  3 balanced m=d double-LP    1.3333   0.4444 conditional YES          4         35            66
+ 3  2 reduced m=d-1 plain       2.0000   0.6667 NO (worse)               2          6             3
+ 3  2 reduced m=d-1 double-LP   2.0000   0.6667 NO (worse)               2          6             3
+ 3  2 low arity m=2 plain       2.0000   0.6667 NO (worse)               2          6             3
+ 4  4 balanced m=d plain whole  2.0000   0.5000 tie (no gain)            8        495         4,960
+ 4  4 balanced m=d plain subset      --   0.4000 conditional YES          8        495         4,960
+ 4  4 balanced m=d double-LP    1.5000   0.3750 conditional YES          8        495         4,960
+ 4  3 reduced m=d-1 plain       2.0000   0.5000 tie (no gain)            4         35            36
+ 4  3 reduced m=d-1 double-LP   2.0000   0.5000 tie (no gain)            4         35            36
+ 4  2 low arity m=2 plain       3.0000   0.7500 NO (worse)               2         --            --
+ 5  5 balanced m=d plain whole  2.0000   0.4000 conditional YES         16     20,349     1,581,580
+ 5  5 balanced m=d plain subset      --   0.3333 conditional YES         16     20,349     1,581,580
+ 5  5 balanced m=d double-LP    1.6000   0.3200 conditional YES         16     20,349     1,581,580
+ 5  4 reduced m=d-1 plain       2.0000   0.4000 conditional YES          8        495         1,330
+ 5  4 reduced m=d-1 double-LP   2.0000   0.4000 conditional YES          8        495         1,330
+ 5  2 low arity m=2 plain       4.0000   0.8000 NO (worse)               2         --            --
+ 6  6 balanced m=d plain whole  2.0000   0.3333 conditional YES         32  2,760,681 2,063,130,048
+ 6  6 balanced m=d plain subset      --   0.2857 conditional YES         32  2,760,681 2,063,130,048
+ 6  6 balanced m=d double-LP    1.6667   0.2778 conditional YES         32  2,760,681 2,063,130,048
+ 6  5 reduced m=d-1 plain       2.0000   0.3333 conditional YES         16     20,349       230,300
+ 6  5 reduced m=d-1 double-LP   2.0000   0.3333 conditional YES         16     20,349       230,300
+ 6  2 low arity m=2 plain       5.0000   0.8333 NO (worse)               2         --            --
+
+Notes: balanced plain whole and reduced plain total = max(attempts, LA) = q^2.
+  Double-LP q^{2-2/d} is the standard heuristic balance (Gaudry-Diem /
+  Joux-Vitse), conditional on a q^{o(1)} per-attempt solver. Reduced
+  m=d-1 has a 1/q yield penalty; its LP balance saturates at B~q, so no
+  LP gain over plain q^2 (boundary extrapolation, not an improved attack).
+
+== 2. Measured toy solver constants (q=3,5; exact orbit/truth solvers) ==
+ q  d  m role           n  Bx  orbits   ms/att att  atts*ms  BSGSms    ratio gadd/orbit
+---------------------------------------------------------------------------------------
+ 3  3  2 reduced       27   3       6    0.016  10     0.16    0.05      3.2       0.53
+ 3  3  3 balanced      27   3      10    0.085   3     0.26    0.05      5.1       1.70
+ 3  4  3 reduced       81   3      10    0.045  11     0.49    0.04     12.4       1.01
+ 3  4  4 balanced      81   3      15    0.530   4     2.12    0.04     53.0       7.95
+ 3  5  4 reduced      243   3      15    0.440  28    12.32    0.11    112.0       5.33
+ 3  5  5 balanced     243   3      21    1.577  10    15.77    0.11    143.4      13.65
+ 3  6  5 reduced      729   3      21    1.683  11    18.51    0.28     66.1      15.46
+ 5  3  2 reduced      125   5      15    0.029  16     0.46    0.07      6.6       0.50
+ 5  3  3 balanced     125   5      35    0.117   8     0.94    0.07     13.4       0.86
+ 5  4  3 reduced      625   5      35    0.110  63     6.93    0.20     34.6       0.77
+ 5  4  4 balanced     625   5      70    2.075  21    43.58    0.20    217.9       7.26
+ 5  5  4 reduced     3125   5      70    2.212  50   110.60    0.60    184.3       5.79
+ 5  5  5 balanced    3125   5     126    9.823  21   206.28    0.60    343.8      14.29
+ 5  6  5 reduced    15625   5     126   12.638  75   947.85    1.00    947.9      12.54
+  ratio = (attempts * solver ms/attempt)/BSGS ms on same toy instance.
+  gadd/orbit = measured per-orbit solver time / measured BSGS ms per add.
+  All toy runs solved and verified; BSGS beats every toy IC variant.
+
+-- m=2 measured solver (EXT6): near-constant ~0.1-0.5 ms/attempt --
+  d=6: q=3 attempts 168 (0.279 ms/att), q=5 7008 (0.212), q=7 31536
+  (0.254); attempts follow q^{d-1}=q^5, not balanced O(q). BSGS at
+  q=7,d=6: 342 adds / 22.95 ms vs total 29.47 s (ratio ~1284).
+
+== 3. Extrapolating measured enumeration/orbit solvers: no crossover ==
+Orbit solvers: S_enum(q) ~ c_orbit*C(q+m-1,m); attempts scale q
+(balanced) or q^2 (reduced), total ~q^{d+1}/m!. m=2 resultant solver
+measured ~constant/attempt and attempts q^{d-1} (total q^{d-1}).
+ d  m option               total q-exp    n-exp rho n-exp  gap n-exp         cross?
+--------------------------------------------------------------------------------
+ 3  3 bal orbit enum               4.0     1.33      0.50       0.83  never (worse)
+ 3  2 red orbit enum               4.0     1.33      0.50       0.83  never (worse)
+ 4  4 bal orbit enum               5.0     1.25      0.50       0.75  never (worse)
+ 4  3 red orbit enum               5.0     1.25      0.50       0.75  never (worse)
+ 5  5 bal orbit enum               6.0     1.20      0.50       0.70  never (worse)
+ 5  4 red orbit enum               6.0     1.20      0.50       0.70  never (worse)
+ 6  6 bal orbit enum               7.0     1.17      0.50       0.67  never (worse)
+ 6  5 red orbit enum               7.0     1.17      0.50       0.67  never (worse)
+ 2  2 m=2 resultant solver         1.0     0.50      0.50       0.00    tie (const)
+ 3  2 m=2 resultant solver         2.0     0.67      0.50       0.17  never (worse)
+ 4  2 m=2 resultant solver         3.0     0.75      0.50       0.25  never (worse)
+ 5  2 m=2 resultant solver         4.0     0.80      0.50       0.30  never (worse)
+ 6  2 m=2 resultant solver         5.0     0.83      0.50       0.33  never (worse)
+  Also m=5,d=6 MITM 3+2: precompute q^3 time/memory + q^2 scans/attempt
+  x q^2 attempts = q^4 total (n^{2/3}) vs BSGS q^3 (n^{1/2}): never.
+  All enumerated/MITM/resultant escalations are worse than rho at every
+  n (m=2 d=2 ties only in exponent); measured toy ratios (10^2-10^5)
+  only grow. No finite crossover for any measured solver type.
+
+== 4. Conditional crossover n-bits vs Pollard rho by solver constant S ==
+S = per-attempt elimination cost in F_q ops (constant, q^{o(1)} model).
+LP balanced uses kappa=1. 'never' = exponent >1/2 (loses);
+'tie+c'/'tie-c' = exponent=1/2, ratio stays constant with IC winning/
+losing by c log2 at n=2^256 under the stated S. Froberg = dense C^3.
+ d  m option                          1      1e3      1e6      1e9     1e12     1e15     1e18   Froberg    e_n
+--------------------------------------------------------------------------------------------------------------
+ 2  2 balanced double-LP             <1  tie-4.1 tie-14.0 tie-24.0 tie-34.0 tie-43.9 tie-53.9   tie-0.1 0.5000
+ 2  2 balanced plain whole        never    never    never    never    never    never    never     never 1.0000
+ 2  2 balanced plain subset-opt    never    never    never    never    never    never    never     never 0.6667
+ 3  3 balanced double-LP             <1     52.0    231.3    410.7    590.1    769.5    948.9     198.9 0.4444
+ 3  2 reduced plain/LP boundary    never    never    never    never    never    never    never     never 0.6667
+ 3  3 balanced plain whole        never    never    never    never    never    never    never     never 0.6667
+ 3  3 balanced plain subset-opt       <1     31.7  tie-5.0 tie-10.0 tie-14.9 tie-19.9 tie-24.9   tie-4.1 0.5000
+ 4  4 balanced double-LP             <1     16.5     96.2    175.9    255.6    335.3    415.1     231.3 0.3750
+ 4  3 reduced plain/LP boundary       <1  tie-3.6 tie-13.6 tie-23.6 tie-33.5 tie-43.5 tie-53.5   tie-9.2 0.5000
+ 4  4 balanced plain whole           <1     22.6     62.5    102.3    142.2    182.1    221.9     130.1 0.5000
+ 4  4 balanced plain subset-opt       <1     22.6     62.5    102.3    142.2    182.1    221.9     130.1 0.4000
+ 5  5 balanced double-LP             <1      7.9     63.2    118.6    173.9    229.3    284.7     295.7 0.3200
+ 5  4 reduced plain/LP boundary       <1     50.0    149.6    249.3    348.9    448.6    548.3     261.6 0.4000
+ 5  5 balanced plain whole           <1     24.4     57.6     90.8    124.1    157.3    190.5     197.1 0.4000
+ 5  5 balanced plain subset-opt       <1     24.4     57.6     90.8    124.1    157.3    190.5     197.1 0.3333
+ 6  6 balanced double-LP             <1      4.0     48.8     93.7    138.5    183.4    228.2     376.9 0.2778
+ 6  5 reduced plain/LP boundary       <1     40.8    100.5    160.3    220.1    279.9    339.7     301.6 0.3333
+ 6  6 balanced plain whole           <1     28.1     58.0     87.9    117.8    147.7    177.6     276.7 0.3333
+ 6  6 balanced plain subset-opt       <1     28.1     58.0     87.9    117.8    147.7    177.6     276.7 0.2857
+  'tie' rows have no asymptotic IC win: outcome is a constant factor
+  that depends entirely on unmeasured S and field/group-add constants.
+
+== 5. Max per-attempt solver cost S* (log2 F_q ops) to tie rho at n=2^b ==
+ d  m option                       b=80    b=128    b=160    b=192    b=256
+--------------------------------------------------------------------------------
+ 2  2 balanced double-LP            5.9      5.9      5.9      5.9      5.9
+ 2  2 balanced plain whole       LA>rho   LA>rho   LA>rho   LA>rho   LA>rho
+ 2  2 balanced plain subset-opt   LA>rho   LA>rho   LA>rho   LA>rho   LA>rho
+ 3  3 balanced double-LP           11.5     14.2     16.0     17.7     21.3
+ 3  2 reduced plain/LP boundary   LA>rho   LA>rho   LA>rho   LA>rho   LA>rho
+ 3  3 balanced plain whole       LA>rho   LA>rho   LA>rho   LA>rho   LA>rho
+ 3  3 balanced plain subset-opt   LA>rho   LA>rho   LA>rho   LA>rho   LA>rho
+ 4  4 balanced double-LP           17.9     23.9     27.9     31.9     39.9
+ 4  3 reduced plain/LP boundary      6.3      6.3      6.3      6.3      6.3
+ 4  4 balanced plain whole         24.3     36.3     44.3     52.3     68.3
+ 4  4 balanced plain subset-opt   LA>rho   LA>rho   LA>rho   LA>rho   LA>rho
+ 5  5 balanced double-LP           23.0     31.6     37.4     43.1     54.6
+ 5  4 reduced plain/LP boundary     13.0     17.8     21.0     24.2     30.6
+ 5  5 balanced plain whole         26.6     41.0     50.6     60.2     79.4
+ 5  5 balanced plain subset-opt   LA>rho   LA>rho   LA>rho   LA>rho   LA>rho
+ 6  6 balanced double-LP           26.9     37.5     44.6     51.7     66.0
+ 6  5 reduced plain/LP boundary     16.5     24.5     29.8     35.2     45.8
+ 6  6 balanced plain whole         27.3     43.3     53.9     64.6     85.9
+ 6  6 balanced plain subset-opt   LA>rho   LA>rho   LA>rho   LA>rho   LA>rho
+  Entries are log2(S_max in F_q ops per attempt). If actual per-attempt
+  cost S exceeds S_max, the option loses to rho at that group size.
+  'LA>rho': sparse-Wiedemann LA alone exceeds rho under the constant
+  model (a tie/loss exponent with unfavourable constants).
+
+== 6. Dense generic Froberg solver proxy: S=C_cols^3, memory C^2 fields ==
+ d  m option                         C_cols  log2 S cross bits  q bits log2 mem@cross MB
+------------------------------------------------------------------------------------------
+ 2  2 balanced double-LP                  4     6.0  never/tie      --                --
+ 2  2 balanced plain whole                4     6.0  never/tie      --                --
+ 2  2 balanced plain subset-opt            4     6.0  never/tie      --                --
+ 3  3 balanced double-LP                 66    18.1      198.9    66.3              -4.9
+ 3  2 reduced plain/LP boundary            3     4.8  never/tie      --                --
+ 3  3 balanced plain whole               66    18.1  never/tie      --                --
+ 3  3 balanced plain subset-opt           66    18.1  never/tie      --                --
+ 4  4 balanced double-LP              4,960    36.8      231.3    57.8               7.4
+ 4  3 reduced plain/LP boundary           36    15.5  never/tie      --                --
+ 4  4 balanced plain whole            4,960    36.8      130.1    32.5               6.6
+ 4  4 balanced plain subset-opt        4,960    36.8      130.1    32.5               6.6
+ 5  5 balanced double-LP          1,581,580    61.8      295.7    59.1              24.1
+ 5  4 reduced plain/LP boundary        1,330    31.1      261.6    52.3               3.5
+ 5  5 balanced plain whole        1,581,580    61.8      197.1    39.4              23.5
+ 5  5 balanced plain subset-opt    1,581,580    61.8      197.1    39.4              23.5
+ 6  6 balanced double-LP       2,063,130,048    92.8      376.9    62.8              44.9
+ 6  5 reduced plain/LP boundary      230,300    53.4      301.6    50.3              18.3
+ 6  6 balanced plain whole     2,063,130,048    92.8      276.7    46.1              44.4
+ 6  6 balanced plain subset-opt 2,063,130,048    92.8      276.7    46.1              44.4
+  Memory column = log2(dense C^2-field matrix bytes) - 20 at crossover
+  (log2 MB). Generic-form upper estimates, NOT measured solvers.
+
+== 7. Resource accounting at n=2^128 and n=2^256 (log2 units) ==
+Ideal = S=1 F_q op/attempt; Dense = Froberg C^3/attempt. mem=sparse LA
+memory (d+1)*Bx field elements at log2 q bits each, log2 bytes.
+  b  d  m option                  lq    lBx   lAtt  lLAops   lmem  lPre   lICid lICdense   lRho    id vs rho
+------------------------------------------------------------------------------------------------------------
+128  2  2 bal LP               64.00  31.00  64.00   64.00  35.58  70.0   65.00    70.02  69.91     win +4.9
+128  3  3 bal LP               42.67  27.44  56.89   57.47  31.86  48.1   58.21    75.02  71.08    win +12.9
+128  3  2 red plain            42.67  41.67  85.33   85.92  46.08  48.1   86.66    90.17  71.08    lose 15.6
+128  4  4 bal LP               32.00  23.00  48.00   49.00  27.32  37.0   49.58    84.83  71.91    win +22.3
+128  4  3 red plain            32.00  31.00  65.58   65.00  35.32  37.0   66.32    81.09  71.91     win +5.6
+128  5  5 bal LP               25.60  19.48  40.96   42.28  23.74  30.3   42.77   102.74  72.55    win +29.8
+128  5  4 red plain            25.60  24.60  54.78   52.52  28.86  30.3   55.06    85.92  72.55    win +17.5
+128  6  6 bal LP               21.33  16.78  35.56   37.14  21.00  25.7   37.56   128.38  73.08    win +35.5
+128  6  5 red plain            21.33  20.33  48.57   44.25  24.56  25.7   48.64   102.01  73.08    win +24.4
+
+256  2  2 bal LP               128.00  63.00 128.00  128.00  68.58 135.0  129.00   134.02 133.91     win +4.9
+256  3  3 bal LP               85.33  55.89 113.78  114.36  61.30  91.7  115.10   131.91 135.08    win +20.0
+256  3  2 red plain            85.33  84.33 170.67  171.25  89.75  91.7  171.99   175.50 135.08    lose 36.9
+256  4  4 bal LP               64.00  47.00  96.00   97.00  52.32  70.0   97.58   132.83 135.91    win +38.3
+256  4  3 red plain            64.00  63.00 129.58  129.00  68.32  70.0  130.32   145.09 135.91     win +5.6
+256  5  5 bal LP               51.20  39.96  81.92   83.24  45.22  56.9   83.73   143.70 136.55    win +52.8
+256  5  4 red plain            51.20  50.20 105.98  103.72  55.46  56.9  106.26   137.12 136.55    win +30.3
+256  6  6 bal LP               42.67  34.56  71.11   72.70  39.78  48.1   73.11   163.94 137.08    win +64.0
+256  6  5 red plain            42.67  41.67  91.24   86.92  46.89  48.1   91.31   144.68 137.08    win +45.8
+
+  lq=log2 q; lBx=log2 x-orbit factor base/relations; lAtt=log2 attempts;
+  lLAops=log2 sparse-Wiedemann F_q ops; lmem=log2 LA memory bytes;
+  lPre~log2 factor-base enumeration ops (q points; curve search/template
+  preprocessing excluded, toy brute-force curve search is non-scalable);
+  lICid/lICdense = log2 total F_q ops with S=1/Froberg C^3; lRho =
+  log2 Pollard-rho F_q ops (C_ADD*sqrt(pi n/2)).
+
+== 8. Uncertainty: crossover shift in n-bits per factor in constant ==
+Delta(bits) = log2(factor)/(0.5 - e_n); 10x, 1e3x, 1e6x shifts shown.
+ d  m option                      e_n    gap  10x bits  1e3x bits  1e6x bits
+----------------------------------------------------------------------------
+ 2  2 balanced double-LP       0.5000 0.0000       tie        tie        tie
+ 2  2 balanced plain whole     1.0000 -0.5000       tie        tie        tie
+ 2  2 balanced plain subset-opt 0.6667 -0.1667       tie        tie        tie
+ 3  3 balanced double-LP       0.4444 0.0556      18.0       54.0      108.0
+ 3  2 reduced plain/LP boundary 0.6667 -0.1667       tie        tie        tie
+ 3  3 balanced plain whole     0.6667 -0.1667       tie        tie        tie
+ 3  3 balanced plain subset-opt 0.5000 0.0000       tie        tie        tie
+ 4  4 balanced double-LP       0.3750 0.1250       8.0       24.0       48.0
+ 4  3 reduced plain/LP boundary 0.5000 0.0000       tie        tie        tie
+ 4  4 balanced plain whole     0.5000 0.0000       tie        tie        tie
+ 4  4 balanced plain subset-opt 0.4000 0.1000      10.0       30.0       60.0
+ 5  5 balanced double-LP       0.3200 0.1800       5.6       16.7       33.3
+ 5  4 reduced plain/LP boundary 0.4000 0.1000      10.0       30.0       60.0
+ 5  5 balanced plain whole     0.4000 0.1000      10.0       30.0       60.0
+ 5  5 balanced plain subset-opt 0.3333 0.1667       6.0       18.0       36.0
+ 6  6 balanced double-LP       0.2778 0.2222       4.5       13.5       27.0
+ 6  5 reduced plain/LP boundary 0.3333 0.1667       6.0       18.0       36.0
+ 6  6 balanced plain whole     0.3333 0.1667       6.0       18.0       36.0
+ 6  6 balanced plain subset-opt 0.2857 0.2143       4.7       14.0       28.0
+  S, kappa_LP and C_ADD uncertainties all enter as constant factors;
+  e.g. a 10^3 solver-constant error moves d=6 balanced LP by 45 bits
+  and d=5 reduced by 100 bits. Toy constants cannot bound S at all.
+
+== 9. Field-size targets: q-bits = n-bits/d for standard/crossover sizes ==
+ n bits   d=2 qbits   d=3 qbits   d=4 qbits   d=5 qbits   d=6 qbits
+     80       40.00       26.67       20.00       16.00       13.33
+    128       64.00       42.67       32.00       25.60       21.33
+    192       96.00       64.00       48.00       38.40       32.00
+    256      128.00       85.33       64.00       51.20       42.67
+  (q may itself be a prime field F_q; group size n=q^d. Standard
+  prime-field curves P-256/secp256k1/Curve25519 are d=1, not this family.)
+
+== 10. Bottom line ==
+ * Toy-measured solvers (enumeration/MITM/m=2) NEVER beat BSGS;
+   their total exponents q^{d+1}/m! and q^4 (MITM) are worse than q^{d/2}.
+ * Conditional ideal-solver exponents: balanced double-LP beats rho for
+   d=3..6 (ties d=2); plain balanced/reduced beats rho only for d=5,6
+   (ties d=4; loses d=3); balanced plain subset-opt beats for d>=4.
+ * With dense Froberg C^3 solver constants, conditional crossovers span
+   ~130-377 n-bits: d=4 balanced plain subset ~130 (q~2^32.5);
+   d=5 balanced plain whole ~197 (q~2^39.4); d=3 balanced LP ~199
+   (q~2^66.3); d=4 balanced LP ~231; d=5 reduced plain ~262 (q~2^52.3);
+   d=6 balanced plain whole ~277 (q~2^46.1); d=5 balanced LP ~296;
+   d=6 reduced plain ~302 (q~2^50.3); d=6 balanced LP ~377 (q~2^62.8).
+   A large solver constant penalises LP (more attempts) and balanced
+   m=d is split (m=5 d=6 reduced crosses before m=6 balanced LP).
+ * Every such crossing needs an unbuilt q^{o(1)} solver; toy constants
+   give no upper bound on its constant. No practical attack exists.
+ * Family-specific to E(F_{q^d}) with subfield factor base; NO prime-
+   field ECDLP consequence and no claim on standard prime-field curves.

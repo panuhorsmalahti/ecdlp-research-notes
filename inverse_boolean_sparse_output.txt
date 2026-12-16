@@ -1,0 +1,87 @@
+Priority 4: sparse inverse Boolean representations (scalar parity k mod 2)
+Known-label diagnostic on five prime-order prime-field toy fixtures.
+Features are square-free Boolean monomials over F2; elimination is exact.
+
+DL T1009 DL8_coord nvars=20 rules=8 train_acc=0.603 heldout_acc=0.453 rand_ctrl_mean=0.498 [0.472,0.518] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+DL T1009 DL8_aug   nvars=36 rules=8 train_acc=0.603 heldout_acc=0.451 rand_ctrl_mean=0.491 [0.447,0.528] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+LINEAR POS CTRL T1009 Q2_coord  first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T1009 Q2_plus_E first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T1009 Q2_plus_C first_bad=None heldout_acc=1.000
+
+Elapsed after T1009: 0.88s
+DL T2003 DL8_coord nvars=22 rules=8 train_acc=0.563 heldout_acc=0.490 rand_ctrl_mean=0.500 [0.485,0.517] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+DL T2003 DL8_aug   nvars=38 rules=8 train_acc=0.566 heldout_acc=0.517 rand_ctrl_mean=0.494 [0.468,0.519] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+LINEAR POS CTRL T2003 Q2_coord  first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T2003 Q2_plus_E first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T2003 Q2_plus_C first_bad=None heldout_acc=1.000
+
+Elapsed after T2003: 2.42s
+DL T3001 DL8_coord nvars=24 rules=8 train_acc=0.550 heldout_acc=0.465 rand_ctrl_mean=0.505 [0.488,0.530] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+DL T3001 DL8_aug   nvars=40 rules=8 train_acc=0.557 heldout_acc=0.480 rand_ctrl_mean=0.501 [0.459,0.519] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+LINEAR POS CTRL T3001 Q2_coord  first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T3001 Q2_plus_E first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T3001 Q2_plus_C first_bad=None heldout_acc=1.000
+
+Elapsed after T3001: 4.77s
+DL T4001 DL8_coord nvars=24 rules=6 train_acc=0.545 heldout_acc=0.521 rand_ctrl_mean=0.497 [0.486,0.519] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+DL T4001 DL8_aug   nvars=40 rules=8 train_acc=0.559 heldout_acc=0.522 rand_ctrl_mean=0.494 [0.478,0.512] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+LINEAR POS CTRL T4001 Q2_coord  first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T4001 Q2_plus_E first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T4001 Q2_plus_C first_bad=None heldout_acc=1.000
+
+Elapsed after T4001: 6.88s
+DL T16   DL8_coord nvars=32 rules=4 train_acc=0.539 heldout_acc=0.507 rand_ctrl_mean=0.498 [0.478,0.517] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+DL T16   DL8_aug   nvars=48 rules=8 train_acc=0.545 heldout_acc=0.474 rand_ctrl_mean=0.495 [0.472,0.517] pos_ctrl=(tr 1.000, ho 1.000, rules 3)
+LINEAR POS CTRL T16   Q2_coord  first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T16   Q2_plus_E first_bad=None heldout_acc=1.000
+LINEAR POS CTRL T16   Q2_plus_C first_bad=None heldout_acc=1.000
+
+Elapsed after T16: 12.33s
+
+====================================================================================================
+BASELINE: Q2 coordinate-bit dictionary (2B bits, R=1+m+C(m,2))
+====================================================================================================
+Fixture  p      n      B  R   full_rank  true_bad  rank_bad | random-label bad med[min,max]  frac<=true | cycle-preserving med[min,max] frac<=true
+T1009    1009   1013 10 211  211       210      209 | 212.0[210,217] 0.38 | 210.0[210,217] 0.57
+T2003    2003   2039 11 254  254       254      252 | 254.0[252,261] 0.72 | 254.0[252,266] 0.68
+T3001    3001   3019 12 301  299       312      299 | 297.0[294,306] 1.00 | 297.0[294,314] 0.97
+T4001    4001   3917 12 301  301       301      300 | 301.0[301,308] 0.60 | 301.0[301,306] 0.57
+T16     65353  65003 16 529  529       530      529 | 530.5[530,535] 0.50 | 530.5[530,534] 0.50
+* T16 rank calculated on first 3000 points; full_rank=R proves full rank.
+
+Baseline held-out fit: train rank independent rows from first R+100 points,
+evaluate on next <=1000 disjoint points.  Accuracy random=0.5.
+Fixture  M_fit M_test train_rank true_ho_acc  rand_ctrl mean[min,max]   cycle_ctrl mean[min,max]
+T1009     311    701        211      0.502  0.512[0.485,0.552]   0.504[0.465,0.536]
+T2003     354   1000        254      0.487  0.501[0.483,0.523]   0.499[0.461,0.528]
+T3001     401   1000        299      0.505  0.497[0.472,0.520]   0.498[0.452,0.524]
+T4001     401   1000        301      0.507  0.501[0.489,0.525]   0.500[0.465,0.544]
+T16       629   1000        529      0.505  0.495[0.452,0.525]   0.499[0.472,0.520]
+
+====================================================================================================
+EXPANSIONS: Euclidean-word bits E (8) and selected carry bits C (8)
+====================================================================================================
+Fixture Mode      m   R   full-rank  true_bad rank_bad  exact_all | rand bad med[min,max] | cycle bad med[min,max] | ho_true ho_rand mean[min,max] ho_cycle mean[min,max]
+T1009   E2_only    8  37       37        40       36     False |  33.0[33,43] |  35.0[33,43] | 0.539 0.500[0.473,0.527] 0.491[0.434,0.528]
+T1009   Q2_plus_E 28 407      407       411      406     False | 408.0[407,411] | 407.0[407,409] | 0.523 0.489[0.453,0.539] 0.495[0.457,0.525]
+T1009   C2_only    8  37       37        10        9     False |  22.0[10,42] |  34.0[10,40] | 0.496 0.492[0.456,0.519] 0.503[0.473,0.541]
+T1009   Q2_plus_C 28 407      399       402      399     False | 401.0[398,405] | 398.0[398,402] | 0.493 0.501[0.455,0.549] 0.499[0.451,0.549]
+T2003   E2_only    8  37       37        28       27     False |  28.0[28,40] |  32.0[28,44] | 0.498 0.496[0.475,0.518] 0.502[0.472,0.552]
+T2003   Q2_plus_E 30 466      466       468      466     False | 466.0[464,470] | 464.0[464,472] | 0.515 0.498[0.469,0.528] 0.505[0.470,0.536]
+T2003   C2_only    8  37       37         4        3     False |   4.0[4,44] |   9.5[4,23] | 0.499 0.495[0.468,0.523] 0.499[0.469,0.524]
+T2003   Q2_plus_C 30 466      458       459      457     False | 459.0[457,466] | 459.0[457,460] | 0.502 0.504[0.477,0.539] 0.500[0.479,0.536]
+T3001   E2_only    8  37       37        38       36     False |  25.5[13,45] |  13.0[13,42] | 0.514 0.499[0.477,0.522] 0.502[0.472,0.523]
+T3001   Q2_plus_E 32 529      527       532      527     False | 528.5[528,531] | 528.0[528,530] | 0.527 0.499[0.475,0.525] 0.504[0.466,0.530]
+T3001   C2_only    8  37       37        16       15     False |  16.0[16,33] |  16.0[16,61] | 0.509 0.500[0.459,0.530] 0.502[0.473,0.528]
+T3001   Q2_plus_C 32 529      519       518      517     False | 519.0[518,526] | 519.0[518,522] | 0.493 0.499[0.467,0.527] 0.502[0.473,0.542]
+T4001   E2_only    8  37       37        32       31     False |  34.0[32,41] |  34.0[32,40] | 0.529 0.495[0.481,0.513] 0.502[0.474,0.539]
+T4001   Q2_plus_E 32 529      529       531      529     False | 525.0[525,538] | 531.0[525,536] | 0.492 0.496[0.473,0.518] 0.500[0.476,0.522]
+T4001   C2_only    8  37       37        33       29     False |  10.0[10,35] |  27.0[10,42] | 0.502 0.502[0.476,0.526] 0.499[0.475,0.533]
+T4001   Q2_plus_C 32 529      521       522      521     False | 523.0[522,525] | 522.0[522,525] | 0.493 0.498[0.471,0.519] 0.496[0.473,0.518]
+T16     E2_only    8  37       37        39       36     False |  24.0[12,43] |  36.0[12,155] | 0.484 0.497[0.482,0.526] 0.502[0.468,0.525]
+T16     Q2_plus_E 40 821      821       822      821     False | 822.5[822,826] | 823.0[822,827] | 0.491 0.505[0.476,0.524] 0.498[0.474,0.525]
+T16     C2_only    8  37       37        36       31     False |  34.0[18,41] |  29.0[18,36] | 0.508 0.502[0.486,0.549] 0.504[0.475,0.524]
+T16     Q2_plus_C 40 821      813*      814      813     False | 815.0[814,819] | 814.0[814,816] | 0.480 0.499[0.470,0.535] 0.501[0.483,0.540]
+* rank_avail on first available points; for small fixtures available=n-1.
+
+TOTAL RUNTIME: 12.33s

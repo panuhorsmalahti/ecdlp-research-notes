@@ -1,0 +1,238 @@
+C12-06 POOL SPARSIFICATION TOY: exact fixed-color zero-sum pools, peeling/core,
+matched random hypergraphs, target-span controls, and conditional cost accounting.
+Deterministic standard-library Python; no existing files modified.
+
+================================================================================================
+SECTION 1. FORMAL MODEL, 2-CORE THRESHOLDS, TARGET-SPAN CRITERION, PROJECTIONS
+================================================================================================
+Model: prime cyclic group G=<G> of order r, additive model F_r; c colors, b points each.
+V=cb columns; row e is a c-tuple (i_1..i_c) with sum_j z_{j,i_j}=0 mod r; M has
+0/1 incidence rows (coefficients +1); N=#zero-sum rows, expected b^c/r.
+Every row has one 1 per color, so rowspace(M) lies in H={w: color sums equal},
+dim H=V-c+1. Color gauges G_c={g constant on each color, sum_j g_j=0}, dim c-1,
+are always in ker M. Every actual row also satisfies chi_e . z = 0 for the true log
+vector z, so rowspace(M) subset H cap z^perp, dim V-c; rank(M)<=V-c and
+ker M contains G_c + span(z) (dim c generically).
+Anchor a: one public known-log entry per color, a in H, a.z=1. Target tuple t:
+one entry per color summing to Q (t.z=x=log_G Q).
+SPAN CRITERION: t is supported iff t in W=rowspace(M)+span(a). If
+t = y^T M + beta a then beta = t.z = x (target coefficient beta = x; nonzero
+when Q!=O). For generic target tuples in H, failure prob is r^{-d}, d=(V-c)-rank(M).
+At rank V-c, H=rowspace(M) (x) span(a), so EVERY c-tuple target is supported.
+Peeling removes rows touching degree-1 columns plus their columns; rank(M)=
+#peeled rows + rank(M_core); all row dependencies (left null vectors) live in the
+2-core. Peeling degree-1 pivots also updates target/anchor vectors (fill-in).
+
+2-core threshold for random c-uniform rows with mean degree lam=N/b:
+  lam_c(c) = min_{x>0} x/(1-e^{-x})^{c-1}, at e^x-1=(c-1)x.
+  Cavity equation m=1-exp(-lam*m^{c-1}); edge-in-core fraction=m^c;
+  vertex-in-core fraction=1-Pois(lam*m^{c-1};0)-Pois(lam*m^{c-1};1).
+  Full-rank threshold is N>=V-c=cb-c, i.e. lam>=c-c/b (asymptotically c).
+  c | lam_core | edge_frac(lam=7) | vert_frac(lam=7) | edge_frac(lam=8) | vert_frac(lam=8)
+  3 |   2.4554 |           0.9972 |           0.9926 |           0.9990 |           0.9970
+  4 |   3.0891 |           0.9963 |           0.9926 |           0.9986 |           0.9970
+  5 |   3.5089 |           0.9953 |           0.9925 |           0.9983 |           0.9970
+  6 |   3.8225 |           0.9944 |           0.9925 |           0.9980 |           0.9969
+  7 |   4.0724 |           0.9934 |           0.9924 |           0.9976 |           0.9969
+  8 |   4.2800 |           0.9924 |           0.9924 |           0.9973 |           0.9969
+  c=7 key values: lam_core=4.0724; at lam=5 edge/vert core fractions=0.941/0.950; lam=6 -> 0.981/0.981; lam=7 -> 0.993/0.992.
+  Reading: crossing the 2-core threshold is a first-order jump to a macroscopic
+  core (~68% edges at lam_c for c=7); at the full-rank threshold lam~7 the 2-core
+  retains ~99% of rows/columns for c=7.  No lam has small core AND full rank.
+
+4-row trade (balanced dependency y=(1,-1,-1,1)) count scaling in complete pool:
+  choose pattern over colors with mixed pairings; 3 independent zero-sum equations
+  on 2c values, so expected trades ~ O(1) * b^{2c}/r^3; for c=7,r~b^6/lam this is
+  O(b^{-4}) -> 0, but at toy b=3..5 it is O(0.1-10) and visible in exact ranks.
+  Pair row intersection: E[shared cols]=c/b -> 0; duplicate rows N^2/b^c ~ b/r -> 0.
+
+Asymptotic quota / budget projections (NOT an algorithm; conditional on fast collector):
+  threshold rows N_rows>=V-c=7b-7; base b~r^(1/6) gives expected rows b^7/r~b,
+  far below 7b. Setting b=ceil((lam*r)^(1/6)) gives b^6/r>=lam; lam=7 threshold,
+  lam=8 safe margin against O(sqrt(b)) row-count fluctuation and O(b^-4) trades.
+  N=b^2; budget one target N^(1+o(1))~r^(1/3) for fixed lam.
+  r                 lam   log2 b   log2 N  rows~b^7/r(log2)  b^4(log2)  b^7(log2)  V^3(log2)  V*nnz(log2)
+  2^61-1           7   10.63    21.27             13.44       42.54       74.44       40.33          29.69
+  2^61-1           8   10.67    21.33             13.67       42.67       74.67       40.42          29.95
+  2^127-1          7   21.63    43.27             24.44       86.54      151.44       73.33          51.69
+  2^127-1          8   21.67    43.33             24.67       86.67      151.67       73.42          51.95
+  2^255-19         7   42.97    85.94             45.78      171.87      300.78      137.33          94.36
+  2^255-19         8   43.00    86.00             46.00      172.00      301.00      137.42          94.61
+  (log2 columns are floating estimates for audit only.)
+
+================================================================================================
+SECTION 2. EXACT c=7 COMPLETE ZERO-SUM POOLS ACROSS OVERSAMPLING lam=b^6/r
+================================================================================================
+Exact enumeration of all b^7 tuples per pool; exact rank over F_r; exact target
+fraction over all b^7 target c-tuples (DP over parity-check syndrome + target x).
+lam_exp=b^6/r, expected rows=b^7/r=lam_exp*b; full-rank needs N>=V-c=7b-7.
+deficiency d=(V-c)-rank = max(0,(V-c)-N) + trade_def.
+core fractions are rows/cols remaining in the 2-core; frac is fraction of NONZERO
+target c-tuples in W (zero-sum tuples all lie in W with beta=0).
+
+--- c=7, b=3, V=21, V-c=14, b^7=2187, seeds/config=12 ---
+ lam_exp  r     expN   meanN  Nrange   meanrk  full  meanDef  meanTrade  meanFrac  frac=1  coreRowsFrac coreColsFrac peelFill
+    0.99   733    2.98    3.83  1- 8     3.67   0/12    10.33       0.17    0.0007   0/12        0.062        0.060     0.00
+    2.90   251    8.71    9.25  3-13     8.33   0/12     5.67       0.92    0.0028   0/12        0.395        0.417     0.00
+    4.89   149   14.68   12.67  8-19    10.83   2/12     3.17       0.83    0.1693   2/12        0.723        0.742     0.00
+    5.74   127   17.22   16.42 10-21    12.50   4/12     1.50       0.83    0.3472   4/12        0.905        0.909     0.00
+    6.81   107   20.44   21.00 13-29    13.25   6/12     0.75       0.67    0.5109   6/12        0.996        0.996     0.00
+    7.52    97   22.55   23.33 15-30    13.50   7/12     0.50       0.50    0.5912   7/12        1.000        1.000     0.00
+    9.99    73   29.96   31.42 25-42    14.00  12/12     0.00       0.00    1.0000  12/12        1.000        1.000     0.00
+
+--- c=7, b=4, V=28, V-c=21, b^7=16384, seeds/config=8 ---
+ lam_exp  r     expN   meanN  Nrange   meanrk  full  meanDef  meanTrade  meanFrac  frac=1  coreRowsFrac coreColsFrac peelFill
+    1.00  4099    4.00    3.88  0- 7     3.88   0/8     17.12       0.00    0.0001   0/8         0.000        0.000     0.00
+    3.00  1367   11.99   10.38  5-14     9.88   0/8     11.12       0.50    0.0001   0/8         0.155        0.237     0.00
+    4.99   821   19.96   20.12 14-28    17.38   1/8      3.62       1.38    0.1255   1/8         0.892        0.920     0.00
+    6.00   683   23.99   22.25 12-29    18.50   3/8      2.50       0.88    0.3755   3/8         0.844        0.853     0.00
+    6.98   587   27.91   29.62 17-38    20.38   6/8      0.62       0.12    0.7504   6/8         0.993        0.996     0.00
+    7.86   521   31.45   31.62 25-41    21.00   8/8      0.00       0.00    1.0000   8/8         1.000        1.000     0.00
+   10.01   409   40.06   39.12 31-53    21.00   8/8      0.00       0.00    1.0000   8/8         1.000        1.000     0.00
+
+--- c=7, b=5, V=35, V-c=28, b^7=78125, seeds/config=5 ---
+ lam_exp  r     expN   meanN  Nrange   meanrk  full  meanDef  meanTrade  meanFrac  frac=1  coreRowsFrac coreColsFrac peelFill
+    4.98  3137   24.90   28.20 19-33    25.00   1/5      3.00       0.80    0.2011   1/5         0.794        0.794     0.00
+    5.99  2609   29.94   24.40 22-30    23.00   0/5      5.00       1.00    0.0000   0/5         0.944        0.954     0.00
+    6.98  2237   34.92   31.80 26-36    27.20   2/5      0.80       0.40    0.4002   2/5         0.988        0.989     0.00
+    7.92  1973   39.60   42.20 34-49    28.00   5/5      0.00       0.00    1.0000   5/5         1.000        1.000     0.00
+
+Trade-decay / larger-b rank check (exact pools, rank only, no target DP):
+ c  b  r     lam_exp  N_exp   seeds  N values      ranks      full  meanTradeDef
+ 7  5  1973    7.92   39.60     5  [40, 45, 38, 44, 38] [28, 28, 28, 28, 27]  4/5        0.20
+ 7  6  6673    6.99   41.95     5  [37, 47, 42, 53, 41] [35, 35, 35, 35, 35]  5/5        0.00
+ 7  6  5839    7.99   47.94     5  [43, 46, 61, 56, 60] [35, 35, 35, 35, 35]  5/5        0.00
+
+================================================================================================
+SECTION 3. SMALLER COLOR COUNTS AND FINITE-FIELD ROW COUNTS
+================================================================================================
+(a) Same scaling r=587, b=4, c=3..7: expected rows=b^c/r=b^{c-6}/lam drops
+    below 1 for c<6; only c=7 has N~b at r~b^6. seeds=10 each.
+ c  V  V-c  expN    meanN  meanRank  full  meanFrac  meanCoreRows  meanDeps
+ 3  12    9  0.109    0.00     0.00   0/10    0.0156         0.00      0.00
+ 4  16   12  0.436    0.30     0.30   0/10    0.0039         0.00      0.00
+ 5  20   15  1.744    2.00     2.00   0/10    0.0011         0.00      0.00
+ 6  24   18  6.978    6.60     6.50   0/10    0.0004         0.40      0.10
+ 7  28   21 27.911   29.20    20.30   6/10    0.6020        29.10      8.90
+
+(b) Matched threshold tests for c=3..7: r chosen so expected N~c*b (finite threshold
+    V-c=cb-c). Low r is below row-count threshold, high r above with small margin.
+ c  b  r    V  V-c  expN   N     rank  dimW  Hdim  frac_nonzero  frac_all  #coreRows  tradeDef
+ 3 12   59 36   33  29.29 28.50 27.33 28.33   34       0.0154    0.0316      10.00      0.33
+ 3 12   37 36   33  46.70 47.00 32.67 33.67   34       0.9716    0.9722      44.00      0.33
+ 4  6   73 24   20  17.75 17.83 15.83 16.83   21       0.1731    0.1839      12.33      1.67
+ 4  6   43 24   20  30.14 30.00 19.67 20.67   21       0.8061    0.8101      29.67      0.33
+ 5  5  157 25   20  19.90 18.00 16.00 17.00   21       0.1674    0.1717      13.33      0.83
+ 5  5   79 25   20  39.56 36.33 20.00 21.00   21       1.0000    1.0000      36.33      0.00
+ 6  4  251 24   18  16.32 16.17 13.67 14.67   19       0.0026    0.0066      13.67      2.00
+ 6  4  149 24   18  27.49 30.83 17.67 18.67   19       0.8346    0.8360      30.67      0.33
+ 7  4  821 28   21  19.96 19.33 18.00 19.00   22       0.0110    0.0122      17.67      0.50
+ 7  4  521 28   21  31.45 31.50 21.00 22.00   22       1.0000    1.0000      31.50      0.00
+    Reading: as c decreases, N~c*b requires r~b^{c-1}/c, giving b~r^{1/(c-1)}
+    and N=b^2~r^{2/(c-1)}: c=7 is the unique smallest color count with exponent 1/3
+    (c=6 would need r^{2/5}, c=5 r^{1/2}, c=4 r^{2/3}, c=3 r).  At matched small-c
+    thresholds, 4-row balanced trades scale as b^{2c}/r^3 ~ lam^3 b^{3-c}: constant
+    for c=3 (visible as occasional rank-1 shortage even above threshold), b^-1 for
+    c=4, b^-2 for c=5, and b^-4 for c=7 (vanish at prime-field scaling r~b^6).
+
+================================================================================================
+SECTION 4. MATCHED RANDOM HYPERGRAPHS, REUSE/TARGET CONTROLS, DETAILED FILL/OPS
+================================================================================================
+4.1 Detailed exact pools (c=7,b=4,V=28,V-c=21,Hdim=22): full-margin, deficient,
+    and finite-field trade-deficient pool.  Ops count field mul+add+inv.
+  actual full  r=521 seed-found: N=28 V=28 rank=21/21 deps=7 def=0(rowShort=0,trade=0)
+    dimW=22/22 frac_nonzero=1.000000 frac_x=1.0000 supp_nonzero=16356/16356 zero_total=28 prescribed_x=1 q_total=34 q_supported=34
+    core_rows=28/28 core_cols=28/28 core_rank=21 core_deps=7 peel_fill=0 peel_updates=0 peel_vops=0 anchor_supp 7->7 target_supp 7->7 probe(peeled-col) fill/updates/vops=0/0/0
+    target_entries_in_core=7/7 anchor_entries_in_core=7/7 rank_identity=True lift_mismatch=0/0 lift_ops=0
+    dense_full ops(mul+add+inv)=500+363+16=879 fill=719; core ops=500+363+16=879 fill=719; tagged ops=533+393+17=943 fill=750; tagged_anchor_dep=False
+  actual def   r=821 seed-found: N=19 V=28 rank=18/21 deps=1 def=3(rowShort=2,trade=1)
+    dimW=19/22 frac_nonzero=0.000183 frac_x=0.0012 supp_nonzero=3/16365 zero_total=19 prescribed_x=1 q_total=23 q_supported=3
+    core_rows=17/19 core_cols=26/28 core_rank=16 core_deps=1 peel_fill=0 peel_updates=0 peel_vops=0 anchor_supp 7->7 target_supp 7->7 probe(peeled-col) fill/updates/vops=8/2/12
+    target_entries_in_core=7/7 anchor_entries_in_core=7/7 rank_identity=True lift_mismatch=0/0 lift_ops=12
+    dense_full ops(mul+add+inv)=242+173+7=422 fill=443; core ops=215+143+8=366 fill=372; tagged ops=273+197+8=478 fill=472; tagged_anchor_dep=False
+  actual trade r=587 seed-found: N=24 V=28 rank=20/21 deps=4 def=1(rowShort=0,trade=1)
+    dimW=21/22 frac_nonzero=0.001161 frac_x=0.0068 supp_nonzero=19/16360 zero_total=24 prescribed_x=1 q_total=29 q_supported=7
+    core_rows=23/24 core_cols=27/28 core_rank=19 core_deps=4 peel_fill=0 peel_updates=0 peel_vops=0 anchor_supp 7->7 target_supp 7->7 probe(peeled-col) fill/updates/vops=6/1/6
+    target_entries_in_core=7/7 anchor_entries_in_core=7/7 rank_identity=True lift_mismatch=0/0 lift_ops=6
+    dense_full ops(mul+add+inv)=393+267+15=675 fill=663; core ops=307+225+11=543 fill=513; tagged ops=422+294+15=731 fill=695; tagged_anchor_dep=False
+
+4.2 Matched random hypergraphs with same c,b,V,N, anchor and color gauges:
+    (i) gauge-only iid rows; (ii) N rows sampled from the complete zero-sum pool
+    of an independent random planted z* with a.z*=1; (iii) iid resample of actual
+    complete rows with replacement (duplicates allowed).
+  -- actual case full-margin: N=28, r=521 --
+    gauge-only iid: rank=22 dimW=22/22 frac_all=1.000000 coreRows=27/28 coreCols=27/28 dups=0
+    planted-z* sample: pool=38, sampled N=28, rank=21 dimW=22/22 frac_nonzero=1.000000 zero_total=38 coreRows=28/28 coreCols=28/28 a.z=1 distinct_z=28/28
+    resample actual: rank=17 dimW=18/22 frac_nonzero=0.000183 coreRows=28/28 coreCols=28/28 dups=11
+  -- actual case deficient: N=19, r=821 --
+    gauge-only iid: rank=19 dimW=20/22 frac_all=0.004517 coreRows=15/19 coreCols=24/28 dups=0
+    planted-z* sample: pool=21, sampled N=19, rank=19 dimW=20/22 frac_nonzero=0.000183 zero_total=19 coreRows=19/19 coreCols=28/28 a.z=1 distinct_z=28/28
+    resample actual: rank=14 dimW=15/22 frac_nonzero=0.000122 coreRows=10/19 coreCols=18/28 dups=5
+  -- actual case trade: N=24, r=587 --
+    gauge-only iid: rank=22 dimW=22/22 frac_all=1.000000 coreRows=24/24 coreCols=28/28 dups=0
+    planted-z* sample: pool=32, sampled N=24, rank=18 dimW=19/22 frac_nonzero=0.001468 zero_total=32 coreRows=24/24 coreCols=27/28 a.z=1 distinct_z=28/28
+    resample actual: rank=14 dimW=15/22 frac_nonzero=0.000061 coreRows=24/24 coreCols=27/28 dups=10
+
+4.3 Reused-label controls at c=7,b=4,r=587 (lam_exp=6.98), 12 seeds each:
+    fresh distinct values; dup_in_color duplicates one value in color 0 (twin rows);
+    dup_across_color reuses color-0 non-anchor values in color 1.
+    mode              meanN  meanRank  fullRank  meanFrac  meanDeps  meanDistinctVals
+    fresh               25.3     19.17   5/12       0.4222      6.17     28.00/28
+    dup_in_color        26.3     17.42   0/12       0.0028      8.92     27.00/28
+    dup_across_color    28.0     19.75   6/12       0.5006      8.25     25.00/28
+    Reading: duplicating a value inside a color creates paired twin rows whose
+    differences all lie in one direction, adding dependencies and reducing rank;
+    cross-color reuse inflates row counts/aliases without repairing target span.
+
+4.4 Target, anchor, planted-target and duplicate-row controls:
+    no anchor (W=rowspace only): dimW=21/22 target tuples in span=28/16384 = 0.001709; zero-sum rows N=28; nonzero target tuples in span=0
+    full pool target beta check (nonzero tuples): beta=x and supported 120/120; failures=0
+    zero-sum rows have beta=0 (Q=O): 20/20
+    random vectors outside H: in span 0/200 (expected 0)
+    planted target t=y^T M+beta*a on deficient pool: recovered beta=x 20/20
+    coordinate-perturbed planted target rejected 20/20
+    append duplicate row to full pool: N=28->29 rank=21->21 deps=7->8 dimW=22->22 frac=1.0000->1.0000
+    prescribed target descent on full pool: Q=x=1 has 34 matching c-tuples, 34 supported
+    prescribed target descent on deficient pool: Q=x=1 has 23 matching c-tuples, 3 supported
+
+================================================================================================
+SECTION 5. COST ACCOUNTING, STOPPING RULE, JUSTIFIED QUOTA (CONDITIONAL)
+================================================================================================
+Exact toy vs asymptotic are kept separate.
+Exact toy field-op examples are in Section 4 (dense full/core RREF, tagged solve,
+peeling vector updates, lift back-substitution).  They are exact small-V counts.
+
+Asymptotic accounting at prime-field scaling r~b^6 (b=ceil((lam r)^(1/6)), N=b^2):
+  * Relation discovery (unconditional): naive all-tuple scan checks b^7 tuples and
+    c*b^7 group/field ops; MITM split 3+4 uses b^4 sums/memory b^3.  Both exceed
+    the one-target budget N=b^2 by b^2 and b^5 respectively.  STOP unconditionally.
+  * Fast-collector ceiling: conditional on a 7-sum/target-descent collector costing
+    N^{1+o(1)}=b^{2+o(1)} total, the justified quota is N_rows=V-c+margin=7b-7+Omega(b)
+    rows (lam~7 gives ~7b rows; lam=8 gives ~8b rows for fluctuation/trade margin).
+    This is a constant-factor oversampling of the expected b^7/r~b rows, at
+    b=lam^{1/6} r^{1/6}, N=lam^{1/3} r^{1/3}: still N^{1+o(1)} ~ r^{1/3+o(1)}.
+  * Peeling: O(c*N_rows)=O(b) field ops/work and O(N_rows+V)=O(b) words memory;
+    removes only ~0.7% rows/cols at lam=7 (c=7 cavity: core fractions ~99%).
+    At lam between lam_core~4.07 and 7, core is macroscopic (~68-98%) but rank is
+    still short by ~(7-lam)b rows, so target tuples are outside W with prob 1-r^{-d}.
+    Below lam_core the 2-core is empty/small but rank is far below V-c; target fails.
+  * Fill-in / dense solve: dense RREF/Gaussian on V=7b core creates Theta(V^2)=O(b^2)
+    nonzero entries and costs Theta(V^3)=O(b^3) field ops -> O(N^{3/2}), over budget.
+    Sparse/black-box Wiedemann on the c-sparse relation matrix costs O(V*nnz)=
+    O(b * c*N_rows)=O(b^2)=O(N) field ops (constant ~c*lam*7) and O(V+N_rows) memory;
+    target span membership then needs one linear solve/tagged solve of same order.
+    Thus solving is O(N^{1+o(1)}) conditional on relations+descent, WITHOUT
+    sparsification; peeling is not needed for the exponent and does not create a
+    small core at the full-rank threshold.
+  * Target descent: brute force b^7 tuples / MITM b^4 also exceeds N=b^2; must be
+    charged separately and also needs the fast-collector ceiling.  Once a target
+    tuple is found, membership/coefficient extraction is one sparse solve; if rank
+    is deficient d>0, generic nonzero target support probability is r^{-d} -> STOP
+    if the target is usually outside W.  At baseline lam~1, d~6b, stop immediately.
+  * Field arithmetic: each F_r multiplication/addition at log2 r bits; N^{1+o(1)}
+    exponent unchanged; memory O(b log r) bits for relations/vectors plus Wiedemann
+    O(b) words, dense basis would be O(b^2 log r) bits if materialized.
+  * No O(n^{1/3}) algorithm, practical ECDLP, or generic speedup is claimed: the
+    direction is a conditional relation-quota / dependency-law study only.
+
+Total script runtime: 21.15 s

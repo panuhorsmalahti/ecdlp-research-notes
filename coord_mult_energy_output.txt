@@ -1,0 +1,371 @@
+====================================================================================================
+Coordinate-orbit multiplicative energy in F_p^*: exact diagnostic
+====================================================================================================
+Definitions (all multiplication in F_p^*, q=p-1):
+  X = nonzero x([k]G), k=1..n-1;  Y = y([k]G), k=1..n-1;  U = X union Y.
+  E_*(A) = #{(a,b,c,d) in A^4: ab=cd} = sum_t r_A(t)^2, r_A(t)=#{(a,b):ab=t}.
+  Quotient energy #{a/b=c/d} equals E_* and is separately computed.
+  Doubling = |A*A|/|A|;  maxrep = max_t r_A(t);  meanrep = m^2/q.
+  Exact cyclic convolution over Z_q (primitive-root log table +
+  Kronecker-substitution integer convolution); direct O(m^2) cross-check
+  for sets with m <= 1200.
+  Deterministic random-control trials B=99 for self sets, B=99 for cross X,Y; base seed=20261216.
+  EXHAUSTIVE DIAGNOSTIC ONLY: orbit O(n) + log table O(p) + convolution
+  O(q log q)-type integer work; excluded as solver preprocessing.
+
+####################################################################################################
+CURVE S1: p=379 n=409 a=0 b=2 G=(5, 49) (p<n)
+####################################################################################################
+  checks: p prime=True n prime=True n!=p=True nonsingular=True G on curve=True #E(F_p)=n exact=True [n]G=O=True orbit closure=True
+  orbit: nonzero points=408; x=0 points=0 (raw x values=204); |X|=204 [=(n-1)/2 - 0]
+         raw y values=136; |Y|=136 (multiplicity excess (n-1)-|Y|=272); |U|=|X union Y|=256; |X intersect Y|=84; q=378
+  primitive root g=2 mod 379; full discrete-log table built O(p); q=p-1=378; factor(q)=[2, 3, 7]
+  Set metrics (exact; stab = exact multiplicative stabilizer order in F_p^*):
+  set stab      m             E_*   E*q/m^4    E/m^3  |A*A|     dbl    max max/mean  |A/A|   dbl_q  max_q
+    X    3    204         4624506  1.009338  0.54472    378  1.8529    132    1.199    378  1.8529    204
+    Y    2    136          930752  1.028419  0.37001    378  2.7794     72    1.471    378  2.7794    136
+    U    1    256        11386346  1.002112  0.67868    378  1.4766    196    1.130    378  1.4766    256
+  Unrestricted random same-size controls in F_p^* (product metrics; B=99):
+    X: seed=20261233 ctrl E mean=4599448.343 sd=1285.735 range=[4596590,4603798] z(E)=+19.489 rel(E/ctrl-1)=+5.448e-03 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=378.000 range=[378,378] | ctrl max mean=130.646 sd=2.581 range=[126,140] z(max)=+0.525 | direct_O(m^2)_check=OK
+    Y: seed=20261370 ctrl E mean=920256.404 sd=1022.743 range=[917982,922876] z(E)=+10.262 rel(E/ctrl-1)=+1.141e-02 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=378.000 range=[378,378] | ctrl max mean=68.131 sd=2.333 range=[64,74] z(max)=+1.658 | direct_O(m^2)_check=OK
+    U: seed=20261507 ctrl E mean=11375951.596 sd=890.800 range=[11374232,11378700] z(E)=+11.669 rel(E/ctrl-1)=+9.137e-04 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=378.000 range=[378,378] | ctrl max mean=191.505 sd=2.362 range=[187,203] z(max)=+1.903 | direct_O(m^2)_check=OK
+  Stabilizer-preserving controls (same-size sets invariant under exact stabilizer mu_d, B=99):
+    X: d=3 seed=20311233 ctrl E mean=4635151.091 sd=6204.438 range=[4621914,4650480] z(E)=-1.716 rel(E/ctrl-1)=-2.297e-03 frac_ctrl(E>=obs)=0.980 | ctrl supp mean=378.000 range=[378,378] | ctrl max mean=141.424 sd=4.773 range=[132,153] z(max)=-1.975
+    Y: d=2 seed=20311370 ctrl E mean=935855.515 sd=3472.933 range=[929696,950240] z(E)=-1.470 rel(E/ctrl-1)=-5.453e-03 frac_ctrl(E>=obs)=0.970 | ctrl supp mean=378.000 range=[378,378] | ctrl max mean=73.434 sd=3.780 range=[66,84] z(max)=-0.379
+    U: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+  Cross X,Y (combined pairs x in X, y in Y): E_*(X,Y)=2046780 ratio E*q/(mX*mY)^2=1.005136 |X*Y|=378 |X/Y|=378 max=87 max/mean=1.185 direct=OK
+    cross controls B=99 seed=20269135: E mean=2044551.596 sd=613.540 z(E)=+3.632 frac_ctrl(E>=obs)=0.000 | supp mean=378.000 range=[378,378] | max mean=86.879 sd=1.593 z(max)=+0.076
+  Component-matched union control for U (X' mu_3-invariant size |X|, Y' mu_2-invariant size |Y|, independent; B=99 seed=20351216):
+    observed U: m=256 E*q/m^4=1.00211212 max*q/m^2=1.130493 (max/mean=1.130)
+    ctrl union size mean=266.162 range=[254,277] | ctrl ratio mean=1.00145638 sd=3.32e-04 z(ratio)=+1.976 rel(obs/ctrl-1)=+6.548e-04 frac_ctrl(ratio>=obs)=0.040 | ctrl max*q/m^2 mean=1.109603 sd=0.01570 z=+1.331 frac_ctrl(maxratio>=obs)=0.121
+
+####################################################################################################
+CURVE S2: p=433 n=401 a=1 b=25 G=(0, 428) (p>n)
+####################################################################################################
+  checks: p prime=True n prime=True n!=p=True nonsingular=True G on curve=True #E(F_p)=n exact=True [n]G=O=True orbit closure=True
+  orbit: nonzero points=400; x=0 points=2 (raw x values=200); |X|=199 [=(n-1)/2 - 1]
+         raw y values=268; |Y|=268 (multiplicity excess (n-1)-|Y|=132); |U|=|X union Y|=341; |X intersect Y|=126; q=432
+  primitive root g=5 mod 433; full discrete-log table built O(p); q=p-1=432; factor(q)=[2, 3]
+  Set metrics (exact; stab = exact multiplicative stabilizer order in F_p^*):
+  set stab      m             E_*   E*q/m^4    E/m^3  |A*A|     dbl    max max/mean  |A/A|   dbl_q  max_q
+    X    1    199         3652515  1.006152  0.46348    432  2.1709    110    1.200    432  2.1709    199
+    Y    2    268        11983744  1.003546  0.62257    432  1.6119    224    1.347    432  1.6119    268
+    U    1    341        31310427  1.000357  0.78963    432  1.2669    288    1.070    432  1.2669    341
+  Unrestricted random same-size controls in F_p^* (product metrics; B=99):
+    X: seed=20275933 ctrl E mean=3653393.182 sd=1992.068 range=[3650271,3658595] z(E)=-0.441 rel(E/ctrl-1)=-2.404e-04 frac_ctrl(E>=obs)=0.606 | ctrl supp mean=432.000 range=[432,432] | ctrl max mean=113.465 sd=2.764 range=[108,122] z(max)=-1.254 | direct_O(m^2)_check=OK
+    Y: seed=20276070 ctrl E mean=11962054.586 sd=1235.637 range=[11959518,11965602] z(E)=+17.553 rel(E/ctrl-1)=+1.813e-03 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=432.000 range=[432,432] | ctrl max mean=187.121 sd=2.819 range=[182,196] z(max)=+13.084 | direct_O(m^2)_check=OK
+    U: seed=20276207 ctrl E mean=31309569.202 sd=708.457 range=[31308231,31311619] z(E)=+1.211 rel(E/ctrl-1)=+2.740e-05 frac_ctrl(E>=obs)=0.141 | ctrl supp mean=432.000 range=[432,432] | ctrl max mean=284.596 sd=2.303 range=[280,292] z(max)=+1.478 | direct_O(m^2)_check=OK
+  Stabilizer-preserving controls (same-size sets invariant under exact stabilizer mu_d, B=99):
+    X: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+    Y: d=2 seed=20326070 ctrl E mean=11982916.364 sd=3985.660 range=[11974848,11996496] z(E)=+0.208 rel(E/ctrl-1)=+6.907e-05 frac_ctrl(E>=obs)=0.384 | ctrl supp mean=432.000 range=[432,432] | ctrl max mean=194.101 sd=4.251 range=[188,210] z(max)=+7.033
+    U: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+  Cross X,Y (combined pairs x in X, y in Y): E_*(X,Y)=6594612 ratio E*q/(mX*mY)^2=1.001607 |X*Y|=432 |X/Y|=432 max=135 max/mean=1.094 direct=OK
+    cross controls B=99 seed=20270135: E mean=6594957.172 sd=766.041 z(E)=-0.451 frac_ctrl(E>=obs)=0.646 | supp mean=432.000 range=[432,432] | max mean=138.475 sd=1.763 z(max)=-1.971
+  Component-matched union control for U (X' mu_1-invariant size |X|, Y' mu_2-invariant size |Y|, independent; B=99 seed=20352216):
+    observed U: m=341 E*q/m^4=1.00035747 max*q/m^2=1.069960 (max/mean=1.070)
+    ctrl union size mean=343.949 range=[333,359] | ctrl ratio mean=1.00036489 sd=7.05e-05 z(ratio)=-0.105 rel(obs/ctrl-1)=-7.412e-06 frac_ctrl(ratio>=obs)=0.495 | ctrl max*q/m^2 mean=1.060475 sd=0.01050 z=+0.903 frac_ctrl(maxratio>=obs)=0.152
+
+####################################################################################################
+CURVE F1: p=2089 n=2153 a=1 b=6 G=(2088, 2087) (p<n)
+####################################################################################################
+  checks: p prime=True n prime=True n!=p=True nonsingular=True G on curve=True #E(F_p)=n exact=True [n]G=O=True orbit closure=True
+  orbit: nonzero points=2152; x=0 points=2 (raw x values=1076); |X|=1075 [=(n-1)/2 - 1]
+         raw y values=1416; |Y|=1416 (multiplicity excess (n-1)-|Y|=736); |U|=|X union Y|=1756; |X intersect Y|=735; q=2088
+  primitive root g=7 mod 2089; full discrete-log table built O(p); q=p-1=2088; factor(q)=[2, 3, 29]
+  Set metrics (exact; stab = exact multiplicative stabilizer order in F_p^*):
+  set stab      m             E_*   E*q/m^4    E/m^3  |A*A|     dbl    max max/mean  |A/A|   dbl_q  max_q
+    X    1   1075       640127701  1.000837  0.51528   2088  1.9423    597    1.079   2088  1.9423   1075
+    Y    2   1416      1926299008  1.000463  0.67848   2088  1.4746   1192    1.241   2088  1.4746   1416
+    U    1   1756      4553930192  1.000043  0.84103   2088  1.1891   1546    1.047   2088  1.1891   1756
+  Unrestricted random same-size controls in F_p^* (product metrics; B=99):
+    X: seed=20290633 ctrl E mean=640138291.081 sd=17039.719 range=[640104663,640212635] z(E)=-0.621 rel(E/ctrl-1)=-1.654e-05 frac_ctrl(E>=obs)=0.737 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=609.273 sd=5.523 range=[600,625] z(max)=-2.222 | direct_O(m^2)_check=OK
+    Y: seed=20290770 ctrl E mean=1925825026.545 sd=12779.976 range=[1925796026,1925852266] z(E)=+37.088 rel(E/ctrl-1)=+2.461e-04 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=1009.374 sd=4.619 range=[1001,1028] z(max)=+39.535 | direct_O(m^2)_check=skipped(m>limit)
+    U: seed=20290907 ctrl E mean=4553889602.929 sd=4404.080 range=[4553880264,4553902406] z(E)=+9.216 rel(E/ctrl-1)=+8.913e-06 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=1508.121 sd=3.474 range=[1502,1522] z(max)=+10.904 | direct_O(m^2)_check=skipped(m>limit)
+  Stabilizer-preserving controls (same-size sets invariant under exact stabilizer mu_d, B=99):
+    X: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+    Y: d=2 seed=20340770 ctrl E mean=1926244269.737 sd=37239.308 range=[1926159680,1926335392] z(E)=+1.470 rel(E/ctrl-1)=+2.842e-05 frac_ctrl(E>=obs)=0.081 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=1025.980 sd=6.575 range=[1012,1046] z(max)=+25.252
+    U: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+  Cross X,Y (combined pairs x in X, y in Y): E_*(X,Y)=1109995312 ratio E*q/(mX*mY)^2=1.000249 |X*Y|=2088 |X/Y|=2088 max=766 max/mean=1.051 direct=skipped
+    cross controls B=99 seed=20271135: E mean=1109956801.818 sd=7030.858 z(E)=+5.477 frac_ctrl(E>=obs)=0.000 | supp mean=2088.000 range=[2088,2088] | max mean=765.980 sd=3.399 z(max)=+0.006
+  Component-matched union control for U (X' mu_1-invariant size |X|, Y' mu_2-invariant size |Y|, independent; B=99 seed=20353216):
+    observed U: m=1756 E*q/m^4=1.00004333 max*q/m^2=1.046866 (max/mean=1.047)
+    ctrl union size mean=1761.333 range=[1739,1786] | ctrl ratio mean=1.00003828 sd=3.92e-06 z(ratio)=+1.288 rel(obs/ctrl-1)=+5.047e-06 frac_ctrl(ratio>=obs)=0.101 | ctrl max*q/m^2 mean=1.022267 sd=0.00245 z=+10.029 frac_ctrl(maxratio>=obs)=0.000
+
+####################################################################################################
+CURVE F2: p=8209 n=8111 a=1 b=38 G=(8208, 8203) (p>n)
+####################################################################################################
+  checks: p prime=True n prime=True n!=p=True nonsingular=True G on curve=True #E(F_p)=n exact=True [n]G=O=True orbit closure=True
+  orbit: nonzero points=8110; x=0 points=2 (raw x values=4055); |X|=4054 [=(n-1)/2 - 1]
+         raw y values=5494; |Y|=5494 (multiplicity excess (n-1)-|Y|=2616); |U|=|X union Y|=6842; |X intersect Y|=2706; q=8208
+  primitive root g=7 mod 8209; full discrete-log table built O(p); q=p-1=8208; factor(q)=[2, 3, 19]
+  Set metrics (exact; stab = exact multiplicative stabilizer order in F_p^*):
+  set stab      m             E_*   E*q/m^4    E/m^3  |A*A|     dbl    max max/mean  |A/A|   dbl_q  max_q
+    X    1   4054     32916135182  1.000256  0.49403   8208  2.0247   2108    1.053   8208  2.0247   4054
+    Y    2   5494    111012585000  1.000127  0.66943   8208  1.4940   4624    1.257   8208  1.4940   5494
+    U    1   6842    266993068620  1.000012  0.83359   8208  1.1996   5970    1.047   8208  1.1996   6842
+  Unrestricted random same-size controls in F_p^* (product metrics; B=99):
+    X: seed=20305333 ctrl E mean=32916138365.131 sd=125740.885 range=[32915789986,32916415554] z(E)=-0.025 rel(E/ctrl-1)=-9.670e-08 frac_ctrl(E>=obs)=0.475 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=2123.717 sd=9.808 range=[2103,2154] z(max)=-1.602 | direct_O(m^2)_check=skipped(m>limit)
+    Y: seed=20305470 ctrl E mean=111005127120.182 sd=97887.643 range=[111004940412,111005437988] z(E)=+76.188 rel(E/ctrl-1)=+6.719e-05 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=3785.737 sd=8.993 range=[3768,3820] z(max)=+93.216 | direct_O(m^2)_check=skipped(m>limit)
+    U: seed=20305607 ctrl E mean=266992558532.646 sd=48889.293 range=[266992439484,266992696172] z(E)=+10.434 rel(E/ctrl-1)=+1.910e-06 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=5773.485 sd=5.427 range=[5763,5790] z(max)=+36.208 | direct_O(m^2)_check=skipped(m>limit)
+  Stabilizer-preserving controls (same-size sets invariant under exact stabilizer mu_d, B=99):
+    X: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+    Y: d=2 seed=20355470 ctrl E mean=111011763773.818 sd=306965.000 range=[111011120744,111012975400] z(E)=+2.675 rel(E/ctrl-1)=+7.398e-06 frac_ctrl(E>=obs)=0.010 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=3823.677 sd=12.729 range=[3800,3856] z(max)=+62.876
+    U: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+  Cross X,Y (combined pairs x in X, y in Y): E_*(X,Y)=60441270928 ratio E*q/(mX*mY)^2=1.000060 |X*Y|=8208 |X/Y|=8208 max=2788 max/mean=1.027 direct=skipped
+    cross controls B=99 seed=20272135: E mean=60441357451.293 sd=65896.447 z(E)=-1.313 frac_ctrl(E>=obs)=0.899 | supp mean=8208.000 range=[8208,8208] | max mean=2794.323 sd=6.311 z(max)=-1.002
+  Component-matched union control for U (X' mu_1-invariant size |X|, Y' mu_2-invariant size |Y|, independent; B=99 seed=20354216):
+    observed U: m=6842 E*q/m^4=1.00001164 max*q/m^2=1.046756 (max/mean=1.047)
+    ctrl union size mean=6831.667 range=[6785,6885] | ctrl ratio mean=1.00001151 sd=5.76e-07 z(ratio)=+0.229 rel(obs/ctrl-1)=+1.319e-07 frac_ctrl(ratio>=obs)=0.384 | ctrl max*q/m^2 mean=1.013210 sd=0.00118 z=+28.478 frac_ctrl(maxratio>=obs)=0.000
+
+####################################################################################################
+CURVE F3: p=32803 n=32533 a=1 b=1 G=(32799, 26739) (p>n)
+####################################################################################################
+  checks: p prime=True n prime=True n!=p=True nonsingular=True G on curve=True #E(F_p)=n exact=True [n]G=O=True orbit closure=True
+  orbit: nonzero points=32532; x=0 points=2 (raw x values=16266); |X|=16265 [=(n-1)/2 - 1]
+         raw y values=21860; |Y|=21860 (multiplicity excess (n-1)-|Y|=10672); |U|=|X union Y|=27312; |X intersect Y|=10813; q=32802
+  primitive root g=5 mod 32803; full discrete-log table built O(p); q=p-1=32802; factor(q)=[2, 3, 7, 11, 71]
+  Set metrics (exact; stab = exact multiplicative stabilizer order in F_p^*):
+  set stab      m             E_*   E*q/m^4    E/m^3  |A*A|     dbl    max max/mean  |A/A|   dbl_q  max_q
+    X    1  16265   2133748649437  1.000063  0.49589  32802  2.0167   8269    1.025  32802  2.0167  16265
+    Y    2  21860   6961686028912  1.000033  0.66644  32802  1.5005  18262    1.254  32802  1.5005  21860
+    U    1  27312  16963480976212  1.000003  0.83263  32802  1.2010  23730    1.043  32802  1.2010  27312
+  Unrestricted random same-size controls in F_p^* (product metrics; B=99):
+    X: seed=20320033 ctrl E mean=2133749063790.818 sd=1140427.915 range=[2133746622613,2133751592235] z(E)=-0.363 rel(E/ctrl-1)=-1.942e-07 frac_ctrl(E>=obs)=0.626 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=8330.899 sd=20.032 range=[8291,8404] z(max)=-3.090 | direct_O(m^2)_check=skipped(m>limit)
+    Y: seed=20320170 ctrl E mean=6961565849967.556 sd=858758.434 range=[6961563532322,6961568727210] z(E)=+139.945 rel(E/ctrl-1)=+1.726e-05 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=14806.889 sd=16.860 range=[14771,14876] z(max)=+204.928 | direct_O(m^2)_check=skipped(m>limit)
+    U: seed=20320307 ctrl E mean=16963472560297.678 sd=299227.461 range=[16963471780890,16963473500148] z(E)=+28.125 rel(E/ctrl-1)=+4.961e-07 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=22890.576 sd=9.913 range=[22874,22916] z(max)=+84.679 | direct_O(m^2)_check=skipped(m>limit)
+  Stabilizer-preserving controls (same-size sets invariant under exact stabilizer mu_d, B=99):
+    X: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+    Y: d=2 seed=20370170 ctrl E mean=6961672522209.777 sd=2414688.594 range=[6961666526864,6961678407792] z(E)=+5.594 rel(E/ctrl-1)=+1.940e-06 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=14886.081 sd=21.592 range=[14842,14948] z(max)=+156.353
+    U: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+  Cross X,Y (combined pairs x in X, y in Y): E_*(X,Y)=3854028754248 ratio E*q/(mX*mY)^2=1.000016 |X*Y|=32802 |X/Y|=32802 max=11013 max/mean=1.016 direct=skipped
+    cross controls B=99 seed=20273135: E mean=3854027947327.838 sd=498349.050 z(E)=+1.619 frac_ctrl(E>=obs)=0.030 | supp mean=32802.000 range=[32802,32802] | max mean=11015.707 sd=11.839 z(max)=-0.229
+  Component-matched union control for U (X' mu_1-invariant size |X|, Y' mu_2-invariant size |Y|, independent; B=99 seed=20355216):
+    observed U: m=27312 E*q/m^4=1.00000296 max*q/m^2=1.043497 (max/mean=1.043)
+    ctrl union size mean=27293.141 range=[27179,27412] | ctrl ratio mean=1.00000289 sd=7.38e-08 z(ratio)=+0.907 rel(obs/ctrl-1)=+6.693e-08 frac_ctrl(ratio>=obs)=0.212 | ctrl max*q/m^2 mean=1.007113 sd=0.00049 z=+73.992 frac_ctrl(maxratio>=obs)=0.000
+
+####################################################################################################
+CURVE F4: p=2089 n=2143 a=0 b=7 G=(2088, 1779) (p<n)
+####################################################################################################
+  checks: p prime=True n prime=True n!=p=True nonsingular=True G on curve=True #E(F_p)=n exact=True [n]G=O=True orbit closure=True
+  orbit: nonzero points=2142; x=0 points=0 (raw x values=1071); |X|=1071 [=(n-1)/2 - 0]
+         raw y values=714; |Y|=714 (multiplicity excess (n-1)-|Y|=1428); |U|=|X union Y|=1433; |X intersect Y|=352; q=2088
+  primitive root g=7 mod 2089; full discrete-log table built O(p); q=p-1=2088; factor(q)=[2, 3, 29]
+  Set metrics (exact; stab = exact multiplicative stabilizer order in F_p^*):
+  set stab      m             E_*   E*q/m^4    E/m^3  |A*A|     dbl    max max/mean  |A/A|   dbl_q  max_q
+    X    3   1071       631529649  1.002228  0.51407   2088  1.9496    612    1.114   2088  1.9496   1071
+    Y    2    714       125252712  1.006294  0.34411   2088  2.9244    296    1.212   2088  2.9244    714
+    U    1   1433      2020086121  1.000266  0.68649   2088  1.4571   1034    1.051   2088  1.4571   1433
+  Unrestricted random same-size controls in F_p^* (product metrics; B=99):
+    X: seed=20334733 ctrl E mean=630671489.646 sd=17051.543 range=[630635197,630718565] z(E)=+50.327 rel(E/ctrl-1)=+1.361e-03 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=604.818 sd=5.122 range=[594,620] z(max)=+1.402 | direct_O(m^2)_check=OK
+    Y: seed=20334870 ctrl E mean=124909309.051 sd=11776.967 range=[124882316,124941978] z(E)=+29.159 rel(E/ctrl-1)=+2.749e-03 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=294.364 sd=4.630 range=[287,309] z(max)=+0.353 | direct_O(m^2)_check=OK
+    U: seed=20335007 ctrl E mean=2019952994.333 sd=12687.052 range=[2019927711,2019983797] z(E)=+10.493 rel(E/ctrl-1)=+6.591e-05 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=1031.677 sd=4.060 range=[1023,1042] z(max)=+0.572 | direct_O(m^2)_check=skipped(m>limit)
+  Stabilizer-preserving controls (same-size sets invariant under exact stabilizer mu_d, B=99):
+    X: d=3 seed=20384733 ctrl E mean=631752868.636 sd=91745.332 range=[631577169,632197035] z(E)=-2.433 rel(E/ctrl-1)=-3.533e-04 frac_ctrl(E>=obs)=1.000 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=635.515 sd=9.580 range=[618,660] z(max)=-2.455
+    Y: d=2 seed=20384870 ctrl E mean=125356199.030 sd=40642.933 range=[125271976,125488216] z(E)=-2.546 rel(E/ctrl-1)=-8.255e-04 frac_ctrl(E>=obs)=1.000 | ctrl supp mean=2088.000 range=[2088,2088] | ctrl max mean=311.172 sd=8.157 range=[296,346] z(max)=-1.860
+    U: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+  Cross X,Y (combined pairs x in X, y in Y): E_*(X,Y)=280306458 ratio E*q/(mX*mY)^2=1.000894 |X*Y|=2088 |X/Y|=2088 max=394 max/mean=1.076 direct=skipped
+    cross controls B=99 seed=20274135: E mean=280301463.131 sd=8005.705 z(E)=+0.624 frac_ctrl(E>=obs)=0.293 | supp mean=2088.000 range=[2088,2088] | max mean=404.172 sd=3.714 z(max)=-2.738
+  Component-matched union control for U (X' mu_3-invariant size |X|, Y' mu_2-invariant size |Y|, independent; B=99 seed=20356216):
+    observed U: m=1433 E*q/m^4=1.00026625 max*q/m^2=1.051377 (max/mean=1.051)
+    ctrl union size mean=1418.141 range=[1382,1446] | ctrl ratio mean=1.00032993 sd=3.07e-05 z(ratio)=-2.076 rel(obs/ctrl-1)=-6.365e-05 frac_ctrl(ratio>=obs)=1.000 | ctrl max*q/m^2 mean=1.062578 sd=0.00756 z=-1.482 frac_ctrl(maxratio>=obs)=0.990
+
+####################################################################################################
+CURVE F5: p=8209 n=8293 a=0 b=7 G=(8208, 5341) (p<n)
+####################################################################################################
+  checks: p prime=True n prime=True n!=p=True nonsingular=True G on curve=True #E(F_p)=n exact=True [n]G=O=True orbit closure=True
+  orbit: nonzero points=8292; x=0 points=0 (raw x values=4146); |X|=4146 [=(n-1)/2 - 0]
+         raw y values=2764; |Y|=2764 (multiplicity excess (n-1)-|Y|=5528); |U|=|X union Y|=5504; |X intersect Y|=1406; q=8208
+  primitive root g=7 mod 8209; full discrete-log table built O(p); q=p-1=8208; factor(q)=[2, 3, 19]
+  Set metrics (exact; stab = exact multiplicative stabilizer order in F_p^*):
+  set stab      m             E_*   E*q/m^4    E/m^3  |A*A|     dbl    max max/mean  |A/A|   dbl_q  max_q
+    X    3   4146     36019049220  1.000581  0.50541   8208  1.9797   2223    1.061   8208  1.9797   4146
+    Y    2   2764      7122425712  1.001643  0.33730   8208  2.9696   1048    1.126   8208  2.9696   2764
+    U    1   5504    111818213646  1.000083  0.67062   8208  1.4913   3817    1.034   8208  1.4913   5504
+  Unrestricted random same-size controls in F_p^* (product metrics; B=99):
+    X: seed=20349433 ctrl E mean=36006534235.596 sd=120621.927 range=[36006281682,36006807500] z(E)=+103.754 rel(E/ctrl-1)=+3.476e-04 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=2215.131 sd=10.407 range=[2196,2250] z(max)=+0.756 | direct_O(m^2)_check=skipped(m>limit)
+    Y: seed=20349570 ctrl E mean=7117457858.343 sd=97244.606 range=[7117233908,7117704296] z(E)=+51.086 rel(E/ctrl-1)=+6.980e-04 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=1038.515 sd=7.370 range=[1026,1058] z(max)=+1.287 | direct_O(m^2)_check=skipped(m>limit)
+    U: seed=20349707 ctrl E mean=111815483056.889 sd=99320.819 range=[111815297026,111815716734] z(E)=+27.493 rel(E/ctrl-1)=+2.442e-05 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=3798.152 sd=7.786 range=[3782,3820] z(max)=+2.421 | direct_O(m^2)_check=skipped(m>limit)
+  Stabilizer-preserving controls (same-size sets invariant under exact stabilizer mu_d, B=99):
+    X: d=3 seed=20399433 ctrl E mean=36023475986.727 sd=720280.699 range=[36021733506,36025735230] z(E)=-6.146 rel(E/ctrl-1)=-1.229e-04 frac_ctrl(E>=obs)=1.000 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=2287.576 sd=18.854 range=[2256,2358] z(max)=-3.425
+    Y: d=2 seed=20399570 ctrl E mean=7124146380.283 sd=285768.549 range=[7123497024,7125295424] z(E)=-6.021 rel(E/ctrl-1)=-2.415e-04 frac_ctrl(E>=obs)=1.000 | ctrl supp mean=8208.000 range=[8208,8208] | ctrl max mean=1076.990 sd=12.756 range=[1054,1112] z(max)=-2.273
+    U: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+  Cross X,Y (combined pairs x in X, y in Y): E_*(X,Y)=16002892776 ratio E*q/(mX*mY)^2=1.000233 |X*Y|=8208 |X/Y|=8208 max=1468 max/mean=1.051 direct=skipped
+    cross controls B=99 seed=20275135: E mean=16002935944.848 sd=59557.266 z(E)=-0.725 frac_ctrl(E>=obs)=0.727 | supp mean=8208.000 range=[8208,8208] | max mean=1477.939 sd=6.973 z(max)=-1.425
+  Component-matched union control for U (X' mu_3-invariant size |X|, Y' mu_2-invariant size |Y|, independent; B=99 seed=20357216):
+    observed U: m=5504 E*q/m^4=1.00008335 max*q/m^2=1.034196 (max/mean=1.034)
+    ctrl union size mean=5513.606 range=[5460,5566] | ctrl ratio mean=1.00009029 sd=3.58e-06 z(ratio)=-1.940 rel(obs/ctrl-1)=-6.937e-06 frac_ctrl(ratio>=obs)=1.000 | ctrl max*q/m^2 mean=1.036317 sd=0.00384 z=-0.553 frac_ctrl(maxratio>=obs)=0.687
+
+####################################################################################################
+CURVE F6: p=32803 n=32497 a=0 b=7 G=(32802, 22454) (p>n)
+####################################################################################################
+  checks: p prime=True n prime=True n!=p=True nonsingular=True G on curve=True #E(F_p)=n exact=True [n]G=O=True orbit closure=True
+  orbit: nonzero points=32496; x=0 points=0 (raw x values=16248); |X|=16248 [=(n-1)/2 - 0]
+         raw y values=10832; |Y|=10832 (multiplicity excess (n-1)-|Y|=21664); |U|=|X union Y|=21669; |X intersect Y|=5411; q=32802
+  primitive root g=5 mod 32803; full discrete-log table built O(p); q=p-1=32802; factor(q)=[2, 3, 7, 11, 71]
+  Set metrics (exact; stab = exact multiplicative stabilizer order in F_p^*):
+  set stab      m             E_*   E*q/m^4    E/m^3  |A*A|     dbl    max max/mean  |A/A|   dbl_q  max_q
+    X    3  16248   2125044800622  1.000158  0.49541  32802  2.0188   8313    1.033  32802  2.0188  16248
+    Y    2  10832    419879709536  1.000439  0.33037  32802  3.0282   3838    1.073  32802  3.0282  10832
+    U    1  21669   6721484891615  1.000023  0.66062  32802  1.5138  14594    1.020  32802  1.5138  21669
+  Unrestricted random same-size controls in F_p^* (product metrics; B=99):
+    X: seed=20364133 ctrl E mean=2124842733448.586 sd=1043186.065 range=[2124841016074,2124845613592] z(E)=+193.702 rel(E/ctrl-1)=+9.510e-05 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=8314.192 sd=19.574 range=[8280,8378] z(max)=-0.061 | direct_O(m^2)_check=skipped(m>limit)
+    Y: seed=20364270 ctrl E mean=419800848810.586 sd=753233.240 range=[419798886656,419802800008] z(E)=+104.696 rel(E/ctrl-1)=+1.879e-04 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=3810.141 sd=13.535 range=[3784,3858] z(max)=+2.058 | direct_O(m^2)_check=skipped(m>limit)
+    U: seed=20364407 ctrl E mean=6721437283414.454 sd=882401.543 range=[6721434602245,6721438968605] z(E)=+53.953 rel(E/ctrl-1)=+7.083e-06 frac_ctrl(E>=obs)=0.000 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=14551.667 sd=16.303 range=[14520,14598] z(max)=+2.597 | direct_O(m^2)_check=skipped(m>limit)
+  Stabilizer-preserving controls (same-size sets invariant under exact stabilizer mu_d, B=99):
+    X: d=3 seed=20414133 ctrl E mean=2125111221341.455 sd=5818062.073 range=[2125098594180,2125125535536] z(E)=-11.416 rel(E/ctrl-1)=-3.126e-05 frac_ctrl(E>=obs)=1.000 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=8476.152 sd=33.411 range=[8406,8580] z(max)=-4.883
+    Y: d=2 seed=20414270 ctrl E mean=419905800549.495 sd=2683038.107 range=[419900060320,419913770016] z(E)=-9.724 rel(E/ctrl-1)=-6.214e-05 frac_ctrl(E>=obs)=1.000 | ctrl supp mean=32802.000 range=[32802,32802] | ctrl max mean=3893.556 sd=27.223 range=[3840,4012] z(max)=-2.041
+    U: stabilizer d=1 (trivial) -> invariant and unrestricted nulls coincide; reuse unrestricted control above
+  Cross X,Y (combined pairs x in X, y in Y): E_*(X,Y)=944375089440 ratio E*q/(mX*mY)^2=1.000064 |X*Y|=32802 |X/Y|=32802 max=5527 max/mean=1.030 direct=skipped
+    cross controls B=99 seed=20276135: E mean=944374290058.040 sd=500826.714 z(E)=+1.596 frac_ctrl(E>=obs)=0.051 | supp mean=32802.000 range=[32802,32802] | max mean=5540.505 sd=11.461 z(max)=-1.178
+  Component-matched union control for U (X' mu_3-invariant size |X|, Y' mu_2-invariant size |Y|, independent; B=99 seed=20358216):
+    observed U: m=21669 E*q/m^4=1.00002319 max*q/m^2=1.019523 (max/mean=1.020)
+    ctrl union size mean=21715.131 range=[21621,21803] | ctrl ratio mean=1.00002487 sd=4.53e-07 z(ratio)=-3.694 rel(obs/ctrl-1)=-1.674e-06 frac_ctrl(ratio>=obs)=1.000 | ctrl max*q/m^2 mean=1.020452 sd=0.00145 z=-0.641 frac_ctrl(maxratio>=obs)=0.687
+
+====================================================================================================
+SUMMARY TABLE: full-orbit sets X, Y, U (exact)
+====================================================================================================
+lbl set stab      p      n      q      m             E_*   E*q/m^4     dbl    max max/mean  zE_unres    zE_sym     rel_sym  zMax_sym  ctrlDbl
+ S1   X    3    379    409    378    204         4624506   1.00934  1.8529    132    1.199    +19.49     -1.72   -2.30e-03     -1.97   1.8529
+ S1   Y    2    379    409    378    136          930752   1.02842  2.7794     72    1.471    +10.26     -1.47   -5.45e-03     -0.38   2.7794
+ S1   U    1    379    409    378    256        11386346   1.00211  1.4766    196    1.130    +11.67    +11.67   +9.14e-04     +1.90   1.4766
+ S2   X    1    433    401    432    199         3652515   1.00615  2.1709    110    1.200     -0.44     -0.44   -2.40e-04     -1.25   2.1709
+ S2   Y    2    433    401    432    268        11983744   1.00355  1.6119    224    1.347    +17.55     +0.21   +6.91e-05     +7.03   1.6119
+ S2   U    1    433    401    432    341        31310427   1.00036  1.2669    288    1.070     +1.21     +1.21   +2.74e-05     +1.48   1.2669
+ F1   X    1   2089   2153   2088   1075       640127701   1.00084  1.9423    597    1.079     -0.62     -0.62   -1.65e-05     -2.22   1.9423
+ F1   Y    2   2089   2153   2088   1416      1926299008   1.00046  1.4746   1192    1.241    +37.09     +1.47   +2.84e-05    +25.25   1.4746
+ F1   U    1   2089   2153   2088   1756      4553930192   1.00004  1.1891   1546    1.047     +9.22     +9.22   +8.91e-06    +10.90   1.1891
+ F2   X    1   8209   8111   8208   4054     32916135182   1.00026  2.0247   2108    1.053     -0.03     -0.03   -9.67e-08     -1.60   2.0247
+ F2   Y    2   8209   8111   8208   5494    111012585000   1.00013  1.4940   4624    1.257    +76.19     +2.68   +7.40e-06    +62.88   1.4940
+ F2   U    1   8209   8111   8208   6842    266993068620   1.00001  1.1996   5970    1.047    +10.43    +10.43   +1.91e-06    +36.21   1.1996
+ F3   X    1  32803  32533  32802  16265   2133748649437   1.00006  2.0167   8269    1.025     -0.36     -0.36   -1.94e-07     -3.09   2.0167
+ F3   Y    2  32803  32533  32802  21860   6961686028912   1.00003  1.5005  18262    1.254   +139.94     +5.59   +1.94e-06   +156.35   1.5005
+ F3   U    1  32803  32533  32802  27312  16963480976212   1.00000  1.2010  23730    1.043    +28.13    +28.13   +4.96e-07    +84.68   1.2010
+ F4   X    3   2089   2143   2088   1071       631529649   1.00223  1.9496    612    1.114    +50.33     -2.43   -3.53e-04     -2.45   1.9496
+ F4   Y    2   2089   2143   2088    714       125252712   1.00629  2.9244    296    1.212    +29.16     -2.55   -8.26e-04     -1.86   2.9244
+ F4   U    1   2089   2143   2088   1433      2020086121   1.00027  1.4571   1034    1.051    +10.49    +10.49   +6.59e-05     +0.57   1.4571
+ F5   X    3   8209   8293   8208   4146     36019049220   1.00058  1.9797   2223    1.061   +103.75     -6.15   -1.23e-04     -3.43   1.9797
+ F5   Y    2   8209   8293   8208   2764      7122425712   1.00164  2.9696   1048    1.126    +51.09     -6.02   -2.42e-04     -2.27   2.9696
+ F5   U    1   8209   8293   8208   5504    111818213646   1.00008  1.4913   3817    1.034    +27.49    +27.49   +2.44e-05     +2.42   1.4913
+ F6   X    3  32803  32497  32802  16248   2125044800622   1.00016  2.0188   8313    1.033   +193.70    -11.42   -3.13e-05     -4.88   2.0188
+ F6   Y    2  32803  32497  32802  10832    419879709536   1.00044  3.0282   3838    1.073   +104.70     -9.72   -6.21e-05     -2.04   3.0282
+ F6   U    1  32803  32497  32802  21669   6721484891615   1.00002  1.5138  14594    1.020    +53.95    +53.95   +7.08e-06     +2.60   1.5138
+
+Union component-matched controls (B=99; normalized ratio E*q/m^4):
+lbl dX dY     mU    obs_ratio   ctrl_ratio  z_ratio rel_obs/ctrl-1 obs_max/mn ctrl_max/mn z_maxrat ctrl_mU_mean
+ S1  3  2    256   1.00211212   1.00145638    +1.98      +6.55e-04      1.130       1.110    +1.33       266.16
+ S2  1  2    341   1.00035747   1.00036489    -0.11      -7.41e-06      1.070       1.060    +0.90       343.95
+ F1  1  2   1756   1.00004333   1.00003828    +1.29      +5.05e-06      1.047       1.022   +10.03      1761.33
+ F2  1  2   6842   1.00001164   1.00001151    +0.23      +1.32e-07      1.047       1.013   +28.48      6831.67
+ F3  1  2  27312   1.00000296   1.00000289    +0.91      +6.69e-08      1.043       1.007   +73.99     27293.14
+ F4  3  2   1433   1.00026625   1.00032993    -2.08      -6.37e-05      1.051       1.063    -1.48      1418.14
+ F5  3  2   5504   1.00008335   1.00009029    -1.94      -6.94e-06      1.034       1.036    -0.55      5513.61
+ F6  3  2  21669   1.00002319   1.00002487    -3.69      -1.67e-06      1.020       1.020    -0.64     21715.13
+
+Cross-energy summary (X,Y):
+lbl     mX     mY        E_*(X,Y)     ratio  |X*Y|    max       ctrlEmean       zE  ctrlMax     zMax
+ S1    204    136         2046780   1.00514    378     87     2044551.596    +3.63   86.879    +0.08
+ S2    199    268         6594612   1.00161    432    135     6594957.172    -0.45  138.475    -1.97
+ F1   1075   1416      1109995312   1.00025   2088    766  1109956801.818    +5.48  765.980    +0.01
+ F2   4054   5494     60441270928   1.00006   8208   2788 60441357451.293    -1.31 2794.323    -1.00
+ F3  16265  21860   3854028754248   1.00002  32802  11013 3854027947327.838    +1.62 11015.707    -0.23
+ F4   1071    714       280306458   1.00089   2088    394   280301463.131    +0.62  404.172    -2.74
+ F5   4146   2764     16002892776   1.00023   8208   1468 16002935944.848    -0.72 1477.939    -1.43
+ F6  16248  10832    944375089440   1.00006  32802   5527 944374290058.040    +1.60 5540.505    -1.18
+
+====================================================================================================
+PLANTED POSITIVE CONTROLS IN F_p^* (exact identities verified)
+====================================================================================================
+  subgroup H of F_2089^*: q=2088 g=7 m=1044 (index 2) m|q True
+    exact E=1137893184 = m^3 (True); |H*H|=1044=m; doubling=1.000000=1; maxrep=1044=m; |H/H|=1044; E*q/m^4=2.000000 (index q/m=2)
+    random same-size control (B=99, seed=20761216): mean E=569490937.636 sd=17714.651 z(E)=+32086.562 frac_ctrl(E>=obs)=0.000; mean |A*A|=2088.000 (range 2088..2088); mean maxrep=579.152
+  subgroup H of F_2089^*: q=2088 g=7 m=522 (index 4) m|q True
+    exact E=142236648 = m^3 (True); |H*H|=522=m; doubling=1.000000=1; maxrep=522=m; |H/H|=522; E*q/m^4=4.000000 (index q/m=4)
+    random same-size control (B=99, seed=20761316): mean E=35866537.798 sd=8855.448 z(E)=+12011.827 frac_ctrl(E>=obs)=0.000; mean |A*A|=2088.000 (range 2088..2088); mean maxrep=172.505
+  subgroup H of F_2089^*: q=2088 g=7 m=261 (index 8) m|q True
+    exact E=17779581 = m^3 (True); |H*H|=261=m; doubling=1.000000=1; maxrep=261=m; |H/H|=261; E*q/m^4=8.000000 (index q/m=8)
+    random same-size control (B=99, seed=20761416): mean E=2326156.051 sd=3279.988 z(E)=+4711.428 frac_ctrl(E>=obs)=0.000; mean |A*A|=2088.000 (range 2088..2088); mean maxrep=58.818
+  geometric progression {g^0,...,g^(m-1)} in F_2089^*: q=2088 g=7 m=100
+    exact E=666700 = (2m^3+m)/3 (True); |A*A|=199=2m-1; doubling=1.990000; maxrep=100=m; |A/A|=199; E*q/m^4=13.920696
+    random same-size control (B=99, seed=20761516): mean E=65983.798 sd=550.829 z(E)=+1090.567 frac_ctrl(E>=obs)=0.000; mean |A*A|=1922.030 (range 1888..1953); mean maxrep=17.242 sd=1.673
+  geometric progression {g^0,...,g^(m-1)} in F_2089^*: q=2088 g=7 m=1044
+    exact E=758595804 = (2m^3+m)/3 (True); |A*A|=2087=2m-1; doubling=1.999042; maxrep=1044=m; |A/A|=2087; E*q/m^4=1.333334
+    random same-size control (B=99, seed=20761616): mean E=569494038.970 sd=16023.217 z(E)=+11801.736 frac_ctrl(E>=obs)=0.000; mean |A*A|=2088.000 (range 2088..2088); mean maxrep=577.636 sd=6.055
+  subgroup H of F_8209^*: q=8208 g=7 m=4104 (index 2) m|q True
+    exact E=69122916864 = m^3 (True); |H*H|=4104=m; doubling=1.000000=1; maxrep=4104=m; |H/H|=4104; E*q/m^4=2.000000 (index q/m=2)
+    random same-size control (B=99, seed=20761716): mean E=34569878234.343 sd=125276.677 z(E)=+275813.819 frac_ctrl(E>=obs)=0.000; mean |A*A|=8208.000 (range 8208..8208); mean maxrep=2174.525
+  subgroup H of F_8209^*: q=8208 g=7 m=1026 (index 8) m|q True
+    exact E=1080045576 = m^3 (True); |H*H|=1026=m; doubling=1.000000=1; maxrep=1026=m; |H/H|=1026; E*q/m^4=8.000000 (index q/m=8)
+    random same-size control (B=99, seed=20761816): mean E=136621490.566 sd=24819.823 z(E)=+38010.911 frac_ctrl(E>=obs)=0.000; mean |A*A|=8208.000 (range 8208..8208); mean maxrep=184.283
+  geometric progression {g^0,...,g^(m-1)} in F_8209^*: q=8208 g=7 m=100
+    exact E=666700 = (2m^3+m)/3 (True); |A*A|=199=2m-1; doubling=1.990000; maxrep=100=m; |A/A|=199; E*q/m^4=54.722736
+    random same-size control (B=99, seed=20761916): mean E=31603.556 sd=287.689 z(E)=+2207.578 frac_ctrl(E>=obs)=0.000; mean |A*A|=3803.869 (range 3756..3856); mean maxrep=10.253 sd=0.973
+  geometric progression {g^0,...,g^(m-1)} in F_8209^*: q=8208 g=7 m=4104
+    exact E=46081945944 = (2m^3+m)/3 (True); |A*A|=8207=2m-1; doubling=1.999756; maxrep=4104=m; |A/A|=8207; E*q/m^4=1.333333
+    random same-size control (B=99, seed=20762016): mean E=34569897075.919 sd=119261.817 z(E)=+96527.532 frac_ctrl(E>=obs)=0.000; mean |A*A|=8208.000 (range 8208..8208); mean maxrep=2173.465 sd=10.512
+
+====================================================================================================
+GENERATOR CHANGES G'=[u]G (u=2,3,5): direct orbit recomputation
+====================================================================================================
+  S1: full-orbit X,Y,U sets identical for u=1,2,3,5: True; energies/support/maxrep identical: True; x(G),x(2G),x(3G),x(5G) = [5, 157, 144, 312] (x(G') nonlinear in general; G'=[u]G is a permutation of the same orbit)
+  S2: full-orbit X,Y,U sets identical for u=1,2,3,5: True; energies/support/maxrep identical: True; x(G),x(2G),x(3G),x(5G) = [0, 13, 403, 125] (x(G') nonlinear in general; G'=[u]G is a permutation of the same orbit)
+  F1: full-orbit X,Y,U sets identical for u=1,2,3,5: True; energies/support/maxrep identical: True; x(G),x(2G),x(3G),x(5G) = [2088, 3, 2, 95] (x(G') nonlinear in general; G'=[u]G is a permutation of the same orbit)
+  F2: full-orbit X,Y,U sets identical for u=1,2,3,5: True; energies/support/maxrep identical: True; x(G),x(2G),x(3G),x(5G) = [8208, 7299, 3032, 4442] (x(G') nonlinear in general; G'=[u]G is a permutation of the same orbit)
+  F3: full-orbit X,Y,U sets identical for u=1,2,3,5: True; energies/support/maxrep identical: True; x(G),x(2G),x(3G),x(5G) = [32799, 6731, 3450, 24548] (x(G') nonlinear in general; G'=[u]G is a permutation of the same orbit)
+  F4: full-orbit X,Y,U sets identical for u=1,2,3,5: True; energies/support/maxrep identical: True; x(G),x(2G),x(3G),x(5G) = [2088, 1308, 1791, 962] (x(G') nonlinear in general; G'=[u]G is a permutation of the same orbit)
+  F5: full-orbit X,Y,U sets identical for u=1,2,3,5: True; energies/support/maxrep identical: True; x(G),x(2G),x(3G),x(5G) = [8208, 5133, 2773, 1290] (x(G') nonlinear in general; G'=[u]G is a permutation of the same orbit)
+  F6: full-orbit X,Y,U sets identical for u=1,2,3,5: True; energies/support/maxrep identical: True; x(G),x(2G),x(3G),x(5G) = [32802, 28705, 30916, 28361] (x(G') nonlinear in general; G'=[u]G is a permutation of the same orbit)
+
+  Generator-dependent half-orbit diagnostic (NOT the full orbit):
+  For x-prefix X_pref(u)={x([k][u]G):1<=k<=(n-1)/2} minus {0}:
+  uk != -ul (mod n) for 1<=k,l<=(n-1)/2 since u invertible and k+l<n,
+  so u*[1..(n-1)/2] picks one point from every +/- pair; hence
+  X_pref(u)=X for every u (verified for u=1,2,3,5 on all curves).
+  By contrast the y-prefix picks one SIGN from each +/- pair, a
+  generator-dependent choice; its set/energy can vary with u:
+  lbl                 u=1 size/E/dbl/max                 u=2 size/E/dbl/max                 u=3 size/E/dbl/max                 u=5 size/E/dbl/max
+   S1    118/         530942/ 3.203/   56    118/         529878/ 3.203/   56    118/         530574/ 3.203/   57    118/         532254/ 3.203/   54
+   S2    162/        1613742/ 2.667/   83    159/        1497821/ 2.717/   84    158/        1462978/ 2.734/   80    159/        1497369/ 2.717/   76
+   F1    847/      247021761/ 2.465/  396    846/      245820230/ 2.468/  396    844/      243551968/ 2.474/  399    845/      244675947/ 2.471/  394
+   F2   3244/    13500077626/ 2.530/ 1414   3236/    13367613046/ 2.536/ 1436   3232/    13301804394/ 2.540/ 1390   3250/    13600307008/ 2.526/ 1408
+   F3  12934/   853287101358/ 2.536/ 5489  12958/   859637063102/ 2.531/ 5645  12923/   850388995413/ 2.538/ 5504  12908/   846447970544/ 2.541/ 5527
+   F4    624/       73185562/ 3.346/  236    624/       73183242/ 3.346/  238    624/       73176954/ 3.346/  242    624/       73176090/ 3.346/  236
+   F5   2419/     4180129749/ 3.393/  828   2419/     4180118457/ 3.393/  832   2419/     4180012493/ 3.393/  828   2419/     4180306517/ 3.393/  816
+   F6   9476/   245943989036/ 3.462/ 3000   9476/   245944389760/ 3.462/ 2996   9476/   245944419728/ 3.462/ 2972   9476/   245943195980/ 3.462/ 2998
+
+====================================================================================================
+AGGREGATE FULL-ORBIT DIAGNOSTIC AND SCALING
+====================================================================================================
+  full-orbit rows: 24 (X,Y,U on 8 curves)
+  E_* * q / m^4: min=1.000003 mean=1.002645 max=1.028419; max |E*q/m^4-1|=0.028419
+  exact nontrivial stabilizers found: 12 rows; S1:X(mu_3,m=204), S1:Y(mu_2,m=136), S2:Y(mu_2,m=268), F1:Y(mu_2,m=1416), F2:Y(mu_2,m=5494), F3:Y(mu_2,m=21860), F4:X(mu_3,m=1071), F4:Y(mu_2,m=714), F5:X(mu_3,m=4146), F5:Y(mu_2,m=2764), F6:X(mu_3,m=16248), F6:Y(mu_2,m=10832)
+  unrestricted controls: z(E_*) range [-0.621,+193.702], |z|<=3: 5/24; rel(E/ctrl-1) range [-2.404e-04,+1.141e-02]
+  symmetry-preserving controls (X,Y rows, d=stabilizer): z(E_*) range [-11.416,+5.594], |z|<=3: 11/16; rel(E/ctrl-1) range [-5.453e-03,+6.907e-05]
+  symmetry-preserving controls maxrep: z range [-4.883,+156.353]
+  U component-matched controls: z(ratio E*q/m^4) range [-3.694,+1.976]; rel range [-6.365e-05,+6.548e-04]; z(max ratio) range [-1.482,+73.992]
+  observed product support equals q=p-1 on 24/24 rows; q-|A*A| range [0,0]
+  doubling obs - control mean: min=+0.00000 max=+0.00000 (support q on every row; control support q too)
+  log-log fit log E_* vs log(m^4/q): slope=0.999304 intercept=0.018265 R^2=0.99999914
+  X-only log-log fit log E_* vs log m: slope=2.995618 R^2=0.99992362 (m~q/2 dense; random dense expects ~3)
+  Y maxrep/mean (observed vs symmetry-preserving control mean):
+    a!=0 generic curves: S2:1.347 vs 1.167; F1:1.241 vs 1.068; F2:1.257 vs 1.040; F3:1.254 vs 1.022
+    a==0 j=0 curves    : S1:1.471 vs 1.501; F4:1.212 vs 1.274; F5:1.126 vs 1.157; F6:1.073 vs 1.089
+  all full-orbit support_q==q? True
+  DIAGNOSTIC READOUT:
+   * E_* q/m^4 ~ 1 (all rows), product support = full F_p^* (24/24),
+     doubling = q/m exactly equals full-support random baseline; no low
+     doubling and no energy excess beyond tiny symmetry/finite-size effects.
+   * Exact stabilizers: Y is -1-symmetric (mu_2) on every curve; X on
+     j=0 curves with p=1 mod 3 is mu_3-symmetric. Unrestricted random-set
+     z's are huge only because dense-set energy variance is tiny; relative
+     effects are small and symmetry/component-matched controls absorb them.
+   * Y maxrep/mean is elevated on generic a!=0 curves versus symmetry-
+     preserving controls, but remains ~mean-scale, with full support and
+     random-scale E_*; no subgroup/geometric-progression collapse.
+   * STOP: no low-doubling or elevated-energy multiplicative structure usable
+     for subset-product/convolution/character-sum speedup was detected.
+     Finite diagnostic only; no O(n^(1/3)) or ECDLP claim.
+
+Runtime (internal, perf_counter): 91.076 s
+Rows: 24 full-orbit self rows; planted controls: 9; deterministic; base seed=20261216; B=99 self controls, B=99 cross controls.
+Diagnostic only: exhaustive orbit + full F_p^* log table + convolution
+are excluded as solver preprocessing. No O(n^(1/3)) or ECDLP claim.

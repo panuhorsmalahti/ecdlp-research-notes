@@ -1,0 +1,82 @@
+INDEPENDENT ADVERSARIAL AUDIT OF GLV_SQRT6_RECHECK.md
+Standard-library finite-field checks; no existing files modified.
+
+==============================================================================
+PART 1: EXACT CM ALGEBRA / ORIENTATION / ANNIHILATION
+==============================================================================
+j0 p7 b3: #E=13, t=-5, beta=2, pi=(-2)+(1)phi, T=(-3)+(1)phi, all 12 rational points killed
+j0 p13 b2: #E=19, t=-5, beta=3, pi=(-4)+(-3)phi, T=(-5)+(-3)phi, all 18 rational points killed
+j0 p19 b2: #E=13, t=7, beta=7, pi=(2)+(-3)phi, T=(1)+(-3)phi, all 12 rational points killed
+j0 p31 b3: #E=43, t=-11, beta=5, pi=(-5)+(1)phi, T=(-6)+(1)phi, all 42 rational points killed
+j1728 p5 a3: #E=10, t=-4, i=2, pi=(-2)+(1)phi, T=(-3)+(1)phi, all 9 rational points killed
+j1728 p13 a1: #E=20, t=-6, i=5, pi=(-3)+(-2)phi, T=(-4)+(-2)phi, all 19 rational points killed
+j1728 p17 a2: #E=20, t=-2, i=4, pi=(-1)+(-4)phi, T=(-2)+(-4)phi, all 19 rational points killed
+secp256k1: pi=(129b)+(128b)phi, norm/trace/differential orientation verified (n=259, n/2=129.5)
+
+==============================================================================
+PART 2: EXHAUSTIVE NET COVARIANCE / GENERALIZED GATE SUPPORT
+==============================================================================
+Rank-2 paired columns (P,phi(P)):
+j0 p7 ord13: cov 81/81, zero-eq 120 vecs/8 sols, gate 81 vecs/7 sols, steps=[('I', -1, 1), ('J', 1, 0)], Omega(0)=3=-Z1
+j0 p13 ord19: cov 81/81, zero-eq 120 vecs/6 sols, gate 81 vecs/3 sols, steps=[('I', -1, 0), ('I', -1, 0), ('I', -1, 1), ('J', -1, 1)], Omega(0)=5=-Z1
+j0 p19 ord13: cov 81/81, zero-eq 120 vecs/8 sols, gate 81 vecs/7 sols, steps=[('I', 1, 0), ('J', -1, 1)], Omega(0)=13=-Z1
+j0 p31 ord43: cov 81/81, zero-eq 120 vecs/0 sols, gate 81 vecs/1 sols, steps=[('I', -1, 1), ('I', -1, 1), ('J', 1, 0)], Omega(0)=27=-Z1
+j1728 p5 ord5: cov 81/81, zero-eq 120 vecs/24 sols, gate 81 vecs/17 sols, steps=[('I', -1, 1), ('J', 1, 0)], Omega(0)=1=-Z1
+j1728 p13 ord5-subgroup: cov 81/81, zero-eq 120 vecs/24 sols, gate 81 vecs/17 sols, steps=[('I', -1, 0), ('I', -1, 1), ('J', -1, 0), ('J', -1, 0)], Omega(0)=12=-Z1
+j1728 p17 ord5-subgroup: cov 81/81, zero-eq 120 vecs/24 sols, gate 81 vecs/17 sols, steps=[('I', -1, 0), ('I', -1, 0), ('J', -1, 0), ('J', -1, 1)], Omega(0)=9=-Z1
+j0 p13 reversed-chain: cov 81/81, zero-eq 48 vecs/2 sols, gate 49 vecs/3 sols, steps=[('J', -1, 1), ('I', -1, 1), ('I', -1, 0), ('I', -1, 0)], Omega(0)=5=-Z1
+Rank-2 totals: covariance 567, zero-eq grids checked, gate solutions 69 all supported.
+
+Rank-4 paired columns (P,phi(P),Q,phi(Q)), Q=2P in all cases:
+j0 p7 ord13: cov 625/625, zero-eq 2400 vecs/184 sols, gate 625 vecs/47 sols, steps=[('I', -1, 1), ('J', 1, 0)], Omega(0)=3=-Z1, scalar(2,0,-1,0)=(3,W=0), Wcache=4874, 1.58s
+j0 p13 ord19: cov 625/625, zero-eq 2400 vecs/124 sols, gate 625 vecs/35 sols, steps=[('I', -1, 0), ('I', -1, 0), ('I', -1, 1), ('J', -1, 1)], Omega(0)=5=-Z1, scalar(2,0,-1,0)=(12,W=0), Wcache=6188, 4.25s
+j0 p19 ord13: cov 625/625, zero-eq 2400 vecs/184 sols, gate 625 vecs/47 sols, steps=[('I', 1, 0), ('J', -1, 1)], Omega(0)=13=-Z1, scalar(2,0,-1,0)=(15,W=0), Wcache=3850, 0.99s
+j0 p31 ord43: cov 625/625, zero-eq 624 vecs/12 sols, gate 625 vecs/13 sols, steps=[('I', -1, 1), ('I', -1, 1), ('J', 1, 0)], Omega(0)=27=-Z1, scalar(2,0,-1,0)=(23,W=0), Wcache=4794, 9.83s
+j1728 p5 order10: cov 625/625, zero-eq 2400 vecs/244 sols, gate 625 vecs/65 sols, steps=[('I', -1, 1), ('J', 1, 0)], Omega(0)=1=-Z1, scalar(2,0,-1,0)=(4,W=0), Wcache=4764, 0.97s
+j1728 p13 order10: cov 625/625, zero-eq 2400 vecs/88 sols, gate 625 vecs/45 sols, steps=[('I', -1, 0), ('I', -1, 1), ('J', -1, 0), ('J', -1, 0)], Omega(0)=1=-Z1, scalar(2,0,-1,0)=(10,W=0), Wcache=6237, 3.79s
+j1728 p17 order10: cov 625/625, zero-eq 2400 vecs/88 sols, gate 625 vecs/45 sols, steps=[('I', -1, 0), ('I', -1, 0), ('J', -1, 0), ('J', -1, 1)], Omega(0)=9=-Z1, scalar(2,0,-1,0)=(8,W=0), Wcache=5958, 1.44s
+j0 p13 reversed-chain: cov 625/625, zero-eq 624 vecs/34 sols, gate 81 vecs/3 sols, steps=[('J', -1, 1), ('I', -1, 1), ('I', -1, 0), ('I', -1, 0)], Omega(0)=5=-Z1, scalar(2,0,-1,0)=none (grid excludes x=2), Wcache=1462, 0.19s
+Rank-4 totals over 7 cases: covariance 4375/4375, zero-eq vectors 15024 with 924 solutions, gate vectors 4375 with 297 solutions, all exact.
+No extra net zeros, no missing gate solutions, no rank-4 dependency failure found.
+
+==============================================================================
+PART 3: COST DERIVATION / PARAMETER INEQUALITIES / TOY AUDIT
+==============================================================================
+Optimization: baseline min sqrt12=3.464101615 at alpha=sqrt12; improved min sqrt6=2.449489743 at alpha=sqrt24=4.898979486; outer 10/sqrt24=2.041241452 < sqrt6 (slack 0.408248290)
+
+Finite parameter checks (d chosen by c=24; c=12 baseline for comparison):
+ n=    256: L= 8, a=    16, d24=   28, g= 1, gd=    28, logY=  16.0000, n/d=   9.1429, h1_bound=   8 <= ceil(d/2)=14
+ n=    259: L= 9, a=    17, d24=   27, g= 1, gd=    27, logY=  16.0000, n/d=   9.5926, h1_bound=   9 <= ceil(d/2)=14
+ n=   4099: L=13, a=    65, d24=   87, g= 1, gd=    87, logY=  64.0000, n/d=  47.1149, h1_bound=  33 <= ceil(d/2)=44
+ n=  16384: L=14, a=   128, d24=  168, g= 1, gd=   168, logY= 128.0000, n/d=  97.5238, h1_bound=  64 <= ceil(d/2)=84
+ n=1000000: L=20, a=  1000, d24= 1096, g= 1, gd=  1096, logY=1000.0000, n/d= 912.4088, h1_bound= 500 <= ceil(d/2)=548
+
+Asymptotic regimes (algebraic choices, double logs):
+ n=2^24: alpha=d/sqrt(n/log2n)=4.898979, d/a=1.000000, g=1, gd/a=1.000000
+ n=2^32: alpha=d/sqrt(n/log2n)=4.898993, d/a=0.866028, g=2, gd/a=1.732056
+ n=2^40: alpha=d/sqrt(n/log2n)=4.898983, d/a=0.774597, g=2, gd/a=1.549194
+ n=2^64: alpha=d/sqrt(n/log2n)=4.898979, d/a=0.612372, g=2, gd/a=1.224745
+Normalized objective table:
+  alpha=2.000000: baseline=5.000000, improved=5.000000
+  alpha=3.464102: baseline=3.464102, improved=2.886751
+  alpha=4.898979: baseline=3.674235, improved=2.449490
+  alpha=6.000000: baseline=4.000000, improved=2.500000
+CM coefficient bit bound max(|A-1|,|B|) < 2^{(n-1)/2}: verified on test curves and secp.
+
+Submitted toy rerun: exit 0, contains 'ALL TOY ASSERTIONS PASSED'.
+
+Toy rank-2 defect: E/F7 beta=2, submitted toy uses pi=(-1,2), but A+B*beta=3 !=0 mod7.
+  Actual F7-Frobenius is pi=(-3,-2) (differential 0); toy T=(-2,2)=V-1 has differential 2.
+  Toy P=(1,3) has order 6; 6 | (p-1), so V-1 also annihilates P,phi(P), and the gate checks remain algebraically valid for a separable annihilator.
+  Toy rank-4 orientation pi=(-4,-3) at p=13,beta=3 IS the actual Frobenius (-4-9=-13=0).
+Toy rank-4 tested only 10 selected vectors; Part 2 exhaustively tests 625 vectors per each of 7 curves (81 for reversed-chain checks) with 0 failures.
+
+==============================================================================
+FINAL AUDIT CHECK SUMMARY
+==============================================================================
+Assertions passed: 55292; failed: 0; elapsed 26.10s
+Core j=0 / j=1728 CM matrix-gate support and Ward chain: VERIFIED.
+Corrections required in write-up: (i) orient by differential A+B*beta=0 mod p, not a single point test in general;
+(ii) fix toy rank-2 Frobenius label; (iii) use scalar Zhang index (x,0,-1,0) rather than unproved 2-coordinate isolation;
+(iv) state admissibility/nonzero fixed bases and restrict general fixed-CM extension to conditional;
+final asymptotic bound sqrt(6) follows only through intervals <=d/2+O(1), with all h0=O(d), Y-powers, K,N, Y^4 frequencies and D* factors unchanged.

@@ -1,0 +1,459 @@
+holographic_transform_toy.py  --  exact algebraic study
+Python 3.13.14 | deterministic RNG seed 20261216
+Exact command: python holographic_transform_toy.py
+Fields: F_3, F_5, F_7, F_11 (searches); F_101, F_1009 (identities/controls)
+No floating point is used in any algebraic test.
+Arithmetic: exact modular integers and exact fractions.Fraction only.
+
+==============================================================================
+SECTION 1. Raw gate signatures (0 internal edges; boundary basis fixed)
+==============================================================================
+XOR2(x,y,z)                      arity=3 |R|= 4 weight_parities=[0] matchgate=PASS
+XOR3(x,y,z,w)                    arity=4 |R|= 8 weight_parities=[0] matchgate=PASS
+XOR4(a,b,c,d,e)                  arity=5 |R|=16 weight_parities=[0] matchgate=PASS
+XOR5(a,b,c,d,e,f)                arity=6 |R|=32 weight_parities=[0] matchgate=PASS
+COPY2(z,z1)                      arity=2 |R|= 2 weight_parities=[0] matchgate=PASS
+COPY3(z,z1,z2) [fanout]          arity=3 |R|= 2 weight_parities=[0, 1] matchgate=FAIL
+NOT2(x,y)                        arity=2 |R|= 2 weight_parities=[1] matchgate=PASS
+AND3(x,y,z)                      arity=3 |R|= 4 weight_parities=[0, 1] matchgate=FAIL
+OR3(x,y,z)                       arity=3 |R|= 4 weight_parities=[0, 1] matchgate=FAIL
+NAND3(x,y,z)                     arity=3 |R|= 4 weight_parities=[0, 1] matchgate=FAIL
+HA4(a,b,s,c)                     arity=4 |R|= 4 weight_parities=[0, 1] matchgate=FAIL
+FA5(a,b,cin,s,cout)              arity=5 |R|= 8 weight_parities=[0, 1] matchgate=FAIL
+MUX4(sel,a,b,o)                  arity=4 |R|= 8 weight_parities=[0, 1] matchgate=FAIL
+MUL2_8(a0,a1,b0,b1,p0..p3)       arity=8 |R|=16 weight_parities=[0, 1] matchgate=FAIL
+AND2_2BIT(a0,a1,b0,b1,c0,c1)     arity=6 |R|=16 weight_parities=[0, 1] matchgate=FAIL
+
+NOTE: arity<=3 has no 4-toggle matchgate identity; same-parity is then
+necessary and sufficient for matchgate signature realizability.
+
+==============================================================================
+SECTION 2. Positive controls: parity signatures, Pfaffians, planar dimers
+==============================================================================
+[2a] even-parity (XOR-check) signatures are matchgates for arity 2..6 (F_1009):
+     arity=2 |R|= 2 matchgate=PASS
+     arity=3 |R|= 4 matchgate=PASS
+     arity=4 |R|= 8 matchgate=PASS
+     arity=5 |R|=16 matchgate=PASS
+     arity=6 |R|=32 matchgate=PASS
+
+[2b] Pfaffian/skew-matrix signatures satisfy all matchgate identities (F_101):
+     n=4 skew-matrix Pfaffian signature: matchgate=PASS nonzero=8
+     n=6 skew-matrix Pfaffian signature: matchgate=PASS nonzero=32
+     n=4 skew signature f(S)=Pf(A_S): [1, 0, 0, 2, 0, 3, 7, 0, 0, 5, 11, 0, 13, 0, 0, 28]
+     matchgate = PASS
+
+[2c] planar dimer/Kasteleyn control: 2x3 grid (6 vertices, 3 perfect matchings):
+     weights: {(0, 1): 15, (0, 3): 15, (1, 2): 12, (1, 4): 6, (2, 5): 13, (3, 4): 3, (4, 5): 15}
+     #perfect matchings = 3 (expected 3)
+     Pfaffian mod 1009 = 419  matching sum mod 1009 = 419
+     Pfaffian == +/- matching_sum mod 1009: True
+
+[2d] exact Fraction contraction invariance under (A, A^{-T}) on one edge:
+     original boundary tensor (even parity on x,y,z1): [1, 0, 0, 1, 0, 1, 1, 0]
+     rational A = ((Fraction(1, 1), Fraction(1, 1)), (Fraction(2, 1), Fraction(3, 1)))  det = 1  A^{-T} = ((Fraction(3, 1), Fraction(-2, 1)), (Fraction(-1, 1), Fraction(1, 1)))
+     transformed boundary tensor: ['1', '0', '0', '1', '0', '1', '1', '0']
+     exact Fraction equality with original: True
+
+==============================================================================
+SECTION 3. Negative controls: random tensors; boundary-basis-change witness
+==============================================================================
+[3a] random 4-bit tensors over F_5 (N=400, seed 20261217):
+     same-parity pass: 0/400
+     full matchgate pass: 0/400
+     random even-parity 4-bit tensors: matchgate identity pass 68/400 (expected ~1/5)
+
+[3b] boundary-basis-change witness (F_5), applied to AND3(x,y,z) on ALL three legs:
+     B1 = [[0,4],[1,2]]  B2 = [[0,4],[1,2]]  B3 = [[3,0],[3,1]]
+     column sums B1/B2/B3: [[1, 1], [1, 1], [1, 1]]
+     original AND3 tensor:   [1, 1, 1, 0, 0, 0, 0, 1]
+     transformed tensor:     [0, 2, 2, 0, 1, 0, 0, 4]
+     support parities of transformed: [1] matchgate(F_5): True
+     unpinned sum original=4, transformed=4 (mod 5 equal: True)
+     pinned entries at original Boolean inputs (000,100,010,111):
+       mask 000: original=1 transformed=0
+       mask 100: original=1 transformed=2
+       mask 010: original=1 transformed=2
+       mask 111: original=1 transformed=4
+     => unpinned matchgate test passes but the pinned AND predicate is lost.
+
+==============================================================================
+SECTION 4. Exact simultaneous GL(2,F_q) searches on tiny networks
+==============================================================================
+
+NETWORK N1_XOR2_COPY2 : positive control: XOR2(x,y,z) + COPY2(z,z1); boundary x,y,z1
+  gates=2  boundary_wires=['x', 'y', 'z1']  internal_edges=['z']
+  original boundary tensor support (nonzero masks): [0, 3, 5, 6]
+  boundary weight parities=[0]  unpinned_sum=4
+  F_3: |GL2|=48 normalized=24 |E|=1  normalized_solutions=4  full_GL_solutions=8
+       gate individual_valid_counts (of normalized assignment space): {'XOR2#0': 4, 'COPY2#1': 4}
+  F_5: |GL2|=480 normalized=120 |E|=1  normalized_solutions=8  full_GL_solutions=32
+       gate individual_valid_counts (of normalized assignment space): {'XOR2#0': 8, 'COPY2#1': 8}
+  F_7: |GL2|=2016 normalized=336 |E|=1  normalized_solutions=12  full_GL_solutions=72
+       gate individual_valid_counts (of normalized assignment space): {'XOR2#0': 12, 'COPY2#1': 12}
+  F_11: |GL2|=13200 normalized=1320 |E|=1  normalized_solutions=20  full_GL_solutions=200
+       gate individual_valid_counts (of normalized assignment space): {'XOR2#0': 20, 'COPY2#1': 20}
+
+NETWORK N2_AND_FANOUT : AND3(x,y,z) feeding COPY3(z,z1,z2); boundary x,y,z1,z2
+  gates=2  boundary_wires=['x', 'y', 'z1', 'z2']  internal_edges=['z']
+  original boundary tensor support (nonzero masks): [0, 1, 2, 15]
+  boundary weight parities=[0, 1]  unpinned_sum=4
+  F_3: |GL2|=48 normalized=24 |E|=1  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'AND3#0': 0, 'COPY3#1': 0}
+  F_5: |GL2|=480 normalized=120 |E|=1  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'AND3#0': 0, 'COPY3#1': 0}
+  F_7: |GL2|=2016 normalized=336 |E|=1  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'AND3#0': 0, 'COPY3#1': 0}
+  F_11: |GL2|=13200 normalized=1320 |E|=1  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'AND3#0': 0, 'COPY3#1': 0}
+
+NETWORK N2b_EQ4_from_two_COPY3 : two COPY3 gates joined on z; boundary relation EQ4 support {0000,1111} (even)
+  gates=2  boundary_wires=['x', 'y', 'u', 'v']  internal_edges=['z']
+  original boundary tensor support (nonzero masks): [0, 15]
+  boundary weight parities=[0]  unpinned_sum=2
+  F_3: |GL2|=48 normalized=24 |E|=1  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'COPY3#1': 0}
+  F_5: |GL2|=480 normalized=120 |E|=1  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'COPY3#1': 0}
+  F_7: |GL2|=2016 normalized=336 |E|=1  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'COPY3#1': 0}
+  F_11: |GL2|=13200 normalized=1320 |E|=1  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'COPY3#1': 0}
+
+NETWORK N3_HALF_ADDER_FAITHFUL : HA = COPY3(a->a1,a2) + COPY3(b->b1,b2) + AND3(a1,b1,c) + XOR2(a2,b2,s); boundary a,b,c,s
+  gates=4  boundary_wires=['a', 'b', 'c', 's']  internal_edges=['a1', 'a2', 'b1', 'b2']
+  original boundary tensor support (nonzero masks): [0, 7, 9, 10]
+  boundary weight parities=[0, 1]  unpinned_sum=4
+  F_3: |GL2|=48 normalized=24 |E|=4  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'COPY3#1': 0, 'AND3#2': 0, 'XOR2#3': 16}
+  F_5: |GL2|=480 normalized=120 |E|=4  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'COPY3#1': 0, 'AND3#2': 0, 'XOR2#3': 128}
+
+NETWORK N4_FULL_ADDER_NETWORK : FA = HA1(a,b,u,c1) + HA2(u,cin,s,c2) + XOR2(c1,c2,cout); boundary a,b,cin,s,cout
+  gates=3  boundary_wires=['a', 'b', 'cin', 's', 'cout']  internal_edges=['u', 'c1', 'c2']
+  original boundary tensor support (nonzero masks): [0, 9, 10, 12, 19, 21, 22, 31]
+  boundary weight parities=[0, 1]  unpinned_sum=8
+  F_3: |GL2|=48 normalized=24 |E|=3  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'HA4#0': 0, 'HA4#1': 0, 'XOR2#2': 16}
+  F_5: |GL2|=480 normalized=120 |E|=3  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'HA4#0': 0, 'HA4#1': 0, 'XOR2#2': 128}
+  F_7: |GL2|=2016 normalized=336 |E|=3  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'HA4#0': 0, 'HA4#1': 0, 'XOR2#2': 432}
+
+NETWORK N5_MUX_FAITHFUL : MUX(s,a,b,o): COPY3(s->s1,s2), NOT2(s1->ns), AND3(ns,a,t1), AND3(s2,b,t2), XOR2(t1,t2,o); boundary s,a,b,o
+  gates=5  boundary_wires=['s', 'a', 'b', 'o']  internal_edges=['s1', 's2', 'ns', 't1', 't2']
+  original boundary tensor support (nonzero masks): [0, 1, 3, 4, 10, 13, 14, 15]
+  boundary weight parities=[0, 1]  unpinned_sum=8
+  F_3: |GL2|=48 normalized=24 |E|=5  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'NOT2#1': 96, 'AND3#2': 0, 'AND3#3': 0, 'XOR2#4': 16}
+  F_5: |GL2|=480 normalized=120 |E|=5  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'NOT2#1': 960, 'AND3#2': 0, 'AND3#3': 0, 'XOR2#4': 128}
+
+NETWORK N6_MUL2_LOWER_FRAGMENT : lower 2 product bits with fanout copies of a0,b0: p0=a0b0, u=a0b1, v=a1b0, p1=u xor v; boundary a0,b0,p0,b1,a1,p1
+  gates=6  boundary_wires=['a0', 'b0', 'p0', 'b1', 'a1', 'p1']  internal_edges=['a0_1', 'a0_2', 'b0_1', 'b0_2', 'u', 'v']
+  original boundary tensor support (nonzero masks): [0, 1, 2, 7, 8, 10, 16, 17, 24, 31, 41, 47, 50, 55, 57, 58]
+  boundary weight parities=[0, 1]  unpinned_sum=16
+  F_3: |GL2|=48 normalized=24 |E|=6  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'COPY3#1': 0, 'AND3#2': 0, 'AND3#3': 0, 'AND3#4': 0, 'XOR2#5': 16}
+  F_5: |GL2|=480 normalized=120 |E|=6  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'COPY3#0': 0, 'COPY3#1': 0, 'AND3#2': 0, 'AND3#3': 0, 'AND3#4': 0, 'XOR2#5': 128}
+
+NETWORK N7_MUL2_FULL_FAITHFUL : faithful 2-bit multiplier: 4 input COPY3 + 4 AND3 partials + 4 internal COPY3 + 2 XOR2 + 2 AND3; boundary a0,a1,b0,b1,p0..p3
+  gates=16  boundary_wires=['a0', 'a1', 'b0', 'b1', 'p0', 'p1', 'p2', 'p3'] (count=8)
+  internal_edges (20)
+  Boundary-leg COPY3 fanout gates: g0,g1,g2,g3 (each individually
+  impossible by the COPY3 local obstruction in Section 5a).
+  Simultaneous search status: NOT RUN / EXPLODED in this toy study.
+  Normalized GL(2,F_3) assignments = 24^20 (far beyond toy budget).
+  Normalized GL(2,F_5) assignments = 120^20.
+  Exact obstruction used instead: direct boundary parity of MUL2_8 FAILS
+  (raw gate check in Section 1) and boundary parity is invariant under
+  every internal holographic transformation (Theorem 1 in the report).
+
+NETWORK N8_AND2_2BIT : bitwise 2-bit AND: c0=a0b0, c1=a1b1; no internal edges
+  gates=2  boundary_wires=['a0', 'b0', 'c0', 'a1', 'b1', 'c1']  internal_edges=[]
+  original boundary tensor support (nonzero masks): [0, 1, 2, 7, 8, 9, 10, 15, 16, 17, 18, 23, 56, 57, 58, 63]
+  boundary weight parities=[0, 1]  unpinned_sum=16
+  F_3: |GL2|=48 normalized=24 |E|=0  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'AND3#0': 0, 'AND3#1': 0}
+  F_5: |GL2|=480 normalized=120 |E|=0  normalized_solutions=0  full_GL_solutions=0
+       gate individual_valid_counts (of normalized assignment space): {'AND3#0': 0, 'AND3#1': 0}
+
+==============================================================================
+SECTION 5. Exact local obstructions (one/two tensors)
+==============================================================================
+[5a] COPY3 fanout tensor local obstruction (transform subset of its legs):
+     COPY3(z,z1,z2) support {000,111}.  If AT LEAST ONE leg is left
+     untransformed (fixed boundary / pin), exhaustive GL(2,F_3) and the
+     closed-form argument show the transformed COPY3 is never same-parity.
+     If ALL THREE legs are transformed, it becomes parity-pure for some
+     bases (GHZ <-> even-parity local equivalence).
+     Exhaustive normalized counts over F_3 (GL2 normalized=24, full=48):
+       transformed legs (0,)       : parity-pure normalized assignments = 0 / 24 (full GL count = 0)
+       transformed legs (1,)       : parity-pure normalized assignments = 0 / 24 (full GL count = 0)
+       transformed legs (2,)       : parity-pure normalized assignments = 0 / 24 (full GL count = 0)
+       transformed legs (0, 1)     : parity-pure normalized assignments = 0 / 576 (full GL count = 0)
+       transformed legs (0, 2)     : parity-pure normalized assignments = 0 / 576 (full GL count = 0)
+       transformed legs (1, 2)     : parity-pure normalized assignments = 0 / 576 (full GL count = 0)
+       transformed legs (0, 1, 2)  : parity-pure normalized assignments = 64 / 13824 (full GL count = 512)
+     Also for q=5,7,11, single transformed leg and two transformed legs
+     both give 0:
+       F_3 : normalized GL2=24   ; one-leg COPY3 parity-pure=0 ; EQ4(two COPY3) normalized solutions=0 (full=0)
+       F_5 : normalized GL2=120  ; one-leg COPY3 parity-pure=0 ; EQ4(two COPY3) normalized solutions=0 (full=0)
+       F_7 : normalized GL2=336  ; one-leg COPY3 parity-pure=0 ; EQ4(two COPY3) normalized solutions=0 (full=0)
+       F_11: normalized GL2=1320 ; one-leg COPY3 parity-pure=0 ; EQ4(two COPY3) normalized solutions=0 (full=0)
+
+[5b] Leg-transformability table over F_3 (normalized GL2=24):
+     For each raw gate and each leg subset S, count normalized
+     assignments of invertible matrices on S (other legs fixed boundary)
+     making the transformed signature a matchgate (parity + identities).
+     AND3  (arity 3):
+       |S|=0  -:0/1
+       |S|=1  0:0/24  1:0/24  2:0/24
+       |S|=2  01:0/576  02:0/576  12:0/576
+       |S|=3  012:64/13824
+     OR3   (arity 3):
+       |S|=0  -:0/1
+       |S|=1  0:0/24  1:0/24  2:0/24
+       |S|=2  01:0/576  02:0/576  12:0/576
+       |S|=3  012:64/13824
+     NAND3 (arity 3):
+       |S|=0  -:0/1
+       |S|=1  0:0/24  1:0/24  2:0/24
+       |S|=2  01:0/576  02:0/576  12:0/576
+       |S|=3  012:64/13824
+     COPY3 (arity 3):
+       |S|=0  -:0/1
+       |S|=1  0:0/24  1:0/24  2:0/24
+       |S|=2  01:0/576  02:0/576  12:0/576
+       |S|=3  012:64/13824
+     XOR2  (arity 3):
+       |S|=0  -:1/1
+       |S|=1  0:4/24  1:4/24  2:4/24
+       |S|=2  01:16/576  02:16/576  12:16/576
+       |S|=3  012:64/13824
+     COPY2 (arity 2):
+       |S|=0  -:1/1
+       |S|=1  0:4/24  1:4/24
+       |S|=2  01:96/576
+     NOT2  (arity 2):
+       |S|=0  -:1/1
+       |S|=1  0:4/24  1:4/24
+       |S|=2  01:96/576
+     HA4   (arity 4):
+       |S|=0  -:0/1
+       |S|=1  0:0/24  1:0/24  2:0/24  3:0/24
+       |S|=2  01:0/576  02:0/576  03:0/576  12:0/576  13:0/576  23:0/576
+       |S|=3  012:0/13824  013:0/13824  023:0/13824  123:0/13824
+       (full subset |S|=4 omitted; normalized 24^4 would be 331776)
+     MUX4  (arity 4):
+       |S|=0  -:0/1
+       |S|=1  0:0/24  1:0/24  2:0/24  3:0/24
+       |S|=2  01:0/576  02:0/576  03:0/576  12:0/576  13:0/576  23:0/576
+       |S|=3  012:0/13824  013:0/13824  023:0/13824  123:0/13824
+       (full subset |S|=4 omitted; normalized 24^4 would be 331776)
+     FA5   (arity 5):
+       |S|=0  -:0/1
+       |S|=1  0:0/24  1:0/24  2:0/24  3:0/24  4:0/24
+       |S|=2  01:0/576  02:0/576  03:0/576  04:0/576  12:0/576  13:0/576  14:0/576  23:0/576  24:0/576  34:0/576
+       (full subset |S|=5 omitted; normalized 24^5 would be 7962624)
+
+     Key zero rows used by the stopping argument:
+       COPY3 with any single leg (or any pair) transformed: 0 valid.
+       AND3 with only the output leg (leg 2) transformed: 0 valid.
+       HA4 with outputs (legs 2,3) transformed, inputs fixed boundary: 0 valid.
+       HA4 with legs (0,3) transformed (HA2 orientation in FA network): 0 valid.
+
+==============================================================================
+SECTION 6. Unpinned vs pinned endpoint conditioning
+==============================================================================
+
+NETWORK N1_XOR2_COPY2
+  boundary order: ['x', 'y', 'z1']
+  unpinned boundary tensor: [1, 0, 0, 1, 0, 1, 1, 0]  sum = 4
+  pin {'z1': 0} -> 2 survivor(s), free wires ['x', 'y'], free-weight parities=[0], survivors=[(0, 0), (1, 1)]
+  pin {'z1': 1} -> 2 survivor(s), free wires ['x', 'y'], free-weight parities=[1], survivors=[(1, 0), (0, 1)]
+  pin {'x': 0, 'y': 0} -> 1 survivor(s), free wires ['z1'], free-weight parities=[0], survivors=[(0,)]
+  pin {'x': 1, 'y': 1} -> 1 survivor(s), free wires ['z1'], free-weight parities=[0], survivors=[(0,)]
+
+NETWORK N2_AND_FANOUT
+  boundary order: ['x', 'y', 'z1', 'z2']
+  unpinned boundary tensor: [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]  sum = 4
+  pin {'z1': 0, 'z2': 0} -> 3 survivor(s), free wires ['x', 'y'], free-weight parities=[0, 1], survivors=[(0, 0), (1, 0), (0, 1)]
+  pin {'z1': 1, 'z2': 1} -> 1 survivor(s), free wires ['x', 'y'], free-weight parities=[0], survivors=[(1, 1)]
+  pin {'x': 1, 'y': 0} -> 1 survivor(s), free wires ['z1', 'z2'], free-weight parities=[0], survivors=[(0, 0)]
+  pin {'x': 1, 'y': 1} -> 1 survivor(s), free wires ['z1', 'z2'], free-weight parities=[0], survivors=[(1, 1)]
+
+Reading: for fixed output pins (z1,z2)=(0,0) in AND+fanout, the
+surviving inputs x,y include 00,10,01 with BOTH free-weight parities
+(0 and 1).  Any all-matchgate network would force a single parity on
+the free inputs after fixing the pins, so target conditioning does not
+remove the obstruction; it makes it explicit.  For XOR+COPY, every
+pin leaves a single parity class.
+
+==============================================================================
+SECTION 7. Elliptic scalar-multiplication fixtures: boundary parity
+==============================================================================
+
+Fixture T101: E/F_101: y^2=x^3+59x+6, prime order n=107, G=(78, 4), scalar_bits=7
+  encoding x_bits            : parity classes sizes even=56 odd=51 ; witnesses even=[0, 2, 3, 5] odd=[1, 4, 14, 15]
+  encoding x_bits+y_lowbit   : parity classes sizes even=53 odd=54 ; witnesses even=[0, 2, 5, 6] odd=[1, 3, 4, 7]
+    witness k=0, [k]G=None, parity=0
+    witness k=1, [k]G=(78, 4), parity=1
+  => boundary relation is mixed-parity in every tested encoding;
+     no fixed global parity P and no all-matchgate network with fixed
+     boundary basis can represent this graph (Theorem 1).
+
+Fixture T211: E/F_211: y^2=x^3+166x+158, prime order n=227, G=(155, 121), scalar_bits=8
+  encoding x_bits            : parity classes sizes even=119 odd=108 ; witnesses even=[1, 2, 5, 6] odd=[0, 3, 4, 8]
+  encoding x_bits+y_lowbit   : parity classes sizes even=102 odd=125 ; witnesses even=[2, 3, 5, 8] odd=[0, 1, 4, 6]
+    witness k=2, [k]G=(196, 74), parity=0
+    witness k=0, [k]G=None, parity=1
+  => boundary relation is mixed-parity in every tested encoding;
+     no fixed global parity P and no all-matchgate network with fixed
+     boundary basis can represent this graph (Theorem 1).
+
+[7b] Full all-4-legs transformability of HA4 and MUX4 (supplement to Sec. 5):
+     Exhaustive over normalized GL(2,F_2)^4 (6^4=1296) and GL(2,F_3)^4
+     (24^4=331776) for parity-pure transformed signatures.
+     HA4: F_2 parity-pure=0/1296 matchgate=0 ; F_3 parity-pure=0/331776 matchgate=0
+     MUX4: F_2 parity-pure=0/1296 matchgate=0 ; F_3 parity-pure=0/331776 matchgate=0
+     => over F_2 and F_3 (exhaustive), neither HA4 nor MUX4 is brought
+        to a parity-pure (hence matchgate) signature even by arbitrary
+        invertible changes of ALL FOUR legs.  F_5+ not exhaustively checked;
+        the field-independent invariant is left open (marked partial).
+
+==============================================================================
+SECTION 8. Complete tiny elliptic fragment: bit circuit for [s]G on E/F_3
+==============================================================================
+
+Circuit ADD_MOD_3 (4 inputs bits -> 2 output bits):
+  gates=16 by_type={'NOT2': 4, 'AND3': 8, 'XOR2': 4} ; after COPY3 fanout expansion: total_gates=26 internal_edges=34 boundary_legs=6
+  boundary support parities = [0, 1] (boundary bits=6) ; relation is PARITY-MIXED -> globally obstructed
+  arithmetic truth table on valid F_3 inputs {0,1,2}: PASS
+
+Circuit MUL_MOD_3 (4 inputs bits -> 2 output bits):
+  gates=6 by_type={'AND3': 4, 'XOR2': 2} ; after COPY3 fanout expansion: total_gates=10 internal_edges=12 boundary_legs=6
+  boundary support parities = [0, 1] (boundary bits=6) ; relation is PARITY-MIXED -> globally obstructed
+  arithmetic truth table on valid F_3 inputs {0,1,2}: PASS
+
+Point-add circuit check on all 7x7=49 pairs of E/F_3 (including infinity): PASS gates=225
+
+Tiny elliptic scalar-multiplication circuit:
+  E/F_3: y^2=x^3+2x+1, prime order n=7, G=(0,1), scalar bits b=3;
+  computing [s]G for all s in {0..7} (s=7 gives infinity, encoded (0,0)).
+  truth table verification on s=0..7: PASS
+  logical gates=688 by_type={'XOR2': 163, 'MUX4': 78, 'NOT2': 138, 'AND3': 309}
+  after COPY3 fanout expansion: COPY3 copies added=629, total_gates=1317, internal_edges=1941, boundary_legs=9
+  boundary wires = scalar bits s0,s1,s2 + one constant pin + x0,x1,y0,y1,inf
+  boundary relation (7 free bits s,x,y): parity class sizes even=4 odd=4
+    parity 0 witness: s=0 tuple(s0,s1,s2,x0,x1,y0,y1)=(0, 0, 0, 0, 0, 0, 0)
+    parity 1 witness: s=2 tuple(s0,s1,s2,x0,x1,y0,y1)=(0, 1, 0, 1, 0, 1, 0)
+  including pinned boundary wire one=1 (8 bits): sizes even=4 odd=4 -> still MIXED
+  => no fixed global parity P; exact boundary-parity obstruction.  Full
+     simultaneous GL(2,F_q) search over this circuit's hundreds of edges
+     was NOT attempted (marked unsolved/exploded); the obstruction is exact.
+
+==============================================================================
+SECTION 9. Planarity / crossing check for tiny gate-incidence graphs
+==============================================================================
+  N1_XOR2_COPY2            V= 2 E_internal= 1 -> planar=True (rotation_systems=1 of 1)
+  N2_AND_FANOUT            V= 2 E_internal= 1 -> planar=True (rotation_systems=1 of 1)
+  N2b_EQ4_two_COPY3        V= 2 E_internal= 1 -> planar=True (rotation_systems=1 of 1)
+  N3_HA_FAITHFUL           V= 4 E_internal= 4 -> planar=True (rotation_systems=1 of 1)
+  N4_FULL_ADDER            V= 3 E_internal= 3 -> planar=True (rotation_systems=1 of 1)
+  N5_MUX_FAITHFUL          V= 5 E_internal= 5 -> planar=True (rotation_systems=1 of 1)
+  N6_MUL2_LOWER            V= 6 E_internal= 6 -> planar=True (rotation_systems=1 of 1)
+  N7_MUL2_FULL_FAITHFUL    V=16 E_internal=20 -> planar=True (rotation_systems=256 of 256)
+  K3,3_nonplanar_control   V= 6 E_internal= 9 -> planar=False (rotation_systems=64 of 64) [control]
+
+  Crossing cost: every tiny arithmetic gate-incidence graph tested above is
+  planar (an explicit rotation certificate was found), so no crossing
+  exception is forced at these tiny sizes.  K_{3,3} needs >=1 crossing.
+  For larger compiled circuits, a nonplanar incidence graph would require
+  either a higher-genus Pfaffian/Pfaffian-sum embedding or exceptional
+  crossing tensors, both charged separately; no linear-crossing lower bound
+  is claimed here (open/partial).  The local no-compatible-basis obstruction
+  and the global boundary-parity obstruction already trigger the stopping
+  rule before crossing cost is reached.
+
+==============================================================================
+SECTION 10. Cost accounting, exception expansion, stopping rule
+==============================================================================
+General cost model (from CODEX Priority 4):
+  T = C_basis + C_embedding + C_expansion + O(b * L * D^3 * poly(h))
+  where L = number of Pfaffian terms generated by r exceptional tensors.
+  If each exception admits a two-term matchgate decomposition, the product
+  expansion over r exceptions gives L = 2^r distinct Pfaffian networks.
+  (More generally L = product_j m_j for m_j-term decompositions; m_j=2 -> 2^r.)
+  Exact arithmetic: entries live in a finite field F_q (bit length)
+  h = O(log q) or in Q with bit length growing additively under +,* and by
+  det/size factors under basis changes; all growth and cancellation is
+  exact.  Over Q denominators are tracked exactly; over F_q no floating
+  rounding occurs.
+
+Budget under common accounting standard: 2^{b/3+o(b)}; exceptions affordable
+only if r <= b/3 (up to o(b)), linearly processed objects <= n^{1/3+o(1)}.
+Table of integer stopping thresholds r_max = floor(b/3), L=2^r:
+  b=  6  floor(b/3)= 2  L_max=2^2=4
+  b=  9  floor(b/3)= 3  L_max=2^3=8
+  b= 12  floor(b/3)= 4  L_max=2^4=16
+  b= 18  floor(b/3)= 6  L_max=2^6=64
+  b= 30  floor(b/3)=10  L_max=2^10=1024
+  b= 60  floor(b/3)=20  L_max=2^20=1048576
+  b=256  floor(b/3)=85  L_max=2^85=38685626227668133590597632
+
+Observed local obstructions in this study:
+  * COPY3 fanout with >=1 untransformed leg: 0 bases over F_3,F_5,F_7,F_11
+    (exact structural proof for every field; not just small q).
+  * AND3/OR3/NAND3 with <=2 transformed legs: 0 valid over F_3;
+    HA4 and MUX4 with any subset of <=3 transformed legs: 0 valid over F_3;
+    HA4/MUX4 with all 4 legs transformed: 0 parity-pure over F_2 (1296)
+    and F_3 (331776) exhaustively.
+  * Full-adder network N4 (3 edges): 0 joint bases over F_3,F_5,F_7
+    (each HA4 gate is already individually impossible with its 2 internal
+    legs transformed and 2 boundary input legs fixed).
+  * Half-adder, MUX, 2-bit multiplier lower/full networks: each contains
+    individually impossible gates (boundary-leg COPY3 fanout and/or AND3
+    with boundary legs), so joint solution count is exactly 0.
+  * Global boundary parity: T101, T211, and the complete E/F_3 scalar
+    circuit all have mixed Hamming-weight parity on the untransformed
+    boundary; invariant under every internal (A, A^{-T}) transformation.
+
+Stopping rule: TRIGGERED at the local no-compatible-basis obstruction and
+global boundary-parity obstruction for the stated fragments.  No asymptotic
+lower bound for all possible compilations/exceptions is claimed; no
+O(n^{1/3}) or ECDLP algorithm claim is made.
+
+==============================================================================
+SUMMARY
+==============================================================================
+Exact, verified results:
+ 1. Matchgate signatures = same parity + 4-toggle Pluecker identities;
+    verified on raw gates, even-parity controls, skew-Pfaffian controls,
+    and a planar 2x3-grid dimer/Pfaffian positive control.
+ 2. Positive network XOR2+COPY2 has exactly 2(q-1) normalized / 2(q-1)^2
+    full monomial solutions for q=3,5,7,11 (all monomial edge bases).
+ 3. AND+fanout, EQ4 from two COPY3, faithful half adder, full adder, MUX,
+    2-bit multiplier lower fragment: exact GL(2,F_q) searches give 0
+    normalized/full solutions over every searched field (F_3..F_11).
+ 4. Boundary basis changes on all legs can turn AND3 into an odd-parity
+    matchgate over F_5 while preserving the unpinned sum, but pinned
+    amplitudes change (000:1->0, 111:1->4); unpinned tests are unsound.
+ 5. Complete tiny elliptic circuit for E/F_3 (order 7) verified on all
+    8 scalar inputs; boundary relation is parity-mixed and its expanded
+    network contains many boundary-leg COPY3 fanout gates.
+ 6. Fixtures T101/T211 have mixed boundary-weight parity in both encodings.
+ 7. All tiny arithmetic gate graphs tested are planar (rotation-system
+    certificates); K_{3,3} control is nonplanar.  Crossing cost was not
+    the binding obstruction at tiny sizes.
+Caveats: finite field searches q<=11 for small networks; full 2-bit mult
+network not searched (20 internal edges; definite global parity
+obstruction instead); HA4/MUX4 all-4-leg obstruction exhaustive only for
+F_2,F_3; planarity of the compiled elliptic circuit not tested; no global
+lower bound on arbitrary exception/branching compilations; no floating
+claims; no O(n^{1/3})/ECDLP claim.
+
+EXACT COMMAND: python holographic_transform_toy.py
+PYTHON: 3.13.14 SEED: 20261216
+TOTAL SCRIPT RUNTIME: 12.06 s

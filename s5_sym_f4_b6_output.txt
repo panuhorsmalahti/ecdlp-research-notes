@@ -1,0 +1,68 @@
+[  0.00s] building S4(x1,x2,x3,V)=Res_U(S3(x1,x2,U),S3(x3,V,U)) symbolically
+S4 build: 0.677s; terms by V^k: [88, 96, 107, 88, 60] (total 439)
+[  1.24s] grid-evaluating and interpolating exact S5 at T=40
+S5 grid T=40: eval=0.171s interp=0.033s total=0.203s; exact terms=6561 (full box 9^4=6561); mod-101 terms=6457
+direct S5 mod101: total_deg_max=32, per_var_max=[8, 8, 8, 8], holes_in_[0,8]^4=104
+[  1.45s] recovering symmetrized S5~(e1..e4) over F_101 (495 degree<=8 monomials)
+e-interp: matrix=0.603s solve=0.406s; sym terms=490, max ordinary e-deg=8, weighted e-deg=32 (e_i weight i); checks extra+permuted x: True
+total build for fixed T=40: 1.890s
+[  2.50s] build complete
+
+Main instance T101 p=101 n=107: T=40, witness x=[10, 40, 62, 63], signs=[1, 1, -1, -1], signed sum x=40, direct S5(witness)=0
+factor bases: B4=[10, 40, 62, 63], B5=[10, 40, 62, 63, 44], B6=[10, 40, 62, 63, 44, 2]
+
+=== Symmetrized F4, m=4 B=4, S=[10, 40, 62, 63], T=40 ===
+remainder eqs: 4 eqs, terms=[2, 2, 2, 2], maxdeg=[1, 1, 1, 1], support/(4*monomials_deg<=1)=0.40, build=0.007s
+brute distinct 4-subsets satisfying S5=0 (C(4,4)=1): 1 sols=[(10, 40, 62, 63)] (time=0.007s)
+witness e=(74, 52, 72, 31): sym_S5=0 & all rem=0 -> True; all brute sols satisfy sym system -> True
+SYM F4: unit=False timeout=False qdim=1 basis=5 rows=2 maxcols=490 maxrowterms=490 maxstepdeg=8 maxLMdeg=1 time=0.146s
+  steps=[(8, 1, 2, 490, 0, 5)]
+  std_profile=[1] std_monomials=[(0, 0, 0, 0)]
+  all returned F4 basis polys vanish at brute e-values -> True
+direct first-step stats (not run in full): LMs=[(8, 8, 8, 8), (4, 0, 0, 0), (0, 4, 0, 0), (0, 0, 4, 0), (0, 0, 0, 4)] initial_terms=[6457, 5, 5, 5, 5] dense_rows=4/8 d=32 pairs=4 rows=8 cols=6457 maxrowterms=6457
+
+=== Symmetrized F4, m=4 B=5, S=[10, 40, 62, 63, 44], T=40 ===
+remainder eqs: 4 eqs, terms=[3, 4, 4, 4], maxdeg=[2, 2, 2, 2], support/(4*monomials_deg<=2)=0.25, build=0.014s
+brute distinct 4-subsets satisfying S5=0 (C(5,4)=5): 2 sols=[(10, 40, 44, 63), (10, 40, 62, 63)] (time=0.042s)
+witness e=(74, 52, 72, 31): sym_S5=0 & all rem=0 -> True; all brute sols satisfy sym system -> True
+SYM F4: unit=False timeout=False qdim=2 basis=14 rows=66 maxcols=490 maxrowterms=490 maxstepdeg=8 maxLMdeg=2 time=0.117s
+  steps=[(3, 6, 12, 19, 6, 11), (3, 14, 28, 28, 0, 11), (8, 1, 2, 490, 1, 12), (2, 4, 8, 15, 2, 14), (2, 8, 16, 14, 0, 14)]
+  std_profile=[1, 1] std_monomials=[(0, 0, 0, 0), (0, 0, 0, 1)]
+  all returned F4 basis polys vanish at brute e-values -> True
+direct first-step stats (not run in full): LMs=[(8, 8, 8, 8), (5, 0, 0, 0), (0, 5, 0, 0), (0, 0, 5, 0), (0, 0, 0, 5)] initial_terms=[6457, 6, 6, 6, 6] dense_rows=4/8 d=32 pairs=4 rows=8 cols=6457 maxrowterms=6457
+
+=== Symmetrized F4, m=4 B=6, S=[10, 40, 62, 63, 44, 2], T=40 ===
+remainder eqs: 4 eqs, terms=[5, 7, 8, 7], maxdeg=[3, 3, 3, 3], support/(4*monomials_deg<=3)=0.19, build=0.013s
+brute distinct 4-subsets satisfying S5=0 (C(6,4)=15): 3 sols=[(2, 10, 62, 63), (10, 40, 44, 63), (10, 40, 62, 63)] (time=0.086s)
+witness e=(74, 52, 72, 31): sym_S5=0 & all rem=0 -> True; all brute sols satisfy sym system -> True
+SYM F4: unit=False timeout=False qdim=3 basis=33 rows=188 maxcols=490 maxrowterms=490 maxstepdeg=8 maxLMdeg=2 time=0.157s
+  steps=[(4, 6, 12, 31, 6, 11), (4, 14, 28, 46, 10, 21), (4, 25, 50, 57, 0, 21), (8, 1, 2, 490, 1, 22), (3, 4, 8, 35, 4, 26), (3, 16, 32, 34, 7, 33), (2, 8, 16, 15, 0, 33), (3, 20, 40, 28, 0, 33)]
+  std_profile=[1, 2, 0] std_monomials=[(0, 0, 0, 0), (0, 0, 0, 1), (0, 0, 1, 0)]
+  all returned F4 basis polys vanish at brute e-values -> True
+direct first-step stats (not run in full): LMs=[(8, 8, 8, 8), (6, 0, 0, 0), (0, 6, 0, 0), (0, 0, 6, 0), (0, 0, 0, 6)] initial_terms=[6457, 7, 7, 7, 7] dense_rows=4/8 d=32 pairs=4 rows=8 cols=6457 maxrowterms=6457
+
+Direct full F4 attempt: NOT rerun in this <60s follow-up. Previous note measured B=4 first degree-32 step at 37.760s (8 rows x 6457 cols, timeout checked only between degree steps); B=5/B=6 first-step shape is identical 8 x 6457, so a full direct run is expected to exceed the budget. This is the same direct-side obstruction, not a completed comparison.
+
+=== Controls (T=40, same symmetrized S5~) ===
+B=5 repeated-only multiset: S=[15, 39, 65, 79, 10] dist_reach=False multiset_reach=True repeated_witness=((15, 15, 39, 10), (1, 1, 1, -1)) brute_distinct_sols=0 rem_terms=[3, 4, 4, 4] rem_build=0.010s
+  SYM F4: unit=True timeout=False qdim=None basis=15 rows=50 maxcols=490 maxLMdeg=1 time=0.110s steps=[(3, 6, 12, 19, 6), (3, 14, 28, 28, 0), (8, 1, 2, 490, 1), (2, 4, 8, 15, 3)]
+B=5 unreachable multiset: S=[62, 40, 0, 5, 94] dist_reach=False multiset_reach=False repeated_witness=None brute_distinct_sols=0 rem_terms=[2, 4, 4, 4] rem_build=0.008s
+  SYM F4: unit=True timeout=False qdim=None basis=15 rows=50 maxcols=490 maxLMdeg=1 time=0.108s steps=[(3, 6, 12, 19, 6), (3, 14, 28, 27, 0), (8, 1, 2, 490, 1), (2, 4, 8, 15, 3)]
+B=6 repeated-only multiset: S=[15, 39, 65, 79, 10, 17] dist_reach=False multiset_reach=True repeated_witness=((15, 15, 39, 10), (1, 1, 1, -1)) brute_distinct_sols=0 rem_terms=[5, 7, 7, 7] rem_build=0.012s
+  SYM F4: unit=True timeout=False qdim=None basis=35 rows=132 maxcols=490 maxLMdeg=1 time=0.147s steps=[(4, 6, 12, 31, 6), (4, 14, 28, 46, 10), (4, 25, 50, 57, 0), (8, 1, 2, 490, 1), (3, 4, 8, 35, 4), (3, 16, 32, 34, 9)]
+B=6 unreachable multiset: S=[62, 40, 0, 5, 94, 8] dist_reach=False multiset_reach=False repeated_witness=None brute_distinct_sols=0 rem_terms=[4, 7, 8, 7] rem_build=0.013s
+  SYM F4: unit=True timeout=False qdim=None basis=35 rows=132 maxcols=490 maxLMdeg=1 time=0.134s steps=[(4, 6, 12, 31, 6), (4, 14, 28, 45, 10), (4, 25, 50, 57, 0), (8, 1, 2, 490, 1), (3, 4, 8, 35, 4), (3, 16, 32, 34, 9)]
+
+=== Scaling summary (T101, T=40, m=4 sym S5~) ===
+B  rem_terms       rem_maxdeg  brute  qdim  basis  rows  maxcols  maxrowterms  maxstepdeg  maxLMdeg  time_s  status
+4  [2, 2, 2, 2]    [1, 1, 1, 1]     1  1         5    2      490          490           8         1   0.146  complete
+5  [3, 4, 4, 4]    [2, 2, 2, 2]     2  2        14   66      490          490           8         2   0.117  complete
+6  [5, 7, 8, 7]    [3, 3, 3, 3]     3  3        33  188      490          490           8         2   0.157  complete
+direct B=4: first step d=32, pairs=4, rows=8 (4 dense), cols=6457, maxrowterms=6457, initial_terms=[6457, 5, 5, 5, 5]
+direct B=5: first step d=32, pairs=4, rows=8 (4 dense), cols=6457, maxrowterms=6457, initial_terms=[6457, 6, 6, 6, 6]
+direct B=6: first step d=32, pairs=4, rows=8 (4 dense), cols=6457, maxrowterms=6457, initial_terms=[6457, 7, 7, 7, 7]
+
+=== Scope ===
+- Finite-size single prime-field toy T101 (E:y^2=x^3+59x+6, p=101, n=107, G=(78,4)), fixed T=40, B=4/5/6, distinct-x branch only; finite-size constant-factor representation/F4 check only.
+- No solver, relation-collection, asymptotic, or O(n^(1/3)) claim.
+Total wall time: 4.17s

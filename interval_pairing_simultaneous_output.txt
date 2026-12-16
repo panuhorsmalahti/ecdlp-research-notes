@@ -1,0 +1,510 @@
+====================================================================================================
+SIMULTANEOUS INVOLUTION + TRANSLATION INTERVAL-PAIRING TOY STUDY
+T_G(P)=P+G, I_0(P)=-P, I_G(P)=G-P, I_Q(P)=Q-P on T101/T211/T1009
+====================================================================================================
+Exact invoke target: cmd /c python interval_pairing_simultaneous_toy.py > interval_pairing_simultaneous_output.txt
+Actual argv: ['interval_pairing_simultaneous_toy.py']; cwd: workspace
+Python: 3.13.14 | platform: Windows-11-10.0.26300-SP0
+SEED=20261215; random_control_trials_per_type=40; generator_shifts=(1, 2, 5)
+Definitions:
+  For a permutation pi of [0,n-1]: A=#{i: |pi(i+1)-pi(i)|=1},
+  B(pi)={i in [0,n-2]: |pi(i+1)-pi(i)| != 1} (breakpoints),
+  r(pi)=n-A=1+|B(pi)| = maximal monotone-run count = minimal number of
+  affine interval pairs (slope +/-1).  Singleton runs are orientation 0;
+  fixed points may lie inside an orientation -1 run or be singletons.
+  Joint refinement: R_joint=1+|union_g B(g)| over g=T_G,I_0,I_G,I_Q;
+  all four maps are affine (slope +/-1) on each of the R_joint intervals.
+  overlap_excess=sum_g(r_g-1)-|union B_g| counts repeated breakpoints.
+  Composition: T_G = I_G o I_0 as point maps, so r(T_G) <= r(I_0)+r(I_G)-1.
+  Scalar orbit control is INADMISSIBLE: public Theta(n) orbit enumeration/
+  table, which already solves the DLP lookup for Q.
+  All full sorted point tables are DIAGNOSTIC ONLY.  No O(n^(1/3)) or
+  ECDLP claim; AHT is a cited downstream oracle, not implemented here.
+
+----------------------------------------------------------------------------------------------------
+FIXTURE T101: p=101, a=59, b=6, n=107 (prime order), G=(78, 4)
+  p,n primal; disc=True; #E(F_p)=107 (Legendre count); fixture Q=(28, 28)=[37]G
+  external off-curve point R0=(0, 0); recursive line depth=7; n^(1/3)=4.747
+  slope_external finite tie diagnostics: 20 finite slope classes with >=2 points (classes=64); finite ties broken by (x,y)
+
+RANDOM CONTROLS (40 seeded trials each; random-order dihedral = random ordering of Z/n conjugated action):
+  uniform random permutation   r: mean=104.950 sd=1.284 range=[103,107] theory E[r]=105.019
+  uniform random n-cycle       r: mean=105.600 sd=1.300 range=[102,107]
+  random involution (1 fp)     r: mean=103.550 sd=2.664 range=[96,107]
+  random-order dihedral  r(T_G): mean=105.425 sd=1.138 range=[103,107]
+                         r(I_0): mean=104.400 sd=1.947 range=[98,107]
+                         r(I_G): mean=103.875 sd=2.182 range=[97,107]
+                         r(I_Q): mean=103.375 sd=2.266 range=[97,107]
+                         R_joint: mean=107.000 sd=0.000 range=[107,107]
+
+[T101] FULL TABLE shift=G (diagnostic only; z vs random-order dihedral control).
+  R3=1+|B(T_G) u B(I_0) u B(I_G)| (dihedral generators); R4=1+|B(T_G) u B(I_0) u B(I_G) u B(I_Q)|;
+  sum_r=rT+rI0+rIG+rIQ (total individual pairs); ovlp=sum_r-4-(R4-1) overlapping breakpoint excess;
+  slck=rI0+rIG-1-rT (composition-bound slack, >=0).
+NATURAL/PUBLIC ORDERINGS:
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+lex_affine_xy                    107    54   105   107   107   107 1.0000   373  263    53   104    51   51   1.38 -25.89   0.52
+lex_affine_yx                    107    34   106   106   107   107 1.0000   353  243    33   105    32   32   1.38 -36.16   0.97
+lex_projective_xyz               107    54   105   107   107   107 1.0000   373  263    53   104    51   51   1.38 -25.89   0.52
+lex_projective_zyx               107    34   106   106   107   107 1.0000   353  243    33   105    32   32   1.38 -36.16   0.97
+morton_xy                        105    63   103   106   107   107 1.0000   377  267    61   100    59   60  -0.37 -21.27  -0.40
+slope_external_offcurve          106    36   104   103   107   107 1.0000   349  239    35   102    33   33   0.51 -35.13   0.06
+recursive_affine_lines           105    98   107   105   107   107 1.0000   415  305    95   104    97   99  -0.37  -3.29   1.43
+
+[T101] SIMULTANEOUS INVOLUTION ORDERINGS (public, involution-aware; diagnostic only):
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+sim_fold_neg_x                   103     1   103   107   107   107 1.0000   314  204     0    98     0    0  -2.13 -53.11  -0.40
+sim_fold_neg_y2                  106     1   106   105   107   107 1.0000   318  208     0   104     0    0   0.51 -53.11   0.97
+sim_fold_neg_by_IGxmin            88     1    88    99   105   107 1.0000   276  166     0    70     0    0 -15.32 -53.11  -7.28
+sim_fold_neg_by_IGxsum            97     1    97   101   107   107 1.0000   296  186     0    86     0    0  -7.41 -53.11  -3.15
+sim_fold_IG_xmin                  90    90     1   107    90   107 1.0000   288  178    89     0     0    0 -13.56  -7.40 -47.16
+sim_fold_IG_xmax                  86    86     1   105    86   107 1.0000   278  168    85     0     0    0 -17.07  -9.45 -47.16
+sim_fold_IG_xsum                 104   104     1   106   104   107 1.0000   315  205   103     0     0    0  -1.25  -0.21 -47.16
+sim_fold_IG_xprod                 96    96     1   102    96   107 1.0000   295  185    95     0     0    0  -8.28  -4.31 -47.16
+sim_fold_IG_slope                103   103     1   104   103   107 1.0000   311  201   102     0     0    0  -2.13  -0.72 -47.16
+sim_fold_IG_ysum                 104   104     1   107   104   107 1.0000   316  206   103     0     0    0  -1.25  -0.21 -47.16
+sim_both_xsum_x                  107   105    45    99   107   107 1.0000   356  246   104    44    42   42   1.38   0.31 -26.99
+sim_both_lexmin_x                105   104    54    99   107   107 1.0000   362  252   102    51    51   52  -0.37  -0.21 -22.86
+
+[T101] NATURAL SLOPE TIE-BREAK SIBLING (diagnostic; finite equal-slope ties by (y,x) instead of (x,y)):
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+slope_external_offcurve_yx_tie   106     3   106   102   107   107 1.0000   317  207     2   104     2    2   0.51 -52.09   0.97
+  x=0 affine points V=2; exact I_0 run structure explained in option doc (r(I_0)=3; T_G/I_G/I_Q stay near n).
+
+INADMISSIBLE POSITIVE CONTROL (scalar orbit order; public Theta(n) orbit enumeration/table already solves the DLP lookup for Q):
+  scalar_orbit_control         rT=2 rI0=2 rIG=2 rIQ=2 R3=4 R4=5 sum_r=8 ovlp=0 shared(T,I0)=0 shared(T,IG)=0 shared(I0,IG)=0 slack=1
+  scalar pairings for T_G (r=2): [0,105]->[1,106](+); [106,106]->[0,0](+)
+
+[T101] GENERATOR-SHIFT CONTROLS: G'=dG for d=2,5; I_{dG}(P)=dG-P
+ordering                       rT(G) rT(2G) rT(5G)   rI0 rIG(G) rI(2G) rI(5G)   rIQ
+scalar_orbit_control               2      2      2     2      2      2      2     2
+lex_affine_xy                    107    105    106    54    105    107    105   107
+lex_affine_yx                    107    104    102    34    106    103    101   106
+lex_projective_xyz               107    105    106    54    105    107    105   107
+lex_projective_zyx               107    104    102    34    106    103    101   106
+morton_xy                        105    106    107    63    103    107    107   106
+slope_external_offcurve          106    105    105    36    104    107    105   103
+recursive_affine_lines           105    105    105    98    107    107    106   105
+sim_fold_neg_x                   103    104    102     1    103    104    102   107
+sim_fold_neg_y2                  106    105    105     1    106    105    105   105
+sim_fold_neg_by_IGxmin            88     91    100     1     88     91    100    99
+sim_fold_neg_by_IGxsum            97    105    103     1     97    105    103   101
+sim_fold_IG_xmin                  90    103    107    90      1     90     98   107
+sim_fold_IG_xmax                  86    102    105    86      1     86    103   105
+sim_fold_IG_xsum                 104    104    106   104      1    104    105   106
+sim_fold_IG_xprod                 96    106    100    96      1     96    106   102
+sim_fold_IG_slope                103    103    101   103      1    103    105   104
+sim_fold_IG_ysum                 104    103    103   104      1    104    102   107
+sim_both_xsum_x                  107    104    104   105     45    105    102    99
+sim_both_lexmin_x                105    100    101   104     54    107    105    99
+slope_external_offcurve_yx_tie   106    107    105     3    106    107    105   102
+
+[T101] TIE-BREAK SENSITIVITY (diagnostic): slope_external_offcurve with finite equal-slope ties by (y,x) instead of (x,y):
+  alt(y,x): rT=106 rI0=3 rIG=106 rIQ=102 R3=107 R4=107
+  primary(x,y): rT=106 rI0=36 rIG=104 rIQ=103
+  reversal control: reversed order gives identical (rT,rI0,rIG,rIQ) for checked natural/folded orders (exact adjacency invariance).
+
+[T101] WALL-CLOCK TIMING (diagnostic only; counts deterministic; build/sort includes key evaluation + full sort):
+  ordering                           diag_build_sort_ms  measure_all_shifts_ms
+  scalar_orbit_control                            0.002                  0.578
+  lex_affine_xy                                   0.048                  0.961
+  lex_affine_yx                                   0.040                  0.992
+  lex_projective_xyz                              0.034                  0.957
+  lex_projective_zyx                              0.038                  0.970
+  morton_xy                                       0.194                  1.030
+  slope_external_offcurve                         0.094                  0.951
+  recursive_affine_lines                          0.238                  1.089
+  sim_fold_neg_x                                  0.257                  0.953
+  sim_fold_neg_y2                                 0.093                  0.942
+  sim_fold_neg_by_IGxmin                          0.149                  0.885
+  sim_fold_neg_by_IGxsum                          0.145                  1.241
+  sim_fold_IG_xmin                                0.134                  0.867
+  sim_fold_IG_xmax                                0.131                  0.898
+  sim_fold_IG_xsum                                0.131                  0.884
+  sim_fold_IG_xprod                               0.130                  1.583
+  sim_fold_IG_slope                               0.155                  0.968
+  sim_fold_IG_ysum                                0.133                  0.967
+  sim_both_xsum_x                                 0.186                  1.082
+  sim_both_lexmin_x                               0.230                  1.003
+  slope_external_offcurve_yx_tie                  0.078                  0.955
+
+[T101] TWO-EDGE DELETION / COMPONENT CHECK (endpoint-qualified k=1,k_fix,n-1; exact BFS diagnostic):
+  ordering                 k pairs_before pairs_after size(Q) size(O)  pass
+  scalar_orbit_control     1            2           2       1     106  PASS
+  scalar_orbit_control    37            2           3      37      70  PASS
+  scalar_orbit_control   106            2           1     106       1  PASS
+  lex_affine_xy            1          107         105       1     106  PASS
+  lex_affine_xy           37          107         105      37      70  PASS
+  lex_affine_xy          106          107         105     106       1  PASS
+
+----------------------------------------------------------------------------------------------------
+FIXTURE T211: p=211, a=166, b=158, n=227 (prime order), G=(155, 121)
+  p,n primal; disc=True; #E(F_p)=227 (Legendre count); fixture Q=(79, 79)=[73]G
+  external off-curve point R0=(0, 0); recursive line depth=8; n^(1/3)=6.100
+  slope_external finite tie diagnostics: 40 finite slope classes with >=2 points (classes=146); finite ties broken by (x,y)
+
+RANDOM CONTROLS (40 seeded trials each; random-order dihedral = random ordering of Z/n conjugated action):
+  uniform random permutation   r: mean=224.925 sd=1.523 range=[222,227] theory E[r]=225.009
+  uniform random n-cycle       r: mean=225.350 sd=1.014 range=[223,227]
+  random involution (1 fp)     r: mean=223.475 sd=1.923 range=[219,227]
+  random-order dihedral  r(T_G): mean=225.200 sd=1.308 range=[221,227]
+                         r(I_0): mean=224.275 sd=2.540 range=[216,227]
+                         r(I_G): mean=224.325 sd=2.328 range=[218,227]
+                         r(I_Q): mean=223.950 sd=2.397 range=[215,227]
+                         R_joint: mean=227.000 sd=0.000 range=[227,227]
+
+[T211] FULL TABLE shift=G (diagnostic only; z vs random-order dihedral control).
+  R3=1+|B(T_G) u B(I_0) u B(I_G)| (dihedral generators); R4=1+|B(T_G) u B(I_0) u B(I_G) u B(I_Q)|;
+  sum_r=rT+rI0+rIG+rIQ (total individual pairs); ovlp=sum_r-4-(R4-1) overlapping breakpoint excess;
+  slck=rI0+rIG-1-rT (composition-bound slack, >=0).
+NATURAL/PUBLIC ORDERINGS:
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+lex_affine_xy                    226   114   227   221   227   227 1.0000   788  558   112   225   113  114   0.61 -43.42   1.15
+lex_affine_yx                    224    70   224   224   227   227 1.0000   742  512    69   220    69   69  -0.92 -60.75  -0.14
+lex_projective_xyz               226   114   227   221   227   227 1.0000   788  558   112   225   113  114   0.61 -43.42   1.15
+lex_projective_zyx               224    70   224   224   227   227 1.0000   742  512    69   220    69   69  -0.92 -60.75  -0.14
+morton_xy                        227   139   227   222   227   227 1.0000   815  585   138   226   138  138   1.38 -33.58   1.15
+slope_external_offcurve          223    72   223   224   227   227 1.0000   742  512    70   218    70   71  -1.68 -59.96  -0.57
+recursive_affine_lines           225   204   226   226   227   227 1.0000   881  651   201   223   202  204  -0.15  -7.98   0.72
+
+[T211] SIMULTANEOUS INVOLUTION ORDERINGS (public, involution-aware; diagnostic only):
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+sim_fold_neg_x                   225     1   225   225   227   227 1.0000   676  446     0   222     0    0  -0.15 -87.92   0.29
+sim_fold_neg_y2                  226     1   226   226   227   227 1.0000   679  449     0   224     0    0   0.61 -87.92   0.72
+sim_fold_neg_by_IGxmin           201     1   201   223   227   227 1.0000   626  396     0   174     0    0 -18.51 -87.92 -10.02
+sim_fold_neg_by_IGxsum           199     1   199   226   227   227 1.0000   625  395     0   170     0    0 -20.04 -87.92 -10.88
+sim_fold_IG_xmin                 187   187     1   217   187   223 0.9824   592  366   186     0     0    0 -29.21 -14.68 -95.93
+sim_fold_IG_xmax                 183   183     1   225   183   226 0.9956   592  363   182     0     0    0 -32.27 -16.25 -95.93
+sim_fold_IG_xsum                 221   221     1   226   221   227 1.0000   669  439   220     0     0    0  -3.21  -1.29 -95.93
+sim_fold_IG_xprod                224   224     1   225   224   227 1.0000   674  444   223     0     0    0  -0.92  -0.11 -95.93
+sim_fold_IG_slope                223   223     1   223   223   227 1.0000   670  440   222     0     0    0  -1.68  -0.50 -95.93
+sim_fold_IG_ysum                 225   225     1   226   225   227 1.0000   677  447   224     0     0    0  -0.15   0.29 -95.93
+sim_both_xsum_x                  226   227    95   227   227   227 1.0000   775  545   225    93    94   95   0.61   1.07 -55.55
+sim_both_lexmin_x                227   227   114   209   227   227 1.0000   777  547   226   113   113  113   1.38   1.07 -47.39
+
+[T211] NATURAL SLOPE TIE-BREAK SIBLING (diagnostic; finite equal-slope ties by (y,x) instead of (x,y)):
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+slope_external_offcurve_yx_tie   221     2   221   224   227   227 1.0000   668  438     1   214     1    1  -3.21 -87.52  -1.43
+  x=0 affine points V=0; exact I_0 run structure explained in option doc (r(I_0)=2; T_G/I_G/I_Q stay near n).
+
+INADMISSIBLE POSITIVE CONTROL (scalar orbit order; public Theta(n) orbit enumeration/table already solves the DLP lookup for Q):
+  scalar_orbit_control         rT=2 rI0=2 rIG=2 rIQ=2 R3=4 R4=5 sum_r=8 ovlp=0 shared(T,I0)=0 shared(T,IG)=0 shared(I0,IG)=0 slack=1
+  scalar pairings for T_G (r=2): [0,225]->[1,226](+); [226,226]->[0,0](+)
+
+[T211] GENERATOR-SHIFT CONTROLS: G'=dG for d=2,5; I_{dG}(P)=dG-P
+ordering                       rT(G) rT(2G) rT(5G)   rI0 rIG(G) rI(2G) rI(5G)   rIQ
+scalar_orbit_control               2      2      2     2      2      2      2     2
+lex_affine_xy                    226    226    225   114    227    225    227   221
+lex_affine_yx                    224    226    225    70    224    225    225   224
+lex_projective_xyz               226    226    225   114    227    225    227   221
+lex_projective_zyx               224    226    225    70    224    225    225   224
+morton_xy                        227    220    223   139    227    216    220   222
+slope_external_offcurve          223    224    224    72    223    223    224   224
+recursive_affine_lines           225    225    227   204    226    227    226   226
+sim_fold_neg_x                   225    226    226     1    225    226    226   225
+sim_fold_neg_y2                  226    227    222     1    226    227    222   226
+sim_fold_neg_by_IGxmin           201    211    227     1    201    211    227   223
+sim_fold_neg_by_IGxsum           199    219    219     1    199    219    219   226
+sim_fold_IG_xmin                 187    225    223   187      1    187    222   217
+sim_fold_IG_xmax                 183    225    226   183      1    183    224   225
+sim_fold_IG_xsum                 221    222    222   221      1    221    222   226
+sim_fold_IG_xprod                224    220    222   224      1    224    223   225
+sim_fold_IG_slope                223    223    227   223      1    223    227   223
+sim_fold_IG_ysum                 225    225    223   225      1    225    221   226
+sim_both_xsum_x                  226    224    225   227     95    227    224   227
+sim_both_lexmin_x                227    216    224   227    114    227    219   209
+slope_external_offcurve_yx_tie   221    226    224     2    221    226    224   224
+
+[T211] TIE-BREAK SENSITIVITY (diagnostic): slope_external_offcurve with finite equal-slope ties by (y,x) instead of (x,y):
+  alt(y,x): rT=221 rI0=2 rIG=221 rIQ=224 R3=227 R4=227
+  primary(x,y): rT=223 rI0=72 rIG=223 rIQ=224
+  reversal control: reversed order gives identical (rT,rI0,rIG,rIQ) for checked natural/folded orders (exact adjacency invariance).
+
+[T211] WALL-CLOCK TIMING (diagnostic only; counts deterministic; build/sort includes key evaluation + full sort):
+  ordering                           diag_build_sort_ms  measure_all_shifts_ms
+  scalar_orbit_control                            0.002                  1.167
+  lex_affine_xy                                   0.085                  1.927
+  lex_affine_yx                                   0.083                  2.017
+  lex_projective_xyz                              0.074                  2.043
+  lex_projective_zyx                              0.085                  2.012
+  morton_xy                                       1.068                  3.523
+  slope_external_offcurve                         0.229                  1.976
+  recursive_affine_lines                          0.527                  2.124
+  sim_fold_neg_x                                  0.188                  1.910
+  sim_fold_neg_y2                                 0.191                  1.876
+  sim_fold_neg_by_IGxmin                          0.322                  1.921
+  sim_fold_neg_by_IGxsum                          0.323                  1.862
+  sim_fold_IG_xmin                                0.298                  1.767
+  sim_fold_IG_xmax                                0.304                  1.714
+  sim_fold_IG_xsum                                0.299                  1.863
+  sim_fold_IG_xprod                               0.302                  1.819
+  sim_fold_IG_slope                               0.358                  1.855
+  sim_fold_IG_ysum                                0.309                  1.793
+  sim_both_xsum_x                                 0.434                  1.892
+  sim_both_lexmin_x                               0.517                  1.947
+  slope_external_offcurve_yx_tie                  0.175                  1.851
+
+[T211] TWO-EDGE DELETION / COMPONENT CHECK (endpoint-qualified k=1,k_fix,n-1; exact BFS diagnostic):
+  ordering                 k pairs_before pairs_after size(Q) size(O)  pass
+  scalar_orbit_control     1            2           2       1     226  PASS
+  scalar_orbit_control    73            2           3      73     154  PASS
+  scalar_orbit_control   226            2           1     226       1  PASS
+  lex_affine_xy            1          226         224       1     226  PASS
+  lex_affine_xy           73          226         224      73     154  PASS
+  lex_affine_xy          226          226         224     226       1  PASS
+
+----------------------------------------------------------------------------------------------------
+FIXTURE T1009: p=1009, a=1, b=14, n=1013 (prime order), G=(0, 425)
+  p,n primal; disc=True; #E(F_p)=1013 (Legendre count); fixture Q=(779, 357)=[701]G
+  external off-curve point R0=(0, 0); recursive line depth=10; n^(1/3)=10.043
+  slope_external finite tie diagnostics: 162 finite slope classes with >=2 points (classes=686); finite ties broken by (x,y)
+
+RANDOM CONTROLS (40 seeded trials each; random-order dihedral = random ordering of Z/n conjugated action):
+  uniform random permutation   r: mean=1011.350 sd=0.823 range=[1010,1013] theory E[r]=1011.002
+  uniform random n-cycle       r: mean=1010.850 sd=1.526 range=[1007,1013]
+  random involution (1 fp)     r: mean=1010.050 sd=2.061 range=[1004,1013]
+  random-order dihedral  r(T_G): mean=1010.925 sd=1.253 range=[1008,1013]
+                         r(I_0): mean=1010.200 sd=1.900 range=[1006,1013]
+                         r(I_G): mean=1010.575 sd=1.829 range=[1006,1013]
+                         r(I_Q): mean=1009.750 sd=2.477 range=[1004,1013]
+                         R_joint: mean=1013.000 sd=0.000 range=[1013,1013]
+
+[T1009] FULL TABLE shift=G (diagnostic only; z vs random-order dihedral control).
+  R3=1+|B(T_G) u B(I_0) u B(I_G)| (dihedral generators); R4=1+|B(T_G) u B(I_0) u B(I_G) u B(I_Q)|;
+  sum_r=rT+rI0+rIG+rIQ (total individual pairs); ovlp=sum_r-4-(R4-1) overlapping breakpoint excess;
+  slck=rI0+rIG-1-rT (composition-bound slack, >=0).
+NATURAL/PUBLIC ORDERINGS:
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+lex_affine_xy                   1011   507  1011  1011  1012  1013 1.0000  3540 2524   505  1009   505  506   0.06 -264.84   0.23
+lex_affine_yx                   1010   291  1010  1011  1013  1013 1.0000  3322 2306   289  1006   289  290  -0.74 -378.53  -0.31
+lex_projective_xyz              1011   507  1010  1011  1012  1013 1.0000  3539 2523   505  1008   504  505   0.06 -264.84  -0.31
+lex_projective_zyx              1010   291  1010  1011  1013  1013 1.0000  3322 2306   289  1006   289  290  -0.74 -378.53  -0.31
+morton_xy                       1010   697  1009  1011  1013  1013 1.0000  3727 2711   693  1005   692  695  -0.74 -164.84  -0.86
+slope_external_offcurve         1011   288  1011  1012  1013  1013 1.0000  3322 2306   286  1008   286  287   0.06 -380.11   0.23
+recursive_affine_lines          1013   953  1010  1009  1013  1013 1.0000  3985 2969   952  1009   949  949   1.66 -30.11  -0.31
+
+[T1009] SIMULTANEOUS INVOLUTION ORDERINGS (public, involution-aware; diagnostic only):
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+sim_fold_neg_x                  1011     1  1011  1013  1013  1013 1.0000  3036 2020     0  1008     0    0   0.06 -531.16   0.23
+sim_fold_neg_y2                 1010     1  1010  1011  1013  1013 1.0000  3032 2016     0  1006     0    0  -0.74 -531.16  -0.31
+sim_fold_neg_by_IGxmin           905     1   905   993  1013  1013 1.0000  2804 1788     0   796     0    0 -84.55 -531.16 -57.73
+sim_fold_neg_by_IGxsum           886     1   886  1010  1013  1013 1.0000  2783 1767     0   758     0    0 -99.72 -531.16 -68.12
+sim_fold_IG_xmin                 846   846     1  1011   846  1013 1.0000  2704 1688   845     0     0    0 -131.65 -86.42 -552.05
+sim_fold_IG_xmax                 846   846     1  1009   846  1012 0.9990  2702 1687   845     0     0    0 -131.65 -86.42 -552.05
+sim_fold_IG_xsum                1011  1011     1  1006  1011  1013 1.0000  3029 2013  1010     0     0    0   0.06   0.42 -552.05
+sim_fold_IG_xprod               1012  1012     1  1009  1012  1013 1.0000  3034 2018  1011     0     0    0   0.86   0.95 -552.05
+sim_fold_IG_slope               1012  1012     1  1010  1012  1013 1.0000  3035 2019  1011     0     0    0   0.86   0.95 -552.05
+sim_fold_IG_ysum                1006  1006     1  1012  1006  1013 1.0000  3025 2009  1005     0     0    0  -3.93  -2.21 -552.05
+sim_both_xsum_x                 1012  1011   420  1009  1013  1013 1.0000  3452 2436  1010   418   418  418   0.86   0.42 -322.94
+sim_both_lexmin_x               1013  1013   507   993  1013  1013 1.0000  3526 2510  1012   506   506  506   1.66   1.47 -275.36
+
+[T1009] NATURAL SLOPE TIE-BREAK SIBLING (diagnostic; finite equal-slope ties by (y,x) instead of (x,y)):
+ordering                          rT   rI0   rIG   rIQ    R3    R4   R4/n sum_r ovlp  T&I0  T&IG   0&G slck     zT    zI0    zIG
+slope_external_offcurve_yx_tie  1008     3  1008  1012  1013  1013 1.0000  3031 2015     2  1002     2    2  -2.33 -530.11  -1.41
+  x=0 affine points V=2; exact I_0 run structure explained in option doc (r(I_0)=3; T_G/I_G/I_Q stay near n).
+
+INADMISSIBLE POSITIVE CONTROL (scalar orbit order; public Theta(n) orbit enumeration/table already solves the DLP lookup for Q):
+  scalar_orbit_control         rT=2 rI0=2 rIG=2 rIQ=2 R3=4 R4=5 sum_r=8 ovlp=0 shared(T,I0)=0 shared(T,IG)=0 shared(I0,IG)=0 slack=1
+  scalar pairings for T_G (r=2): [0,1011]->[1,1012](+); [1012,1012]->[0,0](+)
+
+[T1009] GENERATOR-SHIFT CONTROLS: G'=dG for d=2,5; I_{dG}(P)=dG-P
+ordering                       rT(G) rT(2G) rT(5G)   rI0 rIG(G) rI(2G) rI(5G)   rIQ
+scalar_orbit_control               2      2      2     2      2      2      2     2
+lex_affine_xy                   1011   1013   1012   507   1011   1012   1011  1011
+lex_affine_yx                   1010   1007   1009   291   1010   1006   1007  1011
+lex_projective_xyz              1011   1013   1012   507   1010   1012   1011  1011
+lex_projective_zyx              1010   1007   1009   291   1010   1006   1007  1011
+morton_xy                       1010   1012   1010   697   1009   1012   1009  1011
+slope_external_offcurve         1011   1008   1011   288   1011   1007   1009  1012
+recursive_affine_lines          1013   1012   1013   953   1010   1011   1007  1009
+sim_fold_neg_x                  1011   1013   1013     1   1011   1013   1013  1013
+sim_fold_neg_y2                 1010   1013   1013     1   1010   1013   1013  1011
+sim_fold_neg_by_IGxmin           905    952    991     1    905    952    991   993
+sim_fold_neg_by_IGxsum           886   1013   1013     1    886   1013   1013  1010
+sim_fold_IG_xmin                 846   1013   1013   846      1    846   1013  1011
+sim_fold_IG_xmax                 846   1008   1008   846      1    846   1006  1009
+sim_fold_IG_xsum                1011   1007   1011  1011      1   1011   1006  1006
+sim_fold_IG_xprod               1012   1012   1013  1012      1   1012   1011  1009
+sim_fold_IG_slope               1012   1011   1013  1012      1   1012   1011  1010
+sim_fold_IG_ysum                1006   1013   1013  1006      1   1006   1012  1012
+sim_both_xsum_x                 1012   1013   1012  1011    420   1013   1009  1009
+sim_both_lexmin_x               1013    981    990  1013    507   1010    990   993
+slope_external_offcurve_yx_tie  1008   1009   1012     3   1008   1009   1012  1012
+
+[T1009] TIE-BREAK SENSITIVITY (diagnostic): slope_external_offcurve with finite equal-slope ties by (y,x) instead of (x,y):
+  alt(y,x): rT=1008 rI0=3 rIG=1008 rIQ=1012 R3=1013 R4=1013
+  primary(x,y): rT=1011 rI0=288 rIG=1011 rIQ=1012
+  reversal control: reversed order gives identical (rT,rI0,rIG,rIQ) for checked natural/folded orders (exact adjacency invariance).
+
+[T1009] WALL-CLOCK TIMING (diagnostic only; counts deterministic; build/sort includes key evaluation + full sort):
+  ordering                           diag_build_sort_ms  measure_all_shifts_ms
+  scalar_orbit_control                            0.009                  5.325
+  lex_affine_xy                                   0.434                 11.812
+  lex_affine_yx                                   0.446                 10.400
+  lex_projective_xyz                              0.397                 10.629
+  lex_projective_zyx                              0.459                 10.270
+  morton_xy                                       2.910                 12.458
+  slope_external_offcurve                         1.436                 11.590
+  recursive_affine_lines                          4.437                 11.957
+  sim_fold_neg_x                                  1.012                  9.664
+  sim_fold_neg_y2                                 1.027                  9.672
+  sim_fold_neg_by_IGxmin                          1.731                  9.985
+  sim_fold_neg_by_IGxsum                          1.795                  9.972
+  sim_fold_IG_xmin                                1.661                 10.461
+  sim_fold_IG_xmax                                1.676                  9.249
+  sim_fold_IG_xsum                                2.026                  9.635
+  sim_fold_IG_xprod                               1.619                 10.181
+  sim_fold_IG_slope                               1.916                  9.812
+  sim_fold_IG_ysum                                1.643                  9.676
+  sim_both_xsum_x                                 2.251                  9.659
+  sim_both_lexmin_x                               2.739                 10.071
+  slope_external_offcurve_yx_tie                  1.039                 10.154
+
+[T1009] TWO-EDGE DELETION / COMPONENT CHECK (endpoint-qualified k=1,k_fix,n-1; exact BFS diagnostic):
+  ordering                 k pairs_before pairs_after size(Q) size(O)  pass
+  scalar_orbit_control     1            2           2       1    1012  PASS
+  scalar_orbit_control   701            2           3     701     312  PASS
+  scalar_orbit_control  1012            2           1    1012       1  PASS
+  lex_affine_xy            1         1011        1009       1    1012  PASS
+  lex_affine_xy          701         1011        1009     701     312  PASS
+  lex_affine_xy         1012         1011        1009    1012       1  PASS
+
+====================================================================================================
+PLANTED SIMULTANEOUS INTERVAL-EXCHANGE POSITIVE CONTROLS (n=107, T101 size)
+====================================================================================================
+Construction: choose a seeded random r_target-block affine permutation
+sigma of [0,n-1] (piecewise slope +/-1, arbitrary image-block order) and
+conjugate the standard dihedral action on Z/n: T:j->j+1, I_0:j->-j,
+I_G:j->1-j, I_Q:j->q-j (q=37).  Induced position permutation pi_M =
+sigma^{-1} o M o sigma.  Since r(sigma)<=r_target, r(sigma^{-1})<=r_target
+and r(M)=2, composition gives r(pi_M) <= 2*r_target (actual bound uses
+measured r(sigma)); pi_T is always a single n-cycle.  Ordering is
+arbitrary/inadmissible (uses scalar labels); positive control only.
+r_tgt  attmpt r_sig    rT   rI0   rIG   rIQ    R3    R4 sum_r bound2s all<=bnd
+    2       1     2     2     2     2     2     4     5     8       4     True
+    3       2     3     6     6     6     6    12    15    24       6     True
+    4       1     4     8     8     8     6    16    18    30       8     True
+    5       1     5     8    10    10    10    18    23    38      10     True
+    6       1     6    11    10    12    12    20    26    45      12     True
+    8       2     8    16    16    16    16    32    37    64      16     True
+   12       1    12    23    22    23    22    42    49    90      24     True
+   16       3    16    31    28    30    30    54    64   119      32     True
+
+====================================================================================================
+ABSTRACT DIHEDRAL ORDERING EXHAUSTIVE SEARCH (n=5,7; diagnostic only)
+====================================================================================================
+All orderings of Z/n; T:j->j+1, I_0:j->-j, I_G:j->1-j.  Affine =
+sequences a_i=(u*i+v) mod n, u!=0 (the scalar/cyclic orderings).
+n=5: min over all orderings of max(rI0,rIG,rT)=2; minimizers=20, of which affine=20; min rI0+rIG all=3, non-affine=4; non-affine example seq=(0, 2, 3, 4, 1) (rI0,rIG,rT)=(3, 1, 3)
+n=7: min over all orderings of max(rI0,rIG,rT)=2; minimizers=42, of which affine=42; min rI0+rIG all=3, non-affine=4; non-affine example seq=(0, 2, 3, 4, 5, 6, 1) (rI0,rIG,rT)=(3, 1, 3)
+Interpretation (small-n only, not a theorem for general n): achieving
+r<=2 for all three maps is equivalent to the cyclic/scalar ordering at
+n=5,7; non-affine folded orderings can achieve (3,1,3)/(1,3,3) but not
+(2,2,2).  The public coordinate-key orderings tested here do not find
+such bounded simultaneous complexity; scalar order requires Theta(n)
+orbit enumeration/table and is inadmissible.
+
+====================================================================================================
+R+2 SPLIT-BOUND CONTROL (planted single-cycle permutation n=15, r=5; both cuts interior)
+====================================================================================================
+n=15, r=5, planted attempt=109; pi=[7, 0, 1, 8, 9, 14, 13, 12, 11, 10, 6, 5, 4, 3, 2]
+pairs_before=5: [0,0]->[7,7](+); [1,2]->[0,1](+); [3,4]->[8,9](+); [5,9]->[10,14](-); [10,14]->[2,6](-)
+cut source vertices O_v=6, Q_v=8 (both strictly interior to non-singleton runs); forward step k=3; pairs_after=7=r+2=7; BFS size(Q)=3, size(O)=12 PASS
+  (Exact BFS expansion is small-n validation only; not AHT.)
+
+====================================================================================================
+SUMMARY ACROSS FIXTURES (diagnostic-only full tables; natural vs sim)
+====================================================================================================
+NATURAL/PUBLIC ORDERINGS (7 orderings x 3 fixtures): rows=21
+  rT/n range=[0.9813,1.0000] mean=0.9941
+  rI0/n range=[0.2843,0.9408] mean=0.4964
+  rIG/n range=[0.9626,1.0000] mean=0.9910
+  rIQ/n range=[0.9626,1.0000] mean=0.9896
+  R4_joint/n range=[1.0000,1.0000] mean=1.0000
+  R3_joint/n range=[0.9990,1.0000] mean=0.9999
+  min_r T/I0/IG/IQ over rows: T=105, I0=34, IG=103, IQ=103, R3=107, R4=107
+  max |z| vs random-order dihedral: T=1.68, I0=380.11, IG=1.43
+SIMULTANEOUS INVOLUTION PUBLIC ORDERINGS (12 x 3): rows=36
+  rT/n range=[0.8037,1.0000] mean=0.9401
+  rI0/n range=[0.0010,1.0000] mean=0.6301
+  rIG/n range=[0.0010,0.9980] mean=0.3901
+  rIQ/n range=[0.9207,1.0000] mean=0.9813
+  R4_joint/n range=[0.9824,1.0000] mean=0.9994
+  R3_joint/n range=[0.8037,1.0000] mean=0.9626
+  min_r T/I0/IG/IQ over rows: T=86, I0=1, IG=1, IQ=99, R3=86, R4=107
+  max |z| vs random-order dihedral: T=131.65, I0=531.16, IG=552.05
+ALT SLOPE TIE-BREAK SIBLING (1 x 3; natural diagnostic): rows=3
+  rT/n range=[0.9736,0.9951] mean=0.9864
+  rI0/n range=[0.0030,0.0280] mean=0.0133
+  rIG/n range=[0.9736,0.9951] mean=0.9864
+  rIQ/n range=[0.9533,0.9990] mean=0.9797
+  R4_joint/n range=[1.0000,1.0000] mean=1.0000
+  R3_joint/n range=[1.0000,1.0000] mean=1.0000
+  min_r T/I0/IG/IQ over rows: T=106, I0=2, IG=106, IQ=102, R3=107, R4=107
+  max |z| vs random-order dihedral: T=3.21, I0=530.11, IG=1.43
+
+KEY DIAGNOSTIC FACTS:
+* No tested natural/public ordering gives sublinear r(T_G): natural
+  rT/n in [0.9813,1.0000], rIG/n in [0.9626,1.0000]; involution-aware
+  public rows lower rT only to rT/n >= 0.8037 (still linear), and rIQ/n
+  >= 0.9207 in every public row.  Joint complexity stays linear too:
+  natural rows have R3/n >= 0.9990, R4/n=1.0000; across all public rows
+  R3/n >= 0.8037 and R4/n >= 0.9824.
+* Individual involutions CAN be made O(1) by public orderings:
+  (a) a fold construction makes either I_0 or I_G exactly the full
+      reversal i->n-1-i with r=1 (one affine pair, orientation -1);
+  (b) the natural sibling slope_external_offcurve_yx_tie makes I_0 have
+      r=2 (if no x=0 affine points: V=0, e.g. T211) or r=3 (if V>0,
+      e.g. T101/T1009 V=2: nonvertical reversal, vertical reversal,
+      singleton O); yet T_G and I_G stay near n and R3,R4 stay near n.
+  These are single-involution compressions, not simultaneous compression.
+* Folded identities: if r(I_G)=1 then T_G=I_G o I_0 has r(T_G)=r(I_0)
+  and B(T_G)=B(I_0) (R reversal cancels in differences); if r(I_0)=1
+  then r(T_G)=r(I_G) and B(I_G) is the reversal-reflection of B(T_G).
+  Hence folded orders share all of the smaller breakpoint set (T&I0 or
+  T&IG printed = r_other-1) but the surviving linear count is still
+  >=0.8037n; R3=r_other, R4 usually ~n because I_Q is not folded.
+* Exact composition bound r(T_G)<=r(I_0)+r(I_G)-1 holds with equality
+  for all folded rows and strict slack for natural rows; scalar control
+  has r=(2,2,2,2), R3=4, R4=5 (breakpoints of the four maps differ;
+  R_joint is not simply max_g r_g).
+* Random-order dihedral controls (random ordering of Z/n conjugated
+  action) match r_T/r_IG near n and give R4=n in all 40 trials; r_I0
+  is linear in primary natural orderings but the alt-slope tie gives a
+  public order making one involution O(1).
+* Planted simultaneous interval exchanges via conjugation by an exact
+  r_sig-block affine permutation give all r<=2*r_sig and joint R3/R4
+  growing with r_sig, validating the simultaneous measurement/controls.
+* r=Theta(n) is an empirical finite-toy statement (observed near-n
+  scaling on three sizes); no general asymptotic proof is claimed.
+
+
+COST ACCOUNTING / RANK-SELECT STATUS:
+* baseline natural/public orderings (lex affine xy/yx, lex projective
+  xyz/zyx, Morton xy, slope_external primary/alt, recursive affine
+  lines): key evaluation costs O(1) coordinate comparisons, O(log p)
+  bit ops (Morton), or O(1) field ops incl. one inversion (slope), or
+  O(log n) field ops (recursive lines); full diagnostic sort O(n log n)
+  time, O(n) memory; no admissible exact polylog rank/select supplied;
+  full sorted point table is diagnostic only.
+* involution-aware public orderings (sim_*): key evaluation requires
+  O(1) group/field ops per point (compute G-P or -P and symmetric pair
+  key; fold fixed point F=[(n+1)/2]G costs O(log n) group ops once);
+  full diagnostic sort O(n log n) time, O(n) memory; no admissible exact
+  polylog rank/select supplied.
+* scalar_orbit_control: INADMISSIBLE; public Theta(n) orbit enumeration/
+  table (which already gives rank(Q)=k, a DLP lookup).
+
+STOPPING RULE / SCOPE:
+Criteria 1-3 of Priority 3 triggered: observed near-n r and random-
+control scaling; no admissible sublinear/polylog rank/select supplied for
+the tested orderings; constructing a pairing description from a natural
+ordering would require the full sorted point table / O(n) orbit data.
+Criterion 4 (no method for recovering marked component weight) is NOT
+triggered: weighted AHT / orbit-label variant supplies component weights
+(cited oracle; not executed here).  No O(n^(1/3)) or ECDLP claim.
+
+Wall-clock runtime (inside script, excludes redirection): 0.872 s
+Counts deterministic (seeded RNG); timing columns/invoke header are
+wall-clock diagnostic; captured output should be UTF-8/ASCII without BOM.
+====================================================================================================

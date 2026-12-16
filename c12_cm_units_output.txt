@@ -1,0 +1,288 @@
+========================================================================
+C12-15 CM UNIT STEPS IN JOINT BASE-Y EXPANSION OF T=(A-1)I+BJ
+========================================================================
+
+[1] Unit algebra and covariance base sets
+  Eisenstein units in small box: [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)]
+  Gaussian units in small box: [(1, 0), (-1, 0), (0, 1), (0, -1)]
+  Eisenstein I+J=-J^2 unit: norm=1; Gaussian norm(1+i)=2, det(I+J)=2; norm(1-i)=2
+  rank2 effective bases: I=0, J/D(non-I)=1 beta base (raw index set size 3 each)
+  rank4 raw index-set sizes: E I=0 J=10 D=10; G I=0 J=10; union(J,D)=13 (E), union(J,Dplus)=18 (G)
+  effective rank4 C(mask): E I=0 J=10 D=10 J+D=13; G I=0 J=10 Dplus(illegal)=10 J+Dplus=18
+
+[2] Dynamic programming over residual/carry pairs
+    states residual (X,Y), places h=0..3, <=4 steps/place, digits odd |d|<=Y-2
+    Pareto vector (t, max_h1, max sum b_nu^2, sum_q, sum_b, max(q+b), dir_mask)
+  Y=5 ij  rank2: raw_multisets=495 base_prof=493 acts=[221, 213, 213, 213] states=[625, 625, 625, 193, 1] maxfront=[4, 3, 3, 2, 1] totalfront=[1049, 905, 905, 213, 1] raw_trans=[6609, 6361, 6169, 213, 0] time=0.033s
+  Y=5 ij  rank4: raw_multisets=495 base_prof=493 acts=[221, 213, 213, 213] states=[625, 625, 625, 193, 1] maxfront=[4, 4, 4, 2, 1] totalfront=[1053, 909, 909, 213, 1] raw_trans=[6609, 6361, 6169, 213, 0] time=0.034s
+  Y=5 ijd rank2: raw_multisets=1820 base_prof=1692 acts=[631, 613, 613, 613] states=[625, 625, 625, 337, 1] maxfront=[17, 11, 10, 4, 1] totalfront=[3803, 3127, 3091, 613, 1] raw_trans=[48413, 47033, 44093, 613, 0] time=0.176s
+  Y=5 ijd rank4: raw_multisets=1820 base_prof=1692 acts=[631, 613, 613, 613] states=[625, 625, 625, 337, 1] maxfront=[17, 11, 10, 4, 1] totalfront=[3811, 3143, 3107, 613, 1] raw_trans=[48413, 47033, 44093, 613, 0] time=0.175s
+  Y=7 ij  rank2: raw_multisets=1820 base_prof=1544 acts=[601, 585, 585, 585] states=[625, 625, 625, 377, 1] maxfront=[4, 4, 4, 3, 1] totalfront=[1037, 925, 925, 513, 1] raw_trans=[8209, 8009, 7945, 513, 0] time=0.085s
+  Y=7 ij  rank4: raw_multisets=1820 base_prof=1544 acts=[601, 585, 585, 585] states=[625, 625, 625, 377, 1] maxfront=[4, 4, 4, 3, 1] totalfront=[1037, 925, 925, 513, 1] raw_trans=[8209, 8009, 7945, 513, 0] time=0.081s
+  Y=7 ijd rank2: raw_multisets=7315 base_prof=5603 acts=[1873, 1819, 1819, 1819] states=[625, 625, 625, 545, 1] maxfront=[11, 9, 9, 7, 1] totalfront=[3503, 3027, 3027, 1511, 1] raw_trans=[63623, 61963, 60807, 1511, 0] time=0.355s
+  Y=7 ijd rank4: raw_multisets=7315 base_prof=5603 acts=[1873, 1819, 1819, 1819] states=[625, 625, 625, 545, 1] maxfront=[11, 9, 9, 7, 1] totalfront=[3503, 3027, 3027, 1511, 1] raw_trans=[63623, 61963, 60807, 1511, 0] time=0.365s
+  Y=9 ij  rank2: raw_multisets=4845 base_prof=3363 acts=[1169, 1145, 1145, 1145] states=[625, 625, 625, 513, 1] maxfront=[5, 5, 5, 4, 1] totalfront=[1181, 1077, 1077, 777, 1] raw_trans=[9689, 9485, 9469, 777, 0] time=0.149s
+  Y=9 ij  rank4: raw_multisets=4845 base_prof=3363 acts=[1169, 1145, 1145, 1145] states=[625, 625, 625, 513, 1] maxfront=[5, 5, 5, 4, 1] totalfront=[1181, 1077, 1077, 777, 1] raw_trans=[9689, 9485, 9469, 777, 0] time=0.169s
+  Y=9 ijd rank2: raw_multisets=20475 base_prof=12696 acts=[3811, 3715, 3715, 3715] states=[625, 625, 625, 613, 1] maxfront=[11, 10, 10, 8, 1] totalfront=[3683, 3315, 3315, 2301, 1] raw_trans=[73997, 72309, 71271, 2301, 0] time=0.676s
+  Y=9 ijd rank4: raw_multisets=20475 base_prof=12696 acts=[3811, 3715, 3715, 3715] states=[625, 625, 625, 613, 1] maxfront=[11, 10, 10, 8, 1] totalfront=[3683, 3315, 3315, 2301, 1] raw_trans=[73997, 72309, 71271, 2301, 0] time=0.656s
+
+[3] Exhaustive comparison over x=A-1, y=B in [-6,6]^2 (169 endpoints)
+    DP optima use balanced objective J_def = t + H1 + Emax/8 + Wsum/8 + C/2
+    Emax = e0_proxy maxima = (h0*Y^2 + 9*max sum b_nu^2)/Y^2, Wsum=sum term weights
+
+  Y=5 rank=2
+  variant                   avg_t  avg_h0  avg_H1 avg_Emax avg_Wsum  avg_C max_t max_H1 max_Emax max_Wsum max_C
+  ------------------------------------------------------------------------------------------------------------
+  eisen_units_D             2.213   3.432   0.888    8.693    11.22   0.92     4      1    14.00      34    1
+  eisen_axes(IJ)            2.769   4.544   0.852    8.941    17.01   0.92     4      1    14.00      34    1
+  gauss_allowed(IJ)         2.769   4.544   0.852    8.941    17.01   0.92     4      1    14.00      34    1
+  gauss_illegal_1pi*        2.213   3.432   0.888    8.693    11.22   0.92     4      1    14.00      34    1
+  pure_note_split           2.769   4.544   0.852   10.304    16.75   0.92     4      1    16.00      32    1
+  scalar_signed_C10         2.769   4.544   0.947   12.520    17.36   0.92     4      1    16.00      34    1
+  EU   vs EA  : t(<,=,>)(88, 81, 0) sum_t 374/468 | Emax(<,=,>)(60, 81, 28) | Wsum(<,=,>)(88, 81, 0) | C(<,=,>)(0, 169, 0)
+  EU   vs SIGN: t(<,=,>)(88, 81, 0) sum_t 374/468 | Emax(<,=,>)(114, 55, 0) | Wsum(<,=,>)(96, 59, 14) | C(<,=,>)(0, 169, 0)
+  EA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(96, 73, 0) | Wsum(<,=,>)(48, 89, 32) | C(<,=,>)(0, 169, 0)
+  SIGN vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(0, 113, 56) | Wsum(<,=,>)(0, 121, 48) | C(<,=,>)(0, 169, 0)
+  GA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(96, 73, 0) | Wsum(<,=,>)(48, 89, 32) | C(<,=,>)(0, 169, 0)
+  GA   vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(40, 129, 0) | Wsum(<,=,>)(0, 129, 40) | C(<,=,>)(0, 169, 0)
+  GI   vs GA  : t(<,=,>)(88, 81, 0) sum_t 374/468 | Emax(<,=,>)(60, 81, 28) | Wsum(<,=,>)(88, 81, 0) | C(<,=,>)(0, 169, 0)
+  objective conflicts EU: {'step_Emax_gt_lift_Emax': 82, 'step_H1_gt_h1min': 42, 'step_Wsum_gt_wmin': 28, 'step_fewer_Emax_higher': 82, 'step_t_lt_lift_t': 82}
+  objective conflicts GA: {'step_Emax_gt_lift_Emax': 20, 'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40, 'step_fewer_Emax_higher': 20, 'step_t_lt_lift_t': 20}
+  objective conflicts EA: {'step_Emax_gt_lift_Emax': 20, 'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40, 'step_fewer_Emax_higher': 20, 'step_t_lt_lift_t': 20}
+
+  Y=5 rank=4
+  variant                   avg_t  avg_h0  avg_H1 avg_Emax avg_Wsum  avg_C max_t max_H1 max_Emax max_Wsum max_C
+  ------------------------------------------------------------------------------------------------------------
+  eisen_units_D             2.260   3.527   0.840    8.635    24.15  10.01     4      1    14.00      52   13
+  eisen_axes(IJ)            2.769   4.544   0.852    8.941    29.47   9.23     4      1    14.00      52   10
+  gauss_allowed(IJ)         2.769   4.544   0.852    8.941    29.47   9.23     4      1    14.00      52   10
+  gauss_illegal_1pi*        2.521   4.047   0.840    8.406    27.05   9.23     4      1    14.00      52   10
+  pure_note_split           2.769   4.544   0.852   10.304    29.21   9.23     4      1    16.00      50   10
+  scalar_signed_C10         2.769   4.544   0.947   12.520    29.82   9.23     4      1    16.00      52   10
+  EU   vs EA  : t(<,=,>)(80, 89, 0) sum_t 382/468 | Emax(<,=,>)(60, 85, 24) | Wsum(<,=,>)(84, 85, 0) | C(<,=,>)(0, 125, 44)
+  EU   vs SIGN: t(<,=,>)(80, 89, 0) sum_t 382/468 | Emax(<,=,>)(114, 55, 0) | Wsum(<,=,>)(96, 59, 14) | C(<,=,>)(0, 125, 44)
+  EA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(96, 73, 0) | Wsum(<,=,>)(48, 89, 32) | C(<,=,>)(0, 169, 0)
+  SIGN vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(0, 113, 56) | Wsum(<,=,>)(0, 121, 48) | C(<,=,>)(0, 169, 0)
+  GA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(96, 73, 0) | Wsum(<,=,>)(48, 89, 32) | C(<,=,>)(0, 169, 0)
+  GA   vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(40, 129, 0) | Wsum(<,=,>)(0, 129, 40) | C(<,=,>)(0, 169, 0)
+  GI   vs GA  : t(<,=,>)(36, 133, 0) sum_t 426/468 | Emax(<,=,>)(38, 123, 8) | Wsum(<,=,>)(50, 119, 0) | C(<,=,>)(0, 169, 0)
+  objective conflicts EU: {'step_C_gt_minC': 52, 'step_Emax_gt_lift_Emax': 82, 'step_H1_gt_h1min': 42, 'step_Wsum_gt_wmin': 28, 'step_fewer_C_higher': 30, 'step_fewer_Emax_higher': 82, 'step_t_lt_bal_t': 8, 'step_t_lt_bal_t_bal_worse': 8, 'step_t_lt_lift_t': 82}
+  objective conflicts GA: {'step_Emax_gt_lift_Emax': 20, 'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40, 'step_fewer_Emax_higher': 20, 'step_t_lt_lift_t': 20}
+  objective conflicts EA: {'step_Emax_gt_lift_Emax': 20, 'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40, 'step_fewer_Emax_higher': 20, 'step_t_lt_lift_t': 20}
+  * illegal 1+i row/counts are a hypothetical control only (Gaussian nonunit; excluded).
+
+  Y=7 rank=2
+  variant                   avg_t  avg_h0  avg_H1 avg_Emax avg_Wsum  avg_C max_t max_H1 max_Emax max_Wsum max_C
+  ------------------------------------------------------------------------------------------------------------
+  eisen_units_D             2.130   3.266   0.888    6.490    10.40   0.92     3      1    14.00      20    1
+  eisen_axes(IJ)            2.769   4.544   0.852    6.788    17.01   0.92     4      1     9.59      34    1
+  gauss_allowed(IJ)         2.769   4.544   0.852    6.788    17.01   0.92     4      1     9.59      34    1
+  gauss_illegal_1pi*        2.130   3.266   0.888    6.490    10.40   0.92     3      1    14.00      20    1
+  pure_note_split           2.769   4.544   0.852    7.483    16.75   0.92     4      1    11.59      32    1
+  scalar_signed_C10         2.769   4.544   0.947   11.744    17.67   0.92     4      1    16.00      34    1
+  EU   vs EA  : t(<,=,>)(102, 67, 0) sum_t 360/468 | Emax(<,=,>)(66, 67, 36) | Wsum(<,=,>)(102, 67, 0) | C(<,=,>)(0, 169, 0)
+  EU   vs SIGN: t(<,=,>)(102, 67, 0) sum_t 360/468 | Emax(<,=,>)(126, 43, 0) | Wsum(<,=,>)(114, 47, 8) | C(<,=,>)(0, 169, 0)
+  EA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(120, 49, 0) | Wsum(<,=,>)(80, 65, 24) | C(<,=,>)(0, 169, 0)
+  SIGN vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(0, 49, 120) | Wsum(<,=,>)(0, 81, 88) | C(<,=,>)(0, 169, 0)
+  GA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(120, 49, 0) | Wsum(<,=,>)(80, 65, 24) | C(<,=,>)(0, 169, 0)
+  GA   vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(40, 129, 0) | Wsum(<,=,>)(0, 129, 40) | C(<,=,>)(0, 169, 0)
+  GI   vs GA  : t(<,=,>)(102, 67, 0) sum_t 360/468 | Emax(<,=,>)(66, 67, 36) | Wsum(<,=,>)(102, 67, 0) | C(<,=,>)(0, 169, 0)
+  objective conflicts EU: {'step_Emax_gt_lift_Emax': 64, 'step_H1_gt_h1min': 42, 'step_Wsum_gt_wmin': 26, 'step_fewer_Emax_higher': 64, 'step_t_lt_lift_t': 64}
+  objective conflicts GA: {'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40}
+  objective conflicts EA: {'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40}
+
+  Y=7 rank=4
+  variant                   avg_t  avg_h0  avg_H1 avg_Emax avg_Wsum  avg_C max_t max_H1 max_Emax max_Wsum max_C
+  ------------------------------------------------------------------------------------------------------------
+  eisen_units_D             2.166   3.337   0.864    6.435    23.16  10.19     3      1    14.00      38   13
+  eisen_axes(IJ)            2.769   4.544   0.852    6.788    29.47   9.23     4      1     9.59      52   10
+  gauss_allowed(IJ)         2.769   4.544   0.852    6.788    29.47   9.23     4      1     9.59      52   10
+  gauss_illegal_1pi*        2.485   3.976   0.840    6.426    26.73   9.23     4      1    12.00      52   10
+  pure_note_split           2.769   4.544   0.852    7.483    29.21   9.23     4      1    11.59      50   10
+  scalar_signed_C10         2.769   4.544   0.947   11.744    30.13   9.23     4      1    16.00      52   10
+  EU   vs EA  : t(<,=,>)(96, 73, 0) sum_t 366/468 | Emax(<,=,>)(64, 71, 34) | Wsum(<,=,>)(98, 71, 0) | C(<,=,>)(0, 115, 54)
+  EU   vs SIGN: t(<,=,>)(96, 73, 0) sum_t 366/468 | Emax(<,=,>)(126, 43, 0) | Wsum(<,=,>)(114, 47, 8) | C(<,=,>)(0, 115, 54)
+  EA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(120, 49, 0) | Wsum(<,=,>)(80, 65, 24) | C(<,=,>)(0, 169, 0)
+  SIGN vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(0, 49, 120) | Wsum(<,=,>)(0, 81, 88) | C(<,=,>)(0, 169, 0)
+  GA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(120, 49, 0) | Wsum(<,=,>)(80, 65, 24) | C(<,=,>)(0, 169, 0)
+  GA   vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(40, 129, 0) | Wsum(<,=,>)(0, 129, 40) | C(<,=,>)(0, 169, 0)
+  GI   vs GA  : t(<,=,>)(42, 127, 0) sum_t 420/468 | Emax(<,=,>)(40, 117, 12) | Wsum(<,=,>)(56, 113, 0) | C(<,=,>)(0, 169, 0)
+  objective conflicts EU: {'step_C_gt_minC': 60, 'step_Emax_gt_lift_Emax': 64, 'step_H1_gt_h1min': 42, 'step_Wsum_gt_wmin': 26, 'step_fewer_C_higher': 28, 'step_fewer_Emax_higher': 64, 'step_t_lt_bal_t': 6, 'step_t_lt_bal_t_bal_worse': 6, 'step_t_lt_lift_t': 64}
+  objective conflicts GA: {'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40}
+  objective conflicts EA: {'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40}
+
+  Y=9 rank=2
+  variant                   avg_t  avg_h0  avg_H1 avg_Emax avg_Wsum  avg_C max_t max_H1 max_Emax max_Wsum max_C
+  ------------------------------------------------------------------------------------------------------------
+  eisen_units_D             2.083   3.172   0.888    5.458     9.95   0.92     3      1    12.00      19    1
+  eisen_axes(IJ)            2.769   4.544   0.852    5.943    16.96   0.92     4      1     9.78      33    1
+  gauss_allowed(IJ)         2.769   4.544   0.852    5.943    16.96   0.92     4      1     9.78      33    1
+  gauss_illegal_1pi*        2.083   3.172   0.888    5.458     9.95   0.92     3      1    12.00      19    1
+  pure_note_split           2.769   4.544   0.852    6.322    16.75   0.92     4      1     9.78      32    1
+  scalar_signed_C10         2.769   4.544   0.947   11.424    17.98   0.92     4      1    16.00      34    1
+  EU   vs EA  : t(<,=,>)(110, 59, 0) sum_t 352/468 | Emax(<,=,>)(88, 59, 22) | Wsum(<,=,>)(110, 59, 0) | C(<,=,>)(0, 169, 0)
+  EU   vs SIGN: t(<,=,>)(110, 59, 0) sum_t 352/468 | Emax(<,=,>)(126, 43, 0) | Wsum(<,=,>)(122, 47, 0) | C(<,=,>)(0, 169, 0)
+  EA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(120, 49, 0) | Wsum(<,=,>)(100, 69, 0) | C(<,=,>)(0, 169, 0)
+  SIGN vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(0, 49, 120) | Wsum(<,=,>)(0, 49, 120) | C(<,=,>)(0, 169, 0)
+  GA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(120, 49, 0) | Wsum(<,=,>)(100, 69, 0) | C(<,=,>)(0, 169, 0)
+  GA   vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(36, 133, 0) | Wsum(<,=,>)(0, 133, 36) | C(<,=,>)(0, 169, 0)
+  GI   vs GA  : t(<,=,>)(110, 59, 0) sum_t 352/468 | Emax(<,=,>)(88, 59, 22) | Wsum(<,=,>)(110, 59, 0) | C(<,=,>)(0, 169, 0)
+  objective conflicts EU: {'step_Emax_gt_lift_Emax': 22, 'step_H1_gt_h1min': 42, 'step_Wsum_gt_wmin': 22, 'step_fewer_Emax_higher': 22, 'step_t_lt_lift_t': 22}
+  objective conflicts GA: {'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40}
+  objective conflicts EA: {'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40}
+
+  Y=9 rank=4
+  variant                   avg_t  avg_h0  avg_H1 avg_Emax avg_Wsum  avg_C max_t max_H1 max_Emax max_Wsum max_C
+  ------------------------------------------------------------------------------------------------------------
+  eisen_units_D             2.107   3.219   0.864    5.482    22.60  10.30     3      1    12.00      37   13
+  eisen_axes(IJ)            2.769   4.544   0.852    5.943    29.42   9.23     4      1     9.78      51   10
+  gauss_allowed(IJ)         2.769   4.544   0.852    5.943    29.42   9.23     4      1     9.78      51   10
+  gauss_illegal_1pi*        2.462   3.929   0.840    5.600    26.49   9.23     4      1    12.00      51   10
+  pure_note_split           2.769   4.544   0.852    6.322    29.21   9.23     4      1     9.78      50   10
+  scalar_signed_C10         2.769   4.544   0.947   11.424    30.44   9.23     4      1    16.00      52   10
+  EU   vs EA  : t(<,=,>)(106, 63, 0) sum_t 356/468 | Emax(<,=,>)(86, 61, 22) | Wsum(<,=,>)(108, 61, 0) | C(<,=,>)(0, 109, 60)
+  EU   vs SIGN: t(<,=,>)(106, 63, 0) sum_t 356/468 | Emax(<,=,>)(126, 43, 0) | Wsum(<,=,>)(122, 47, 0) | C(<,=,>)(0, 109, 60)
+  EA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(120, 49, 0) | Wsum(<,=,>)(100, 69, 0) | C(<,=,>)(0, 169, 0)
+  SIGN vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(0, 49, 120) | Wsum(<,=,>)(0, 49, 120) | C(<,=,>)(0, 169, 0)
+  GA   vs SIGN: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(120, 49, 0) | Wsum(<,=,>)(100, 69, 0) | C(<,=,>)(0, 169, 0)
+  GA   vs NOTE: t(<,=,>)(0, 169, 0) sum_t 468/468 | Emax(<,=,>)(36, 133, 0) | Wsum(<,=,>)(0, 133, 36) | C(<,=,>)(0, 169, 0)
+  GI   vs GA  : t(<,=,>)(46, 123, 0) sum_t 416/468 | Emax(<,=,>)(46, 113, 10) | Wsum(<,=,>)(60, 109, 0) | C(<,=,>)(0, 169, 0)
+  objective conflicts EU: {'step_C_gt_minC': 64, 'step_Emax_gt_lift_Emax': 22, 'step_H1_gt_h1min': 42, 'step_Wsum_gt_wmin': 22, 'step_fewer_C_higher': 12, 'step_fewer_Emax_higher': 22, 'step_t_lt_bal_t': 4, 'step_t_lt_bal_t_bal_worse': 4, 'step_t_lt_lift_t': 22}
+  objective conflicts GA: {'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40}
+  objective conflicts EA: {'step_H1_gt_h1min': 16, 'step_Wsum_gt_wmin': 40}
+
+[4] Exact controls with reconstructed chains (Y=5, rank as stated)
+    steps are (place, direction, digit); endpoint=(A-1,B)
+  [A fewer-steps-higher-lift EIS-rank2] ep=(-6, -1) rule=steps:
+    steps=[(0, 'D', -1), (1, 'I', -1)]
+    prefixes=[(0, 0), (-1, -1), (-6, -1)]
+    t=2 h0=3 H1=1 Eq=25 Emax=12.00 (num=300/25) Wsum=8 Wmax=4 C=1 mask=0b101 max|d|=1 max_inter=6 distinct_inter=3
+  [A fewer-steps-higher-lift EIS-rank2] ep=(-6, -1) rule=lift:
+    steps=[(0, 'I', -3), (0, 'I', -3), (0, 'J', -1)]
+    prefixes=[(0, 0), (-3, 0), (-6, 0), (-6, -1)]
+    t=3 h0=5 H1=1 Eq=9 Emax=8.24 (num=206/25) Wsum=18 Wmax=6 C=1 mask=0b11 max|d|=3 max_inter=6 distinct_inter=4
+  [A fewer-steps-higher-lift EIS-rank2] ep=(-6, -1) rule=balanced:
+    steps=[(0, 'D', -1), (1, 'I', -1)]
+    prefixes=[(0, 0), (-1, -1), (-6, -1)]
+    t=2 h0=3 H1=1 Eq=25 Emax=12.00 (num=300/25) Wsum=8 Wmax=4 C=1 mask=0b101 max|d|=1 max_inter=6 distinct_inter=3
+  [B fewer-steps-higher-H1 GAD-rank2] ep=(3, 0) rule=steps:
+    steps=[(0, 'I', 3)]
+    prefixes=[(0, 0), (3, 0)]
+    t=1 h0=1 H1=1 Eq=9 Emax=4.24 (num=106/25) Wsum=2 Wmax=2 C=0 mask=0b1 max|d|=3 max_inter=3 distinct_inter=2
+  [B fewer-steps-higher-H1 GAD-rank2] ep=(3, 0) rule=h1:
+    steps=[(0, 'I', 1), (0, 'I', 1), (0, 'I', 1)]
+    prefixes=[(0, 0), (1, 0), (2, 0), (3, 0)]
+    t=3 h0=5 H1=0 Eq=0 Emax=5.00 (num=125/25) Wsum=15 Wmax=5 C=0 mask=0b1 max|d|=1 max_inter=3 distinct_inter=4
+  [B fewer-steps-higher-H1 GAD-rank2] ep=(3, 0) rule=balanced:
+    steps=[(0, 'I', 3)]
+    prefixes=[(0, 0), (3, 0)]
+    t=1 h0=1 H1=1 Eq=9 Emax=4.24 (num=106/25) Wsum=2 Wmax=2 C=0 mask=0b1 max|d|=3 max_inter=3 distinct_inter=2
+  [C fewer-steps-more-bases EIS-rank4] ep=(-3, -2) rule=steps:
+    steps=[(0, 'J', 1), (0, 'D', -3)]
+    prefixes=[(0, 0), (0, 1), (-3, -2)]
+    t=2 h0=3 H1=1 Eq=9 Emax=6.24 (num=156/25) Wsum=27 Wmax=14 C=13 mask=0b110 max|d|=3 max_inter=3 distinct_inter=3
+  [C fewer-steps-more-bases EIS-rank4] ep=(-3, -2) rule=balanced:
+    steps=[(0, 'I', -1), (0, 'D', -1), (0, 'D', -1)]
+    prefixes=[(0, 0), (-1, 0), (-2, -1), (-3, -2)]
+    t=3 h0=5 H1=0 Eq=0 Emax=5.00 (num=125/25) Wsum=35 Wmax=15 C=10 mask=0b101 max|d|=1 max_inter=3 distinct_inter=4
+  [C fewer-steps-more-bases EIS-rank4] ep=(-3, -2) rule=weight:
+    steps=[(0, 'J', 1), (0, 'D', -3)]
+    prefixes=[(0, 0), (0, 1), (-3, -2)]
+    t=2 h0=3 H1=1 Eq=9 Emax=6.24 (num=156/25) Wsum=27 Wmax=14 C=13 mask=0b110 max|d|=3 max_inter=3 distinct_inter=3
+  [C fewer-steps-more-bases EIS-rank4] ep=(-3, -2) rule=lift:
+    steps=[(0, 'I', -1), (0, 'D', -1), (0, 'D', -1)]
+    prefixes=[(0, 0), (-1, 0), (-2, -1), (-3, -2)]
+    t=3 h0=5 H1=0 Eq=0 Emax=5.00 (num=125/25) Wsum=35 Wmax=15 C=10 mask=0b101 max|d|=1 max_inter=3 distinct_inter=4
+  [D diagonal-gain EIS-rank2] ep=(1, 1) rule=steps:
+    steps=[(0, 'D', 1)]
+    prefixes=[(0, 0), (1, 1)]
+    t=1 h0=1 H1=0 Eq=0 Emax=1.00 (num=25/25) Wsum=2 Wmax=2 C=1 mask=0b100 max|d|=1 max_inter=1 distinct_inter=2
+  [D axes-control EIS-rank2] ep=(1, 1) rule=steps:
+    steps=[(0, 'I', 1), (0, 'J', 1)]
+    prefixes=[(0, 0), (1, 0), (1, 1)]
+    t=2 h0=3 H1=0 Eq=0 Emax=3.00 (num=75/25) Wsum=7 Wmax=4 C=1 mask=0b11 max|d|=1 max_inter=1 distinct_inter=3
+  [D diagonal-gain EIS-rank4] ep=(1, 2) rule=steps:
+    steps=[(0, 'J', 1), (0, 'D', 1)]
+    prefixes=[(0, 0), (0, 1), (1, 2)]
+    t=2 h0=3 H1=0 Eq=0 Emax=3.00 (num=75/25) Wsum=26 Wmax=13 C=13 mask=0b110 max|d|=1 max_inter=2 distinct_inter=3
+  [E1 gauss-allowed-rank2] ep=(1, 1) rule=steps:
+    steps=[(0, 'I', 1), (0, 'J', 1)]
+    prefixes=[(0, 0), (1, 0), (1, 1)]
+    t=2 h0=3 H1=0 Eq=0 Emax=3.00 (num=75/25) Wsum=7 Wmax=4 C=1 mask=0b11 max|d|=1 max_inter=1 distinct_inter=3
+  [E2 gauss-ILLEGAL-1+i-rank2] ep=(1, 1) rule=steps:
+    steps=[(0, 'D', 1)]
+    prefixes=[(0, 0), (1, 1)]
+    t=1 h0=1 H1=0 Eq=0 Emax=1.00 (num=25/25) Wsum=2 Wmax=2 C=1 mask=0b100 max|d|=1 max_inter=1 distinct_inter=2
+  [E3 gauss-allowed-actual-Frob] ep=(-4, 2) rule=balanced:
+    steps=[(0, 'I', -3), (0, 'I', -1), (0, 'J', 1), (0, 'J', 1)]
+    prefixes=[(0, 0), (-3, 0), (-4, 0), (-4, 1), (-4, 2)]
+    t=4 h0=7 H1=1 Eq=9 Emax=10.24 (num=256/25) Wsum=31 Wmax=8 C=1 mask=0b11 max|d|=3 max_inter=4 distinct_inter=5
+  [E4 gauss-ILLEGAL-1+i-actual-Frob] ep=(-4, 2) rule=balanced:
+    steps=[(0, 'I', -3), (0, 'J', 3), (0, 'D', -1)]
+    prefixes=[(0, 0), (-3, 0), (-3, 3), (-4, 2)]
+    t=3 h0=5 H1=1 Eq=9 Emax=8.24 (num=206/25) Wsum=19 Wmax=7 C=1 mask=0b111 max|d|=3 max_inter=4 distinct_inter=4
+
+[5] Finite-field net verification
+========================================================================
+FINITE-FIELD NET VERIFICATION (Y=5, unit steps, diagonal D=-J^2)
+========================================================================
+
+-- j0 E/F7 rank2: p=7, #E=12, cols=[(1, 3), (2, 3)], endpoint T=(-4,-2) --
+  DP chain (j0 E/F7 rank2, t=3, h0=5, H1=1, Emax=8.24, C=1):
+    steps (place,dir,digit): [(0, 'I', -3), (0, 'J', -1), (0, 'D', -1)]
+    intermediate endpoints (I,J): [(0, 0), (-3, 0), (-3, -1), (-4, -2)]
+  unit covariance checks: 48 (grid radius 2)
+  step-factorization checks: 75
+  C-composition cross-checks: 27
+  gate support: vecs=25 sols=3 nons=22 fails=0 sol_pzero=0 nons_pzero=2 K_nons=0
+  v=0 value=1 expected(-Z1)=1; nonann telescope ok=22 skip=3
+
+-- j0 E/F13 rank4: p=13, #E=19, cols=[(1, 4), (3, 4), (2, 6), (6, 6)], endpoint T=(-5,-3) --
+  DP chain (j0 E/F13 rank4, t=3, h0=5, H1=1, Emax=8.24, C=10):
+    steps (place,dir,digit): [(0, 'I', -1), (0, 'I', -1), (0, 'D', -3)]
+    intermediate endpoints (I,J): [(0, 0), (-1, 0), (-2, 0), (-5, -3)]
+  unit covariance checks: 160 (grid radius 1)
+  step-factorization checks: 243
+  C-composition cross-checks: 27
+  gate support: vecs=113 sols=33 nons=80 fails=0 sol_pzero=0 nons_pzero=9 K_nons=0
+  v=0 value=5 expected(-Z1)=5; nonann telescope ok=80 skip=33
+
+-- j1728 E/F13 rank2: p=13, #E=20, cols=[(2, 6), (11, 9)], endpoint T=(-4,2) --
+  DP chain (j1728 E/F13 rank2, t=4, h0=7, H1=1, Emax=10.24, C=1):
+    steps (place,dir,digit): [(0, 'I', -3), (0, 'I', -1), (0, 'J', 1), (0, 'J', 1)]
+    intermediate endpoints (I,J): [(0, 0), (-3, 0), (-4, 0), (-4, 1), (-4, 2)]
+  unit covariance checks: 24 (grid radius 2)
+  step-factorization checks: 100
+  C-composition cross-checks: 36
+  gate support: vecs=25 sols=1 nons=24 fails=0 sol_pzero=0 nons_pzero=2 K_nons=0
+  v=0 value=1 expected(-Z1)=1; nonann telescope ok=24 skip=1
+
+-- j1728 E/F29 rank4: p=29, #E=40, cols=[(1, 11), (28, 13), (2, 4), (27, 10)], endpoint T=(-6,2) --
+  DP chain (j1728 E/F29 rank4, t=4, h0=7, H1=1, Emax=10.24, C=10):
+    steps (place,dir,digit): [(0, 'I', -3), (0, 'I', -3), (0, 'J', 1), (0, 'J', 1)]
+    intermediate endpoints (I,J): [(0, 0), (-3, 0), (-6, 0), (-6, 1), (-6, 2)]
+  unit covariance checks: 80 (grid radius 1)
+  step-factorization checks: 324
+  C-composition cross-checks: 36
+  gate support: vecs=107 sols=25 nons=82 fails=0 sol_pzero=0 nons_pzero=12 K_nons=0
+  v=0 value=7 expected(-Z1)=7; nonann telescope ok=82 skip=25
+
+-- Gaussian nonunit 1+i exclusion tests (E/F29 y^2=x^3+4x, i=17) --
+  #E=40, affine image of [1+i] has size 20 (< 39), T2=(0,0) maps to O
+  unit-style covariance for 1+i: ok=6 fails=14 skip=5 (example [((-2, -2), 16, 14), ((-2, 0), 22, 12), ((-2, 1), 20, 28)])
+
+[6] Summary totals
+  DP runs: 12 (Y in [5, 7, 9] x kind ij/ijd x rank 2/4)
+  endpoints per run: 169 (x,y in [-6,6])
+  total DP profile/states stats:
+    acts per place range: 213 .. 3811
+    max Pareto front over all layers: 17
+    DP wall time sum: 2.953 s
+  finite-field cases: 4
+    j0 E/F7 rank2          vecs=25 sols=3 nons=22 fails=0 chain_t=3 h0=5 H1=1 Emax=8.24 C=1
+    j0 E/F13 rank4         vecs=113 sols=33 nons=80 fails=0 chain_t=3 h0=5 H1=1 Emax=8.24 C=10
+    j1728 E/F13 rank2      vecs=25 sols=1 nons=24 fails=0 chain_t=4 h0=7 H1=1 Emax=10.24 C=1
+    j1728 E/F29 rank4      vecs=107 sols=25 nons=82 fails=0 chain_t=4 h0=7 H1=1 Emax=10.24 C=10
+  TOTAL ASSERTIONS: checks=1847 fails=0
+  Runtime: 3.229 s
+VERDICT: ALL C12-15 CM-UNIT CHECKS PASSED

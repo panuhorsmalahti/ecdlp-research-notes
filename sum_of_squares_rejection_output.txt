@@ -1,0 +1,45 @@
+﻿SOS/PC/Groebner rejection toy (tiny brute-force/stand-in; not m=5/6)
+Curve T101: p=101, a=59, b=6, n=107; S seeded sample of x(E(F_p))
+
+[T101] p=101 n=107 m=2 B=2 grid=4 seed=12345 reachable_T=4 unreachable_T=97 targets_checked=101
+  F_p SOS collapse: -1=0^2+91^2 mod 101; scalar 3-square identity all t in F_101: True; degree-0 constant SOS would 'refute' all 101 targets (both reachable and unreachable) -> vacuous/unsound
+  reachable T=44: grid_zeros=2; NS/PC/Macaulay certificate: NONE (ideal proper); witness x=(51, 85) with F_T(x)=0 mod 101; F_T_terms=9; Delta=4; moment_dim_at_degB=C(2+2,2)=6 vs grid=4
+  unreachable T=0: grid_zeros=0; degU=2; Dmin=6 (>=B=2); supp(U)=4/4; NS_supports: A=4, V_i=[6, 4], total=14; assembled_NS_terms=50; F_T_terms=5, g_S_terms=3; dense_Macaulay_cols=C(D+m,m)=28; moment_dim_at_degB=6
+    direct linear check T=0: multiplier degree 1 (cert deg 5) inconsistent=True; degree 2 (cert deg 6) consistent=True
+  unreachable T=1: grid_zeros=0; degU=2; Dmin=6 (>=B=2); supp(U)=4/4; NS_supports: A=4, V_i=[8, 4], total=16; assembled_NS_terms=72; F_T_terms=9, g_S_terms=3; dense_Macaulay_cols=C(D+m,m)=28; moment_dim_at_degB=6
+  elapsed_s=0.10
+
+[T101] p=101 n=107 m=2 B=3 grid=9 seed=111 reachable_T=9 unreachable_T=92 targets_checked=101
+  F_p SOS collapse: -1=0^2+91^2 mod 101; scalar 3-square identity all t in F_101: True; degree-0 constant SOS would 'refute' all 101 targets (both reachable and unreachable) -> vacuous/unsound
+  reachable T=16: grid_zeros=1; NS/PC/Macaulay certificate: NONE (ideal proper); witness x=(100, 100) with F_T(x)=0 mod 101; F_T_terms=9; Delta=4; moment_dim_at_degB=C(3+2,2)=10 vs grid=9
+  unreachable T=0: grid_zeros=0; degU=4; Dmin=8 (>=B=3); supp(U)=9/9; NS_supports: A=9, V_i=[7, 6], total=22; assembled_NS_terms=97; F_T_terms=5, g_S_terms=4; dense_Macaulay_cols=C(D+m,m)=45; moment_dim_at_degB=10
+    direct linear check T=0: multiplier degree 3 (cert deg 7) inconsistent=True; degree 4 (cert deg 8) consistent=True
+  unreachable T=1: grid_zeros=0; degU=4; Dmin=8 (>=B=3); supp(U)=9/9; NS_supports: A=9, V_i=[10, 6], total=25; assembled_NS_terms=145; F_T_terms=9, g_S_terms=4; dense_Macaulay_cols=C(D+m,m)=45; moment_dim_at_degB=10
+  elapsed_s=0.01
+
+[T101] p=101 n=107 m=2 B=4 grid=16 seed=222 reachable_T=14 unreachable_T=87 targets_checked=101
+  F_p SOS collapse: -1=0^2+91^2 mod 101; scalar 3-square identity all t in F_101: True; degree-0 constant SOS would 'refute' all 101 targets (both reachable and unreachable) -> vacuous/unsound
+  reachable T=5: grid_zeros=2; NS/PC/Macaulay certificate: NONE (ideal proper); witness x=(30, 35) with F_T(x)=0 mod 101; F_T_terms=9; Delta=4; moment_dim_at_degB=C(4+2,2)=15 vs grid=16
+  unreachable T=0: grid_zeros=0; degU=6; Dmin=10 (>=B=4); supp(U)=16/16; NS_supports: A=16, V_i=[10, 8], total=34; assembled_NS_terms=170; F_T_terms=5, g_S_terms=5; dense_Macaulay_cols=C(D+m,m)=66; moment_dim_at_degB=15
+    direct linear check T=0: multiplier degree 5 (cert deg 9) inconsistent=True; degree 6 (cert deg 10) consistent=True
+  unreachable T=1: grid_zeros=0; degU=6; Dmin=10 (>=B=4); supp(U)=15/16; NS_supports: A=15, V_i=[12, 8], total=35; assembled_NS_terms=235; F_T_terms=9, g_S_terms=5; dense_Macaulay_cols=C(D+m,m)=66; moment_dim_at_degB=15
+  elapsed_s=0.02
+
+[T101] p=101 n=107 m=3 B=2 grid=8 seed=12345 reachable_T=8 unreachable_T=93 targets_checked=101
+  F_p SOS collapse: -1=0^2+91^2 mod 101; scalar 3-square identity all t in F_101: True; degree-0 constant SOS would 'refute' all 101 targets (both reachable and unreachable) -> vacuous/unsound
+  reachable T=9: grid_zeros=3; NS/PC/Macaulay certificate: NONE (ideal proper); witness x=(51, 85, 85) with F_T(x)=0 mod 101; F_T_terms=121; Delta=12; moment_dim_at_degB=C(2+3,3)=10 vs grid=8
+  unreachable T=0: grid_zeros=0; degU=3; Dmin=15 (>=B=2); supp(U)=8/8; NS_supports: A=8, V_i=[127, 48, 16], total=199; assembled_NS_terms=1277; F_T_terms=88, g_S_terms=3; dense_Macaulay_cols=C(D+m,m)=816; moment_dim_at_degB=10
+    direct linear check T=0: multiplier degree 2 (cert deg 14) inconsistent=True; degree 3 (cert deg 15) consistent=True
+  unreachable T=1: grid_zeros=0; degU=3; Dmin=15 (>=B=2); supp(U)=8/8; NS_supports: A=8, V_i=[144, 48, 16], total=216; assembled_NS_terms=1624; F_T_terms=125, g_S_terms=3; dense_Macaulay_cols=C(D+m,m)=816; moment_dim_at_degB=10
+  elapsed_s=1.33
+
+[T101] p=101 n=107 m=3 B=3 grid=27 seed=12346 reachable_T=18 unreachable_T=83 targets_checked=101
+  F_p SOS collapse: -1=0^2+91^2 mod 101; scalar 3-square identity all t in F_101: True; degree-0 constant SOS would 'refute' all 101 targets (both reachable and unreachable) -> vacuous/unsound
+  reachable T=2: grid_zeros=3; NS/PC/Macaulay certificate: NONE (ideal proper); witness x=(57, 57, 55) with F_T(x)=0 mod 101; F_T_terms=125; Delta=12; moment_dim_at_degB=C(3+3,3)=20 vs grid=27
+  unreachable T=0: grid_zeros=0; degU=6; Dmin=18 (>=B=3); supp(U)=27/27; NS_supports: A=27, V_i=[178, 84, 35], total=324; assembled_NS_terms=3564; F_T_terms=88, g_S_terms=4; dense_Macaulay_cols=C(D+m,m)=1330; moment_dim_at_degB=20
+    direct linear check T=0: multiplier degree 5 (cert deg 17) inconsistent=True; degree 6 (cert deg 18) consistent=True
+  unreachable T=1: grid_zeros=0; degU=6; Dmin=18 (>=B=3); supp(U)=27/27; NS_supports: A=27, V_i=[194, 83, 36], total=340; assembled_NS_terms=4627; F_T_terms=125, g_S_terms=4; dense_Macaulay_cols=C(D+m,m)=1330; moment_dim_at_degB=20
+  elapsed_s=0.33
+
+total_runtime_s=1.80
+Scope: tiny p=101,m=2/3,B<=4 brute-force/stand-in; no DLP, no m=5/6 run, no asymptotic algorithm claim.

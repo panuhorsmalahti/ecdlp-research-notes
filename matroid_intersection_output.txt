@@ -1,0 +1,355 @@
+MATROID INTERSECTION TOY STUDY (exact, deterministic)
+Command: python matroid_intersection_toy.py
+Seed tag: MATROID_INTERSECTION_TOY_V1_20261216
+Python: 3.13.14
+
+==============================================================================
+1. FIXTURES (all validated: p,n prime; #E=n; nG=O; Hasse)
+==============================================================================
+name    p    a    b    n   b_bits  ceil(n^(1/3))   G
+T11      11    1    5   11     4       2.2240       (0, 4)
+T17      17    1    3   17     5       2.5713       (2, 8)
+T23      23    5    3   23     5       2.8439       (0, 7)
+T101    101   59    6  107     7       4.7475       (78, 4)
+
+==============================================================================
+2. MATROID-INTERSECTION ALGORITHM SELF-TEST
+==============================================================================
+explicit regression F_5 b=3 counterexample: returned=(0, 3, 4) brute_max=3 feasible_M1=True feasible_M2=True pass=True
+independent randomized stress: trials=1000 checked=1001 mismatches=0 passed=1001
+  partition_x_linear_noaux: trials=400 passed=400 mismatches=0
+  partition_x_linear_aux1: trials=300 passed=300 mismatches=0
+  partition_x_linear_F2: trials=200 passed=200 mismatches=0
+  linear_x_linear: trials=100 passed=100 mismatches=0
+(augmenting-path max common independent size and feasibility in both
+ matroids vs exhaustive subset search; regression is the audit F5
+ b=3 counterexample)
+
+==============================================================================
+3. DIVISOR / LOW-DEGREE DETERMINANT BARRIER TABLE
+==============================================================================
+Model notation:
+  A(D): affine entries span monomials x^m y^n, m+n<=D; targets k=1..n-1
+  P(D): homogeneous projective degree-D forms; targets k=0..n-1 incl O
+  d=3D (pole/section degree per entry at O); rho=b+aux common-base size
+  Necessity for exact singleton nonvanishing on target set of size M:
+      nonzero determinant function has >= M-1 zeros -> rho*d >= M-1
+  Affine targets exclude O (pole), so M=n-1 and need rho*d >= n-2.
+  Projective targets include O, so M=n and need rho*d >= n-1.
+
+fixture  b  model   rho   D   d=3D  rho*d  M_targets  M-1  status
+T11      4  A(1)     4   1     3      12        10        9  allowed
+T11      4  A(2)     4   2     6      24        10        9  allowed
+T11      4  P(1)     4   1     3      12        11       10  allowed
+T11      4  P(2)     4   2     6      24        11       10  allowed
+T11      4  P(3)     4   3     9      36        11       10  allowed
+T17      5  A(1)     5   1     3      15        16       15  allowed
+T17      5  A(2)     5   2     6      30        16       15  allowed
+T17      5  P(1)     5   1     3      15        17       16  RULES OUT
+T17      5  P(2)     5   2     6      30        17       16  allowed
+T17      5  P(3)     5   3     9      45        17       16  allowed
+T23      5  A(1)     5   1     3      15        22       21  RULES OUT
+T23      5  A(2)     5   2     6      30        22       21  allowed
+T23      5  P(1)     5   1     3      15        23       22  RULES OUT
+T23      5  P(2)     5   2     6      30        23       22  allowed
+T23      5  P(3)     5   3     9      45        23       22  allowed
+T101     7  A(1)     7   1     3      21       106      105  RULES OUT
+T101     7  A(2)     7   2     6      42       106      105  RULES OUT
+T101     7  A(3)     7   3     9      63       106      105  RULES OUT
+T101     7  A(5)     7   5    15     105       106      105  allowed
+T101     7  A(6)     7   6    18     126       106      105  allowed
+T101     7  P(1)     7   1     3      21       107      106  RULES OUT
+T101     7  P(2)     7   2     6      42       107      106  RULES OUT
+T101     7  P(3)     7   3     9      63       107      106  RULES OUT
+T101     7  P(5)     7   5    15     105       107      106  RULES OUT
+T101     7  P(6)     7   6    18     126       107      106  allowed
+
+Function-space dimension check (monomials total degree<=D reduced
+mod y^2=x^3+ax+b): #monomials, dim span, expected 3D.
+  T11: D1:3->dim3(exp3), D2:6->dim6(exp6), D3:10->dim9(exp9), D4:15->dim12(exp12), D5:21->dim15(exp15), D6:28->dim18(exp18)
+  T17: D1:3->dim3(exp3), D2:6->dim6(exp6), D3:10->dim9(exp9), D4:15->dim12(exp12), D5:21->dim15(exp15), D6:28->dim18(exp18)
+  T23: D1:3->dim3(exp3), D2:6->dim6(exp6), D3:10->dim9(exp9), D4:15->dim12(exp12), D5:21->dim15(exp15), D6:28->dim18(exp18)
+  T101: D1:3->dim3(exp3), D2:6->dim6(exp6), D3:10->dim9(exp9), D4:15->dim12(exp12), D5:21->dim15(exp15), D6:28->dim18(exp18)
+  all dimensions match 3D: True
+
+Function-level sharpness check on tiny fixtures (space L(mO),
+basis x^j and y*x^j; find minimal m for a nonzero function vanishing
+on M-1 of the M=n-1 affine nonzero orbit targets and nonzero at k=1):
+  T11: M=10 M-1=9 min_m_found=11 null_dim=2
+  T17: M=16 M-1=15 min_m_found=17 null_dim=2
+  T23: M=22 M-1=21 min_m_found=23 null_dim=2
+  (Confirms the divisor threshold is meaningful at function level;
+   matrix determinantal restrictions are stronger than arbitrary f.)
+  Small-target-set witness (barrier depends on target set size):
+    T11: subset=[1, 2] f=x(Q)-x(Q2) values=[6, 0] singleton=True
+    T17: subset=[1, 2] f=x(Q)-x(Q2) values=[7, 0] singleton=True
+    T23: subset=[1, 2] f=x(Q)-x(Q2) values=[19, 0] singleton=True
+
+==============================================================================
+4. POSITIVE PLANTED MATROID-INTERSECTION CONTROLS (k used; CHEATING)
+==============================================================================
+T11: b=4 n=11 all_targets_unique_correct=True
+  sample (k, #bases, basis_mask, expected_mask, |MI|, MI_queries, max_exchange_arcs):
+    (0, 1, 0, 0, 4, 160, 14)
+    (1, 1, 1, 1, 4, 160, 14)
+    (2, 1, 2, 2, 4, 160, 14)
+    (10, 1, 10, 10, 4, 160, 14)
+T17: b=5 n=17 all_targets_unique_correct=True
+  sample (k, #bases, basis_mask, expected_mask, |MI|, MI_queries, max_exchange_arcs):
+    (0, 1, 0, 0, 5, 280, 21)
+    (1, 1, 1, 1, 5, 280, 21)
+    (2, 1, 2, 2, 5, 280, 21)
+    (16, 1, 16, 16, 5, 280, 21)
+T23: b=5 n=23 all_targets_unique_correct=True
+  sample (k, #bases, basis_mask, expected_mask, |MI|, MI_queries, max_exchange_arcs):
+    (0, 1, 0, 0, 5, 280, 21)
+    (1, 1, 1, 1, 5, 280, 21)
+    (2, 1, 2, 2, 5, 280, 21)
+    (22, 1, 22, 22, 5, 280, 21)
+T101: b=7 n=107 all_targets_unique_correct=True
+  sample (k, #bases, basis_mask, expected_mask, |MI|, MI_queries, max_exchange_arcs):
+    (0, 1, 0, 0, 7, 672, 40)
+    (1, 1, 1, 1, 7, 672, 40)
+    (2, 1, 2, 2, 7, 672, 40)
+    (106, 1, 106, 106, 7, 672, 40)
+  Construction: chosen column=e_i, unchosen=0 (loop); explicitly
+  requires k, so this is a diagnostic positive control only.
+
+==============================================================================
+5. PUBLIC GENERATOR-DEPENDENT MATRIX FAMILY TESTS (all targets)
+==============================================================================
+Columns: fixture tag model field b rho N_target exact/unique
+        nonempty singleton_sel(correct) max_zeros/rho_d barrier
+Family tags: lin_p = affine linear over F_p, no aux
+  lin_p_aux1 = affine linear with 1 auxiliary element
+  proj1_p = projective homogeneous degree 1 incl O
+  poly2_p = affine total degree 2 over F_p
+  poly2_p_proj = projective homogeneous degree 2 incl O
+  poly3_p = affine total degree 3 over F_p
+  polyD_min_p = affine degree equal barrier-allowed minimum (T101)
+  rank1_poly2 = affine degree 2, each coefficient matrix rank<=1
+  rank2_poly2 = affine degree 2, each coefficient matrix rank<=2
+  lin_l = affine linear over small F_l
+T11    lin_p          l=11  b=4 rho=4 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=3/12 barrier=Y/allowed
+T11    nat_lin_p      l=11  b=4 rho=4 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=4/12 barrier=Y/allowed
+T11    lin_p_aux1     l=11  b=4 rho=5 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=2/15 barrier=Y/allowed
+T11    proj1_p        l=11  b=4 rho=4 M=11 exact=0 unique=0 nonempty=11 singlesel=0(0) maxzero=3/12 barrier=Y/allowed
+T11    poly2_p        l=11  b=4 rho=4 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=2/24 barrier=Y/allowed
+T11    poly2_p_proj   l=11  b=4 rho=4 M=11 exact=0 unique=0 nonempty=11 singlesel=0(0) maxzero=2/24 barrier=Y/allowed
+T11    poly3_p        l=11  b=4 rho=4 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=2/36 barrier=Y/allowed
+T11    rank1_poly2    l=11  b=4 rho=4 M=10 exact=0 unique=0 nonempty=8 singlesel=0(0) maxzero=4/24 barrier=Y/allowed
+T11    rank2_poly2    l=11  b=4 rho=4 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=2/24 barrier=Y/allowed
+T11    rank1_proj2    l=11  b=4 rho=4 M=11 exact=0 unique=0 nonempty=8 singlesel=0(0) maxzero=6/24 barrier=Y/allowed
+T11    rank2_proj2    l=11  b=4 rho=4 M=11 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=3/24 barrier=Y/allowed
+T11    lin_F2         l=2   b=4 rho=4 M=10 exact=1 unique=3 nonempty=10 singlesel=0(0) maxzero=8/12 barrier=N/na
+       collisions: distinct_feature_vectors=4/10 pairs=8 max_class=3 (exact<=4)
+T11    lin_F3         l=3   b=4 rho=4 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=8/12 barrier=N/na
+       collisions: distinct_feature_vectors=5/10 pairs=5 max_class=2 (exact<=5)
+T11    lin_F5         l=5   b=4 rho=4 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=6/12 barrier=N/na
+       collisions: distinct_feature_vectors=8/10 pairs=2 max_class=2 (exact<=8)
+T11    lin_F7         l=7   b=4 rho=4 M=10 exact=0 unique=0 nonempty=10 singlesel=0(0) maxzero=7/12 barrier=N/na
+       collisions: distinct_feature_vectors=9/10 pairs=1 max_class=2 (exact<=9)
+T17    lin_p          l=17  b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=3/15 barrier=Y/allowed
+T17    nat_lin_p      l=17  b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=4/15 barrier=Y/allowed
+T17    lin_p_aux1     l=17  b=5 rho=6 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=4/18 barrier=Y/allowed
+T17    proj1_p        l=17  b=5 rho=5 M=17 exact=0 unique=0 nonempty=17 singlesel=0(0) maxzero=3/15 barrier=Y/RULES_OUT
+T17    poly2_p        l=17  b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=3/30 barrier=Y/allowed
+T17    poly2_p_proj   l=17  b=5 rho=5 M=17 exact=0 unique=0 nonempty=17 singlesel=0(0) maxzero=3/30 barrier=Y/allowed
+T17    poly3_p        l=17  b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=4/45 barrier=Y/allowed
+T17    rank1_poly2    l=17  b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=3/30 barrier=Y/allowed
+T17    rank2_poly2    l=17  b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=3/30 barrier=Y/allowed
+T17    rank1_proj2    l=17  b=5 rho=5 M=17 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=5/30 barrier=Y/allowed
+T17    rank2_proj2    l=17  b=5 rho=5 M=17 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=5/30 barrier=Y/allowed
+T17    lin_F2         l=2   b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=13/15 barrier=N/na
+       collisions: distinct_feature_vectors=4/16 pairs=26 max_class=5 (exact<=4)
+T17    lin_F3         l=3   b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=14/15 barrier=N/na
+       collisions: distinct_feature_vectors=8/16 pairs=10 max_class=3 (exact<=8)
+T17    lin_F5         l=5   b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=10/15 barrier=N/na
+       collisions: distinct_feature_vectors=7/16 pairs=14 max_class=4 (exact<=7)
+T17    lin_F7         l=7   b=5 rho=5 M=16 exact=0 unique=0 nonempty=16 singlesel=0(0) maxzero=6/15 barrier=N/na
+       collisions: distinct_feature_vectors=14/16 pairs=2 max_class=2 (exact<=14)
+T23    lin_p          l=23  b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=3/15 barrier=Y/RULES_OUT
+T23    nat_lin_p      l=23  b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=5/15 barrier=Y/RULES_OUT
+T23    lin_p_aux1     l=23  b=5 rho=6 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=4/18 barrier=Y/RULES_OUT
+T23    proj1_p        l=23  b=5 rho=5 M=23 exact=0 unique=0 nonempty=23 singlesel=0(0) maxzero=4/15 barrier=Y/RULES_OUT
+T23    poly2_p        l=23  b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=3/30 barrier=Y/allowed
+T23    poly2_p_proj   l=23  b=5 rho=5 M=23 exact=0 unique=0 nonempty=23 singlesel=0(0) maxzero=3/30 barrier=Y/allowed
+T23    poly3_p        l=23  b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=2/45 barrier=Y/allowed
+T23    rank1_poly2    l=23  b=5 rho=5 M=22 exact=0 unique=0 nonempty=20 singlesel=0(0) maxzero=4/30 barrier=Y/allowed
+T23    rank2_poly2    l=23  b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=4/30 barrier=Y/allowed
+T23    rank1_proj2    l=23  b=5 rho=5 M=23 exact=0 unique=0 nonempty=20 singlesel=0(0) maxzero=5/30 barrier=Y/allowed
+T23    rank2_proj2    l=23  b=5 rho=5 M=23 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=4/30 barrier=Y/allowed
+T23    lin_F2         l=2   b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=17/15 barrier=N/na
+       collisions: distinct_feature_vectors=4/22 pairs=50 max_class=6 (exact<=4)
+T23    lin_F3         l=3   b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=20/15 barrier=N/na
+       collisions: distinct_feature_vectors=9/22 pairs=29 max_class=6 (exact<=9)
+T23    lin_F5         l=5   b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=12/15 barrier=N/na
+       collisions: distinct_feature_vectors=13/22 pairs=11 max_class=3 (exact<=13)
+T23    lin_F7         l=7   b=5 rho=5 M=22 exact=0 unique=0 nonempty=22 singlesel=0(0) maxzero=10/15 barrier=N/na
+       collisions: distinct_feature_vectors=15/22 pairs=7 max_class=2 (exact<=15)
+T101   lin_p          l=101 b=7 rho=7 M=106 exact=0 unique=0 nonempty=106 singlesel=0(0) maxzero=5/21 barrier=Y/RULES_OUT
+T101   nat_lin_p      l=101 b=7 rho=7 M=106 exact=0 unique=0 nonempty=106 singlesel=0(0) maxzero=5/21 barrier=Y/RULES_OUT
+T101   proj1_p        l=101 b=7 rho=7 M=107 exact=0 unique=0 nonempty=107 singlesel=0(0) maxzero=6/21 barrier=Y/RULES_OUT
+T101   poly2_p        l=101 b=7 rho=7 M=106 exact=0 unique=0 nonempty=106 singlesel=0(0) maxzero=4/42 barrier=Y/RULES_OUT
+T101   poly2_p_proj   l=101 b=7 rho=7 M=107 exact=0 unique=0 nonempty=107 singlesel=0(0) maxzero=4/42 barrier=Y/RULES_OUT
+T101   poly5_p_Amin   l=101 b=7 rho=7 M=106 exact=0 unique=0 nonempty=106 singlesel=0(0) maxzero=3/105 barrier=Y/allowed
+T101   proj6_p_Pmin   l=101 b=7 rho=7 M=107 exact=0 unique=0 nonempty=107 singlesel=0(0) maxzero=3/126 barrier=Y/allowed
+T101   lin_F2         l=2   b=7 rho=7 M=106 exact=0 unique=0 nonempty=106 singlesel=0(0) maxzero=82/21 barrier=N/na
+       collisions: distinct_feature_vectors=4/106 pairs=1364 max_class=29 (exact<=4)
+T101   lin_F3         l=3   b=7 rho=7 M=106 exact=0 unique=0 nonempty=106 singlesel=0(0) maxzero=92/21 barrier=N/na
+       collisions: distinct_feature_vectors=9/106 pairs=603 max_class=16 (exact<=9)
+T101   lin_F5         l=5   b=7 rho=7 M=106 exact=0 unique=0 nonempty=106 singlesel=0(0) maxzero=56/21 barrier=N/na
+       collisions: distinct_feature_vectors=25/106 pairs=210 max_class=7 (exact<=25)
+T101   lin_F7         l=7   b=7 rho=7 M=106 exact=0 unique=0 nonempty=106 singlesel=0(0) maxzero=39/21 barrier=N/na
+       collisions: distinct_feature_vectors=41/106 pairs=112 max_class=5 (exact<=41)
+
+Multi-trial public coefficient sweep (independent deterministic
+public draws per specification; all targets recomputed exactly):
+T11    lin_p          trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[10,10] max_singlesel=0 maxzero=4
+T11    proj1_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[11,11] max_singlesel=0 maxzero=5
+T11    poly2_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[10,10] max_singlesel=0 maxzero=4
+T11    poly2_p_proj   trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[11,11] max_singlesel=0 maxzero=5
+T11    poly3_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[10,10] max_singlesel=0 maxzero=4
+T11    lin_p_aux1     trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[10,10] max_singlesel=0 maxzero=4
+T17    lin_p          trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[16,16] max_singlesel=0 maxzero=6
+T17    proj1_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[17,17] max_singlesel=0 maxzero=4
+T17    poly2_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[16,16] max_singlesel=0 maxzero=3
+T17    poly2_p_proj   trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[17,17] max_singlesel=0 maxzero=5
+T17    poly3_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[16,16] max_singlesel=0 maxzero=5
+T17    lin_p_aux1     trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[16,16] max_singlesel=0 maxzero=5
+T23    lin_p          trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[22,22] max_singlesel=0 maxzero=4
+T23    proj1_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[23,23] max_singlesel=0 maxzero=5
+T23    poly2_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[22,22] max_singlesel=0 maxzero=4
+T23    poly2_p_proj   trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[23,23] max_singlesel=0 maxzero=4
+T23    poly3_p        trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[22,22] max_singlesel=0 maxzero=5
+T23    lin_p_aux1     trials=8 positive_runs=0 max_exact=0 max_unique=0 nonempty=[22,22] max_singlesel=0 maxzero=4
+T101   lin_p          trials=5 positive_runs=0 max_exact=0 max_unique=0 nonempty=[106,106] max_singlesel=0 maxzero=5
+T101   proj1_p        trials=5 positive_runs=0 max_exact=0 max_unique=0 nonempty=[107,107] max_singlesel=0 maxzero=5
+T101   poly2_p        trials=5 positive_runs=0 max_exact=0 max_unique=0 nonempty=[106,106] max_singlesel=0 maxzero=5
+T101   poly2_p_proj   trials=5 positive_runs=0 max_exact=0 max_unique=0 nonempty=[107,107] max_singlesel=0 maxzero=6
+T101   poly5_p_Amin   trials=5 positive_runs=0 max_exact=0 max_unique=0 nonempty=[106,106] max_singlesel=0 maxzero=5
+T101   proj6_p_Pmin   trials=5 positive_runs=0 max_exact=0 max_unique=0 nonempty=[107,107] max_singlesel=0 maxzero=5
+Sweep totals: runs=174 runs_with_exact_positive=0
+
+==============================================================================
+6. RANDOM MATRIX (Q-INDEPENDENT) CONTROLS
+==============================================================================
+T11: trials=12 common_bases min/max/avg=12/16/14.33 unique_matrices=0 max_exact_correct_targets=0 avg_exact_correct=0.00 MI_all_full_rank=True
+T17: trials=12 common_bases min/max/avg=27/32/29.83 unique_matrices=0 max_exact_correct_targets=0 avg_exact_correct=0.00 MI_all_full_rank=True
+T23: trials=12 common_bases min/max/avg=29/32/30.33 unique_matrices=0 max_exact_correct_targets=0 avg_exact_correct=0.00 MI_all_full_rank=True
+T101: trials=12 common_bases min/max/avg=125/128/126.92 unique_matrices=0 max_exact_correct_targets=0 avg_exact_correct=0.00 MI_all_full_rank=True
+(A fixed Q-independent matrix has the same common bases for every
+ target, so it can be correct for at most one target scalar.)
+
+==============================================================================
+7. RANDOM TARGET SUBSET AND LABEL-PERMUTATION CONTROLS
+==============================================================================
+T11 family=lin_p random target subsets (each trial samples from 10 nonzero targets):
+  m=2 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=29 singleton_sel_correct=3
+  m=3 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=4 singleton_sel_correct=0
+  m=5 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=0 singleton_sel_correct=0
+T17 family=lin_p random target subsets (each trial samples from 16 nonzero targets):
+  m=2 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=37 singleton_sel_correct=4
+  m=3 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=3 singleton_sel_correct=0
+  m=5 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=0 singleton_sel_correct=0
+T23 family=lin_p random target subsets (each trial samples from 22 nonzero targets):
+  m=2 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=31 singleton_sel_correct=1
+  m=3 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=3 singleton_sel_correct=0
+  m=5 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=0 singleton_sel_correct=0
+T101 family=lin_p random target subsets (each trial samples from 106 nonzero targets):
+  m=2 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=25 singleton_sel_correct=0
+  m=3 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=0 singleton_sel_correct=0
+  m=5 trials=10 unique_hits=0 exact_hits=0 singleton_sel_on_subset=0 singleton_sel_correct=0
+T11 lin_p random scalar-label permutations: trials=20 avg_exact_matches=0.00 max=0 original_exact=0
+T11 lin_F2 random scalar-label permutations: trials=20 avg_exact_matches=0.45 max=1 original_exact=1
+T17 lin_p random scalar-label permutations: trials=20 avg_exact_matches=0.00 max=0 original_exact=0
+T23 lin_p random scalar-label permutations: trials=20 avg_exact_matches=0.00 max=0 original_exact=0
+T101 lin_p random scalar-label permutations: trials=20 avg_exact_matches=0.00 max=0 original_exact=0
+
+==============================================================================
+8. GENERATOR-CHANGE TESTS (public construction rebuilt from new G)
+==============================================================================
+For each fixture, alt generators G'=[g]G with gcd(g,n)=1; targets
+Q=[k]G', expected bit mask k; coefficients re-seeded from public G'.
+T11    g=1 G'=(0, 4) lin_p_gen    exact=0 unique=0 nonempty=10 singlesel=0 maxzero=2/12
+T11    g=1 G'=(0, 4) poly2_p_gen  exact=0 unique=0 nonempty=10 singlesel=0 maxzero=4/24
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T11    g=2 G'=(5, 5) lin_p_gen    exact=0 unique=0 nonempty=10 singlesel=0 maxzero=2/12
+T11    g=2 G'=(5, 5) poly2_p_gen  exact=0 unique=0 nonempty=10 singlesel=0 maxzero=2/24
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T11    g=3 G'=(10, 5) lin_p_gen    exact=0 unique=0 nonempty=10 singlesel=0 maxzero=3/12
+T11    g=3 G'=(10, 5) poly2_p_gen  exact=0 unique=0 nonempty=10 singlesel=0 maxzero=2/24
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T17    g=1 G'=(2, 8) lin_p_gen    exact=0 unique=0 nonempty=16 singlesel=0 maxzero=5/15
+T17    g=1 G'=(2, 8) poly2_p_gen  exact=0 unique=0 nonempty=16 singlesel=0 maxzero=3/30
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T17    g=2 G'=(12, 3) lin_p_gen    exact=0 unique=0 nonempty=16 singlesel=0 maxzero=3/15
+T17    g=2 G'=(12, 3) poly2_p_gen  exact=0 unique=0 nonempty=16 singlesel=0 maxzero=3/30
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T17    g=3 G'=(16, 16) lin_p_gen    exact=0 unique=0 nonempty=16 singlesel=0 maxzero=2/15
+T17    g=3 G'=(16, 16) poly2_p_gen  exact=0 unique=0 nonempty=16 singlesel=0 maxzero=3/30
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T23    g=1 G'=(0, 7) lin_p_gen    exact=0 unique=0 nonempty=22 singlesel=0 maxzero=3/15
+T23    g=1 G'=(0, 7) poly2_p_gen  exact=0 unique=0 nonempty=22 singlesel=0 maxzero=4/30
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T23    g=2 G'=(4, 8) lin_p_gen    exact=0 unique=0 nonempty=22 singlesel=0 maxzero=4/15
+T23    g=2 G'=(4, 8) poly2_p_gen  exact=0 unique=0 nonempty=22 singlesel=0 maxzero=3/30
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T23    g=3 G'=(9, 8) lin_p_gen    exact=0 unique=0 nonempty=22 singlesel=0 maxzero=5/15
+T23    g=3 G'=(9, 8) poly2_p_gen  exact=0 unique=0 nonempty=22 singlesel=0 maxzero=4/30
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T101   g=1 G'=(78, 4) lin_p_gen    exact=0 unique=0 nonempty=106 singlesel=0 maxzero=4/21
+T101   g=1 G'=(78, 4) poly2_p_gen  exact=0 unique=0 nonempty=106 singlesel=0 maxzero=4/42
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T101   g=2 G'=(79, 68) lin_p_gen    exact=0 unique=0 nonempty=106 singlesel=0 maxzero=5/21
+T101   g=2 G'=(79, 68) poly2_p_gen  exact=0 unique=0 nonempty=106 singlesel=0 maxzero=4/42
+       transplant original-G lin_p coefficients on G': exact_correct=0
+T101   g=3 G'=(0, 39) lin_p_gen    exact=0 unique=0 nonempty=106 singlesel=0 maxzero=5/21
+T101   g=3 G'=(0, 39) poly2_p_gen  exact=0 unique=0 nonempty=106 singlesel=0 maxzero=6/42
+       transplant original-G lin_p coefficients on G': exact_correct=0
+
+==============================================================================
+9. COST / REPRESENTATION ACCOUNTING
+==============================================================================
+Per-target dense model: T = C_representation + O(rho N^2 I),
+dense I=O(rho^3) -> O(N^2 rho^4) field ops; memory O(rho N + N^2)
+(matrix plus exchange graph).  B=n^(1/3); required <=B^(1+o).
+For polynomial degree D entries in minimal L(3D O) basis, dense
+coefficient count C_rep_min=rho*N*3D; monomial basis uses
+rho*N*#monomials.  Barrier requires D~ (M-1)/(3*rho), hence dense
+C_rep_min = rho*N*d_min = Omega(N*n) = Omega(n log n) >> B.
+
+fixture n b rho N B N^2*rho^4 C_rep(lin_p min) C_rep(monomial)
+T11      11  4   4   8 2.224     16384         96           96
+T17      17  5   5  10 2.571     62500        150          150
+T23      23  5   5  10 2.844     62500        150          150
+T101    107  7   7  14 4.747    470596        294          294
+
+Barrier-allowed minimum degree and dense representation cost:
+fixture model M M-1 D_min rho*d_min C_rep_monomial C_rep_minimal B
+T11    A      10    9    1    12             96             96 2.224
+T11    P      11   10    1    12             96             96 2.224
+T17    A      16   15    1    15            150            150 2.571
+T17    P      17   16    2    30            300            300 2.571
+T23    A      22   21    2    30            300            300 2.844
+T23    P      23   22    2    30            300            300 2.844
+T101   A     106  105    5   105           2058           1470 4.747
+T101   P     107  106    6   126           2744           1764 4.747
+
+==============================================================================
+10. SUMMARY OF KEY EXACT COUNTS
+==============================================================================
+public family runs (main table): 56
+runs with >=1 exact singleton-correct target: 1
+runs with >1 exact singleton-correct targets: 0
+  positive run: T11 lin_F2 field=2 exact=1 unique=3 M=10 distinct_eval_vectors=4 collision_pairs=8
+max exact singleton-correct targets in one run: 1 (T11 lin_F2)
+Note: T11 lin_F2's single matching target is a small-field
+collision artifact (10 targets map to only 4 evaluation vectors);
+it is not full recovery and no F_p/projective/polynomial family
+produced >=1 exact target in the main table or multi-trial sweep.
+planted positive controls all_targets_ok: True
+fixture totals planted: 158 targets tested
+
+elapsed_seconds=25.023
+END OF OUTPUT

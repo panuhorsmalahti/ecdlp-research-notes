@@ -1,0 +1,76 @@
+Oriented half-orbit divisors / rational difference equation toy
+F has div(F)=sum_{i=1}^h[iG]-sum_{i=1}^h[-iG]+[r0 G]-[O], r0=4^-1 mod n
+R(P)=F(P+G)/F(P)=(x-x_A)(x-x_G)/(L_{r0G,-G}(P) l_H(P)), A=(r0-1)G, H=-G/2
+div(R)=[A]+2[O]-[r0G]-2[H] (degree 3, support at 4 orbit indices)
+
+[T101] p=101 a=59 b=6 n=107 h=53 G=(78, 4)
+  r0=4^-1 mod n=27 (r0<=h: R is a zero of F (order 2))
+  Rpt=(100, 59) A=R-G=(37, 25) H=-G/2=(16, 20); Dclass=-Rpt verified
+  div(F) zeros degree=54, poles degree=54; translation divisor match=True
+  div(R) support=4 points: [0, 26, 27, 53] with coeffs [2, 1, -1, -2]
+  D - T(-G)D support=3 (points H double, O, -G)
+  F(P+G)/F(P)=kappa*R0(P) samples=5 mismatches=0, kappa=17 in F_p^*; inversion c=100 consistent=True; Frobenius F(X^p)=F(X)^p True
+  doubling support |supp([2]^*divF-divF)|=54 / n=107 (ratio=0.505)
+  random balanced divisor T-diff support mean=55.7 / n=107 (ratio=0.520)
+  bit correlations: R=+0.2600 x=-0.0200 y=+0.0000; |corrR|*sqrt(n)=2.689 (random_sd=0.0967)
+  ranks mod 1000003: L=8: T=8, +prefix=8, L=16: T=16, +prefix=16, L=32: T=32, +prefix=32, L=64: T=64, +prefix=64
+  full translation rows rank=106 (=n-1); +all inversion rows rank=107 (increment=1); +all prefix rows rank=106; +all doubling-prefix rows rank=106; Frobenius increment=0
+
+[T211] p=211 a=166 b=158 n=227 h=113 G=(155, 121)
+  r0=4^-1 mod n=57 (r0<=h: R is a zero of F (order 2))
+  Rpt=(37, 163) A=R-G=(203, 165) H=-G/2=(105, 187); Dclass=-Rpt verified
+  div(F) zeros degree=114, poles degree=114; translation divisor match=True
+  div(R) support=4 points: [0, 56, 57, 113] with coeffs [2, 1, -1, -2]
+  D - T(-G)D support=3 (points H double, O, -G)
+  F(P+G)/F(P)=kappa*R0(P) samples=5 mismatches=0, kappa=68 in F_p^*; inversion c=210 consistent=True; Frobenius F(X^p)=F(X)^p True
+  doubling support |supp([2]^*divF-divF)|=114 / n=227 (ratio=0.502)
+  random balanced divisor T-diff support mean=120.0 / n=227 (ratio=0.529)
+  bit correlations: R=-0.0818 x=-0.0091 y=-0.0636; |corrR|*sqrt(n)=1.233 (random_sd=0.0664)
+  ranks mod 1000003: L=8: T=8, +prefix=8, L=16: T=16, +prefix=16, L=32: T=32, +prefix=32, L=64: T=64, +prefix=64, L=128: T=128, +prefix=128
+  full translation rows rank=226 (=n-1); +all inversion rows rank=227 (increment=1); +all prefix rows rank=226; +all doubling-prefix rows rank=226; Frobenius increment=0
+
+[T1009] p=1009 a=1 b=14 n=1013 h=506 G=(0, 425)
+  r0=4^-1 mod n=760 (r0>h: pole at R cancels; F(R) finite nonzero)
+  Rpt=(771, 830) A=R-G=(209, 853) H=-G/2=(796, 189); Dclass=-Rpt verified
+  div(F) zeros degree=506, poles degree=506; translation divisor match=True
+  div(R) support=4 points: [0, 506, 759, 760] with coeffs [2, -2, 1, -1]
+  D - T(-G)D support=3 (points H double, O, -G)
+  F(P+G)/F(P)=kappa*R0(P) samples=5 mismatches=0, kappa=25 in F_p^*; inversion c=1008 consistent=True; Frobenius F(X^p)=F(X)^p True
+  doubling support |supp([2]^*divF-divF)|=507 / n=1013 (ratio=0.500)
+  random balanced divisor T-diff support mean=516.7 / n=1013 (ratio=0.510)
+  bit correlations: R=-0.0855 x=-0.0020 y=-0.0020; |corrR|*sqrt(n)=2.721 (random_sd=0.0314)
+  ranks mod 1000003: L=8: T=8, +prefix=8, L=16: T=16, +prefix=16, L=32: T=32, +prefix=32, L=64: T=64, +prefix=64, L=128: T=128, +prefix=128
+  full translation rows rank=1012 (=n-1); +all inversion rows rank=1013 (increment=1); +all prefix rows rank=1012; +all doubling-prefix rows rank=1012; Frobenius increment=0
+
+[T137] p=137 a=4 b=1 n=157 h=78 G=(0, 1)
+  r0=4^-1 mod n=118 (r0>h: pole at R cancels; F(R) finite nonzero)
+  Rpt=(82, 86) A=R-G=(83, 75) H=-G/2=(93, 35); Dclass=-Rpt verified
+  div(F) zeros degree=78, poles degree=78; translation divisor match=True
+  div(R) support=4 points: [0, 78, 117, 118] with coeffs [2, -2, 1, -1]
+  D - T(-G)D support=3 (points H double, O, -G)
+  F(P+G)/F(P)=kappa*R0(P) samples=5 mismatches=0, kappa=11 in F_p^*; inversion c=136 consistent=True; Frobenius F(X^p)=F(X)^p True
+  doubling support |supp([2]^*divF-divF)|=79 / n=157 (ratio=0.503)
+  random balanced divisor T-diff support mean=82.3 / n=157 (ratio=0.524)
+  bit correlations: R=+0.1067 x=-0.0133 y=+0.0000; |corrR|*sqrt(n)=1.337 (random_sd=0.0798)
+  ranks mod 1000003: L=8: T=8, +prefix=8, L=16: T=16, +prefix=16, L=32: T=32, +prefix=32, L=64: T=64, +prefix=64, L=128: T=128, +prefix=128
+  full translation rows rank=156 (=n-1); +all inversion rows rank=157 (increment=1); +all prefix rows rank=156; +all doubling-prefix rows rank=156; Frobenius increment=0
+
+[T109] p=109 a=2 b=4 n=127 h=63 G=(0, 107)
+  r0=4^-1 mod n=32 (r0<=h: R is a zero of F (order 2))
+  Rpt=(67, 72) A=R-G=(69, 4) H=-G/2=(39, 66); Dclass=-Rpt verified
+  div(F) zeros degree=64, poles degree=64; translation divisor match=True
+  div(R) support=4 points: [0, 31, 32, 63] with coeffs [2, 1, -1, -2]
+  D - T(-G)D support=3 (points H double, O, -G)
+  F(P+G)/F(P)=kappa*R0(P) samples=5 mismatches=0, kappa=81 in F_p^*; inversion c=108 consistent=True; Frobenius F(X^p)=F(X)^p True
+  doubling support |supp([2]^*divF-divF)|=65 / n=127 (ratio=0.512)
+  random balanced divisor T-diff support mean=64.7 / n=127 (ratio=0.509)
+  bit correlations: R=-0.0667 x=+0.0167 y=+0.0000; |corrR|*sqrt(n)=0.751 (random_sd=0.0887)
+  ranks mod 1000003: L=8: T=8, +prefix=8, L=16: T=16, +prefix=16, L=32: T=32, +prefix=32, L=64: T=64, +prefix=64
+  full translation rows rank=126 (=n-1); +all inversion rows rank=127 (increment=1); +all prefix rows rank=126; +all doubling-prefix rows rank=126; Frobenius increment=0
+
+Summary:
+  All fixtures: translation quotient verified at generic F_{p^2} points,
+  inversion fixes only the scalar c, Frobenius is coefficient rationality,
+  translation rows have rank n-1, prefix products add 0 rank, inversion adds 1 (constant),
+  doubling difference support is Theta(n), random controls have ~n/2 T-diff support.
+Total runtime: 0.476s

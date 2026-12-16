@@ -1,0 +1,282 @@
+c11 sparse circle/norm-fiber transform access-schedule and crossover toy
+deterministic seed=20261216; Python stdlib only; runtime measurement active
+
+====================================================================================================
+PART 1: exact finite-field checks of direct rows vs transforms (mod D=45)
+====================================================================================================
+  q   N    norm entries direct=WHT   pruned checks   trace lines   line incidences
+   4   16        48 (diff=0)              78            20             80
+   8   64       448 (diff=0)             262            72            576
+  16  256      3840 (diff=0)             934           272           4352
+  Totals: norm direct-vs-WHT entries=4336, pruned checks=1274, fiber-size checks=25,
+          tangent weighted controls=336 (naive weight control PASS), trace lines=364 incidences=5008,
+          trace point-on-line checks=336, boundary/scalar post checks=60,
+          measured-q16-shape norm checks=721 hybrid checks=106; ALL PASS.
+
+====================================================================================================
+PART 2 (MEASURED): instrumented official reference adaptive solver, q=16
+====================================================================================================
+Reference: kzoacn-binary-v1.3/experiments/binary-dlog/reference/{adaptive,circles,action}.py
+Cases: tests/check_adaptive.py geometric() 6 cases x batch widths 1,2,4 = 18 runs (fresh SecantData).
+Measured schedule invariants:
+  - SecantData.matrix(grid_label) materializes all (q+1)^2=289 rows on first request and caches them
+    in SecantData._grid forever (keyed by grid label; integer rows independent of modulus).
+  - Adaptive witness scans rows of up to 3 grids (failure w,z + anchor 0) one row at a time in grid order
+    until the first nonzero residual row; it may exhaust entire zero grids before finding a row.
+  - Final small-projection phase applies every row of each selected grid via _restrict; rows that
+    vanish on the current column space do not change the input vector, giving long fixed-vector runs.
+  - Every nonzero row clear replaces a column vector (x <- x - d*y mod m): invalidates a slot-cached
+    transform; exact-column truth is that each new vector_content version would need recomputation.
+
+d  b  mod       grids mats  uniq  calls distinct distinct dup  nonzero upd updE maxRun maxQ maxKr batch group wit final
+-----------------------------------------------------------------------------------------------------------------------
+ 8  1 257           4 1156  1048  1244      598      572    27   13   8    8    289  588    44     4     5   8     0
+ 8  2 257           4 1156  1048  3564      877      817  1768   13   8    8    289  589    44     2     5   6     2
+ 8  4 257           4 1156  1048  2936     1156     1048     6    9   4    4    279  877    58     0     1   0     4
+10  1 41            3  867   825   921      586      568    16   10   6    6    289  586    46     3     4   6     0
+10  2 41            3  867   825   628      586      568    13    8   5    5    289  586    46     1     4   5     0
+10  4 41            3  867   825  1762      867      825     4    7   3    3    281  586    43     0     1   0     3
+12  1 241           0    0     0     0        0        0     0    0   0    0      0    0     0     0     1   0     0
+12  2 241           2  578   568   892      578      568     5    8   4    4    283  295    23     0     1   0     2
+12  4 241           2  578   568   892      578      568     5    8   4    4    283  295    23     0     1   0     2
+16  1 16843009      4 1156  1048  2511      598      572    66   31  20   20    289  588    44     9    11  17     0
+16  2 16843009      4 1156  1048  4249      877      817  1798   31  21   21    289  588    44     4    11  13     2
+16  4 16843009      4 1156  1048  5878     1156     1048    17   20   9    9    279  877    63     0     2   0     8
+20  1 2528921       3  867   825  1842      586      568    32   20  12   12    289  586    46     6     8  12     0
+20  2 2528921       3  867   825  1256      586      568    26   16  10   10    289  586    46     2     8  10     0
+20  4 2528921       3  867   825  3524      867      825     8   14   6    6    281  586    42     0     2   0     6
+24  1 4043309297     0    0     0     0        0        0     0    0   0    0      0    0     0     0     4   0     0
+24  2 4043309297     2  578   568  3534      578      568    10   23  10   10    283  295    24     0     4   0     8
+24  4 4043309297     2  578   568  3534      578      568    10   23  10   10    283  295    24     0     4   0     8
+
+Aggregate measured runs with rows requested=16, zero-row early-pass runs=2:
+  grids materialized rows=14450, unique descriptors=13510; tagged row-eval calls=39167, distinct (grid,row)=11652,
+  distinct descriptors ever requested=11068, duplicate requests beyond first (m,content,row)=3811,
+  zero-result row evals=38807 of 39167 (residual rows found are sparse: nonzero calls=360),
+  evaluated nonzero vector-content states=254 (total states incl zero=266), column updates (clear d!=0)=140,
+  updates_from_evaluated_content=140, updates_to_evaluated_content=136,
+  counter totals: batches=31 group_tests=77 witness_grids=77 final_grids=45 pivots=44 early=15 small=18 pruned=12
+
+Materialized grid-row descriptor structure (q=16; d=8 run; d=10/12 use smaller similar families):
+  types occurrences={'N': 1024, 'L': 68, 'T': 64}, unique={'N': 920, 'T': 64, 'L': 64}, unique norm radii=15, unique norm centers=246,
+  descriptor multiplicity histogram={'1': 940, '2': 108} (duplicate circle descriptors exist across cells/grids),
+  per grid: (q+1)^2=289 rows = q^2=256 norm + q=16 tangents + q+1=17 trace lines (measured split).
+
+Worst single nonzero vector-content state: d=8 batch=4, calls=878 distinct_rows=877 distinct_descs=817,
+  norm circles=721, tangents=48, trace lines=48, norm radii=15, state max K_r=58, distinct centers=236,
+  centers with >=2 norm circles=222, duplicate-descriptor extra rows=60.
+  K_r distribution in this state: [58, 56, 56, 55, 55, 54, 54, 52, 48, 48, 46, 44, 38, 30, 27]
+  Global max K_r over all measured states=63 (3.94 q); worst-state norm rows/radius <= 58 (~3.62 q);
+  worst-state full norm-grid equivalents <= 2.82 (721 norm circles / q^2; 877 rows includes tangents/lines).
+
+Collectible-batch measurements (rows/columns usable before next adaptive query or vector update):
+  - Configured batch widths p=1,2,4; completed batches=31, group tests=77, witness grids scanned=77,
+    pivots=44, final grids=45. Each pivot inside a batch is preceded by its own multiplicative test
+    and adaptive witness scan; a failure names at most 3 grids (w,z,anchor 0).
+  - Max distinct row evaluations in one contiguous run on one vector content (interrupted by any
+    count/adaptive test/update/materialize event): 289 rows (=one full grid); before an update only: 300.
+  - Max distinct rows on one fixed vector-content state: 877 rows / 817 descriptors / 721 norm circles
+    (final small-projection phase where many grid rows vanish, so the vector content is unchanged).
+  - Witness-scan fixed-vector batch maximum: 588 rows / 566 descriptors (3 grids; two exhausted zero grids).
+  - Updates invalidating transforms: 140 column clears with nonzero d (from evaluated content=140,
+    to evaluated content=136); distinct evaluated nonzero content states=254 (transform recompute,
+    if cached by slot; content-key caching still pays once per distinct content state).
+  - Cached integer grid rows in SecantData._grid are never invalidated across moduli/splits;
+    only transforms of the point vector p depend on column updates.
+  Max distinct rows on one content state per run (only states with >=100 norm rows): {(8, 1): 588, (8, 2): 589, (8, 4): 877, (10, 1): 586, (10, 2): 586, (10, 4): 586, (12, 2): 295, (12, 4): 295, (16, 1): 588, (16, 2): 588, (16, 4): 877, (20, 1): 586, (20, 2): 586, (20, 4): 586, (24, 2): 295, (24, 4): 295}
+
+====================================================================================================
+PART 3: fully charged cost model on MEASURED reference schedules (q=16)
+====================================================================================================
+Charge units: adds=1, mult=2, read=.5, write=.5, index_map=.5, batch_collect=.5,
+small_field_op=.5, descriptor_norm=2, sort_op=.25.  Ring modulus D arbitrary odd;
+all counters are exact integers except row boundary average b=2.00 (measured 2.18 / 1.72; max 4 tested).
+Charged: descriptor normalization, per-row fiber-index/direction reads (direct generates indices on
+the fly, so no O(q^4) root-list setup is forced), kernel indicator build+WHT,
+basis/index maps (XOR basis conversion is identity=0; trace-order permutation optional not needed),
+pointwise mults, inverse WHT (full or pruned), output extraction, target collection (batch),
+h scaling, <=4 boundary corrections, scalar psi lookup, memory reads/writes, tangent/infinity closed
+forms, trace lines, kernel reuse, transform recomputation per vector content, batch/final joins.
+
+d  b   direct_lit direct_desc grouped  partial  full_cache full_fresh  chosen_transforms  weighted_direct_desc
+--------------------------------------------------------------------------------------------------------------
+ 8  1      1.014      1.000    0.995   1.0000    23.148     35.351          0               56643
+ 8  2      1.024      1.000    0.995   1.0000    25.036     38.418          0               56815
+ 8  4      1.010      1.000    0.995   1.0000     8.319     12.416          0              134954
+10  1      1.012      1.000    0.995   1.0000    25.865     39.062          0               41900
+10  2      1.022      1.000    0.995   1.0000    33.697     50.548          0               28712
+10  4      0.998      1.000    0.996   1.0000    10.790     15.882          0               81446
+12  1   (0 row requests; early multiplicative test pass; all transforms avoidable)
+12  2      0.995      1.000    0.996   1.0000    23.602     35.344          0               41206
+12  4      0.995      1.000    0.996   1.0000    23.602     35.344          0               41206
+16  1      1.015      1.000    0.995   1.0000    26.581     41.915          0              112690
+16  2      1.027      1.000    0.995   1.0000    37.065     58.637          0               86514
+16  4      1.011      1.000    0.995   1.0000     8.942     13.843          0              267945
+20  1      1.014      1.000    0.995   1.0000    28.078     43.985          0               82561
+20  2      1.024      1.000    0.995   1.0000    33.163     51.605          0               56220
+20  4      0.998      1.000    0.995   1.0000    10.462     16.035          0              161225
+24  1   (0 row requests; early multiplicative test pass; all transforms avoidable)
+24  2      0.992      1.000    0.996   1.0000    16.735     26.221          0              160304
+24  4      0.992      1.000    0.996   1.0000    16.735     26.221          0              160304
+
+Aggregate over all measured runs with at least one circle-row request (ratio to direct_desc):
+  direct_literal weighted=    1581293 ratio= 1.007  adds=   612715 mult=  133038 reads=   1229952 writes=    34390
+  direct_desc    weighted=    1570644 ratio= 1.000  adds=   598484 mult=  134444 reads=   1197828 writes=    34164
+  grouped        weighted=    1563500 ratio= 0.995  adds=   598484 mult=  134444 reads=   1169250 writes=    34164
+  partial        weighted=    1570644 ratio= 1.000  adds=   598484 mult=  134444 reads=   1197828 writes=    34164
+  full_cached    weighted=   28564024 ratio=18.186  adds=  8551844 mult= 1125676 reads=  18132065 writes= 16942452
+  partial_fresh  weighted=    1570644 ratio= 1.000  adds=   598484 mult=  134444 reads=   1197828 writes=    34164
+  full_fresh     weighted=   44185144 ratio=28.132  adds= 15494564 mult= 1125676 reads=  25942625 writes= 24753012
+  partial hybrid selected a transform on 0 of all measured vector-content states (per radius direct wins).
+  full_cached/full_fresh run all q-1=15 inverse WHTs on every vector content even for sparse rows;
+  per-run penalty range: cached 8.32x-37.07x, fresh kernels 12.42x-58.64x in fully charged units.
+
+Usable-batch / break-even audit at q=16 (max measured Q_norm=721, max measured K_r=63):
+  metric=adds_only    K_r*: marginal=  128.0 standalone=  256.0 fresh=   384.0 | Q*: steady=  2048.0 (53.3% norm) fresh=  3968.0 (103.3% norm)
+      states meeting Q* or K_r*(marginal): 0; meeting K_r*(standalone): 0; fraction of measured direct work=0.000000
+  metric=arith        K_r*: marginal=  160.0 standalone=  320.0 fresh=   448.0 | Q*: steady=  2560.0 (66.7% norm) fresh=  4480.0 (116.7% norm)
+      states meeting Q* or K_r*(marginal): 0; meeting K_r*(standalone): 0; fraction of measured direct work=0.000000
+  metric=full_charged K_r*: marginal=  227.1 standalone=  392.3 fresh=   540.9 | Q*: steady=  3571.6 (93.0% norm) fresh=  5801.3 (151.1% norm)
+      states meeting Q* or K_r*(marginal): 0; meeting K_r*(standalone): 0; fraction of measured direct work=0.000000
+
+====================================================================================================
+PART 4: break-even crossovers Q* and K_r* (exact cost-model formulas)
+====================================================================================================
+Formulas (per distinct norm circle raw sum; post h/boundary/scalar applies identically to direct and
+transform outputs and cancels in the crossover):
+  direct raw row: q adds, q+1 point reads, q+1 root-index reads (2(q+1) reads total).
+  one transformed radius: pointwise N mults + 2N+K reads + N writes; full inverse N log2(N) adds,
+    2N log2(N) reads+writes; pruned inverse uses exact dependency-cone counts; output K reads +
+    K index maps + 2K target-collection ops.  Forward WHT of p: N log2(N) adds + N mults + memory.
+  kernel setup per radius (once if cached): N small ops + N log2(N) adds + memory transfers.
+  K_r* (radius): direct K*q... vs fixed_radius + slope*K, variants:
+     marginal: shared forward+kernel already paid; standalone: + one forward WHT per vector;
+     fresh: + forward WHT + kernel setup per radius per vector.
+  Q* (full all q-1 radii, sparse output reads): direct Q vs forward+(q-1)*fixed_radius+slope*Q;
+     steady kernels cached; fresh = add (q-1)*kernel_setup; Q*/[q^2(q-1)] = fraction of all norm rows.
+
+Metric: adds_only   weights={'adds': 1.0}
+ q    N    dir/row  Kr*marg  Kr*stand  Kr*fresh  Q*steady  %norm  Q*fresh  %norm  grids_steady grids_fresh
+----------------------------------------------------------------------------------------------------------
+  4     16     4.0     16.0      32.0       48.0        64  133.3%      112  233.3%       4.00         7.00
+  8     64     8.0     48.0      96.0      144.0       384   85.7%      720  160.7%       6.00        11.25
+ 16    256    16.0    128.0     256.0      384.0      2048   53.3%     3968  103.3%       8.00        15.50
+ 32   1024    32.0    320.0     640.0      960.0     10240   32.3%    20160   63.5%      10.00        19.69
+ 64   4096    64.0    768.0    1536.0     2304.0     49152   19.0%    97536   37.8%      12.00        23.81
+128  16384   128.0   1792.0    3584.0     5376.0    229376   11.0%   456960   22.0%      14.00        27.89
+256  65536   256.0   4096.0    8192.0    12288.0   1048576    6.3%  2093056   12.5%      16.00        31.94
+
+Metric: arith   weights={'adds': 1.0, 'mults': 2.0}
+ q    N    dir/row  Kr*marg  Kr*stand  Kr*fresh  Q*steady  %norm  Q*fresh  %norm  grids_steady grids_fresh
+----------------------------------------------------------------------------------------------------------
+  4     16     4.0     24.0      48.0       64.0        96  200.0%      144  300.0%       6.00         9.00
+  8     64     8.0     64.0     128.0      176.0       512  114.3%      848  189.3%       8.00        13.25
+ 16    256    16.0    160.0     320.0      448.0      2560   66.7%     4480  116.7%      10.00        17.50
+ 32   1024    32.0    384.0     768.0     1088.0     12288   38.7%    22208   70.0%      12.00        21.69
+ 64   4096    64.0    896.0    1792.0     2560.0     57344   22.2%   105728   41.0%      14.00        25.81
+128  16384   128.0   2048.0    4096.0     5888.0    262144   12.6%   489728   23.5%      16.00        29.89
+256  65536   256.0   4608.0    9216.0    13312.0   1179648    7.1%  2224128   13.3%      18.00        33.94
+
+Metric: full_charged   weights={'adds': 1.0, 'mults': 2.0, 'reads': 0.5, 'writes': 0.5, 'index_maps': 0.5, 'batch_collect': 0.5, 'small_ops': 0.5, 'desc_norms': 2.0, 'sort_ops': 0.25}
+ q    N    dir/row  Kr*marg  Kr*stand  Kr*fresh  Q*steady  %norm  Q*fresh  %norm  grids_steady grids_fresh
+----------------------------------------------------------------------------------------------------------
+  4     16     9.0     35.4      62.9       85.7       134  278.6%      202  421.4%       8.36        12.64
+  8     64    17.0     91.7     160.0      219.7       710  158.6%     1129  251.9%      11.10        17.63
+ 16    256    33.0    227.1     392.3      540.9      3572   93.0%     5801  151.1%      13.95        22.66
+ 32   1024    65.0    544.5     934.6     1292.2     17270   54.4%    28355   89.3%      16.87        27.69
+ 64   4096   129.0   1274.0    2177.0     3015.6     81162   31.5%   133991   51.9%      19.81        32.71
+128  16384   257.0   2923.4    4979.5     6907.0    373330   17.9%   618127   29.7%      22.79        37.73
+256  65536   513.0   6604.9   11221.9    15582.4   1688867   10.1%  2800798   16.8%      25.77        42.74
+
+Pruned inverse WHT per-radius adds (exact, N=256/1024, contiguous/spread targets identical):
+  q=16 N=256 pruned inverse adds: K=1:255, K=4:764, K=16:1264, K=32:1504, K=64:1728, K=128:1920, K=256:2048 (full inverse adds=2048)
+  q=32 N=1024 pruned inverse adds: K=1:1023, K=4:3068, K=16:5104, K=32:6112, K=64:7104, K=128:8064, K=256:8960 (full inverse adds=10240)
+  For K<=N/2 powers of two, pruned adds = N*(1+log2 K)-K: still Theta(N log K) plus N pointwise mults;
+  it lowers the per-radius constant only modestly and never beats direct while K << q log q.
+
+====================================================================================================
+PART 5: synthetic natural and adversarial schedules (RECONSTRUCTED/ANALYTIC, cost model)
+====================================================================================================
+All costs below use fully charged weights unless stated. Row post-processing (h scaling, boundary,
+scalar) is charged per distinct row and is identical for direct and transform outputs when both
+compute raw circle sums; setup is charged explicitly on the side that needs it.
+
+A. One-row-at-a-time adaptive schedule (Q=1 norm row per fresh input vector; C queries):
+   direct vs forced one-radius pruned/full transform vs forced full all-(q-1)-radii transform;
+   C=1 charges kernel setup; C=100 amortizes cached kernel setup over 100 distinct vectors.
+ q   direct/query  hyb_partial  radius_pruned(C=1)  radius_pruned(C=100)  full_all(C=1)  full_all(C=100)
+--------------------------------------------------------------------------------------------------------
+ 16          50          50              11266                 6702         179859         111413
+ 32          82          82              53250                30945        1786387        1094986
+ 64         146         146             382980               277547       17016851       10374678
+
+B. Natural witness/dense scan on one FIXED vector: g full grids = g*q^2 norm + g*q tangents + g*(q+1) lines.
+   (measured grid split q^2 norm/q tang/q+1 lines per grid; K_r ~ g*q per radius; measured max g=3.43)
+ q=16: Q*_steady=3572 rows (13.95 grids), K_r*_marginal=227; per grid K_r~17.1
+   g=1: Qrows=   289 Qnorm=   256 maxK_r=  18 | direct=     13970 grouped=     13897 partial=     13970(0ch) full=    185874 | ratios partial=1.00 full=13.30
+   g=2: Qrows=   578 Qnorm=   512 maxK_r=  35 | direct=     27941 grouped=     27794 partial=     27941(0ch) full=    191909 | ratios partial=1.00 full=6.87
+   g=3: Qrows=   867 Qnorm=   768 maxK_r=  52 | direct=     41912 grouped=     41656 partial=     41912(0ch) full=    197944 | ratios partial=1.00 full=4.72
+   g=4: Qrows=  1156 Qnorm=  1024 maxK_r=  69 | direct=     55882 grouped=     55498 partial=     55882(0ch) full=    203978 | ratios partial=1.00 full=3.65
+ q=32: Q*_steady=17270 rows (16.87 grids), K_r*_marginal=545; per grid K_r~33.0
+   g=1: Qrows=  1089 Qnorm=  1024 maxK_r=  34 | direct=     87570 grouped=     87276 partial=     87570(0ch) full=   1809426 | ratios partial=1.00 full=20.66
+   g=2: Qrows=  2178 Qnorm=  2048 maxK_r=  67 | direct=    175141 grouped=    174551 partial=    175141(0ch) full=   1832485 | ratios partial=1.00 full=10.46
+   g=3: Qrows=  3267 Qnorm=  3072 maxK_r= 100 | direct=    262712 grouped=    261688 partial=    262712(0ch) full=   1855544 | ratios partial=1.00 full=7.06
+   g=4: Qrows=  4356 Qnorm=  4096 maxK_r= 133 | direct=    350282 grouped=    348746 partial=    350282(0ch) full=   1878602 | ratios partial=1.00 full=5.36
+ q=64: Q*_steady=81162 rows (19.81 grids), K_r*_marginal=1274; per grid K_r~65.0
+   g=1: Qrows=  4225 Qnorm=  4096 maxK_r=  66 | direct=    610322 grouped=    609143 partial=    610322(0ch) full=  17106962 | ratios partial=1.00 full=28.03
+   g=2: Qrows=  8450 Qnorm=  8192 maxK_r= 131 | direct=   1220645 grouped=   1218286 partial=   1220645(0ch) full=  17197093 | ratios partial=1.00 full=14.09
+   g=3: Qrows= 12675 Qnorm= 12288 maxK_r= 196 | direct=   1830968 grouped=   1826872 partial=   1830968(0ch) full=  17287224 | ratios partial=1.00 full=9.44
+   g=4: Qrows= 16900 Qnorm= 16384 maxK_r= 261 | direct=   2441290 grouped=   2435146 partial=   2441290(0ch) full=  17377354 | ratios partial=1.00 full=7.12
+
+C. All norm circles requested (Q=q^2(q-1) distinct circles, all centers, all q-1 radii) per vector:
+   Compare direct vs partial/full WHT with fresh setup (C=1) and cached kernels amortized over C columns.
+ q  totalNorm  %norm  direct_C1   full_C1  ratio  partial_C1 ratio  direct_C10 full_C10 ratio  direct_C100 full_C100 ratio
+--------------------------------------------------------------------------------------------------------------------------
+ 16      3840  100.0%      192000     260480   1.36      260480   1.36     1850880    1844480  1.00    18439680   17684480  0.96
+ 32     31744  100.0%     2603008    2452992   0.94     2452992   0.94    25458688   17101824  0.67   254015488  163590144  0.64
+ 64    258048  100.0%    37675008   22435840   0.60    22435840   0.60   372105216  154685440  0.42  3716407296 1477181440  0.40
+  (Note: direct per-column cost includes raw rows with fiber-index reads + h/boundary/scalar post; full
+   per-column includes all q-1 inverse WHTs + output reads + the same post; fresh adds kernel setup.)
+
+D. Paper-style full all-row action on one vector (all norm radii/centers + all N tangents + all q(q+1)
+   trace lines + RHS theta lookups + sort/join to O(q^3) plane descriptions; setup charged):
+ q   rows_total  direct_all_rows  full_action_1  ratio  full_action_C10_per  ratio  sort_ops  tangent/trace adds
+----------------------------------------------------------------------------------------------------------------
+ 16       4369          173856         252833   1.45              182761   1.10     56797       32878
+ 32      33825         2423608        2377678   0.98             1688261   0.71    541200      254166
+ 64     266305        36104808       21874622   0.61            15356950   0.43   5059795     1999270
+  Note: the paper's action H is used in fast.tex's nonadaptive second stage and applies all rows;
+  its asymptotic win is real there, while the adaptive witness branch queries far fewer rows.
+
+E. Batch of C columns each requesting all norm circles (or same sparse row set): kernels cached once;
+   direct descriptor normalization once; per-column transform vs direct raw.  Crossover C* where WHT total wins:
+  q=16: direct/col=184320 full/col=176000 (per-col saving 1.05x); setup_direct=7680 setup_full=69120 -> C*=7.38 columns
+  q=32: direct/col=2539520 full/col=1627648 (per-col saving 1.56x); setup_direct=63488 setup_full=698368 -> C*=0.70 columns
+  q=64: direct/col=37158912 full/col=14694400 (per-col saving 2.53x); setup_direct=516096 setup_full=6709248 -> C*=0.28 columns
+
+F. Trace-line exceptional family (no WHT; affine k-lines with q finite + infinity):
+  q=16: lines=q(q+1)=272; one line weighted=42; all lines tabulated weighted=8840; crossover K_lines=272 (=all lines, no asymptotic saving)
+  q=32: lines=q(q+1)=1056; one line weighted=82; all lines tabulated weighted=68112; crossover K_lines=1056 (=all lines, no asymptotic saving)
+  q=64: lines=q(q+1)=4160; one line weighted=162; all lines tabulated weighted=534560; crossover K_lines=4160 (=all lines, no asymptotic saving)
+
+====================================================================================================
+FINAL SUMMARY
+====================================================================================================
+Finite-field exact checks: direct-vs-WHT entries=4336, pruned-WHT entries=1274, tangent controls=336,
+  trace lines=364 (incidences=5008), point-on-line checks=336, boundary/scalar checks=60; ALL PASS.
+Measured reference runs (q=16, 18 runs, 6 geometric cases x batch 1,2,4; 16 runs request circle rows):
+  materialized grids rows=14450, unique descriptors=13510; row-eval calls=39167, distinct rows=11652, distinct descs=11068,
+  duplicate requests=3811, zero-result evals=38807, content states nonzero=254, updates=140 (from evaluated=140).
+  worst fixed-vector state: distinct rows=877, distinct descs=817, norm circles=721, state max K_r=58; global max K_r=63 (~3.9 q),
+  <=2.82 full norm-grid-equivalents (877 rows/721 norm circles); measured max K_r and Q_norm never reach K_r*, Q*.
+Measured fully charged hybrid totals vs direct_desc (ratio): literal=1.007 grouped=0.995 partial=1.000 full_cached=18.19 full_fresh=28.13
+Break-even q=16 [adds_only]: K_r*(marginal/standalone)=128/256, Q*steady=2048, Q*fresh=3968; measured states above=0.
+Break-even q=16 [arith]: K_r*(marginal/standalone)=160/320, Q*steady=2560, Q*fresh=4480; measured states above=0.
+Break-even q=16 [full_charged]: K_r*(marginal/standalone)=227/392, Q*steady=3572, Q*fresh=5801; measured states above=0.
+VERDICT: mathematical WHT identity valid and verified; adaptive solver schedule is sparse and adaptive
+  with frequent vector updates; full/partial transforms lose to direct row accumulation at q=16 and
+  for the measured witness branch (<=3 grids) at all q; full transform is justified only for dense
+  all-row/precomputable or large-column-batch phases (and final dense scans with >~10-20 grids/vector),
+  not for the adaptive per-query branch. Stop full-transform implementation for the adaptive branch.
+LIMITS: toy q<=16 exact checks; parameter arithmetic only; no O(n^(1/3)), ECDLP, or practical-runtime claim.
+Total internal runtime: 0.177 s

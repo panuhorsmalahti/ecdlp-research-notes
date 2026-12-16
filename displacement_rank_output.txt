@@ -1,0 +1,91 @@
+﻿Fixtures (all prime order n; n*G=O verified):
+  T101  p=101    a=59    b=6     n=107    G=(78, 4)      maxM(fit)=4
+  T211  p=211    a=166   b=158   n=227    G=(155, 121)   maxM(fit)=6
+  T1009 p=1009   a=1     b=14    n=1013   G=(0, 425)     maxM(fit)=10
+  T4001 p=4001   a=2763  b=1486  n=3917   G=(3, 1329)    maxM(fit)=15
+  GEN77 p=11003  a=2159  b=6427  n=10957  G=(0, 3973)    maxM(fit)=22
+  GEN7  p=80021  a=60783 b=65962 n=80231  G=(0, 12459)   maxM(fit)=43
+
+=== 1. Core operator families on translated product matrix A ===
+columns: curve M q0 rankA shifts_min diag/shiftdiag_min rwt_min target_min all_min #ops<M
+  T101   4     89  4    4   4  4  3  3   1
+      isolated drops: target:tsdiag 1-ix(r=3,rankL=3,rankR=3)
+  T211   5    209  5    5   5  5  4  4   2
+      isolated drops: target:tdiag 1-x(r=4,rankL=5,rankR=5); target:tdiag 1-ix(r=4,rankL=5,rankR=5)
+  T1009  4    553  4    4   4  4  4  4   0
+  T1009  7    467  7    7   7  7  7  7   0
+  T1009 10   1012 10   10  10 10 10 10   0
+  T4001  4   2253  4    4   4  3  4  3   1
+      isolated drops: rwt:rwt xy,ix|xy,iy t+(r=3,rankL=4,rankR=4)
+  T4001  8   3008  8    8   8  8  8  8   0
+  T4001 12   2120 12   12  12 12 12 12   0
+  GEN77  4    947  4    4   4  4  4  4   0
+  GEN77  8   6035  8    8   8  8  8  8   0
+  GEN77 12   2482 12   12  12 12 12 12   0
+  GEN77 16   4940 16   16  16 16 16 16   0
+  GEN77 20  10792 20   20  20 20 20 20   0
+  GEN77 22  10781 22   22  22 22 22 22   0
+  GEN7   4  70172  4    4   4  4  4  4   0
+  GEN7   8  21870  8    8   8  8  8  8   0
+  GEN7  12  60192 12   12  12 12 12 12   0
+  GEN7  16  25032 16   16  16 16 16 16   0
+  GEN7  20  72329 20   20  20 20 20 20   0
+  GEN7  24  15377 24   24  24 24 24 24   0
+  GEN7  28  68558 28   28  28 28 28 28   0
+  GEN7  32  51270 32   32  32 32 32 32   0
+Core total operators=3740: rank=M in 3736 operators; isolated rank M-1 drops=4 (all defects 1, names printed above); no systematic low-rank family
+
+=== 2. Full two-term/1-term weighted scan (938 operators per row) ===
+columns: curve M index_weights_min(#<M) target_weights_min(#<M)
+  GEN77  8  min= 8 (#<M=0) [2term 1,1|1,1]   min= 8 (#<M=0) [2term 1,1|1,1]
+  GEN77 12  min=12 (#<M=0) [2term 1,1|1,1]   min=12 (#<M=0) [2term 1,1|1,1]
+  GEN7  16  min=16 (#<M=0) [2term 1,1|1,1]   min=16 (#<M=0) [2term 1,1|1,1]
+  GEN7  24  min=24 (#<M=0) [2term 1,1|1,1]   min=24 (#<M=0) [2term 1,1|1,1]
+
+=== 3. Linear growth check on GEN7, M=4..32 ===
+M  rankA shift_trunc shift_cyc++ shift_cyc+- diag_x diag_y sdiag_c_x rwt min
+ 4    4        4        4        4        4        4        4        4    4
+ 8    8        8        8        8        8        8        8        8    8
+12   12       12       12       12       12       12       12       12   12
+16   16       16       16       16       16       16       16       16   16
+20   20       20       20       20       20       20       20       20   20
+24   24       24       24       24       24       24       24       24   24
+28   28       28       28       28       28       28       28       28   28
+32   32       32       32       32       32       32       32       32   32
+All M=4..32: 29 cases; min displacement rank equals M at every M (max |min_rank-M|=0); rank grows linearly with slope ~1.0
+
+=== 4. Related consecutive-interval quotient matrix H ===
+H_ij = prod_{a=j+2}^{j+M+1}(x(Q-[i]H)-x([a]G)); exact quotient verified
+  GEN77 M= 8 quotient_ok=True ranks: H=8 shift++=8 shift+-=8 cyc++=8 diag=8 sdiag_c=8
+  GEN77 M=12 quotient_ok=True ranks: H=12 shift++=12 shift+-=12 cyc++=12 diag=12 sdiag_c=12
+  GEN7  M=16 quotient_ok=True ranks: H=16 shift++=16 shift+-=16 cyc++=16 diag=16 sdiag_c=16
+
+=== 5. Two-component x/y matrices and 2M x 2M blocks ===
+columns: curve M  matrix rank  min_disp  best_op  #<rank
+  GEN77  8  X                     8      8  shift_trunc_pp  0
+  GEN77  8  Y                     8      8  shift_trunc_pp  0
+  GEN77  8  K                     8      8  shift_trunc_pp  0
+  GEN77  8  B1=[[A,X],[Y,A]]     16     16  cycN        0
+  GEN77  8  B2=[[X,Y],[Y,X]]     16     16  cycN        0
+  GEN77 12  X                    12     12  shift_trunc_pp  0
+  GEN77 12  Y                    12     12  shift_trunc_pp  0
+  GEN77 12  K                    12     12  shift_trunc_pp  0
+  GEN77 12  B1=[[A,X],[Y,A]]     24     24  cycN        0
+  GEN77 12  B2=[[X,Y],[Y,X]]     24     24  cycN        0
+  GEN7  16  X                    16     16  shift_trunc_pp  0
+  GEN7  16  Y                    16     16  shift_trunc_pp  0
+  GEN7  16  K                    16     16  shift_trunc_pp  0
+  GEN7  16  B1=[[A,X],[Y,A]]     32     32  cycN        0
+  GEN7  16  B2=[[X,Y],[Y,X]]     32     32  cycN        0
+
+=== 6. Random matrix controls and symbolic generic minors ===
+  random control GEN77 M= 8: rank=8 core_min=8 #<M=0 [shift_trunc_pp]
+  random control GEN77 M=16: rank=16 core_min=16 #<M=0 [shift_trunc_pp]
+  random control GEN7  M=24: rank=24 core_min=24 #<M=0 [shift_trunc_pp]
+  random control GEN7  M=32: rank=32 core_min=32 #<M=0 [shift_trunc_pp]
+  symbolic generic det(L*A-A*R) nonzero over Q (sympy):
+    M=2: cyclic_shift=True diagonal=True weighted_2term=True
+    M=3: cyclic_shift=True diagonal=True weighted_2term=True
+
+Total runtime 11.39s
+All arithmetic exact mod p; no ECDLP/algorithm claim.

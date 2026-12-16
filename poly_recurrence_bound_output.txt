@@ -1,0 +1,49 @@
+=== 1. Rational-in-P coefficient identity f(P)=0, low pole degree ===
+  T101 x, prefix m=1..50: unnormalized identity holds 50/50 rows; monic ratio finite on 49/50 rows; unavoidable monic failures (s_(m+1)=0, s_m!=0): 1
+  T101 y, prefix m=1..50: unnormalized identity holds 50/50; subgroup zero indices: x=0 at [3, 104], y=0 at []
+  T211 x, prefix m=1..50: unnormalized identity holds 50/50 rows; monic ratio finite on 50/50 rows; unavoidable monic failures (s_(m+1)=0, s_m!=0): 0
+  T211 y, prefix m=1..50: unnormalized identity holds 50/50; subgroup zero indices: x=0 at [], y=0 at []
+
+=== 2. Single-term (d=0) exact bound p0(m)*s_m=0 ===
+  T101 x, prefix M=8: zero rows=1, non-zero rows=7; exact nonzero threshold is r>=7: explicit product polynomial has degree 7 and fits all 8 rows; no nonzero p0 of degree <7 can vanish on all non-zero rows
+  T101 y, prefix M=8: zero rows=0, non-zero rows=8; exact nonzero threshold is r>=8: explicit product polynomial has degree 8 and fits all 8 rows; no nonzero p0 of degree <8 can vanish on all non-zero rows
+  T211 x, prefix M=8: zero rows=0, non-zero rows=8; exact nonzero threshold is r>=8: explicit product polynomial has degree 8 and fits all 8 rows; no nonzero p0 of degree <8 can vanish on all non-zero rows
+  T211 y, prefix M=8: zero rows=0, non-zero rows=8; exact nonzero threshold is r>=8: explicit product polynomial has degree 8 and fits all 8 rows; no nonzero p0 of degree <8 can vanish on all non-zero rows
+
+=== 3. Order-1 polynomial fits on any data (monic p1=1, deg p0<=M-1) ===
+  T101 y, M=10: p0(m)*s_m + 1*s_(m+1)=0 with deg p0=9 (<= 9); verified on all 10 rows
+  T211 y, M=10: p0(m)*s_m + 1*s_(m+1)=0 with deg p0=9 (<= 9); verified on all 10 rows
+
+=== 4a. Exact ranks, full consecutive offsets I={0,...,d}, prefixes ===
+  checked 1086 prefix-rank cases (x: d<=4,r<=5; y: d<=2,r<=3; M up to N+4), of which 33 contain a trivial zero row (all s_(m+j)=0); deviations from rank=min(M-zero_rows,N): 0
+  square M=N cases: rank<N with zero rows = 4 (all d=0, T101 x=0 row), rank<N with no zero row (accidental kernel) = 0
+    T101 x d=0 r=0 N=1: (rank,zrows) at M=N-1,N,N+1 = -/1(z=0)/1(z=0)
+    T101 x d=0 r=1 N=2: (rank,zrows) at M=N-1,N,N+1 = 1(z=0)/2(z=0)/2(z=1)
+    T101 x d=0 r=2 N=3: (rank,zrows) at M=N-1,N,N+1 = 2(z=0)/2(z=1)/3(z=1)
+    T101 x d=1 r=0 N=2: (rank,zrows) at M=N-1,N,N+1 = 1(z=0)/2(z=0)/2(z=0)
+    T101 x d=1 r=1 N=4: (rank,zrows) at M=N-1,N,N+1 = 3(z=0)/4(z=0)/4(z=0)
+    T101 x d=1 r=2 N=6: (rank,zrows) at M=N-1,N,N+1 = 5(z=0)/6(z=0)/6(z=0)
+    T101 x d=2 r=0 N=3: (rank,zrows) at M=N-1,N,N+1 = 2(z=0)/3(z=0)/3(z=0)
+    T101 x d=2 r=1 N=6: (rank,zrows) at M=N-1,N,N+1 = 5(z=0)/6(z=0)/6(z=0)
+    T101 x d=2 r=2 N=9: (rank,zrows) at M=N-1,N,N+1 = 8(z=0)/9(z=0)/9(z=0)
+
+=== 4b. Sparse offset supports ===
+  checked 232 sparse-support prefix-rank cases (I in ([0, 2], [0, 1, 3], [0, 3, 5]), r<=3, M up to N+3): deviations: 0
+
+=== 4c. Order-1 M=52 threshold on T101/T211 ===
+  T101 x I={0,1} M=52 r=25: N=52, rank=52, kernel=no
+  T101 x I={0,1} M=52 r=26: N=54, rank=52, kernel=yes
+  T101 y I={0,1} M=52 r=25: N=52, rank=52, kernel=no
+  T101 y I={0,1} M=52 r=26: N=54, rank=52, kernel=yes
+  T211 x I={0,1} M=52 r=25: N=52, rank=52, kernel=no
+  T211 x I={0,1} M=52 r=26: N=54, rank=52, kernel=yes
+  T211 y I={0,1} M=52 r=25: N=52, rank=52, kernel=no
+  T211 y I={0,1} M=52 r=26: N=54, rank=52, kernel=yes
+
+=== 4d. Order-1 M=10 first kernel check ===
+  T101 x M=10: (r,N,rank) = [(4, 10, 10), (5, 12, 10)] (full at N=M; kernel at N=M+2)
+  T101 y M=10: (r,N,rank) = [(4, 10, 10), (5, 12, 10)] (full at N=M; kernel at N=M+2)
+  T211 x M=10: (r,N,rank) = [(4, 10, 10), (5, 12, 10)] (full at N=M; kernel at N=M+2)
+  T211 y M=10: (r,N,rank) = [(4, 10, 10), (5, 12, 10)] (full at N=M; kernel at N=M+2)
+
+All polynomial-recurrence sanity checks passed in 0.13s.

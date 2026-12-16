@@ -1,0 +1,438 @@
+
+====================================================================================================
+SECTION 1. ANALYTIC MODEL, PAIRWISE INDEPENDENCE, AND COST SCALING
+====================================================================================================
+Model: prime subgroup order r, generator P, target Q=xP, 3 disjoint colors of b entries.
+Labels (a_i,c_i) iid uniform F_r^2; points R_i=a_i P+c_i Q; Y_i=a_i+x c_i mod r.
+Bijection (a_i,c_i)<->(Y_i,c_i): Y_i and c_i are ALL 6b iid uniform F_r variables.
+For support S (2 indices per color, |S_supports|=C(b,2)^3):
+  Y_S=sum_S Y_i uniform F_r, C_S=sum_S c_i uniform F_r independent of Y_S.
+  p=Pr[Y_S=0,C_S!=0]=(r-1)/r^2;  mu=C(b,2)^3 (r-1)/r^2.
+Distinct supports S!=S': choose i in S\S', j in S'\S; conditioned on all other
+  variables, (Y_S,Y_S')=(Y_i+alpha,Y_j+beta) is uniform on F_r^2; same for c.
+  Hence (Y_S,C_S) and (Y_S',C_S') are independent uniform pairs -> hits pairwise independent.
+Second moment: E[X]=mu, Var(X)=mu(1-p), E[X^2]=mu^2+mu(1-p).
+Paley-Zygmund/Cauchy-Schwarz: Pr[X>=1] >= mu^2/E[X^2] = mu/(mu+1-p) >= mu/(1+mu).
+Markov upper bound: Pr[X>=1] <= min(1,mu). Fresh-pool restarts T:
+  E[T] <= (mu+1-p)/mu <= 1+1/mu;  Pr[T>t] <= (1/(1+mu))^t.
+
+Exact pairwise-overlap check [EXACT]: ordered pairs of distinct supports by per-color
+intersection vector (k1,k2,k3) in {0,1,2}^3 minus (2,2,2); union size u=12-(k1+k2+k3).
+Joint Y-zero probability = r^(u-2)/r^u = 1/r^2; joint C-nonzero probability = ((r-1)/r)^2;
+joint hit probability = (r-1)^2/r^4 = p^2 exactly for every overlap type.
+  r=3,b=4: 26 overlap types, sum ordered pairs = S(S-1) = 46440, all joint probs = p^2 [OK]
+  r=5,b=4: 26 overlap types, sum ordered pairs = S(S-1) = 46440, all joint probs = p^2 [OK]
+
+Mutual independence FAILS [PROVED/EXACT]: with color-2 pair (0,1) and color-3 pair (0,1)
+fixed, take color-1 pairs (0,1),(2,3),(0,2),(1,3). Incidence rows v1..v4 satisfy
+v1+v2=v3+v4 over every odd F_r (rank 3, not 4); all four Y-sums vanish with prob
+1/r^3 instead of 1/r^4. Higher-order correlations therefore exist; exact tiny-r
+counts differ from the independent-support binomial but pairwise bound remains valid.
+  r=3: rank of 4 support rows = 3 (independent would be 4); Pr[all 4 Y-sums=0]=1/3^3 vs 1/3^4
+  r=5: rank of 4 support rows = 3 (independent would be 4); Pr[all 4 Y-sums=0]=1/5^3 vs 1/5^4
+  r=7: rank of 4 support rows = 3 (independent would be 4); Pr[all 4 Y-sums=0]=1/7^3 vs 1/7^4
+  r=11: rank of 4 support rows = 3 (independent would be 4); Pr[all 4 Y-sums=0]=1/11^3 vs 1/11^4
+
+Zero/cancelled coefficient exact fixed-support counts [PROVED]:
+  Pr[C_S=0]=1/r; Pr[Y_S=0,C_S=0]=1/r^2; mean cancelled zero-sums = C(b,2)^3/r^2 = mu/(r-1).
+  Conditional on a zero point sum, chance it is uninformative = 1/r.
+  Force a_i uniform F_r and c_i uniform F_r* (exclude zero c_i per entry):
+    p' = p - 1/[r^2 (r-1)^5]; at r=8087, p-p' = 4.4234e-28 (negligible).
+  Force ALL c_i=0 (adversarial control): C_S=0 identically; mean zero-sums=C(b,2)^3/r,
+    informative hits=0, success probability=0; a zero-sum-only detector produces no x.
+
+Parameter projection at b=ceil(r^(1/6)), N=b^2 (bit-length audit only; NOT a claim of a
+near-linear detector or practical ECDLP). log2 values use exact b and floating log2 [EXACT/EST].
+r (prime)            log2 r              b    log2 N         mu       s_lb    E[T]_lb    log2 M^2  log2 E*M^2    log2 E*S
+2^61-1                61.00           1150     20.33   0.125064   0.111162     8.9959       38.67       41.84       61.17
+2^127-1              127.00        2353974     42.33   0.125000   0.111111     9.0000       82.67       85.84      127.17
+2^255-19             255.00  6219777023951     85.00   0.125000   0.111111     9.0000      168.00      171.17      255.17
+
+Constant-factor choice b=alpha*r^(1/6) [PROVED bound optimization]:
+  mu~alpha^6/8, E[T]_lb=1+8/alpha^6.
+  Detector cost per pool ~M~alpha^2: minimize alpha^2(1+8/alpha^6)=alpha^2+8 alpha^-4
+    -> alpha^6=16, alpha=2^(2/3)=1.587401, mu=2, s_lb=2/3, E[T]_lb=1.5,
+       trial-cost factor alpha^2=2.519842, expected-work factor vs alpha=1: 3.7798 vs 9.0000 (2.381x less).
+  Detector cost per pool ~M^2~alpha^4 (hash 3SUM): minimize alpha^4+8 alpha^-2
+    -> alpha^6=4, alpha=2^(1/3)=1.259921, mu=0.5, s_lb=1/3, E[T]_lb=3,
+       expected-work factor vs alpha=1: 7.5595 vs 9.0000 (1.191x less); exponent 2/3 unchanged.
+
+====================================================================================================
+SECTION 2. EXACT TINY-r ENUMERATION (MULTISET Y-CLASSES + EXACT c-RANK)
+====================================================================================================
+
+r=3 b=2 M=1 S=C(b,2)^3=1 classes=6  labels space=531441
+  p=2/9=0.22222222  mu=2/9=0.22222222  s_SM=mu/(mu+1-p)=2/9=0.22222222  s_lb=mu/(1+mu)=2/11=0.18181818  Markov<=0.2222
+  CLEAN exact success      = 2/9 = 0.2222222222   [EXACT]
+  Any zero-sum (any C)     = 1/3 = 0.3333333333
+  Zero-sum but all C_S=0   = 1/9 = 0.1111111111  (cancelled-only; excluded from success)
+  Mean zero-sum supports   = 1/3 (=S/r); mean informative hits = 2/9 (=mu)
+  Independent-support binomial control 1-(1-p)^S = 2/9 = 0.2222222222
+  Clean exact minus binomial control = 0.0000000000 (exact 0 for single support b=2)
+  Rank(Y-zero-support incidence rows over F_3) weighted histogram: {1: 243}
+  no_inf        exact success = 44/2187 = 0.0201188843  rel_loss=0.909465  any_zero_sum=0.03017833  mean_hits=0.02011888
+  no_inf_dedup  exact success = 16/2187 = 0.0073159579  rel_loss=0.967078  any_zero_sum=0.01097394  mean_hits=0.00731596
+  support-surviving infinity ratio rho_inf=((r-1)^6+(r-1))/r^6 = 22/243 = 0.09053498; mean_hits(no_inf)=mu*rho_inf [OK]
+
+r=3 b=3 M=3 S=C(b,2)^3=27 classes=10  labels space=387420489
+  p=2/9=0.22222222  mu=6=6.00000000  s_SM=mu/(mu+1-p)=54/61=0.88524590  s_lb=mu/(1+mu)=6/7=0.85714286  Markov<=1.0000
+  CLEAN exact success      = 4722578/4782969 = 0.9873737421   [EXACT]
+  Any zero-sum (any C)     = 2167/2187 = 0.9908550526
+  Zero-sum but all C_S=0   = 16651/4782969 = 0.0034813105  (cancelled-only; excluded from success)
+  Mean zero-sum supports   = 9 (=S/r); mean informative hits = 6 (=mu)
+  Independent-support binomial control 1-(1-p)^S = 58084024640676525410250626/58149737003040059690390169 = 0.9988699457
+  Clean exact minus binomial control = -0.0114962035 (negative: positive higher-order clustering)
+  Rank(Y-zero-support incidence rows over F_3) weighted histogram: {3: 486, 4: 972, 5: 5022, 6: 13014, 7: 9}
+  no_inf        exact success = 9428452/43046721 = 0.2190283436  rel_loss=0.778171  any_zero_sum=0.25524564  mean_hits=0.54320988
+  no_inf_dedup  exact success = 128/2187 = 0.0585276635  rel_loss=0.940724  any_zero_sum=0.08779150  mean_hits=0.05852766
+  support-surviving infinity ratio rho_inf=((r-1)^6+(r-1))/r^6 = 22/243 = 0.09053498; mean_hits(no_inf)=mu*rho_inf [OK]
+
+r=5 b=3 M=3 S=C(b,2)^3=27 classes=35  labels space=3814697265625
+  p=4/25=0.16000000  mu=108/25=4.32000000  s_SM=mu/(mu+1-p)=36/43=0.83720930  s_lb=mu/(1+mu)=108/133=0.81203008  Markov<=1.0000
+  CLEAN exact success      = 5937012364/6103515625 = 0.9727201057   [EXACT]
+  Any zero-sum (any C)     = 76429/78125 = 0.9782912000
+  Zero-sum but all C_S=0   = 34003261/6103515625 = 0.0055710943  (cancelled-only; excluded from success)
+  Mean zero-sum supports   = 27/5 (=S/r); mean informative hits = 108/25 (=mu)
+  Independent-support binomial control 1-(1-p)^S = 55010055206085905619548924800333474684/55511151231257827021181583404541015625 = 0.9909730565
+  Clean exact minus binomial control = -0.0182529508 (negative: positive higher-order clustering)
+  Rank(Y-zero-support incidence rows over F_5) weighted histogram: {1: 27000, 2: 64800, 3: 202500, 4: 631800, 5: 762300, 6: 222300, 7: 25}
+  no_inf        exact success = 68573606448/152587890625 = 0.4494039872  rel_loss=0.537992  any_zero_sum=0.48618701  mean_hits=1.13356800
+  no_inf_dedup  exact success = 5800840704/30517578125 = 0.1900819482  rel_loss=0.804587  any_zero_sum=0.22649242  mean_hits=0.24914166
+  support-surviving infinity ratio rho_inf=((r-1)^6+(r-1))/r^6 = 164/625 = 0.26240000; mean_hits(no_inf)=mu*rho_inf [OK]
+
+r=3 b=4 M=6 S=C(b,2)^3=216 classes=15  labels space=282429536481
+  p=2/9=0.22222222  mu=48=48.00000000  s_SM=mu/(mu+1-p)=432/439=0.98405467  s_lb=mu/(1+mu)=48/49=0.97959184  Markov<=1.0000
+  CLEAN exact success      = 3485054804/3486784401 = 0.9995039564   [EXACT]
+  Any zero-sum (any C)     = 59023/59049 = 0.9995596877
+  Zero-sum but all C_S=0   = 194323/3486784401 = 0.0000557313  (cancelled-only; excluded from success)
+  Mean zero-sum supports   = 72 (=S/r); mean informative hits = 48 (=mu)
+  Independent-support binomial control 1-(1-p)^S = 130732040222851824313696102309607464281178558888847302889458387013993587481386646284690307219624741813968322229389885270860872786872099208186248770329938242743100010101052318266086902537240533245680706170240/130732040222851824313696449987153029924371122238848027365037357297776778759867316566762151412818918312428287717025992710824535681461390797938699373612526042317415057049122693829277442013233093340157044859841 = 1.0000000000
+  Clean exact minus binomial control = -0.0004960436 (negative: positive higher-order clustering)
+  Rank(Y-zero-support incidence rows over F_3) weighted histogram: {7: 2916, 8: 14220, 9: 514062, 10: 9}
+  no_inf        exact success = 17380605112/31381059609 = 0.5538565405  rel_loss=0.445869  any_zero_sum=0.58348152  mean_hits=4.34567901
+  no_inf_dedup  exact success = 250000/1594323 = 0.1568063686  rel_loss=0.843116  any_zero_sum=0.23520955  mean_hits=0.15680637
+  support-surviving infinity ratio rho_inf=((r-1)^6+(r-1))/r^6 = 22/243 = 0.09053498; mean_hits(no_inf)=mu*rho_inf [OK]
+
+Notes [EXACT/TOY]: tiny-r infinity/dedup losses are severe because 3b is comparable to or
+larger than r-1 (e.g. r=3 has only 2 nonzero Y values). At b=ceil(r^(1/6)) with large r,
+entry loss is O(b/r)=O(r^-5/6) and pair-sum-coincidence pool loss is O(M^2/r)=O(r^-1/3).
+Clean exact success exceeds both bounds in every case; the independent-support binomial
+control is >= clean exact in all four cases (equal for b=2), reflecting positive clustering.
+Scaling factors for b=ceil(r^(1/6)) [PROVED]:
+  r=3,b=2: 3b=6, r-1=2, distinct-nonzero pool possible? NO (prob 0)
+  r=3,b=3: 3b=9, r-1=2, distinct-nonzero pool possible? NO (prob 0)
+  r=5,b=3: 3b=9, r-1=4, distinct-nonzero pool possible? NO (prob 0)
+  r=3,b=4: 3b=12, r-1=2, distinct-nonzero pool possible? NO (prob 0)
+
+====================================================================================================
+SECTION 3. EXHAUSTIVE TINY ORDINARY CURVE CHECK (r=3, b=2, ALL 9^6 LABELS)
+====================================================================================================
+Curve E: y^2 = x^3 + 1 over F_7, p=7, discrim=-432 mod 7 != 0, #E(F_7)=12, trace=-4 != 0
+(ordinary). Prime subgroup order r=3 generated by P=(0,1); fresh target Q=2P=(0,6).
+Exhaustive label tuples: 531441; zero six-point sums: 177147 (=1/3); informative hits: 118098 (=2/9);
+cancelled zero-sums (C=0 rejected): 59049 (=1/9); recovered x verified on all 118098 hits;
+actual six-point group sum verified O on all 118098 hits.
+Example hit labels (a,c): [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (1, 1)], C=1, A=1, recovered x=2 [EXACT]
+Check same fraction as exact enumerator clean success for r=3,b=2: 2/9 = 2/9 [OK]
+
+====================================================================================================
+SECTION 4. SYNTHETIC ORDINARY PRIME-ORDER CURVES USED BELOW
+====================================================================================================
+  E: y^2=x^3+3*x+5 over F_1709: #E=1783 (prime r), point_count=1783, trace=-73 (ordinary),
+    discrim!=0, generator P=(0, 1201), fresh target x0=321, Q=x0*P=(1706, 1058), order(P)=r verified [EXACT]
+  E: y^2=x^3+7*x+6 over F_3001: #E=3037 (prime r), point_count=3037, trace=-35 (ordinary),
+    discrim!=0, generator P=(0, 1528), fresh target x0=777, Q=x0*P=(112, 208), order(P)=r verified [EXACT]
+  E: y^2=x^3+7*x+9 over F_8009: #E=8087 (prime r), point_count=8087, trace=-77 (ordinary),
+    discrim!=0, generator P=(0, 8006), fresh target x0=4321, Q=x0*P=(4409, 5864), order(P)=r verified [EXACT]
+  E: y^2=x^3+9*x+4 over F_26003: #E=26111 (prime r), point_count=26111, trace=-107 (ordinary),
+    discrim!=0, generator P=(0, 26001), fresh target x0=12345, Q=x0*P=(10680, 3821), order(P)=r verified [EXACT]
+All curve orders verified by direct Legendre point counting; all group orders prime, so any
+non-identity point has order r (no cofactor).
+
+====================================================================================================
+SECTION 5. MONTE CARLO: FRESH LABELS ON ORDINARY PRIME-ORDER CURVES
+====================================================================================================
+Fresh pool per trial: all 3b labels (a_i,c_i) iid uniform; exact bijection Y_i=a_i+x c_i.
+Detection is the direct 3SUM hash join on the 3 pair-sum lists of size M=C(b,2).
+CI is 95% Wilson; binom_ctrl=1-(1-p)^S is the independent-per-support control [HEURISTIC comparison].
+r        b trials        mu    emp_s    CI_lo    CI_hi     s_lb     s_SM    binom  hits/tr  canc/tr    bad
+1783     3  12000   0.01513  0.01592  0.01383  0.01832  0.01491  0.01492  0.01502  0.01600  0.00000      0
+1783     4  12000   0.12108  0.11875  0.11308  0.12466  0.10800  0.10805  0.11406  0.12575  0.00000      0
+8087     4  10000   0.02671  0.02800  0.02494  0.03142  0.02601  0.02601  0.02635  0.02820  0.00000      0
+8087     5  12000   0.12364  0.12442  0.11863  0.13044  0.11004  0.11005  0.11631  0.13300  0.00000      0
+8087     7   6000   1.14503  0.68450  0.67263  0.69614  0.53381  0.53384  0.68181  1.14333  0.00000      0
+3037     7   5000   3.04839  0.95300  0.94678  0.95853  0.75299  0.75305  0.95259  3.04500  0.00100      0
+8087     8   5000   2.71414  0.93600  0.92888  0.94246  0.73076  0.73078  0.93375  2.72260  0.00020      0
+26111    6   8000   0.12925  0.12450  0.11745  0.13192  0.11446  0.11446  0.12125  0.13312  0.00000      0
+26111   10   3000   3.48977  0.96733  0.96035  0.97312  0.77727  0.77728  0.96949  3.51000  0.00000      0
+All recovered x values verified against target on every informative hit (badrec=0).
+Cancelled mean approximates S/r^2=mu/(r-1); observed canc/tr columns above match.
+
+====================================================================================================
+SECTION 6. ACTUAL ORDINARY-CURVE POINT DETECTOR AND RECOVERY VALIDATION
+====================================================================================================
+Uses real EC group law on curve points from tables aP+cQ (no x used in point generation).
+Every hash-detected support is verified by actual six-point sum=O and recovered xP=Q.
+p           r   b     x0 trials       mu    emp_s    CI_lo    CI_hi  hits/tr recover_ok   sum_O_ok
+1709     1783   4   1234   3000  0.12108  0.10833  0.09771  0.11996  0.11667    350/350    350/350
+1709     1783   4    777   2000  0.12108  0.11250  0.09939  0.12710  0.11850    237/237    237/237
+8009     8087   5   4321   2000  0.12364  0.12850  0.11454  0.14388  0.13950    279/279    279/279
+8009     8087   5   5678   1000  0.12364  0.11800  0.09945  0.13947  0.12400    124/124    124/124
+26003   26111   6  12345    600  0.12925  0.11000  0.08740  0.13756  0.12000      72/72      72/72
+Every actual-curve hit passed six-point sum=O and recovered xP=Q checks [TOY].
+
+====================================================================================================
+SECTION 7. DELETIONS: INFINITY POINTS, ENTRY COINCIDENCES, PAIR-SUM COINCIDENCES
+====================================================================================================
+Protocols: clean=no deletion; no_inf=drop Y=0 entries; no_inf_dedup=drop Y=0 and
+duplicate Y within each color; pair_dedup=within-color dedup of equal pair-sum points.
+Event rates per pool are empirical counts vs leading theoretical expectations.
+
+r=1783 b=4 trials=6000 M=6 S=216 mu=0.12108 p=0.000561
+  events/pool obs vs theory-leading:
+    infinity entries      obs=0.00717  theory 3b/r=0.00673
+    dup Y within color    obs=0.01033  theory 3*C(b,2)/r=0.01010
+    dup Y all 3b entries  obs=0.03433  theory C(3b,2)/r=0.03702
+    pair-sum dup in color obs=0.02517  approx 3*C(M,2)/r=0.02524
+    pair-sum cross colors obs=0.06367  approx 3*M^2/r=0.06057
+    pool changed no_inf_dedup obs=0.01750  exact theory=0.01670
+    clean         success=0.11250 rel_loss_vs_clean=0.00000 hits/pool=0.11650
+    no_inf        success=0.11217 rel_loss_vs_clean=0.00296 hits/pool=0.11617
+    no_inf_dedup  success=0.11167 rel_loss_vs_clean=0.00741 hits/pool=0.11550
+    pair_dedup    success=0.11250 rel_loss_vs_clean=0.00000 hits/pool=0.11633
+  [TOY] Observed deletion losses are at or below a few per mille and within MC noise at these
+  sizes; exact tiny-r Section 2 shows severe loss when 3b >= r-1 (tiny finite field only).
+
+r=8087 b=5 trials=6000 M=10 S=1000 mu=0.12364 p=0.000124
+  events/pool obs vs theory-leading:
+    infinity entries      obs=0.00150  theory 3b/r=0.00185
+    dup Y within color    obs=0.00267  theory 3*C(b,2)/r=0.00371
+    dup Y all 3b entries  obs=0.01100  theory C(3b,2)/r=0.01298
+    pair-sum dup in color obs=0.01217  approx 3*C(M,2)/r=0.01669
+    pair-sum cross colors obs=0.03717  approx 3*M^2/r=0.03710
+    pool changed no_inf_dedup obs=0.00417  exact theory=0.00555
+    clean         success=0.11683 rel_loss_vs_clean=0.00000 hits/pool=0.12483
+    no_inf        success=0.11683 rel_loss_vs_clean=0.00000 hits/pool=0.12483
+    no_inf_dedup  success=0.11683 rel_loss_vs_clean=0.00000 hits/pool=0.12467
+    pair_dedup    success=0.11683 rel_loss_vs_clean=0.00000 hits/pool=0.12433
+  [TOY] Observed deletion losses are at or below a few per mille and within MC noise at these
+  sizes; exact tiny-r Section 2 shows severe loss when 3b >= r-1 (tiny finite field only).
+
+r=26111 b=6 trials=5000 M=15 S=3375 mu=0.12925 p=0.000038
+  events/pool obs vs theory-leading:
+    infinity entries      obs=0.00080  theory 3b/r=0.00069
+    dup Y within color    obs=0.00300  theory 3*C(b,2)/r=0.00172
+    dup Y all 3b entries  obs=0.00680  theory C(3b,2)/r=0.00586
+    pair-sum dup in color obs=0.01740  approx 3*C(M,2)/r=0.01206
+    pair-sum cross colors obs=0.02980  approx 3*M^2/r=0.02585
+    pool changed no_inf_dedup obs=0.00380  exact theory=0.00241
+    clean         success=0.11320 rel_loss_vs_clean=0.00000 hits/pool=0.12080
+    no_inf        success=0.11320 rel_loss_vs_clean=0.00000 hits/pool=0.12080
+    no_inf_dedup  success=0.11320 rel_loss_vs_clean=0.00000 hits/pool=0.12080
+    pair_dedup    success=0.11320 rel_loss_vs_clean=0.00000 hits/pool=0.12080
+  [TOY] Observed deletion losses are at or below a few per mille and within MC noise at these
+  sizes; exact tiny-r Section 2 shows severe loss when 3b >= r-1 (tiny finite field only).
+
+====================================================================================================
+SECTION 8. FRESH VS REUSED LABELS, CONTROLS, ZERO/CANCELLED COEFFICIENTS
+====================================================================================================
+
+r=8087 b=5 trials=5000 M=10 S=1000 p=0.000124 mu=S*p=0.12364 s_lb=0.11004
+  mode                 success hits/pool canc/pool   badrec
+  fresh                0.11300   0.12060   0.00000        0
+  copy_colors          0.01560   0.10340   0.00000        0
+  copy_two             0.05360   0.11800   0.00000        0
+  dup_entries          0.01460   0.11420   0.00000        0
+  identical_per_color  0.00020   0.20000   0.00000        0
+  all_c_zero           0.00000   0.00000   0.13060        0
+  c_nonzero            0.11740   0.12760   0.00000        0
+  all_a_c_nonzero      0.11040   0.11760   0.00000        0
+  Theory checks:
+    identical_per_color: all M^3 supports share one equation; exact success=p=0.000124 (obs 0.00020),
+      exact mean hits=S*p=mu=0.12364 (obs 0.20000); lower bound mu/(1+mu)=0.1100 FAILS under reuse.
+    all_c_zero: every c_i=0 -> informative hits exactly 0 (obs 0.00000), success 0 (obs 0.00000),
+      zero-sum cancelled mean=S/r=mu*r/(r-1)=0.12366 (obs 0.13060); naive zero-sum detector accepts
+      but cannot solve x (C_S=0).
+    copy_colors: marginal mean hits stays ~mu (obs 0.10340) but color permutations of each
+      support triple are identical events: distinct multisets C(M+2,3)=220 vs M^3=1000,
+      effective mean C(M+2,3)*p=0.02720 (obs success 0.01560; fresh 0.11300).
+    copy_two: colors 1,2 share labels -> swap symmetry halves distinct constraints; obs success
+      0.05360 vs fresh 0.11300, mean hits ~mu (obs 0.11800).
+    c_nonzero: exact fixed-support p'=p-1/(r^2(r-1)^5) differs from p by 4.42e-28; obs success 0.11740.
+    all_a_c_nonzero: empirical success 0.11040 (near fresh within CI).
+    Note: identical_per_color hits/pool has high variance (all S supports hit together on a
+    rare success of probability p~1/r); observed hits/pool is consistent with exact mean mu.
+
+r=8087 b=8 trials=2500 M=28 S=21952 p=0.000124 mu=S*p=2.71414 s_lb=0.73076
+  mode                 success hits/pool canc/pool   badrec
+  fresh                0.93520   2.71560   0.00040        0
+  copy_colors          0.15280   2.57760   0.00000        0
+  copy_two             0.58120   2.62000   0.00080        0
+  dup_entries          0.11800   2.92040   0.00000        0
+  identical_per_color  0.00000   0.00000   0.00000        0
+  all_c_zero           0.00000   0.00000   2.77520        0
+  c_nonzero            0.93920   2.72440   0.00040        0
+  all_a_c_nonzero      0.92720   2.68920   0.00040        0
+  Theory checks:
+    identical_per_color: all M^3 supports share one equation; exact success=p=0.000124 (obs 0.00000),
+      exact mean hits=S*p=mu=2.71414 (obs 0.00000); lower bound mu/(1+mu)=0.7308 FAILS under reuse.
+    all_c_zero: every c_i=0 -> informative hits exactly 0 (obs 0.00000), success 0 (obs 0.00000),
+      zero-sum cancelled mean=S/r=mu*r/(r-1)=2.71448 (obs 2.77520); naive zero-sum detector accepts
+      but cannot solve x (C_S=0).
+    copy_colors: marginal mean hits stays ~mu (obs 2.57760) but color permutations of each
+      support triple are identical events: distinct multisets C(M+2,3)=4060 vs M^3=21952,
+      effective mean C(M+2,3)*p=0.50198 (obs success 0.15280; fresh 0.93520).
+    copy_two: colors 1,2 share labels -> swap symmetry halves distinct constraints; obs success
+      0.58120 vs fresh 0.93520, mean hits ~mu (obs 2.62000).
+    c_nonzero: exact fixed-support p'=p-1/(r^2(r-1)^5) differs from p by 4.42e-28; obs success 0.93920.
+    all_a_c_nonzero: empirical success 0.92720 (near fresh within CI).
+    Note: identical_per_color hits/pool has high variance (all S supports hit together on a
+    rare success of probability p~1/r); observed hits/pool is consistent with exact mean mu.
+
+r=1783 b=4 trials=5000 M=6 S=216 p=0.000561 mu=S*p=0.12108 s_lb=0.10800
+  mode                 success hits/pool canc/pool   badrec
+  fresh                0.11000   0.11680   0.00000        0
+  copy_colors          0.02280   0.10800   0.00000        0
+  copy_two             0.06180   0.11680   0.00000        0
+  dup_entries          0.01620   0.11100   0.00000        0
+  identical_per_color  0.00020   0.04320   0.00000        0
+  all_c_zero           0.00000   0.00000   0.12060        0
+  c_nonzero            0.11560   0.12200   0.00020        0
+  all_a_c_nonzero      0.11400   0.12060   0.00000        0
+  Theory checks:
+    identical_per_color: all M^3 supports share one equation; exact success=p=0.000561 (obs 0.00020),
+      exact mean hits=S*p=mu=0.12108 (obs 0.04320); lower bound mu/(1+mu)=0.1080 FAILS under reuse.
+    all_c_zero: every c_i=0 -> informative hits exactly 0 (obs 0.00000), success 0 (obs 0.00000),
+      zero-sum cancelled mean=S/r=mu*r/(r-1)=0.12114 (obs 0.12060); naive zero-sum detector accepts
+      but cannot solve x (C_S=0).
+    copy_colors: marginal mean hits stays ~mu (obs 0.10800) but color permutations of each
+      support triple are identical events: distinct multisets C(M+2,3)=56 vs M^3=216,
+      effective mean C(M+2,3)*p=0.03139 (obs success 0.02280; fresh 0.11000).
+    copy_two: colors 1,2 share labels -> swap symmetry halves distinct constraints; obs success
+      0.06180 vs fresh 0.11000, mean hits ~mu (obs 0.11680).
+    c_nonzero: exact fixed-support p'=p-1/(r^2(r-1)^5) differs from p by 1.75e-23; obs success 0.11560.
+    all_a_c_nonzero: empirical success 0.11400 (near fresh within CI).
+    Note: identical_per_color hits/pool has high variance (all S supports hit together on a
+    rare success of probability p~1/r); observed hits/pool is consistent with exact mean mu.
+
+Stale-pool restart control [EXACT identity / TOY]: reusing one fixed pool for R=20 restarts
+  at r=8087,b=5, fresh single-pool empirical s=0.12442; 20 restarts on the SAME pool give success
+  still s=0.12442 (same deterministic answer each time), whereas 20 fresh independent pools give
+  1-(1-s)^20=0.92986. Restarts must redraw labels; reused labels add zero independent chance.
+
+====================================================================================================
+SECTION 9. PLANTED HITS, CANCELLED/INFINITY PLANTS, AND MISS CONTROLS
+====================================================================================================
+Curve E over F_8009, r=8087, b=5, target x=4321; 5-point-derived planting with random support pairs.
+plant kind   plants found_clean   x_rec_ok   EC_sum_O  C_cond_ok found_noinf    miss_ok
+informative     300        300        300        300        300        300          -
+cancelled       200          0          0        200        200          -          -
+infinity        300        300        300        300        300          0          -
+miss            200          0          0          0        200          -        200
+Planted informative hits: 300/300 found, 300/300 x recovered, 300/300 actual EC six-point sum=O.
+Planted cancelled hits: 200/200 satisfy Y_S=0,C_S=0 and are rejected by clean informative detector.
+Planted infinity-entry hits: 300/300 valid in clean model (actual EC sum=O, x recovered), but 0/300
+  survive no_inf/no_inf_dedup deletion: deletion removes valid algebraically informative witnesses.
+Planted misses (Y_S=1,C_S!=0): 200/200 not reported; detector has no false positives.
+All plants on actual ordinary curve p=8009,r=8087; recovered x verified by xP=Q [EXACT/TOY].
+
+====================================================================================================
+SECTION 10. FULL COST ACCOUNTING, BUDGET CEILING, SEARCH COST PER INFORMATIVE ROW
+====================================================================================================
+Let b=ceil(r^(1/6)), N=b^2, M=C(b,2)~N/2, S=M^3~r/8, mu=S(r-1)/r^2~1/8,
+s_lb=mu/(1+mu)~1/9, E[pools]_lb=1+1/mu~9 (sharper 1+(1-p)/mu).
+
+Per-pool exact resource ledger (bit lengths = log2 p ~ log2 r; public construction charged):
+  random labels: 6b ideal random bits; exact rejection sampling cost 6b*k*2^k/r bits,
+    k=ceil(log2 r); <=12b*k expected bits (charged, no free randomness).
+  scalar mults: 3b points a_i P+c_i Q; naive 6b single scalar mults, or 3b simultaneous
+    two-scalar mults (~1.75 log2 r group ops each); total Theta(b log r) group ops.
+  pair formation: 3M point additions + O(M) memory writes; 3 colors of M pair entries.
+  hash 3SUM detection: M^2 point additions S1+S2 + M^2 hash lookups of -(S1+S2)
+    in color-3 pair-sum table; peak table O(M) point entries.
+  direct pairwise-support scan baseline: S=M^3 triple checks (~r/8 full pool).
+  deletions: 3b infinity/duplicate checks via hash set O(b) time, O(b log p) bits;
+    resample cost multiplied by 1/P_accept <=1/(1-P_del).
+  restarts: fresh independent labels each pool; expected pools <=1/s_lb=1+1/mu~9;
+    expected total = per-pool cost * E[pools] + validation (one scalar mult xP vs Q and
+    optional 5 additions to check six-point sum + one modular inverse ~O(log r)).
+  memory peak: labels 6b*k bits + points 6b*k bits + pair table M*(2k+2k+2log2 b) bits
+    = O(N log r) bits (peak per pool; hash-table load factor overhead not free).
+
+Expected search cost per informative labeled row:
+  * support density: p=(r-1)/r^2~1/r; mean rows/pool=mu~1/8; conditional on a zero-sum
+    support, informative fraction=(1-1/r); cancelled fraction=1/r (rejected).
+  * hash detector until first informative row: <=E[pools]*M^2 <=(1+1/mu)M^2 ~ 2.25 r^(2/3)
+    group additions/hash probes; per informative row in successful scan same (stop at first).
+  * continuous scanning without stopping: average hash work per informative row =
+    M^2/mu = r/M ~ 2 r^(2/3) (same order as stop-at-first; empty pools dominate cost).
+  * naive all-support enumeration: S/mu ~ r support checks per informative row.
+
+Relation rank / solving implications:
+  One informative row is 1 equation C_S*x = -A_S mod r with C_S!=0: coefficient rank 1,
+  x=-A_S/C_S directly; no matrix rank build-up, no sparse solve, no target descent, no
+  factor-base log system. Final verification: one scalar mult xP==Q (and six-point sum=O).
+  If C_S=0 the row is log-free and uninformative (rejected); at tiny r=3 this is 1/3 of
+  zero-sum supports (Section 2 exact), at cryptographic r fraction 1/r negligible.
+
+Comparison baselines at b=ceil(r^(1/6)):
+  direct triple scan: S~r/8 per pool, expected ~9r/8 (~Theta(r));
+  hash 3SUM detector: M^2~r^(2/3)/4 per pool, expected ~9r^(2/3)/4 (~Theta(r^(2/3)));
+  generic ECDLP BSGS/Pollard rho: ~r^(1/2) time (BSGS memory r^(1/2));
+  one-target budget N^(1+o(1)) = b^2 = r^(1/3+o(1)): requires a detector near-linear in
+    pair-list size M=N/2 (cost M^(1+o(1))) with nonvanishing accepted-subset density.
+  Direction 03 alone gives NO search saving: hash 3SUM is Theta(r^(2/3)), worse than rho
+  and far above N=r^(1/3); directions 01/02 are the unresolved near-linear detectors
+  (01 stops at degree-N dense bivariate expansion Theta(N^2) entries; 02 stops if
+  subresultant needs quadratic differences). No O(n^(1/3)) or practical ECDLP claim made.
+
+Stopping rule [PROVED]: let A be the fixed accepted subset of supports, density rho=|A|/S.
+  By Markov Pr[hit in A] <= rho*mu; by pairwise independence on A,
+  Pr[hit in A] >= rho*mu/(1+rho*mu). If rho->0 (vanishing accepted density),
+  success probability ->0 and expected restarts >=1/(rho*mu) blows up: STOP.
+  If rho>=rho0>0 constant (even small), success>=rho0*mu/(1+rho0*mu)=Theta(1) at mu~1/8:
+  constant multiplier, restarts O(1), budget unchanged. Our deletion losses give rho->1:
+  entry/infinity loss O(b/r)=O(r^-5/6); pair-sum generic-position loss O(M^2/r)=O(r^-1/3).
+  Tiny-r exact table shows these losses can be large when 3b>=r-1 (finite-size only).
+
+Numeric projections for b=ceil(r^(1/6)) [EXACT b, logs floating estimates; no practical claim]:
+r             log2 r       log2 b     log2 N      log2 M   log2(M^2) log2(E*M^2)   log2(E*S) log2 sqrt(r) log2 mem bits
+2^61-1         61.00      10.1674      20.33       19.33       38.67       41.84       61.17       30.50       27.40
+2^127-1       127.00      21.1667      42.33       41.33       82.67       85.84      127.17       63.50       50.44
+2^255-19      255.00      42.5000      85.00       84.00      168.00      171.17      255.17      127.50       94.11
+
+====================================================================================================
+SECTION 11. VERDICT, EVIDENCE SEPARATION, AND NON-CLAIMS
+====================================================================================================
+1. [PROVED] For iid uniform (a_i,c_i), Y_i=a_i+x c_i and c_i are all iid uniform; for any
+   two distinct 2-per-color supports, the pairs (Y_S,C_S),(Y_S',C_S') are independent uniform;
+   hence hit indicators are pairwise independent with p=(r-1)/r^2 and mean mu=C(b,2)^3(r-1)/r^2.
+   Pr[X>=1] >= mu/(mu+1-p) >= mu/(1+mu); E[fresh pools] <= 1+(1-p)/mu <= 1+1/mu.
+   Mutual independence is FALSE: exact rank-3 four-support relation exists; binomial control
+   is not the true law (tiny-r exact clean success differs from 1-(1-p)^S, both above bound).
+2. [PROVED/EXACT] Infinity/coincidence deletion losses: per-support infinity ratio
+   rho_inf=((r-1)^6+(r-1))/r^6=(1-1/r)^6+(r-1)/r^6; pool clean probability
+   (r-1)(r-2)...(r-3b)/r^(3b) (zero if 3b>r-1); pair-sum collision probability <=3M^2/r.
+   Rigorous post-deletion lower bound: s >= mu/(1+mu) - P_bad; resampling divides by P_clean.
+   At b=ceil(r^(1/6)): entry loss O(r^-5/6), pair-sum pool loss O(r^-1/3), density ->1.
+3. [EXACT] Tiny-r enumeration:
+   r=3,b=2: clean success=2/9=0.22222222, mu=0.22222, s_lb=0.18181818, any_zero_sum=0.33333333, cancelled-only=0.11111111
+   r=3,b=3: clean success=4722578/4782969=0.98737374, mu=6.00000, s_lb=0.85714286, any_zero_sum=0.99085505, cancelled-only=0.00348131
+   r=5,b=3: clean success=5937012364/6103515625=0.97272011, mu=4.32000, s_lb=0.81203008, any_zero_sum=0.97829120, cancelled-only=0.00557109
+   r=3,b=4: clean success=3485054804/3486784401=0.99950396, mu=48.00000, s_lb=0.97959184, any_zero_sum=0.99955969, cancelled-only=0.00005573
+4. [EXACT] Tiny ordinary curve E:y^2=x^3+1/F7, r=3,b=2: 531441 labels, 177147 zero sums,
+   118098 informative hits (=2/9), 59049 cancelled; x recovered and six-point sum=O on all.
+5. [TOY] Monte Carlo on ordinary prime-order curves (p,r)=(1709,1783),(3001,3037),(8009,8087),
+   (26003,26111) matches mu, lower bounds, cancellation rate, deletion rates, actual EC checks.
+   Fresh success sits between lower bound and upper/Markov; at b~r^(1/6), mu~0.12, success~0.11-0.12.
+   Planted informative/infinity hits 100% detected/recovered; cancelled/miss 100% rejected.
+   Reuse defects preserve marginal mean mu (copy_colors/identical_per_color) but collapse
+   success: identical_per_color success=p (~1/r) << mu/(1+mu); copy_colors ~mu/6 effective;
+   all_c_zero has zero informative hits. Stale-pool restart adds no independent chance.
+6. [UNRESOLVED] Near-linear-in-N detector (cost N^(1+o(1))) with nonvanishing accepted density.
+   Direction 03 is a rigorous constant success multiplier for 01-02 ONLY; no search saving
+   alone, no O(n^(1/3)) algorithm, no practical ECDLP claim, no generic leading-constant claim.
+7. Stopping rule: stop if accepted-subset density rho->0; deletions here give rho=1-O(r^-1/3)).
+
+Elapsed seconds: 15.848
+Seed: 20261216. Standard library only. Assertions all passed.

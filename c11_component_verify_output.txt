@@ -1,0 +1,273 @@
+c11 component-aware randomized verification toy diagnostics
+deterministic seeded, stdlib only; master seed = 20261216
+model: E_z=V_w^{beta_z} V_z^{-beta_w}=g^{e_z} in cyclic C_D; batch check prod E_z^{r_z}=1
+scope: tiny composite moduli D<=4050; no O(n^(1/3)), no ECDLP or practical claim
+1. Uniform r_z mod D: component orders, exact 1/|H|, exhaustive counts, simulation
+   Model: cyclic C_D, E_z=g^{e_z}, H=<E_z>, h=|H|=D/gcd(D,e_z); D=prod q_i,
+   h_i=|image of H in C_{q_i}|, exact failure Pr[prod E_z^{r_z}=1] = 1/h = prod_i 1/h_i.
+   'exh' is brute-force count of accepting tuples over all of (Z/D)^m (only D^m<=50000).
+
+D     h_i    case                           h        exact     1/lmin      exh      trials        acc     emp     stat     note
+6     2,1    order-2 comp only (2 of 3 z)   2        1/2       1/2         108/216  20000         10004   0.500200 PASS exact<=1/lmin
+6     1,3    order-3 comp only              3        1/3       1/2         72/216   20000         6529    0.326450 PASS exact<=1/lmin
+12    2,1    order-2 in 4-comp              2        1/2       1/2         864/1728 20000         9992    0.499600 PASS exact<=1/lmin
+12    1,3    order-3 in 3-comp              3        1/3       1/2         576/1728 20000         6653    0.332650 PASS exact<=1/lmin
+18    1,3    shallow order-3 in 9-comp      3        1/3       1/2         1944/5832 20000         6656    0.332800 PASS exact<=1/lmin
+18    1,9    order-9 in 9-comp              9        1/9       1/2         648/5832 20000         2219    0.110950 PASS exact<=1/lmin
+36    1,3    order-3 in 9-comp              3        1/3       1/2         432/1296 20000         6631    0.331550 PASS exact<=1/lmin
+36    4,1    order-4 in 4-comp              4        1/4       1/2         324/1296 20000         4946    0.247300 PASS exact<=1/lmin
+45    3,1    order-3 comp (dependent 1,-1)  3        1/3       1/3         675/2025 20000         6675    0.333750 PASS exact<=1/lmin
+45    1,5    order-5 comp                   5        1/5       1/3         405/2025 20000         4028    0.201400 PASS exact<=1/lmin
+45    3,5    non-generator order 15 (3^2*5) 15       1/15      1/3         3/45     20000         1297    0.064850 PASS exact<=1/lmin
+45    9,5    generator order 45             45       1/45      1/3         1/45     20000         417     0.020850 PASS exact<=1/lmin
+30    2,3,5  incompatible comps 2,3,5       30       1/30      1/2         900/27000 20000         699     0.034950 PASS exact<=1/lmin
+210   2,3,1,1 incompatible comps 2,3         6        1/6       1/2         7350/44100 20000         3325    0.166250 PASS exact<=1/lmin
+90    2,1,1  order-2 comp only              2        1/2       1/2         -        20000         10055   0.502750 PASS exact<=1/lmin
+90    1,3,1  order-3 comp only              3        1/3       1/2         -        20000         6620    0.331000 PASS exact<=1/lmin
+90    1,1,5  order-5 comp only              5        1/5       1/2         -        20000         3980    0.199000 PASS exact<=1/lmin
+90    2,3,1  incompatible comps 2,3         6        1/6       1/2         -        20000         3267    0.163350 PASS exact<=1/lmin
+90    2,1,5  incompatible comps 2,5         10       1/10      1/2         -        20000         2101    0.105050 PASS exact<=1/lmin
+90    2,3,5  incompatible comps 2,3,5       30       1/30      1/2         -        20000         667     0.033350 PASS exact<=1/lmin
+4050  1,3,1  single shallow order-3 in 3^4  3        1/3       1/2         1350/4050 20000         6643    0.332150 PASS exact<=1/lmin
+4050  1,3,1  shallow order-3 in 3^4         3        1/3       1/2         -        20000         6674    0.333700 PASS exact<=1/lmin
+4050  1,9,1  order-9 in 3^4                 9        1/9       1/2         -        20000         2194    0.109700 PASS exact<=1/lmin
+4050  1,27,1 order-27 in 3^4                27       1/27      1/2         -        20000         747     0.037350 PASS exact<=1/lmin
+4050  1,81,1 order-81 generator in 3^4      81       1/81      1/2         -        20000         225     0.011250 PASS exact<=1/lmin
+4050  1,9,1  mixed valuations order-9 in 3^ 9        1/9       1/2         -        20000         2209    0.110450 PASS exact<=1/lmin
+4050  1,1,5  order-5 shallow in 5^2         5        1/5       1/2         -        20000         3997    0.199850 PASS exact<=1/lmin
+4050  1,1,25 order-25 in 5^2                25       1/25      1/2         -        20000         802     0.040100 PASS exact<=1/lmin
+210   1,3,5,1 incompatible comps 3,5         15       1/15      1/2         -        20000         1365    0.068250 PASS exact<=1/lmin
+210   2,1,5,7 incompatible comps 2,5,7       70       1/70      1/2         -        20000         290     0.014500 PASS exact<=1/lmin
+210   2,3,5,7 incompatible comps 2,3,5,7     210      1/210     1/2         -        20000         77      0.003850 PASS exact<=1/lmin
+90    1,1,1  all-trivial control            1        1         n/a         -        4000          4000    1.000000 PASS control 0 false rejects
+210   1,1,1,1 all-trivial control            1        1         n/a         -        4000          4000    1.000000 PASS control 0 false rejects
+
+   Summary: 33 cases (620000 nontrivial trials with 121984 accepts; 8000 trivial control trials with 0 false rejects).
+   Exhaustive counts: 15 cases, 97434 tuples, exact relation count*h=total PASS=True.
+
+2. Coefficient-law stress tests: exact DP/formula vs seeded simulation
+   Exact = Fraction from DP over h=|H| (iid laws) or closed-form count
+   (group-correlated / parity-bias laws).  Sim = seeded batched trials.
+   Truncated law iid U[0,R): r_z independent uniform in {0,...,R-1}.
+   'all r_z=r' means a single shared r; groups (0,1),(2,3) means r0=r1, r2=r3.
+
+   2A. Order-2 component only (D=90=2*9*5, residuals e=45)
+   law / case                                   h     exact          exact_dec trials  acc     emp      stat
+   k=3 uniform mod D                            2     1/2            0.500000  10000   4936    0.493600 PASS
+   k=2 uniform mod D                            2     1/2            0.500000  10000   5013    0.501300 PASS
+   k=3 iid U[0,2)                               2     1/2            0.500000  10000   5067    0.506700 PASS
+   k=3 iid U[0,3)                               2     14/27          0.518519  10000   5146    0.514600 PASS
+   k=3 iid U[0,5)                               2     63/125         0.504000  10000   5051    0.505100 PASS
+   k=3 iid U[0,9)                               2     365/729        0.500686  10000   5019    0.501900 PASS
+   k=2 iid U[0,3)                               2     5/9            0.555556  10000   5485    0.548500 PASS
+   k=3 odd units only                           2     0              0.000000  10000   0       0.000000 PASS
+   k=2 odd units only                           2     1              1.000000  10000   10000   1.000000 PASS
+   k=3 all r_z=r uniform mod D                  2     1/2            0.500000  10000   4991    0.499100 PASS
+   k=2 all r_z=r uniform mod D                  2     1              1.000000  10000   10000   1.000000 PASS
+   k=3 all r_z=r, r in U[0,3)                   2     2/3            0.666667  10000   6710    0.671000 PASS
+   k=3 parity bias Pr[odd]=1/4                  2     9/16           0.562500  10000   5636    0.563600 PASS
+   k=2 parity bias Pr[odd]=1/4                  2     5/8            0.625000  10000   6263    0.626300 PASS
+
+   2B. Small odd-prime components (D=90: 3-component e=30*c, 5-component e=18*c)
+   law / case                                   h     exact          exact_dec trials  acc     emp      stat
+   order-3 c=[1,2,1] uniform mod D              3     1/3            0.333333  10000   3241    0.324100 PASS
+   order-3 iid U[0,2)                           3     3/8            0.375000  10000   3738    0.373800 PASS
+   order-3 iid U[0,3)                           3     1/3            0.333333  10000   3283    0.328300 PASS
+   order-3 iid U[0,4)                           3     11/32          0.343750  10000   3388    0.338800 PASS
+   order-3 iid U[0,5)                           3     42/125         0.336000  10000   3406    0.340600 PASS
+   order-3 odd units only                       3     1/3            0.333333  10000   3421    0.342100 PASS
+   single order-3 uniform mod D                 3     1/3            0.333333  10000   3319    0.331900 PASS
+   single order-3 iid U[0,2)                    3     1/2            0.500000  10000   5078    0.507800 PASS
+   single order-3 iid U[0,4)                    3     1/2            0.500000  10000   4976    0.497600 PASS
+   single order-3 iid U[0,5)                    3     2/5            0.400000  10000   3907    0.390700 PASS
+   dependent [1,-1] independent uniform         3     1/3            0.333333  10000   3327    0.332700 PASS
+   dependent [1,-1] all r_z=r uniform           3     1              1.000000  10000   10000   1.000000 PASS
+   dependent [1,-1] all r_z=r, U[0,2)           3     1              1.000000  10000   10000   1.000000 PASS
+   order-5 c=[1,2,1] uniform mod D              5     1/5            0.200000  10000   2020    0.202000 PASS
+   order-5 iid U[0,2)                           5     1/8            0.125000  10000   1266    0.126600 PASS
+   order-5 iid U[0,3)                           5     5/27           0.185185  10000   1864    0.186400 PASS
+   single order-5 iid U[0,2)                    5     1/2            0.500000  10000   4939    0.493900 PASS
+   single order-5 iid U[0,3)                    5     1/3            0.333333  10000   3355    0.335500 PASS
+   single order-5 iid U[0,6)                    5     1/3            0.333333  10000   3364    0.336400 PASS
+   sum-zero c=[1,2,3,4] independent uniform     5     1/5            0.200000  10000   2019    0.201900 PASS
+   sum-zero c=[1,2,3,4] all r_z=r uniform       5     1              1.000000  10000   10000   1.000000 PASS
+   sum-zero c=[1,2,3,4] all r_z=r, U[0,3)       5     1              1.000000  10000   10000   1.000000 PASS
+
+   2C. High prime-power components (D=4050=2*3^4*5^2; e=50*c in 3^4, e=162*c in 5^2)
+   law / case                                   h     exact          exact_dec trials  acc     emp      stat
+   3^4 order-81 c=[1,1,1] uniform               81    1/81           0.012346  10000   127     0.012700 PASS
+   3^4 order-81 iid U[0,2)                      81    1/8            0.125000  10000   1240    0.124000 PASS
+   3^4 order-81 iid U[0,3)                      81    1/27           0.037037  10000   388     0.038800 PASS
+   3^4 order-81 iid U[0,4)                      81    1/64           0.015625  10000   139     0.013900 PASS
+   3^4 order-81 iid U[0,5)                      81    1/125          0.008000  10000   69      0.006900 PASS
+   3^4 order-81 all r_z=r uniform               81    1/27           0.037037  10000   349     0.034900 PASS
+   3^4 order-81 cancel c=[1,80] independent uni 81    1/81           0.012346  10000   132     0.013200 PASS
+   3^4 order-81 cancel c=[1,80] all r_z=r unifo 81    1              1.000000  10000   10000   1.000000 PASS
+   3^4 shallow order-3 c=[27,27,27] independent 3     1/3            0.333333  10000   3337    0.333700 PASS
+   3^4 shallow order-3 all r_z=r uniform        3     1              1.000000  10000   10000   1.000000 PASS
+   3^4 shallow order-3 iid U[0,2)               3     1/4            0.250000  10000   2523    0.252300 PASS
+   3^4 shallow single order-3 iid U[0,2)        3     1/2            0.500000  10000   4980    0.498000 PASS
+   3^4 shallow single order-3 iid U[0,5)        3     2/5            0.400000  10000   4055    0.405500 PASS
+   3^4 order-27 c=[3,3,3] uniform               27    1/27           0.037037  10000   367     0.036700 PASS
+   3^4 order-27 all r_z=r uniform               27    1/9            0.111111  10000   1133    0.113300 PASS
+   3^4 order-27 iid U[0,2)                      27    1/8            0.125000  10000   1219    0.121900 PASS
+   5^2 shallow order-5 sum-zero c=[5,5,5,10] un 5     1/5            0.200000  10000   2012    0.201200 PASS
+   5^2 shallow order-5 sum-zero all r_z=r unifo 5     1              1.000000  10000   10000   1.000000 PASS
+   5^2 order-25 sum-zero c=[1,4,20] uniform     25    1/25           0.040000  10000   390     0.039000 PASS
+   5^2 order-25 sum-zero all r_z=r uniform      25    1              1.000000  10000   10000   1.000000 PASS
+
+   2D. Incompatible CRT components (D=210=2*3*5*7; component orders 2,3,5,7)
+   law / case                                   h     exact          exact_dec trials  acc     emp      stat
+   2,3,5,7 comps [105,70,42,30] uniform         210   1/210          0.004762  10000   50      0.005000 PASS
+   2,3,5,7 comps iid U[0,2)                     210   1/16           0.062500  10000   606     0.060600 PASS
+   2,3,5,7 comps iid U[0,3)                     210   2/81           0.024691  10000   229     0.022900 PASS
+   2,3,5,7 comps iid U[0,5)                     210   6/625          0.009600  10000   93      0.009300 PASS
+   2,3,5,7 comps iid U[0,7)                     210   24/2401        0.009996  10000   93      0.009300 PASS
+   2,3,5,7 comps iid U[0,30)                    210   1/180          0.005556  10000   47      0.004700 PASS
+   2,3,5,7 comps odd units only                 210   0              0.000000  10000   0       0.000000 PASS
+   2,3 comps [105,175] uniform                  6     1/6            0.166667  10000   1786    0.178600 PASS
+   2,3 comps [105,175] all r_z=r uniform        6     1/3            0.333333  10000   3370    0.337000 PASS
+   2,3 comps [105,105,70,140] uniform           6     1/6            0.166667  10000   1611    0.161100 PASS
+   2,3 comps [105,105,70,140] pairwise shared r 6     1              1.000000  10000   10000   1.000000 PASS
+   2,3,5,7 comps all r_z=r uniform              210   1/210          0.004762  10000   47      0.004700 PASS
+   2,3,5,7 comps all r_z=r, r in U[0,2)         210   1/2            0.500000  10000   5012    0.501200 PASS
+
+   Summary: 69 stress cases, 690000 simulated trials, all within 5-sigma+5 of exact: PASS.
+
+3. Adaptive resampling, post-selection, adversarial dependence, controls
+   Fixed residual exps=[45,45,45] in Z/90 (order-2 component only, h=2, single-batch exact=1/2).
+   protocol                                           exact      exact_dec trials  emp      stat / note
+   single batch: accept iff pass                      1/2        0.500000  20000   0.499200 PASS | proper; failure 1/h
+   AND of t=2 fresh batches (all must pass)           1/4        0.250000  20000   0.253550 PASS | proper repetition; failure (1/h)^t
+   AND of t=3 fresh batches (all must pass)           1/8        0.125000  20000   0.125700 PASS | proper repetition; failure (1/h)^t
+   OR of T=2 fresh batches (any pass accepted)        3/4        0.750000  20000   0.744700 PASS | post-selection bias; failure 1-(1-1/h)^T
+   OR of T=3 fresh batches (any pass accepted)        7/8        0.875000  20000   0.874250 PASS | post-selection bias; failure 1-(1-1/h)^T
+   resample until a batch passes (cap 100)            1          1.000000  20000   1.000000 PASS | adaptive stopping; failure -> 1; mean draws 2 (sim 2.0048, max 18)
+   adaptive adversary (D=90, m=2): r drawn uniform, then e=(r2,-r1) or (1,0) if r=0;
+     nonzero residuals=20000/20000, false accepts=20000/20000 (exact failure=1), MATCHES exact=1 (violates fixed-residual hypothesis).
+   all-trivial controls (D=90, exps=[0,0,0]): single/AND-3/OR-3/resample protocols, 20000 trials, accepts=20000, false rejects=0, PASS.
+   localization selection bias (D=90, len=3, residuals: idx0 order-2, idx1 trivial, idx2 order-3):
+     trials=1500, root false passes=325 (exact mean/trial=0.200, sim=0.217), both-pass retries/trial=0.431 (exact 0.400),
+     observed false child accepts/trial=1.074, avg aggregate tests/trial=4.35 (incl. root retries)
+     returned index distribution: idx0=865 (0.5767; exact 3/5=0.6000), idx1=0 (0.0000; exact 0), idx2=635 (0.4233; exact 2/5=0.4000), PASS
+     all returned indices are genuinely nontrivial (one-sided soundness); the identity of
+     the returned witness is selection-biased by component order and test order.
+
+4. Full protocol on composite moduli: t fresh uniform root batches;
+   if all t pass -> accepted (false accept if residual nonzero);
+   if any fails -> binary-splitting localization with fresh coefficients;
+   both-child-pass retries; returned singleton certified by a failed test.
+
+scenario             D    len  t     h       false_acc   exact_fa  recovered wrong    root_ps both_ret ch_false avg_tst returned_index_dist
+S1 mixed 2,3,5       90   8    1     30      8/300       0.0333333 292      0        0       285      489     6.80    0:145,3:111,5:36
+S1 mixed 2,3,5       90   8    2     30      1/300       0.00111111 299      0        19      270      471     6.84    0:151,3:104,5:44
+S2 mixed 2,3,5,7     210  16   1     210     3/300       0.0047619 297      0        0       469      681     9.29    1:149,4:96,9:39,13:13
+S2 mixed 2,3,5,7     210  16   2     210     0/300       2.26757e-05 300      0        2       516      723     9.58    1:162,4:102,9:31,13:5
+S3 3^4/5^2/2         4050 8    1     150     2/300       0.00666667 298      0        0       230      336     5.85    0:201,4:94,6:3
+S3 3^4/5^2/2         4050 8    2     150     0/300       4.44444e-05 300      0        3       185      295     5.61    0:193,4:105,6:2
+S4 mixed 3,5         45   8    1     15      20/300      0.0666667 280      0        0       239      340     6.60    1:198,6:82
+S4 mixed 3,5         45   8    2     15      2/300       0.00444444 298      0        15      260      369     7.06    1:208,6:90
+S5 mixed 2,3 len16   6    16   1     6       68/300      0.166667  232      0        0       520      671     9.06    2:123,11:109
+S5 mixed 2,3 len16   6    16   2     6       6/300       0.0277778 294      0        43      718      877     11.60   2:181,11:113
+S6 order-2 only      90   8    1     2       149/300     0.5       151      0        0       413      413     5.77    4:151
+S6 order-2 only      90   8    2     2       64/300      0.25      236      0        83      718      718     9.42    4:236
+
+   Totals: 3600 protocol trials, 3277 located/recovered, 0 wrong locations (must be 0), 323 false accepts (sum exact expectation 318.45),
+   165 root batch passes observed in recovered trials before a later rejecting batch (root false accepts inside recovered trials), 4823 both-child-pass retries, 6383 observed false child accepts, 28047 aggregate tests total (avg 7.79).
+   One-sided soundness of returned location and recovery from rejection: PASS.
+   All-trivial control (D=90, len=8, t=1 and t=2, 2000 trials each): accepts=4000, false rejects=0, aggregate tests=6000 (exactly 6000 expected), PASS.
+
+5. Cost accounting (operation-count model; no runtime or practicality claim)
+   Units: expected group multiplications (gm) with binary exponentiation ~1.5*ell per exp.
+   ell=log2 D bits, m=#indices, eS=log2 S where S=small-prime part (primes <= B) of D.
+
+   Cost ledger items:
+   (a) Known order info: D is known to divide L; in the preprint primes of L exceed 2q
+       (parameters.tex strips S_0, full prime powers at primes <=2q, by trial division).
+       So for D|L: l_min(D)>2q, S=1, no extra trial division or factorization is needed for
+       the uniform bound 1/l_min(D) <= 1/(2q).
+   (b) CRT decomposition/factorization: full factorization of D (or L) not done; not needed
+       for the full aggregate check or for bound 1/l_min(D) if a lower bound on primes of D
+       is known. To isolate weak components, trial division by primes <= B=ceil(1/eps)
+       costs O(B) trial divisions (pi(B) primes) and yields S; the unfactored cofactor
+       D/S has all prime factors >B. Full factorization of L is not known polynomial-time
+       here; if soundness requires it, added decomposition may dominate (STOP).
+   (c) Exponentiation:
+       existing deterministic adaptive per-z test: 2m exps = ~3*m*ell gm, exact failed z;
+       existing Las Vegas check (randomized.tex): build v (~1.5*m*ell) + m checks
+         (~1.5*m*ell) = ~3*m*ell gm + O(m) gcds on ell-bit scalars; exact, no factorization;
+       naive single uniform batch on D: ~1.5*m*ell + 3*ell gm (m exps for prod + 2 exps);
+       Pippenger single batch (optimal w): nw*(m+2*(2^w-1)+w)+3*ell gm, nw=ceil(ell/w);
+       deterministic small-part check on S: precompute W_z=V_z^{D/S} once per modulus
+         = ~1.5*m*(ell-eS) gm (0 if eS=0 or eS=ell), then per candidate test
+         W_w^{beta_z}=W_z^{beta_w} all z = 2m exps mod S = ~3*m*eS gm, exact failed z.
+   (d) Random coefficients: uniform batch needs m*ell random bits + m scalar mults mod D;
+       t repeats need t*m*ell bits; localization adds fresh bits on shrinking subsets
+       ~1.5*m*ell total over levels (~5.15e10 bits at paper scale m=2^27, ell=256).
+       Forcing units needs rejection/gcd sampling and still biases parity;
+       one shared r saves random bits (ell bits) but can make failure probability 1.
+   (e) Repeated checks: t independent batches cost t*batch_gm and give failure (1/h)^t;
+       OR/any-of-T selection gives 1-(1-1/h)^T; resample-until-pass gives failure 1.
+   (f) Deterministic small-component verification with S=D is the full exact per-z test;
+       then small_check = 3*m*ell = exact cost, and adding any batch is pure overhead (STOP).
+   (g) Recovery/resampling: on a failed batch, binary splitting needs O(log m) aggregate
+       tests with fresh coefficients; C10 localization model adds ~1.7x one batch in gm
+       and ~20x table reads; root false accepts / both-child-pass retries add tests;
+       false intermediate acceptance in adaptive certificates needs exact fallback+rollback.
+
+   Table 5.1: small/medium parameter model (t=1 uniform batch; deterministic small part S)
+   batch_gm = min(naive, best Pippenger); precomp counts 0 if eS=0 or eS=ell;
+   total_Ncinf = batch_gm+small_check (amortized precomp); total_Nc1 adds full precomp
+   (one candidate at this modulus).  Ratios are exact_gm/total.
+   m     ell  eS    exact_gm    naive_batch batch_best   small_chk  precomp    total_inf   total_Nc1   r_inf   r_Nc1   verdict
+   64    32   0     6144        3168        pip(w=4)     0          0          880         880         6.982   6.982   beats exact in gm only (reads/random/localization extra)
+   64    32   8     6144        3168        pip(w=4)     1536       2304       2416        4720        2.543   1.302   beats exact in gm only (reads/random/localization extra)
+   64    32   16    6144        3168        pip(w=4)     3072       1536       3952        5488        1.555   1.120   beats exact in gm only (reads/random/localization extra)
+   64    32   24    6144        3168        pip(w=4)     4608       768        5488        6256        1.120   0.982   gain only after precomp amortization (Nc>1)
+   64    32   32    6144        3168        pip(w=4)     6144       0          7024        7024        0.875   0.875   S=D: check IS exact; batch overhead -> STOP
+   256   64   0     49152       24768       pip(w=5)     0          0          4391        4391        11.194  11.194  beats exact in gm only (reads/random/localization extra)
+   256   64   16    49152       24768       pip(w=5)     12288      18432      16679       35111       2.947   1.400   beats exact in gm only (reads/random/localization extra)
+   256   64   32    49152       24768       pip(w=5)     24576      12288      28967       41255       1.697   1.191   beats exact in gm only (reads/random/localization extra)
+   256   64   48    49152       24768       pip(w=5)     36864      6144       41255       47399       1.191   1.037   beats exact in gm only (reads/random/localization extra)
+   256   64   64    49152       24768       pip(w=5)     49152      0          53543       53543       0.918   0.918   S=D: check IS exact; batch overhead -> STOP
+
+   Table 5.2: paper-scale parameter arithmetic illustration (v1.3 basic params;
+   d=512, s=16384, q=2^28, m~2^27, ell=256; arithmetic only, no end-to-end claim)
+   exact per-z / Las Vegas: ~103079215104 gm (1.031e+11); naive batch: ~51539608320 gm (5.154e+10);
+   best Pippenger batch: w=22, nw=12, ~1711277040 gm (1.711e+09), 60.2x fewer gm than exact;
+   batch reads: 1610612736 (12.0x one table scan) streaming one window at a time; random bits: 34359738368 (34.36 Gbit).
+   eS    small_chk  precomp     batch_pip  total_inf   total_Nc1   r_inf       r_Nc1       w       nw      verdict
+   0     0          0           1711277040 1711277040  1711277040  60.2        60.2        22      12      beats exact in gm only
+   32    12884901888 45097156608 1711277040 14596178928 59693335536 7.06        1.73        22      12      beats exact in gm only
+   128   51539607552 25769803776 1711277040 53250884592 79020688368 1.94        1.3         22      12      beats exact in gm only
+   256   103079215104 0           1711277040 104790492144 104790492144 0.984       0.984       22      12      S=D: check IS exact; batch adds cost -> STOP
+
+   Preprint special case D|L (odd D, all primes of D > 2q, S=1):
+     lower bound B=2q=2^29 gives single-batch failure <= 1/(2q)=2^-29=1.863e-09 without factorization.
+     for target eps=2^-80, t=ceil(80/log2(2q))=3 fresh uniform batches give failure <= 2^-(29*3)=2^-87.
+     naive batch repeated t=3 costs ~154618824960 gm (1.546e+11) vs exact ~103079215104 gm -> 1.50x (worse: STOP naive repeats);
+     Pippenger batch repeated t=3 costs ~5133831120 gm (5.134e+09) -> 20.1x fewer gm, but t x reads/random bits.
+     if D has l_min=2 and no deterministic small check: t=80 batches required for eps=2^-80;
+     naive 80 batches cost 40.0x exact, Pippenger 80 batches cost 1.3x exact (plus reads) -> STOP.
+     trial division to B=2q=2^29 scans ~5.4e8 integers (~2.7e7 primes); this is already part of
+     S_0 extraction in parameters.tex and has zero marginal cost for D|L; full factorization of L
+     is not required by the preprint and is not known in polynomial time (would trigger STOP).
+
+   Localization extra (C10-style geometric subsets, 27 levels, ~1.5 tests/level):
+     ~2830499305 gm (2.830e+09) = 1.65x one Pippenger batch, 0.03x exact per-z test;
+     extra fresh random bits ~5.154e+10 (1.5*m*ell), extra table reads ~O(20x) table scans;
+     each accepted correct candidate still needs an exact per-z/Las Vegas certificate unless
+     Monte Carlo error is accepted, in which case intermediate false accepts need rollback.
+
+==============================================================================
+FINAL SUMMARY
+==============================================================================
+Part 1 uniform component theorem: 33 cases, nontrivial trials=620000 (accepts=121984), trivial controls=8000 (false rejects=0), exhaustive checks=15 (97434 tuples), all PASS=True.
+Part 2 coefficient-law stress: 69 cases, 690000 simulated trials, exact-vs-sim PASS=True (covers truncated, unit-only, correlated, pairwise, parity-biased, non-generator residuals).
+Part 3 adaptive bias/controls: protocols+adversary+trivial controls PASS=True; localization selection bias trials=1500, P(idx0 order-2)=0.5767 (exact 0.6000), P(idx2 order-3)=0.4233 (exact 0.4000), root false passes=325.
+Part 4 localization/recovery: 3600 protocol trials, recovered=3277, wrong=0, false accepts=323 (expected 318.45), both-pass retries=4823, false child accepts=6383, avg tests=7.79; trivial control false rejects=0; PASS=True.
+Part 5 cost model: paper-scale m=2^27, ell=256: exact~1.031e+11 gm, naive batch~5.154e+10 gm, Pippenger(w=22,nw=12)~1.711e+09 gm (60.2x fewer gm); D|L t=3 for eps=2^-80; localization extra~2.830e+09 gm.
+VERDICT: component-aware uniform theorem holds exactly (1/|H|=prod 1/h_i); truncated, correlated, unit-only, parity-biased, adaptive-residual and resample-until-pass laws
+         can make failure probability 1 (or 0); deterministic small-prime-part verification with threshold B=1/eps fixes the weak-component gap without factoring the large cofactor;
+         if S covers D (check equals exact test), if repeats exceed exact cost, or if full factorization is required, STOP: deterministic adaptive per-z or Las Vegas check is cheaper.
+Total internal runtime: 1.057 s

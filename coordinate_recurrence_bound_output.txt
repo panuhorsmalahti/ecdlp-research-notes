@@ -1,0 +1,21 @@
+--- T101 p=101 n=107 ---
+  d= 1: max F_p zeros over 50 random coeff vectors: x=4 (bound 4), y=4 (bound 6)
+  d= 2: max F_p zeros over 50 random coeff vectors: x=3 (bound 6), y=3 (bound 9)
+  d= 3: max F_p zeros over 50 random coeff vectors: x=3 (bound 8), y=4 (bound 12)
+  d= 5: max F_p zeros over 50 random coeff vectors: x=4 (bound 12), y=4 (bound 18)
+  d=10: max F_p zeros over 50 random coeff vectors: x=3 (bound 22), y=3 (bound 33)
+
+--- T211 p=211 n=227 ---
+  d= 1: max F_p zeros over 50 random coeff vectors: x=4 (bound 4), y=3 (bound 6)
+  d= 2: max F_p zeros over 50 random coeff vectors: x=3 (bound 6), y=3 (bound 9)
+  d= 3: max F_p zeros over 50 random coeff vectors: x=4 (bound 8), y=4 (bound 12)
+  d= 5: max F_p zeros over 50 random coeff vectors: x=4 (bound 12), y=4 (bound 18)
+  d=10: max F_p zeros over 50 random coeff vectors: x=3 (bound 22), y=4 (bound 33)
+
+--- T1009 p=1009 n=1013 ---
+  d= 1: max F_p zeros over 50 random coeff vectors: x=4 (bound 4), y=4 (bound 6)
+  d= 2: max F_p zeros over 50 random coeff vectors: x=4 (bound 6), y=4 (bound 9)
+  d= 3: max F_p zeros over 50 random coeff vectors: x=6 (bound 8), y=3 (bound 12)
+  d= 5: max F_p zeros over 50 random coeff vectors: x=4 (bound 12), y=3 (bound 18)
+  d=10: max F_p zeros over 50 random coeff vectors: x=5 (bound 22), y=3 (bound 33)
+

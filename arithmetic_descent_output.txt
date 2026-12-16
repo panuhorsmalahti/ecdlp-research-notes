@@ -1,0 +1,839 @@
+ARITHMETIC DESCENT WITH BOUNDED BRANCHING -- TOY DIAGNOSTIC
+==============================================================================
+seed=20261215  L=8  DFS_CAP=512  path_count_cap=1000000000000000000
+python=3.13.14
+Moves: +G, -G, 2P, -P   (scalar maps k+1, k-1, 2k, -k mod n)
+Terminal set: T = {[t]G : 0 <= t < L} (known small scalars).
+Heights: 13 public integer-arithmetic functions of canonical (x,y); O->0.
+
+1. FIXTURES, GROUP LAW / SCALAR-EFFECT VERIFICATION, GRAPH EXPANSION
+------------------------------------------------------------------------------
+curve        p      a      b      n ceil(log2 n)  sqrt(n)  n^(1/3)
+T101       101     59      6    107            7    10.34     4.75
+T211       211    166    158    227            8    15.07     6.10
+T1009     1009      1     14   1013           10    31.83    10.04
+T2003     2003    896   1219   2039           11    45.16    12.68
+T3001     3001   1159   1467   3019           12    54.95    14.45
+T4001     4001   2763   1486   3917           12    62.59    15.76
+T8009     8009   5261   6208   7963           13    89.24    19.97
+T16001   16001  14820   1030  16193           14   127.25    25.30
+
+Point-level move identities verified (all vertices for n<=4001, sample for larger):
+  T101    n=   107      428 identity checks passed (+G,-G,2P,-P vs k+1,k-1,2k,-k; independent ec_mul on T)
+  T211    n=   227      908 identity checks passed (+G,-G,2P,-P vs k+1,k-1,2k,-k; independent ec_mul on T)
+  T1009   n=  1013     4052 identity checks passed (+G,-G,2P,-P vs k+1,k-1,2k,-k; independent ec_mul on T)
+  T2003   n=  2039     8156 identity checks passed (+G,-G,2P,-P vs k+1,k-1,2k,-k; independent ec_mul on T)
+  T3001   n=  3019    12076 identity checks passed (+G,-G,2P,-P vs k+1,k-1,2k,-k; independent ec_mul on T)
+  T4001   n=  3917    15668 identity checks passed (+G,-G,2P,-P vs k+1,k-1,2k,-k; independent ec_mul on T)
+  T8009   n=  7963      764 identity checks passed (+G,-G,2P,-P vs k+1,k-1,2k,-k; independent ec_mul on T)
+  T16001  n= 16193      764 identity checks passed (+G,-G,2P,-P vs k+1,k-1,2k,-k; independent ec_mul on T)
+
+Directed graph distance to T (graph-only, independent of height; planted height control):
+curve      mean  median  max  distance histogram (d:count)
+T101       3.64     4.0    7  0:8 1:12 2:11 3:14 4:19 5:23 6:17 7:3
+T211       5.24     6.0    8  0:8 1:12 2:11 3:14 4:20 5:35 6:50 7:58 8:19
+T1009      8.31     9.0   11  0:8 1:12 2:11 3:14 4:20 5:36 6:60 7:100 8:168 9:248 10:252 11:84
+T2003      9.71    10.0   13  0:8 1:12 2:11 3:14 4:20 5:36 6:60 7:100 8:172 9:286 10:448 11:528 12:313 13:31
+T3001     10.44    11.0   14  0:8 1:12 2:11 3:14 4:20 5:36 6:60 7:100 8:172 9:292 10:483 11:727 12:805 13:273 14:6
+T4001     10.93    11.0   14  0:8 1:12 2:11 3:14 4:20 5:36 6:60 7:100 8:172 9:292 10:489 11:791 12:1093 13:757 14:62
+T8009     12.31    13.0   16  0:8 1:12 2:11 3:14 4:20 5:36 6:60 7:100 8:172 9:292 10:492 11:832 12:1368 13:2035 14:1956 15:545 16:10
+T16001    13.69    14.0   17  0:8 1:12 2:11 3:14 4:20 5:36 6:60 7:100 8:172 9:292 10:492 11:836 12:1415 13:2337 14:3639 15:4266 16:2297 17:186
+
+2. HEIGHT DEFINITIONS AND VALUE MULTIPLICITY (on T1009, n=1013; O->0)
+------------------------------------------------------------------------------
+height         category/definition                                        distinct maxmult%
+euc_len        Euclidean length of (p,x)                                        13    24.09
+euc_len_xy     Euclidean length of (max(x,y),min(x,y))                          12    20.83
+cf_max_quot    max partial quotient of p/x                                      76     8.69
+conv_bits      bit length of largest proper convergent denominator of p/x       10    28.04
+gcd_xy         gcd(x,y)                                                         45    62.29
+gcd_x_pm1      gcd(x,p-1)                                                       28    28.83
+gcd_xpy_pm1    gcd(x+y,p-1)                                                     30    28.43
+dist_sq        distance from x to nearest square                                31     6.12
+dist_pow2      distance from x to {0,1,2,4,8,...}                              213     1.58
+sdist_mod16    signed distance from x to nearest multiple of 16                 16     7.31
+bit_runs       number of binary runs of x                                       11    25.27
+max_one_run    longest binary run of ones in x                                  10    34.55
+popcount       binary Hamming weight of x                                       10    26.26
+
+3. PER-CURVE RESULTS: OBSERVED ARITHMETIC HEIGHTS vs RANDOM REASSIGNED HEIGHTS
+------------------------------------------------------------------------------
+Each cell: observed / null_mean (z); null = permutations of the SAME
+height multiset across vertices.  descE=strict-descending edge fraction;
+lm=local-minimum fraction; reachT=frac with a strictly descending path to T;
+grTrap=greedy trapped fraction (T absorbing); rwTrap=random descending walk
+trap probability; Rmean=mean descending-reachable set size;
+logP=median log2(#descending paths to a local minimum/T, capped 1e18).
+DFS: all-start depth-first descending search, cap=512; verified recoveries
+checked with independent [cand]G=Q.
+
+### T101  n=107  b=7  L=8  controls=80  DFS_CAP=512
+euc_len       descE 0.3084/0.4176(-8.54)  lm 0.3084/0.2796(+0.98) [#33]  reachT 12.15/14.50(-0.78) [cnt    13 vs   15.5]
+              grTrap 0.8879/0.8993(-0.65)  rwTrap 0.8863/0.8932(-0.39)  Rmean 3.08/3.87(-3.09)  logP 0.00/0.25(-0.57)
+              basins trapped=30/38 maxBasin% 5.61/9.19 maxTrapBasin% 5.61/9.19 descDist(mean/med/max) 0.54/0.0/2 (null mean 0.65) TpathLog 0.13/0.16
+              greedyWork=0.80 (null 0.86) DFS s= 12.15% (verified 13/13, capHits 0) E=2.95 E/s=24.3 | oneDraw nullDFS s= 13.08% E=3.89 E/s=29.7 (proxy 26.7)
+euc_len_xy    descE 0.3925/0.4063(-1.12)  lm 0.2897/0.2961(-0.24) [#31]  reachT 26.17/13.69(+3.46) [cnt    28 vs   14.7]
+              grTrap 0.8598/0.9025(-1.97)  rwTrap 0.8277/0.8973(-3.23)  Rmean 3.93/3.67(+1.02)  logP 0.00/0.12(-0.38)
+              basins trapped=28/36 maxBasin% 8.41/8.63 maxTrapBasin% 8.41/8.63 descDist(mean/med/max) 1.54/1.0/5 (null mean 0.55) TpathLog 0.32/0.15
+              greedyWork=0.85 (null 0.82) DFS s= 26.17% (verified 28/28, capHits 0) E=3.13 E/s=12.0 | oneDraw nullDFS s= 10.28% E=3.38 E/s=32.9 (proxy 26.8)
+cf_max_quot   descE 0.3364/0.4709(-14.03)  lm 0.3084/0.2398(+2.67) [#33]  reachT 15.89/17.44(-0.35) [cnt    17 vs   18.7]
+              grTrap 0.8879/0.8954(-0.35)  rwTrap 0.8754/0.8839(-0.37)  Rmean 3.35/5.20(-4.19)  logP 0.00/0.89(-2.79)
+              basins trapped=30/38 maxBasin% 7.48/10.06 maxTrapBasin% 7.48/10.06 descDist(mean/med/max) 0.88/1.0/3 (null mean 0.85) TpathLog 0.16/0.21
+              greedyWork=0.88 (null 0.95) DFS s= 15.89% (verified 17/17, capHits 0) E=3.15 E/s=19.8 | oneDraw nullDFS s= 15.89% E=4.43 E/s=27.9 (proxy 29.8)
+conv_bits     descE 0.2897/0.4030(-9.17)  lm 0.3458/0.2854(+2.93) [#37]  reachT 13.08/14.73(-0.47) [cnt    14 vs   15.8]
+              grTrap 0.8879/0.8980(-0.47)  rwTrap 0.8816/0.8893(-0.34)  Rmean 2.64/3.66(-4.64)  logP 0.00/0.17(-0.46)
+              basins trapped=34/42 maxBasin% 6.54/8.67 maxTrapBasin% 6.54/8.67 descDist(mean/med/max) 0.71/0.0/3 (null mean 0.63) TpathLog 0.14/0.16
+              greedyWork=0.77 (null 0.84) DFS s= 13.08% (verified 14/14, capHits 0) E=2.49 E/s=19.0 | oneDraw nullDFS s= 10.28% E=3.71 E/s=36.1 (proxy 24.9)
+gcd_xy        descE 0.2827/0.2743(+0.74)  lm 0.6542/0.6415(+1.13) [#70]  reachT 11.21/11.39(-0.07) [cnt    12 vs   12.2]
+              grTrap 0.9159/0.9193(-0.35)  rwTrap 0.9089/0.9117(-0.26)  Rmean 2.39/2.46(-0.38)  logP 0.00/0.00(+0.00)
+              basins trapped=66/74 maxBasin% 2.80/5.54 maxTrapBasin% 2.80/5.48 descDist(mean/med/max) 0.42/0.0/2 (null mean 0.38) TpathLog 0.11/0.12
+              greedyWork=0.31 (null 0.34) DFS s= 11.21% (verified 12/12, capHits 0) E=2.28 E/s=20.3 | oneDraw nullDFS s= 10.28% E=2.24 E/s=21.8 (proxy 21.6)
+gcd_x_pm1     descE 0.2991/0.3886(-7.02)  lm 0.4206/0.4131(+0.43) [#45]  reachT 13.08/13.32(-0.09) [cnt    14 vs   14.2]
+              grTrap 0.9159/0.9116(+0.27)  rwTrap 0.9107/0.9021(+0.56)  Rmean 2.97/3.52(-2.42)  logP 0.00/0.03(-0.16)
+              basins trapped=41/49 maxBasin% 4.67/6.17 maxTrapBasin% 4.67/6.17 descDist(mean/med/max) 0.71/0.0/3 (null mean 0.54) TpathLog 0.13/0.15
+              greedyWork=0.64 (null 0.60) DFS s= 13.08% (verified 14/14, capHits 0) E=2.81 E/s=21.5 | oneDraw nullDFS s= 14.02% E=3.48 E/s=24.8 (proxy 26.4)
+gcd_xpy_pm1   descE 0.4065/0.3767(+2.20)  lm 0.4112/0.4202(-0.59) [#44]  reachT 17.76/13.03(+1.79) [cnt    19 vs   13.9]
+              grTrap 0.8785/0.9113(-2.35)  rwTrap 0.8740/0.9024(-2.15)  Rmean 3.50/3.34(+0.74)  logP 0.00/0.00(+0.00)
+              basins trapped=38/46 maxBasin% 3.74/6.06 maxTrapBasin% 3.74/6.06 descDist(mean/med/max) 0.68/1.0/2 (null mean 0.50) TpathLog 0.22/0.14
+              greedyWork=0.61 (null 0.58) DFS s= 17.76% (verified 19/19, capHits 0) E=3.07 E/s=17.3 | oneDraw nullDFS s= 10.28% E=2.96 E/s=28.8 (proxy 25.7)
+dist_sq       descE 0.3178/0.4328(-10.81)  lm 0.3645/0.2977(+2.58) [#39]  reachT 9.35/15.37(-1.81) [cnt    10 vs   16.4]
+              grTrap 0.9159/0.9014(+0.73)  rwTrap 0.9174/0.8929(+1.40)  Rmean 3.29/4.24(-3.12)  logP 0.00/0.39(-0.79)
+              basins trapped=36/44 maxBasin% 5.61/7.61 maxTrapBasin% 5.61/7.61 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.70) TpathLog 0.09/0.17
+              greedyWork=0.74 (null 0.80) DFS s=  9.35% (verified 10/10, capHits 0) E=3.18 E/s=34.0 | oneDraw nullDFS s= 16.82% E=3.62 E/s=21.5 (proxy 27.6)
+dist_pow2     descE 0.3271/0.4709(-18.81)  lm 0.3645/0.2502(+5.24) [#39]  reachT 11.21/17.01(-1.17) [cnt    12 vs   18.2]
+              grTrap 0.9065/0.8938(+0.46)  rwTrap 0.9065/0.8838(+0.88)  Rmean 3.00/5.26(-4.68)  logP 0.00/0.88(-2.63)
+              basins trapped=35/43 maxBasin% 4.67/8.57 maxTrapBasin% 4.67/8.55 descDist(mean/med/max) 0.42/0.0/2 (null mean 0.83) TpathLog 0.11/0.21
+              greedyWork=0.68 (null 0.91) DFS s= 11.21% (verified 12/12, capHits 0) E=2.82 E/s=25.2 | oneDraw nullDFS s= 21.50% E=4.51 E/s=21.0 (proxy 30.9)
+sdist_mod16   descE 0.3505/0.4676(-13.94)  lm 0.2804/0.2336(+2.10) [#30]  reachT 13.08/17.09(-0.89) [cnt    14 vs   18.3]
+              grTrap 0.9065/0.8907(+0.63)  rwTrap 0.8920/0.8856(+0.28)  Rmean 3.65/5.16(-3.53)  logP 0.00/0.93(-3.49)
+              basins trapped=29/37 maxBasin% 7.48/9.91 maxTrapBasin% 7.48/9.88 descDist(mean/med/max) 0.86/0.0/3 (null mean 0.85) TpathLog 0.14/0.20
+              greedyWork=0.83 (null 0.97) DFS s= 13.08% (verified 14/14, capHits 0) E=3.42 E/s=26.1 | oneDraw nullDFS s= 14.95% E=5.04 E/s=33.7 (proxy 30.2)
+bit_runs      descE 0.3178/0.4016(-8.15)  lm 0.3832/0.3027(+3.32) [#41]  reachT 11.21/14.21(-0.92) [cnt    12 vs   15.2]
+              grTrap 0.8972/0.8982(-0.04)  rwTrap 0.9128/0.8942(+0.85)  Rmean 2.99/3.62(-3.22)  logP 0.00/0.01(-0.11)
+              basins trapped=38/46 maxBasin% 8.41/8.75 maxTrapBasin% 8.41/8.73 descDist(mean/med/max) 0.42/0.0/2 (null mean 0.61) TpathLog 0.11/0.15
+              greedyWork=0.76 (null 0.82) DFS s= 11.21% (verified 12/12, capHits 0) E=2.86 E/s=25.5 | oneDraw nullDFS s= 18.69% E=3.23 E/s=17.3 (proxy 25.5)
+max_one_run   descE 0.3084/0.3670(-4.18)  lm 0.4579/0.3951(+2.59) [#49]  reachT 11.21/13.01(-0.70) [cnt    12 vs   13.9]
+              grTrap 0.9065/0.9110(-0.32)  rwTrap 0.8972/0.9019(-0.34)  Rmean 2.64/3.12(-2.28)  logP 0.00/0.00(+0.00)
+              basins trapped=45/53 maxBasin% 4.67/7.11 maxTrapBasin% 4.67/7.10 descDist(mean/med/max) 0.42/0.0/2 (null mean 0.50) TpathLog 0.12/0.14
+              greedyWork=0.51 (null 0.63) DFS s= 11.21% (verified 12/12, capHits 0) E=2.50 E/s=22.3 | oneDraw nullDFS s=  9.35% E=3.16 E/s=33.8 (proxy 24.0)
+popcount      descE 0.2897/0.3897(-7.39)  lm 0.3645/0.2951(+2.59) [#39]  reachT 12.15/13.46(-0.45) [cnt    13 vs   14.4]
+              grTrap 0.8879/0.9041(-0.86)  rwTrap 0.8879/0.8979(-0.58)  Rmean 2.64/3.45(-3.97)  logP 0.00/0.00(+0.00)
+              basins trapped=35/43 maxBasin% 5.61/9.09 maxTrapBasin% 5.61/9.09 descDist(mean/med/max) 0.54/0.0/2 (null mean 0.54) TpathLog 0.13/0.15
+              greedyWork=0.71 (null 0.83) DFS s= 12.15% (verified 13/13, capHits 0) E=2.47 E/s=20.3 | oneDraw nullDFS s= 20.56% E=3.17 E/s=15.4 (proxy 25.7)
+  [planted h=dist(v,T)] descE=0.4019 lm=8/107 (7.48%) reachT=100.00% greedyTrap=0.000 rwTrap=0.000 Rmean=9.02 DFS s=100.00% verified=107/107 E=3.64 E/s=3.64
+
+### T211  n=227  b=8  L=8  controls=80  DFS_CAP=512
+euc_len       descE 0.3172/0.4056(-9.81)  lm 0.3216/0.2753(+2.45) [#73]  reachT 4.85/7.08(-1.33) [cnt    11 vs   16.1]
+              grTrap 0.9559/0.9502(+0.50)  rwTrap 0.9559/0.9474(+0.82)  Rmean 2.93/3.86(-5.54)  logP 0.00/0.17(-0.46)
+              basins trapped=70/78 maxBasin% 4.85/4.96 maxTrapBasin% 4.85/4.96 descDist(mean/med/max) 0.27/0.0/1 (null mean 0.67) TpathLog 0.05/0.08
+              greedyWork=0.88 (null 0.91) DFS s=  4.85% (verified 11/11, capHits 0) E=2.87 E/s=59.2 | oneDraw nullDFS s=  5.29% E=3.36 E/s=63.5 (proxy 54.5)
+euc_len_xy    descE 0.4251/0.4125(+1.38)  lm 0.2599/0.2811(-1.15) [#59]  reachT 5.73/6.93(-0.85) [cnt    13 vs   15.7]
+              grTrap 0.9559/0.9531(+0.31)  rwTrap 0.9523/0.9492(+0.34)  Rmean 4.30/4.01(+1.45)  logP 1.00/0.26(+1.67)
+              basins trapped=57/65 maxBasin% 4.41/5.05 maxTrapBasin% 4.41/5.05 descDist(mean/med/max) 0.54/0.0/2 (null mean 0.67) TpathLog 0.07/0.08
+              greedyWork=0.92 (null 0.90) DFS s=  5.73% (verified 13/13, capHits 0) E=4.18 E/s=72.9 | oneDraw nullDFS s=  6.17% E=3.82 E/s=61.9 (proxy 57.9)
+cf_max_quot   descE 0.3568/0.4698(-16.77)  lm 0.2687/0.2462(+1.25) [#61]  reachT 6.61/8.35(-0.74) [cnt    15 vs   18.9]
+              grTrap 0.9515/0.9513(+0.03)  rwTrap 0.9501/0.9461(+0.37)  Rmean 4.00/5.58(-4.61)  logP 0.00/1.00(+inf)
+              basins trapped=58/66 maxBasin% 3.96/5.27 maxTrapBasin% 3.96/5.27 descDist(mean/med/max) 0.67/0.0/2 (null mean 0.91) TpathLog 0.07/0.10
+              greedyWork=0.93 (null 0.98) DFS s=  6.61% (verified 15/15, capHits 0) E=3.89 E/s=58.9 | oneDraw nullDFS s=  6.61% E=5.60 E/s=84.7 (proxy 66.8)
+conv_bits     descE 0.3172/0.4108(-9.48)  lm 0.3040/0.2728(+1.69) [#69]  reachT 4.41/6.67(-1.48) [cnt    10 vs   15.1]
+              grTrap 0.9604/0.9532(+0.77)  rwTrap 0.9611/0.9501(+1.24)  Rmean 3.00/3.94(-5.12)  logP 0.00/0.66(-1.39)
+              basins trapped=66/74 maxBasin% 3.96/4.77 maxTrapBasin% 3.96/4.77 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.61) TpathLog 0.04/0.07
+              greedyWork=0.93 (null 0.90) DFS s=  4.41% (verified 10/10, capHits 0) E=2.95 E/s=67.0 | oneDraw nullDFS s=  5.73% E=3.76 E/s=65.7 (proxy 59.1)
+gcd_xy        descE 0.2863/0.2810(+0.72)  lm 0.6388/0.6344(+0.99) [#145]  reachT 6.17/5.32(+0.95) [cnt    14 vs   12.1]
+              grTrap 0.9604/0.9615(-0.26)  rwTrap 0.9559/0.9584(-0.56)  Rmean 2.59/2.56(+0.38)  logP 0.00/0.00(+0.00)
+              basins trapped=142/150 maxBasin% 1.32/2.59 maxTrapBasin% 1.32/2.57 descDist(mean/med/max) 0.43/0.0/1 (null mean 0.38) TpathLog 0.07/0.06
+              greedyWork=0.34 (null 0.36) DFS s=  6.17% (verified 14/14, capHits 0) E=2.50 E/s=40.6 | oneDraw nullDFS s=  4.41% E=2.57 E/s=58.3 (proxy 48.2)
+gcd_x_pm1     descE 0.3436/0.4271(-11.08)  lm 0.3392/0.3366(+0.16) [#77]  reachT 5.29/6.88(-1.13) [cnt    12 vs   15.6]
+              grTrap 0.9604/0.9571(+0.41)  rwTrap 0.9545/0.9522(+0.35)  Rmean 3.81/4.40(-2.21)  logP 0.00/0.68(-1.43)
+              basins trapped=75/83 maxBasin% 3.08/3.47 maxTrapBasin% 3.08/3.47 descDist(mean/med/max) 0.50/0.0/2 (null mean 0.65) TpathLog 0.05/0.08
+              greedyWork=0.78 (null 0.74) DFS s=  5.29% (verified 12/12, capHits 0) E=3.74 E/s=70.8 | oneDraw nullDFS s=  6.17% E=4.07 E/s=65.9 (proxy 63.9)
+gcd_xpy_pm1   descE 0.4449/0.4279(+2.19)  lm 0.3128/0.3237(-0.71) [#71]  reachT 5.29/6.79(-1.08) [cnt    12 vs   15.4]
+              grTrap 0.9559/0.9569(-0.13)  rwTrap 0.9589/0.9519(+0.93)  Rmean 4.38/4.40(-0.09)  logP 1.00/0.72(+0.61)
+              basins trapped=69/77 maxBasin% 3.08/3.61 maxTrapBasin% 3.08/3.61 descDist(mean/med/max) 0.33/0.0/1 (null mean 0.65) TpathLog 0.06/0.08
+              greedyWork=0.77 (null 0.77) DFS s=  5.29% (verified 12/12, capHits 0) E=4.30 E/s=81.3 | oneDraw nullDFS s=  5.29% E=4.30 E/s=81.3 (proxy 64.8)
+dist_sq       descE 0.3326/0.4561(-17.84)  lm 0.3216/0.2548(+3.94) [#73]  reachT 4.85/7.68(-1.55) [cnt    11 vs   17.4]
+              grTrap 0.9559/0.9507(+0.53)  rwTrap 0.9604/0.9479(+1.43)  Rmean 3.22/5.10(-6.74)  logP 0.00/1.00(+inf)
+              basins trapped=70/78 maxBasin% 3.96/5.03 maxTrapBasin% 3.96/5.03 descDist(mean/med/max) 0.27/0.0/1 (null mean 0.80) TpathLog 0.05/0.09
+              greedyWork=0.89 (null 0.95) DFS s=  4.85% (verified 11/11, capHits 0) E=3.16 E/s=65.2 | oneDraw nullDFS s=  8.37% E=4.50 E/s=53.8 (proxy 66.3)
+dist_pow2     descE 0.3634/0.4877(-19.95)  lm 0.2952/0.2175(+4.36) [#67]  reachT 4.85/8.60(-1.43) [cnt    11 vs   19.5]
+              grTrap 0.9604/0.9493(+0.81)  rwTrap 0.9574/0.9453(+0.95)  Rmean 3.91/6.37(-5.57)  logP 0.00/1.00(+inf)
+              basins trapped=65/73 maxBasin% 3.96/5.79 maxTrapBasin% 3.96/5.79 descDist(mean/med/max) 0.36/0.0/2 (null mean 0.96) TpathLog 0.05/0.10
+              greedyWork=0.96 (null 1.09) DFS s=  4.85% (verified 11/11, capHits 0) E=3.85 E/s=79.5 | oneDraw nullDFS s=  5.29% E=6.35 E/s=120.2 (proxy 74.1)
+sdist_mod16   descE 0.3524/0.4690(-17.41)  lm 0.3084/0.2343(+4.52) [#70]  reachT 4.41/8.62(-1.80) [cnt    10 vs   19.6]
+              grTrap 0.9604/0.9465(+0.95)  rwTrap 0.9618/0.9431(+1.50)  Rmean 3.77/5.51(-5.92)  logP 1.00/1.00(+0.00)
+              basins trapped=69/77 maxBasin% 3.96/5.30 maxTrapBasin% 3.96/5.30 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.96) TpathLog 0.04/0.10
+              greedyWork=0.92 (null 1.03) DFS s=  4.41% (verified 10/10, capHits 0) E=3.70 E/s=84.0 | oneDraw nullDFS s= 10.57% E=5.63 E/s=53.2 (proxy 63.9)
+bit_runs      descE 0.3128/0.4066(-11.43)  lm 0.3392/0.2940(+2.39) [#77]  reachT 4.41/6.72(-1.48) [cnt    10 vs   15.3]
+              grTrap 0.9604/0.9525(+0.68)  rwTrap 0.9618/0.9501(+1.17)  Rmean 2.89/3.84(-5.86)  logP 0.00/0.11(-0.35)
+              basins trapped=74/82 maxBasin% 2.64/4.67 maxTrapBasin% 2.64/4.65 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.61) TpathLog 0.04/0.07
+              greedyWork=0.74 (null 0.86) DFS s=  4.41% (verified 10/10, capHits 0) E=2.85 E/s=64.6 | oneDraw nullDFS s=  6.61% E=3.74 E/s=56.7 (proxy 57.1)
+max_one_run   descE 0.2819/0.3680(-8.63)  lm 0.4273/0.3726(+3.05) [#97]  reachT 5.73/6.15(-0.30) [cnt    13 vs   14.0]
+              grTrap 0.9559/0.9559(+0.01)  rwTrap 0.9498/0.9525(-0.33)  Rmean 2.62/3.29(-4.16)  logP 0.00/0.00(+0.00)
+              basins trapped=94/102 maxBasin% 2.20/3.34 maxTrapBasin% 2.20/3.34 descDist(mean/med/max) 0.46/0.0/2 (null mean 0.50) TpathLog 0.06/0.07
+              greedyWork=0.62 (null 0.68) DFS s=  5.73% (verified 13/13, capHits 0) E=2.55 E/s=44.5 | oneDraw nullDFS s=  6.17% E=3.20 E/s=51.9 (proxy 53.4)
+popcount      descE 0.3062/0.3884(-9.53)  lm 0.3568/0.2915(+3.11) [#81]  reachT 5.29/6.29(-0.68) [cnt    12 vs   14.3]
+              grTrap 0.9604/0.9548(+0.63)  rwTrap 0.9589/0.9522(+0.81)  Rmean 2.80/3.57(-5.03)  logP 0.00/0.01(-0.11)
+              basins trapped=78/86 maxBasin% 3.08/4.83 maxTrapBasin% 3.08/4.83 descDist(mean/med/max) 0.42/0.0/2 (null mean 0.55) TpathLog 0.05/0.07
+              greedyWork=0.75 (null 0.87) DFS s=  5.29% (verified 12/12, capHits 0) E=2.72 E/s=51.4 | oneDraw nullDFS s=  8.37% E=3.26 E/s=38.9 (proxy 56.7)
+  [planted h=dist(v,T)] descE=0.3888 lm=8/227 (3.52%) reachT=100.00% greedyTrap=0.000 rwTrap=0.000 Rmean=11.51 DFS s=100.00% verified=227/227 E=5.24 E/s=5.24
+
+### T1009  n=1013  b=10  L=8  controls=60  DFS_CAP=512
+euc_len       descE 0.3110/0.4176(-25.58)  lm 0.3287/0.2769(+5.14) [#333]  reachT 1.18/1.62(-1.22) [cnt    12 vs   16.4]
+              grTrap 0.9891/0.9890(+0.06)  rwTrap 0.9888/0.9882(+0.27)  Rmean 3.19/4.23(-11.08)  logP 0.00/0.78(-1.89)
+              basins trapped=329/337 maxBasin% 1.18/1.41 maxTrapBasin% 1.18/1.41 descDist(mean/med/max) 0.58/0.0/3 (null mean 0.72) TpathLog 0.01/0.02
+              greedyWork=0.87 (null 0.94) DFS s=  1.18% (verified 12/12, capHits 0) E=3.18 E/s=268.4 | oneDraw nullDFS s=  2.47% E=4.15 E/s=168.0 (proxy 260.4)
+euc_len_xy    descE 0.4191/0.4255(-1.83)  lm 0.2734/0.2712(+0.25) [#277]  reachT 1.88/1.56(+0.84) [cnt    19 vs   15.8]
+              grTrap 0.9901/0.9896(+0.25)  rwTrap 0.9870/0.9889(-0.94)  Rmean 4.43/4.38(+0.48)  logP 1.00/0.98(+0.13)
+              basins trapped=273/281 maxBasin% 1.18/1.39 maxTrapBasin% 1.18/1.39 descDist(mean/med/max) 1.00/1.0/4 (null mean 0.66) TpathLog 0.02/0.02
+              greedyWork=0.95 (null 0.94) DFS s=  1.88% (verified 19/19, capHits 0) E=4.39 E/s=234.1 | oneDraw nullDFS s=  1.38% E=4.38 E/s=316.6 (proxy 281.6)
+cf_max_quot   descE 0.3588/0.4798(-41.49)  lm 0.2774/0.2327(+6.19) [#281]  reachT 1.28/1.96(-1.39) [cnt    13 vs   19.9]
+              grTrap 0.9872/0.9882(-0.38)  rwTrap 0.9882/0.9876(+0.21)  Rmean 4.29/6.17(-9.11)  logP 0.00/1.00(+inf)
+              basins trapped=278/286 maxBasin% 1.38/1.50 maxTrapBasin% 1.38/1.50 descDist(mean/med/max) 0.38/0.0/1 (null mean 0.97) TpathLog 0.02/0.02
+              greedyWork=1.01 (null 1.06) DFS s=  1.28% (verified 13/13, capHits 0) E=4.27 E/s=332.5 | oneDraw nullDFS s=  1.88% E=5.89 E/s=314.2 (proxy 314.7)
+conv_bits     descE 0.3040/0.4137(-28.29)  lm 0.3169/0.2591(+7.46) [#321]  reachT 1.18/1.52(-0.72) [cnt    12 vs   15.4]
+              grTrap 0.9911/0.9889(+0.73)  rwTrap 0.9898/0.9883(+0.48)  Rmean 3.00/4.14(-12.83)  logP 0.00/0.98(-7.62)
+              basins trapped=317/325 maxBasin% 1.18/1.44 maxTrapBasin% 1.18/1.44 descDist(mean/med/max) 0.58/0.0/3 (null mean 0.61) TpathLog 0.01/0.02
+              greedyWork=0.91 (null 0.98) DFS s=  1.18% (verified 12/12, capHits 0) E=2.98 E/s=251.8 | oneDraw nullDFS s=  2.37% E=4.29 E/s=180.9 (proxy 271.9)
+gcd_xy        descE 0.3026/0.2929(+2.81)  lm 0.6249/0.6238(+0.64) [#633]  reachT 0.99/1.22(-1.01) [cnt    10 vs   12.4]
+              grTrap 0.9901/0.9915(-1.55)  rwTrap 0.9914/0.9907(+0.72)  Rmean 2.83/2.81(+0.41)  logP 0.00/0.00(+0.00)
+              basins trapped=630/638 maxBasin% 0.39/0.61 maxTrapBasin% 0.39/0.60 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.42) TpathLog 0.01/0.01
+              greedyWork=0.37 (null 0.38) DFS s=  0.99% (verified 10/10, capHits 0) E=2.82 E/s=285.7 | oneDraw nullDFS s=  1.48% E=2.75 E/s=185.9 (proxy 230.1)
+gcd_x_pm1     descE 0.3208/0.4327(-30.27)  lm 0.3722/0.3432(+4.48) [#377]  reachT 1.09/1.62(-1.52) [cnt    11 vs   16.4]
+              grTrap 0.9891/0.9901(-0.53)  rwTrap 0.9901/0.9889(+0.67)  Rmean 3.37/4.82(-10.76)  logP 0.00/1.00(+inf)
+              basins trapped=374/382 maxBasin% 0.79/0.89 maxTrapBasin% 0.79/0.89 descDist(mean/med/max) 0.27/0.0/1 (null mean 0.71) TpathLog 0.01/0.02
+              greedyWork=0.75 (null 0.75) DFS s=  1.09% (verified 11/11, capHits 0) E=3.35 E/s=308.9 | oneDraw nullDFS s=  1.58% E=4.71 E/s=298.2 (proxy 297.1)
+gcd_xpy_pm1   descE 0.4494/0.4367(+3.41)  lm 0.3248/0.3363(-2.05) [#329]  reachT 1.38/1.60(-0.68) [cnt    14 vs   16.2]
+              grTrap 0.9911/0.9903(+0.45)  rwTrap 0.9894/0.9891(+0.22)  Rmean 5.15/4.89(+1.99)  logP 1.00/1.00(+0.00)
+              basins trapped=327/335 maxBasin% 0.69/0.87 maxTrapBasin% 0.69/0.87 descDist(mean/med/max) 0.50/0.0/2 (null mean 0.74) TpathLog 0.02/0.02
+              greedyWork=0.77 (null 0.76) DFS s=  1.38% (verified 14/14, capHits 0) E=5.13 E/s=370.9 | oneDraw nullDFS s=  1.48% E=5.06 E/s=341.7 (proxy 305.3)
+dist_sq       descE 0.3628/0.4792(-35.62)  lm 0.2715/0.2266(+5.29) [#275]  reachT 1.38/1.95(-0.93) [cnt    14 vs   19.8]
+              grTrap 0.9882/0.9887(-0.20)  rwTrap 0.9872/0.9878(-0.24)  Rmean 4.19/6.14(-9.86)  logP 1.00/1.00(+0.00)
+              basins trapped=271/279 maxBasin% 0.99/1.55 maxTrapBasin% 0.99/1.55 descDist(mean/med/max) 0.64/0.0/2 (null mean 1.03) TpathLog 0.02/0.02
+              greedyWork=1.02 (null 1.08) DFS s=  1.38% (verified 14/14, capHits 0) E=4.17 E/s=301.9 | oneDraw nullDFS s=  2.57% E=5.98 E/s=233.1 (proxy 314.4)
+dist_pow2     descE 0.3702/0.4968(-48.81)  lm 0.2517/0.2069(+6.09) [#255]  reachT 1.28/2.13(-1.29) [cnt    13 vs   21.6]
+              grTrap 0.9901/0.9875(+0.74)  rwTrap 0.9890/0.9867(+0.68)  Rmean 4.47/7.00(-8.95)  logP 1.00/1.04(-0.27)
+              basins trapped=252/260 maxBasin% 1.09/1.77 maxTrapBasin% 1.09/1.77 descDist(mean/med/max) 0.69/0.0/3 (null mean 1.17) TpathLog 0.01/0.03
+              greedyWork=1.12 (null 1.17) DFS s=  1.28% (verified 13/13, capHits 0) E=4.46 E/s=347.4 | oneDraw nullDFS s=  3.06% E=7.08 E/s=231.3 (proxy 327.8)
+sdist_mod16   descE 0.3534/0.4689(-31.73)  lm 0.2675/0.2343(+4.26) [#271]  reachT 1.48/1.86(-0.78) [cnt    15 vs   18.8]
+              grTrap 0.9901/0.9886(+0.63)  rwTrap 0.9888/0.9879(+0.36)  Rmean 3.97/5.73(-10.73)  logP 1.00/1.00(+0.00)
+              basins trapped=268/276 maxBasin% 1.18/1.46 maxTrapBasin% 1.18/1.46 descDist(mean/med/max) 0.93/0.0/4 (null mean 0.90) TpathLog 0.02/0.02
+              greedyWork=0.97 (null 1.05) DFS s=  1.48% (verified 15/15, capHits 0) E=3.95 E/s=266.5 | oneDraw nullDFS s=  2.37% E=5.66 E/s=238.8 (proxy 308.3)
+bit_runs      descE 0.3154/0.4138(-21.65)  lm 0.3189/0.2842(+3.73) [#323]  reachT 0.99/1.58(-1.61) [cnt    10 vs   16.0]
+              grTrap 0.9911/0.9893(+0.67)  rwTrap 0.9908/0.9885(+1.04)  Rmean 3.26/4.13(-9.13)  logP 0.00/0.58(-1.17)
+              basins trapped=319/327 maxBasin% 0.99/1.33 maxTrapBasin% 0.99/1.33 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.65) TpathLog 0.01/0.02
+              greedyWork=0.90 (null 0.91) DFS s=  0.99% (verified 10/10, capHits 0) E=3.25 E/s=328.8 | oneDraw nullDFS s=  0.99% E=4.20 E/s=425.9 (proxy 261.4)
+max_one_run   descE 0.2863/0.3820(-21.87)  lm 0.4215/0.3460(+8.97) [#427]  reachT 0.99/1.40(-1.30) [cnt    10 vs   14.2]
+              grTrap 0.9911/0.9901(+0.54)  rwTrap 0.9906/0.9895(+0.66)  Rmean 2.70/3.54(-13.94)  logP 0.00/0.00(+0.00)
+              basins trapped=423/431 maxBasin% 0.79/1.00 maxTrapBasin% 0.79/1.00 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.52) TpathLog 0.01/0.02
+              greedyWork=0.66 (null 0.76) DFS s=  0.99% (verified 10/10, capHits 0) E=2.69 E/s=272.5 | oneDraw nullDFS s=  1.68% E=3.55 E/s=211.3 (proxy 253.2)
+popcount      descE 0.3119/0.4100(-23.55)  lm 0.3386/0.2845(+7.14) [#343]  reachT 0.99/1.53(-1.57) [cnt    10 vs   15.5]
+              grTrap 0.9901/0.9890(+0.46)  rwTrap 0.9905/0.9887(+0.84)  Rmean 2.98/4.05(-13.34)  logP 0.00/0.37(-0.75)
+              basins trapped=338/346 maxBasin% 0.89/1.33 maxTrapBasin% 0.89/1.33 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.65) TpathLog 0.01/0.02
+              greedyWork=0.82 (null 0.91) DFS s=  0.99% (verified 10/10, capHits 0) E=2.97 E/s=300.7 | oneDraw nullDFS s=  1.58% E=4.05 E/s=256.4 (proxy 265.1)
+  [planted h=dist(v,T)] descE=0.3862 lm=8/1013 (0.79%) reachT=100.00% greedyTrap=0.000 rwTrap=0.000 Rmean=16.96 DFS s=100.00% verified=1013/1013 E=8.31 E/s=8.31
+
+### T2003  n=2039  b=11  L=8  controls=50  DFS_CAP=512
+euc_len       descE 0.3166/0.4231(-43.10)  lm 0.3232/0.2715(+7.92) [#659]  reachT 0.64/0.78(-0.72) [cnt    13 vs   15.8]
+              grTrap 0.9936/0.9947(-0.98)  rwTrap 0.9941/0.9944(-0.28)  Rmean 3.18/4.37(-17.17)  logP 0.00/1.00(+inf)
+              basins trapped=657/665 maxBasin% 0.49/0.78 maxTrapBasin% 0.49/0.78 descDist(mean/med/max) 0.69/0.0/3 (null mean 0.69) TpathLog 0.01/0.01
+              greedyWork=0.87 (null 0.96) DFS s=  0.64% (verified 13/13, capHits 0) E=3.17 E/s=497.5 | oneDraw nullDFS s=  0.69% E=4.38 E/s=638.3 (proxy 562.2)
+euc_len_xy    descE 0.4316/0.4285(+1.11)  lm 0.2550/0.2663(-1.91) [#520]  reachT 1.03/0.77(+1.46) [cnt    21 vs   15.8]
+              grTrap 0.9926/0.9947(-1.80)  rwTrap 0.9921/0.9943(-1.95)  Rmean 4.61/4.51(+1.35)  logP 1.00/1.00(+0.00)
+              basins trapped=517/525 maxBasin% 0.69/0.77 maxTrapBasin% 0.69/0.77 descDist(mean/med/max) 0.90/1.0/3 (null mean 0.65) TpathLog 0.01/0.01
+              greedyWork=0.99 (null 0.96) DFS s=  1.03% (verified 21/21, capHits 0) E=4.58 E/s=445.1 | oneDraw nullDFS s=  0.78% E=4.47 E/s=569.9 (proxy 583.5)
+cf_max_quot   descE 0.3664/0.4839(-63.15)  lm 0.2653/0.2263(+7.56) [#541]  reachT 0.59/0.95(-1.38) [cnt    12 vs   19.3]
+              grTrap 0.9951/0.9942(+0.68)  rwTrap 0.9951/0.9938(+0.99)  Rmean 4.26/6.38(-17.76)  logP 1.00/1.00(+0.00)
+              basins trapped=539/547 maxBasin% 0.59/0.85 maxTrapBasin% 0.59/0.85 descDist(mean/med/max) 0.58/0.0/3 (null mean 0.92) TpathLog 0.01/0.01
+              greedyWork=0.99 (null 1.09) DFS s=  0.59% (verified 12/12, capHits 0) E=4.25 E/s=722.8 | oneDraw nullDFS s=  0.93% E=6.42 E/s=688.7 (proxy 674.9)
+conv_bits     descE 0.3046/0.4162(-38.65)  lm 0.3291/0.2558(+14.60) [#671]  reachT 0.69/0.73(-0.24) [cnt    14 vs   14.8]
+              grTrap 0.9931/0.9947(-1.37)  rwTrap 0.9936/0.9944(-0.87)  Rmean 2.97/4.22(-20.33)  logP 0.00/1.00(+inf)
+              basins trapped=670/678 maxBasin% 0.59/0.80 maxTrapBasin% 0.59/0.80 descDist(mean/med/max) 0.93/0.0/4 (null mean 0.60) TpathLog 0.01/0.01
+              greedyWork=0.85 (null 1.01) DFS s=  0.69% (verified 14/14, capHits 0) E=2.96 E/s=431.7 | oneDraw nullDFS s=  0.98% E=4.20 E/s=427.8 (proxy 580.7)
+gcd_xy        descE 0.3084/0.3028(+2.29)  lm 0.6023/0.6044(-1.44) [#1228]  reachT 0.69/0.60(+0.80) [cnt    14 vs   12.2]
+              grTrap 0.9951/0.9958(-2.16)  rwTrap 0.9948/0.9954(-1.21)  Rmean 2.90/2.88(+0.69)  logP 0.00/0.00(+0.00)
+              basins trapped=1223/1231 maxBasin% 0.20/0.30 maxTrapBasin% 0.20/0.30 descDist(mean/med/max) 0.57/0.0/2 (null mean 0.39) TpathLog 0.01/0.01
+              greedyWork=0.40 (null 0.40) DFS s=  0.69% (verified 14/14, capHits 0) E=2.89 E/s=420.4 | oneDraw nullDFS s=  0.78% E=2.86 E/s=364.9 (proxy 480.1)
+gcd_x_pm1     descE 0.2749/0.3650(-29.71)  lm 0.4438/0.4124(+5.22) [#905]  reachT 0.69/0.68(+0.02) [cnt    14 vs   13.9]
+              grTrap 0.9946/0.9952(-0.87)  rwTrap 0.9940/0.9948(-1.15)  Rmean 2.65/3.42(-17.94)  logP 0.00/0.00(+0.00)
+              basins trapped=900/908 maxBasin% 0.29/0.37 maxTrapBasin% 0.29/0.37 descDist(mean/med/max) 0.57/0.0/2 (null mean 0.50) TpathLog 0.01/0.01
+              greedyWork=0.60 (null 0.62) DFS s=  0.69% (verified 14/14, capHits 0) E=2.64 E/s=384.6 | oneDraw nullDFS s=  0.74% E=3.41 E/s=463.6 (proxy 501.2)
+gcd_xpy_pm1   descE 0.3947/0.3578(+10.76)  lm 0.3982/0.4302(-6.33) [#812]  reachT 0.64/0.66(-0.17) [cnt    13 vs   13.5]
+              grTrap 0.9951/0.9954(-0.31)  rwTrap 0.9950/0.9950(-0.02)  Rmean 3.54/3.31(+4.51)  logP 0.00/0.00(+0.00)
+              basins trapped=809/817 maxBasin% 0.34/0.36 maxTrapBasin% 0.34/0.36 descDist(mean/med/max) 0.46/0.0/2 (null mean 0.51) TpathLog 0.01/0.01
+              greedyWork=0.63 (null 0.60) DFS s=  0.64% (verified 13/13, capHits 0) E=3.53 E/s=554.1 | oneDraw nullDFS s=  0.59% E=3.36 E/s=571.2 (proxy 501.4)
+dist_sq       descE 0.3664/0.4859(-59.38)  lm 0.2712/0.2182(+10.79) [#553]  reachT 0.64/0.97(-1.04) [cnt    13 vs   19.8]
+              grTrap 0.9956/0.9941(+0.81)  rwTrap 0.9947/0.9936(+0.66)  Rmean 4.23/6.53(-14.68)  logP 1.00/1.00(+0.00)
+              basins trapped=550/558 maxBasin% 0.54/0.86 maxTrapBasin% 0.54/0.86 descDist(mean/med/max) 0.62/0.0/3 (null mean 0.94) TpathLog 0.01/0.01
+              greedyWork=1.04 (null 1.12) DFS s=  0.64% (verified 13/13, capHits 0) E=4.23 E/s=662.8 | oneDraw nullDFS s=  1.18% E=6.38 E/s=542.5 (proxy 670.8)
+dist_pow2     descE 0.3747/0.4983(-71.54)  lm 0.2457/0.2022(+8.36) [#501]  reachT 0.64/0.98(-1.13) [cnt    13 vs   20.0]
+              grTrap 0.9941/0.9942(-0.09)  rwTrap 0.9942/0.9938(+0.28)  Rmean 4.66/7.17(-15.46)  logP 1.00/1.02(-0.20)
+              basins trapped=498/506 maxBasin% 0.64/0.99 maxTrapBasin% 0.64/0.99 descDist(mean/med/max) 0.54/0.0/2 (null mean 1.05) TpathLog 0.01/0.01
+              greedyWork=1.11 (null 1.20) DFS s=  0.64% (verified 13/13, capHits 0) E=4.65 E/s=729.5 | oneDraw nullDFS s=  1.47% E=7.11 E/s=483.2 (proxy 731.6)
+sdist_mod16   descE 0.3553/0.4689(-45.03)  lm 0.2712/0.2334(+7.08) [#553]  reachT 0.69/0.93(-0.86) [cnt    14 vs   18.9]
+              grTrap 0.9961/0.9945(+1.24)  rwTrap 0.9949/0.9938(+0.70)  Rmean 4.03/5.76(-12.25)  logP 0.00/1.00(+inf)
+              basins trapped=551/559 maxBasin% 0.69/0.77 maxTrapBasin% 0.69/0.77 descDist(mean/med/max) 0.71/0.0/3 (null mean 0.90) TpathLog 0.01/0.01
+              greedyWork=1.02 (null 1.06) DFS s=  0.69% (verified 14/14, capHits 0) E=4.03 E/s=586.3 | oneDraw nullDFS s=  0.69% E=5.87 E/s=854.6 (proxy 622.3)
+bit_runs      descE 0.3092/0.4138(-34.21)  lm 0.3418/0.2798(+9.86) [#697]  reachT 0.78/0.75(+0.16) [cnt    16 vs   15.4]
+              grTrap 0.9936/0.9947(-0.85)  rwTrap 0.9931/0.9944(-1.16)  Rmean 2.97/4.14(-15.08)  logP 0.00/0.82(-2.11)
+              basins trapped=695/703 maxBasin% 0.49/0.71 maxTrapBasin% 0.49/0.71 descDist(mean/med/max) 0.88/0.5/3 (null mean 0.62) TpathLog 0.01/0.01
+              greedyWork=0.82 (null 0.93) DFS s=  0.78% (verified 16/16, capHits 0) E=2.96 E/s=377.7 | oneDraw nullDFS s=  0.88% E=4.20 E/s=476.2 (proxy 549.6)
+max_one_run   descE 0.2847/0.3786(-28.96)  lm 0.3919/0.3410(+7.70) [#799]  reachT 0.74/0.70(+0.22) [cnt    15 vs   14.3]
+              grTrap 0.9931/0.9949(-1.68)  rwTrap 0.9931/0.9946(-1.43)  Rmean 2.71/3.51(-18.19)  logP 0.00/0.00(+0.00)
+              basins trapped=796/804 maxBasin% 0.39/0.53 maxTrapBasin% 0.39/0.53 descDist(mean/med/max) 0.80/0.0/3 (null mean 0.50) TpathLog 0.01/0.01
+              greedyWork=0.70 (null 0.78) DFS s=  0.74% (verified 15/15, capHits 0) E=2.70 E/s=367.1 | oneDraw nullDFS s=  0.54% E=3.49 E/s=647.6 (proxy 500.1)
+popcount      descE 0.3107/0.4120(-34.50)  lm 0.3183/0.2821(+8.54) [#649]  reachT 0.74/0.72(+0.09) [cnt    15 vs   14.7]
+              grTrap 0.9931/0.9949(-1.46)  rwTrap 0.9934/0.9946(-1.15)  Rmean 3.14/4.10(-16.62)  logP 0.00/0.64(-1.32)
+              basins trapped=647/655 maxBasin% 0.54/0.73 maxTrapBasin% 0.54/0.73 descDist(mean/med/max) 0.87/0.0/3 (null mean 0.57) TpathLog 0.01/0.01
+              greedyWork=0.89 (null 0.92) DFS s=  0.74% (verified 15/15, capHits 0) E=3.13 E/s=425.3 | oneDraw nullDFS s=  0.74% E=4.03 E/s=547.9 (proxy 569.2)
+  [planted h=dist(v,T)] descE=0.3870 lm=8/2039 (0.39%) reachT=100.00% greedyTrap=0.000 rwTrap=0.000 Rmean=19.48 DFS s=100.00% verified=2039/2039 E=9.71 E/s=9.71
+
+### T3001  n=3019  b=12  L=8  controls=40  DFS_CAP=512
+euc_len       descE 0.3157/0.4238(-46.76)  lm 0.3402/0.2669(+15.28) [#1027]  reachT 0.60/0.54(+0.37) [cnt    18 vs   16.2]
+              grTrap 0.9954/0.9963(-1.02)  rwTrap 0.9952/0.9960(-0.90)  Rmean 3.15/4.39(-23.88)  logP 0.00/1.00(+inf)
+              basins trapped=1023/1031 maxBasin% 0.36/0.53 maxTrapBasin% 0.36/0.53 descDist(mean/med/max) 0.94/1.0/3 (null mean 0.68) TpathLog 0.01/0.01
+              greedyWork=0.84 (null 0.97) DFS s=  0.60% (verified 18/18, capHits 0) E=3.14 E/s=527.2 | oneDraw nullDFS s=  0.40% E=4.41 E/s=1108.9 (proxy 817.7)
+euc_len_xy    descE 0.4326/0.4307(+0.94)  lm 0.2640/0.2646(-0.13) [#797]  reachT 0.63/0.57(+0.40) [cnt    19 vs   17.3]
+              grTrap 0.9960/0.9961(-0.07)  rwTrap 0.9958/0.9959(-0.16)  Rmean 4.55/4.56(-0.07)  logP 1.00/1.00(+0.00)
+              basins trapped=796/804 maxBasin% 0.56/0.55 maxTrapBasin% 0.56/0.55 descDist(mean/med/max) 1.42/1.0/5 (null mean 0.76) TpathLog 0.01/0.01
+              greedyWork=0.98 (null 0.97) DFS s=  0.63% (verified 19/19, capHits 0) E=4.54 E/s=721.6 | oneDraw nullDFS s=  0.56% E=4.61 E/s=819.1 (proxy 796.7)
+cf_max_quot   descE 0.3645/0.4843(-73.01)  lm 0.2666/0.2263(+8.69) [#805]  reachT 0.36/0.61(-1.62) [cnt    11 vs   18.4]
+              grTrap 0.9970/0.9962(+1.01)  rwTrap 0.9971/0.9959(+1.45)  Rmean 4.19/6.42(-16.59)  logP 0.00/1.00(+inf)
+              basins trapped=803/811 maxBasin% 0.43/0.61 maxTrapBasin% 0.43/0.61 descDist(mean/med/max) 0.36/0.0/2 (null mean 0.88) TpathLog 0.00/0.01
+              greedyWork=1.02 (null 1.09) DFS s=  0.36% (verified 11/11, capHits 0) E=4.19 E/s=1148.9 | oneDraw nullDFS s=  0.56% E=6.31 E/s=1121.2 (proxy 1054.9)
+conv_bits     descE 0.3119/0.4173(-56.12)  lm 0.3150/0.2569(+11.57) [#951]  reachT 0.79/0.55(+1.57) [cnt    24 vs   16.5]
+              grTrap 0.9947/0.9963(-1.31)  rwTrap 0.9936/0.9960(-2.55)  Rmean 3.10/4.26(-20.12)  logP 0.00/1.00(+inf)
+              basins trapped=948/956 maxBasin% 0.43/0.57 maxTrapBasin% 0.43/0.57 descDist(mean/med/max) 1.71/2.0/4 (null mean 0.69) TpathLog 0.01/0.01
+              greedyWork=0.89 (null 1.01) DFS s=  0.79% (verified 24/24, capHits 0) E=3.08 E/s=388.0 | oneDraw nullDFS s=  0.56% E=4.31 E/s=766.2 (proxy 780.7)
+gcd_xy        descE 0.3110/0.3015(+5.20)  lm 0.6075/0.6090(-1.20) [#1834]  reachT 0.50/0.42(+1.09) [cnt    15 vs   12.7]
+              grTrap 0.9967/0.9971(-1.46)  rwTrap 0.9963/0.9968(-1.41)  Rmean 2.89/2.88(+0.17)  logP 0.00/0.00(+0.00)
+              basins trapped=1827/1835 maxBasin% 0.17/0.21 maxTrapBasin% 0.17/0.21 descDist(mean/med/max) 0.53/0.0/2 (null mean 0.42) TpathLog 0.01/0.00
+              greedyWork=0.40 (null 0.40) DFS s=  0.50% (verified 15/15, capHits 0) E=2.88 E/s=579.8 | oneDraw nullDFS s=  0.33% E=2.94 E/s=889.0 (proxy 687.9)
+gcd_x_pm1     descE 0.3263/0.4375(-60.61)  lm 0.3707/0.3274(+12.06) [#1119]  reachT 0.56/0.55(+0.09) [cnt    17 vs   16.6]
+              grTrap 0.9950/0.9966(-2.34)  rwTrap 0.9951/0.9962(-1.39)  Rmean 3.35/4.89(-19.11)  logP 0.00/1.00(+inf)
+              basins trapped=1115/1123 maxBasin% 0.30/0.33 maxTrapBasin% 0.30/0.33 descDist(mean/med/max) 0.71/1.0/2 (null mean 0.75) TpathLog 0.01/0.01
+              greedyWork=0.75 (null 0.79) DFS s=  0.56% (verified 17/17, capHits 0) E=3.34 E/s=593.1 | oneDraw nullDFS s=  0.56% E=4.85 E/s=860.8 (proxy 890.0)
+gcd_xpy_pm1   descE 0.4472/0.4365(+6.08)  lm 0.3206/0.3265(-1.71) [#968]  reachT 0.76/0.50(+2.18) [cnt    23 vs   15.2]
+              grTrap 0.9954/0.9968(-3.46)  rwTrap 0.9946/0.9964(-3.28)  Rmean 4.77/4.85(-1.04)  logP 1.00/1.00(+0.00)
+              basins trapped=962/970 maxBasin% 0.30/0.34 maxTrapBasin% 0.30/0.34 descDist(mean/med/max) 1.04/1.0/3 (null mean 0.62) TpathLog 0.01/0.01
+              greedyWork=0.79 (null 0.79) DFS s=  0.76% (verified 23/23, capHits 0) E=4.75 E/s=623.3 | oneDraw nullDFS s=  0.46% E=4.81 E/s=1036.2 (proxy 961.7)
+dist_sq       descE 0.3688/0.4880(-73.23)  lm 0.2647/0.2154(+10.58) [#799]  reachT 0.63/0.64(-0.04) [cnt    19 vs   19.2]
+              grTrap 0.9960/0.9961(-0.08)  rwTrap 0.9952/0.9958(-0.67)  Rmean 4.51/6.59(-14.05)  logP 1.00/1.00(+0.00)
+              basins trapped=796/804 maxBasin% 0.40/0.62 maxTrapBasin% 0.40/0.62 descDist(mean/med/max) 1.79/1.0/6 (null mean 0.91) TpathLog 0.01/0.01
+              greedyWork=1.04 (null 1.13) DFS s=  0.63% (verified 19/19, capHits 0) E=4.50 E/s=715.2 | oneDraw nullDFS s=  0.63% E=6.53 E/s=1038.3 (proxy 1038.2)
+dist_pow2     descE 0.3788/0.4990(-111.58)  lm 0.2461/0.2007(+11.20) [#743]  reachT 0.40/0.65(-1.09) [cnt    12 vs   19.7]
+              grTrap 0.9964/0.9961(+0.23)  rwTrap 0.9969/0.9958(+1.07)  Rmean 4.88/7.21(-15.68)  logP 1.00/1.06(-0.33)
+              basins trapped=740/748 maxBasin% 0.53/0.69 maxTrapBasin% 0.53/0.69 descDist(mean/med/max) 0.50/0.0/2 (null mean 1.03) TpathLog 0.00/0.01
+              greedyWork=1.14 (null 1.21) DFS s=  0.40% (verified 12/12, capHits 0) E=4.87 E/s=1226.2 | oneDraw nullDFS s=  0.53% E=7.32 E/s=1381.9 (proxy 1104.0)
+sdist_mod16   descE 0.3518/0.4684(-51.68)  lm 0.2812/0.2343(+9.50) [#849]  reachT 0.50/0.61(-0.76) [cnt    15 vs   18.4]
+              grTrap 0.9964/0.9962(+0.12)  rwTrap 0.9958/0.9959(-0.09)  Rmean 4.01/5.75(-17.53)  logP 0.00/1.00(+inf)
+              basins trapped=848/856 maxBasin% 0.56/0.55 maxTrapBasin% 0.56/0.55 descDist(mean/med/max) 0.67/0.0/2 (null mean 0.84) TpathLog 0.01/0.01
+              greedyWork=1.01 (null 1.06) DFS s=  0.50% (verified 15/15, capHits 0) E=4.00 E/s=804.9 | oneDraw nullDFS s=  0.40% E=5.64 E/s=1419.5 (proxy 944.1)
+bit_runs      descE 0.3225/0.4225(-38.52)  lm 0.3110/0.2738(+6.63) [#939]  reachT 0.43/0.51(-0.60) [cnt    13 vs   15.5]
+              grTrap 0.9957/0.9965(-0.90)  rwTrap 0.9960/0.9963(-0.27)  Rmean 3.33/4.35(-15.34)  logP 0.00/1.00(+inf)
+              basins trapped=938/946 maxBasin% 0.40/0.52 maxTrapBasin% 0.40/0.52 descDist(mean/med/max) 0.69/0.0/3 (null mean 0.64) TpathLog 0.00/0.01
+              greedyWork=0.93 (null 0.94) DFS s=  0.43% (verified 13/13, capHits 0) E=3.32 E/s=771.2 | oneDraw nullDFS s=  0.43% E=4.34 E/s=1007.5 (proxy 845.6)
+max_one_run   descE 0.2887/0.3818(-36.96)  lm 0.3899/0.3470(+7.08) [#1177]  reachT 0.36/0.47(-0.88) [cnt    11 vs   14.1]
+              grTrap 0.9967/0.9967(-0.04)  rwTrap 0.9965/0.9964(+0.12)  Rmean 2.79/3.58(-16.42)  logP 0.00/0.00(+0.00)
+              basins trapped=1175/1183 maxBasin% 0.30/0.34 maxTrapBasin% 0.30/0.34 descDist(mean/med/max) 0.36/0.0/2 (null mean 0.52) TpathLog 0.00/0.00
+              greedyWork=0.72 (null 0.76) DFS s=  0.36% (verified 11/11, capHits 0) E=2.78 E/s=764.2 | oneDraw nullDFS s=  0.56% E=3.56 E/s=632.1 (proxy 767.1)
+popcount      descE 0.3110/0.4151(-50.64)  lm 0.3289/0.2817(+8.48) [#993]  reachT 0.56/0.53(+0.26) [cnt    17 vs   15.9]
+              grTrap 0.9954/0.9963(-0.93)  rwTrap 0.9950/0.9961(-1.27)  Rmean 3.08/4.17(-22.44)  logP 0.00/0.97(-6.17)
+              basins trapped=991/999 maxBasin% 0.33/0.53 maxTrapBasin% 0.33/0.53 descDist(mean/med/max) 1.06/1.0/3 (null mean 0.67) TpathLog 0.01/0.01
+              greedyWork=0.84 (null 0.93) DFS s=  0.56% (verified 17/17, capHits 0) E=3.08 E/s=546.1 | oneDraw nullDFS s=  0.56% E=4.15 E/s=737.1 (proxy 791.5)
+  [planted h=dist(v,T)] descE=0.3899 lm=8/3019 (0.26%) reachT=100.00% greedyTrap=0.000 rwTrap=0.000 Rmean=21.03 DFS s=100.00% verified=3019/3019 E=10.44 E/s=10.44
+
+### T4001  n=3917  b=12  L=8  controls=36  DFS_CAP=512
+euc_len       descE 0.3221/0.4298(-59.24)  lm 0.3153/0.2636(+15.55) [#1235]  reachT 0.38/0.42(-0.37) [cnt    15 vs   16.5]
+              grTrap 0.9967/0.9971(-0.51)  rwTrap 0.9970/0.9969(+0.14)  Rmean 3.39/4.56(-19.46)  logP 0.00/1.00(+inf)
+              basins trapped=1231/1239 maxBasin% 0.33/0.44 maxTrapBasin% 0.33/0.44 descDist(mean/med/max) 0.67/0.0/2 (null mean 0.67) TpathLog 0.00/0.00
+              greedyWork=0.90 (null 0.98) DFS s=  0.38% (verified 15/15, capHits 0) E=3.39 E/s=884.0 | oneDraw nullDFS s=  0.49% E=4.55 E/s=938.6 (proxy 1081.5)
+euc_len_xy    descE 0.4330/0.4314(+0.84)  lm 0.2647/0.2656(-0.21) [#1037]  reachT 0.64/0.42(+2.95) [cnt    25 vs   16.4]
+              grTrap 0.9951/0.9972(-4.31)  rwTrap 0.9953/0.9970(-3.80)  Rmean 4.62/4.57(+0.99)  logP 1.00/1.00(+0.00)
+              basins trapped=1034/1042 maxBasin% 0.46/0.42 maxTrapBasin% 0.46/0.42 descDist(mean/med/max) 1.04/1.0/3 (null mean 0.70) TpathLog 0.01/0.00
+              greedyWork=0.98 (null 0.97) DFS s=  0.64% (verified 25/25, capHits 0) E=4.61 E/s=721.7 | oneDraw nullDFS s=  0.41% E=4.66 E/s=1140.8 (proxy 1088.3)
+cf_max_quot   descE 0.3626/0.4856(-79.33)  lm 0.2688/0.2229(+10.96) [#1053]  reachT 0.28/0.47(-1.51) [cnt    11 vs   18.3]
+              grTrap 0.9977/0.9971(+0.90)  rwTrap 0.9977/0.9969(+1.30)  Rmean 4.24/6.49(-20.60)  logP 0.00/1.00(+inf)
+              basins trapped=1050/1058 maxBasin% 0.31/0.49 maxTrapBasin% 0.31/0.49 descDist(mean/med/max) 0.27/0.0/1 (null mean 0.87) TpathLog 0.00/0.01
+              greedyWork=1.03 (null 1.10) DFS s=  0.28% (verified 11/11, capHits 0) E=4.24 E/s=1509.7 | oneDraw nullDFS s=  0.36% E=6.42 E/s=1795.9 (proxy 1389.1)
+conv_bits     descE 0.3140/0.4185(-49.59)  lm 0.3076/0.2534(+12.87) [#1205]  reachT 0.43/0.40(+0.31) [cnt    17 vs   15.7]
+              grTrap 0.9962/0.9972(-1.34)  rwTrap 0.9964/0.9971(-1.16)  Rmean 3.24/4.28(-21.05)  logP 0.00/1.00(+inf)
+              basins trapped=1202/1210 maxBasin% 0.36/0.48 maxTrapBasin% 0.36/0.48 descDist(mean/med/max) 0.88/1.0/3 (null mean 0.64) TpathLog 0.00/0.00
+              greedyWork=0.94 (null 1.02) DFS s=  0.43% (verified 17/17, capHits 0) E=3.23 E/s=745.1 | oneDraw nullDFS s=  0.59% E=4.24 E/s=721.4 (proxy 1066.8)
+gcd_xy        descE 0.3087/0.3014(+4.61)  lm 0.6079/0.6082(-0.28) [#2381]  reachT 0.38/0.33(+0.92) [cnt    15 vs   12.8]
+              grTrap 0.9972/0.9978(-2.72)  rwTrap 0.9972/0.9976(-1.71)  Rmean 2.91/2.87(+1.30)  logP 0.00/0.00(+0.00)
+              basins trapped=2377/2385 maxBasin% 0.13/0.16 maxTrapBasin% 0.13/0.16 descDist(mean/med/max) 0.47/0.0/1 (null mean 0.44) TpathLog 0.00/0.00
+              greedyWork=0.39 (null 0.40) DFS s=  0.38% (verified 15/15, capHits 0) E=2.90 E/s=756.7 | oneDraw nullDFS s=  0.38% E=2.88 E/s=752.3 (proxy 875.4)
+gcd_x_pm1     descE 0.2931/0.3885(-50.70)  lm 0.4526/0.4291(+7.33) [#1773]  reachT 0.36/0.37(-0.12) [cnt    14 vs   14.3]
+              grTrap 0.9967/0.9976(-2.89)  rwTrap 0.9971/0.9974(-0.73)  Rmean 2.87/3.88(-22.96)  logP 0.00/0.00(+0.00)
+              basins trapped=1770/1778 maxBasin% 0.20/0.20 maxTrapBasin% 0.20/0.20 descDist(mean/med/max) 0.57/0.0/2 (null mean 0.57) TpathLog 0.00/0.00
+              greedyWork=0.61 (null 0.61) DFS s=  0.36% (verified 14/14, capHits 0) E=2.86 E/s=801.5 | oneDraw nullDFS s=  0.54% E=3.88 E/s=724.3 (proxy 1060.1)
+gcd_xpy_pm1   descE 0.4145/0.3882(+11.52)  lm 0.4110/0.4292(-6.65) [#1610]  reachT 0.41/0.35(+0.86) [cnt    16 vs   13.8]
+              grTrap 0.9972/0.9978(-2.17)  rwTrap 0.9973/0.9975(-0.80)  Rmean 4.08/3.89(+4.61)  logP 1.00/0.00(+inf)
+              basins trapped=1607/1615 maxBasin% 0.18/0.20 maxTrapBasin% 0.18/0.20 descDist(mean/med/max) 0.50/0.5/1 (null mean 0.53) TpathLog 0.00/0.00
+              greedyWork=0.62 (null 0.61) DFS s=  0.41% (verified 16/16, capHits 0) E=4.07 E/s=996.7 | oneDraw nullDFS s=  0.28% E=3.85 E/s=1372.3 (proxy 1103.2)
+dist_sq       descE 0.3685/0.4897(-94.65)  lm 0.2673/0.2138(+14.16) [#1047]  reachT 0.41/0.48(-0.58) [cnt    16 vs   18.9]
+              grTrap 0.9962/0.9970(-1.03)  rwTrap 0.9964/0.9968(-0.61)  Rmean 4.46/6.68(-17.64)  logP 1.00/1.00(+0.00)
+              basins trapped=1043/1051 maxBasin% 0.49/0.52 maxTrapBasin% 0.49/0.52 descDist(mean/med/max) 0.62/0.5/2 (null mean 0.89) TpathLog 0.00/0.01
+              greedyWork=1.03 (null 1.14) DFS s=  0.41% (verified 16/16, capHits 0) E=4.46 E/s=1091.1 | oneDraw nullDFS s=  0.28% E=6.54 E/s=2328.8 (proxy 1385.7)
+dist_pow2     descE 0.3766/0.4990(-92.84)  lm 0.2423/0.2018(+10.85) [#949]  reachT 0.56/0.56(+0.03) [cnt    22 vs   21.8]
+              grTrap 0.9964/0.9966(-0.19)  rwTrap 0.9961/0.9964(-0.46)  Rmean 4.91/7.18(-13.46)  logP 1.00/1.03(-0.24)
+              basins trapped=947/955 maxBasin% 0.51/0.55 maxTrapBasin% 0.51/0.55 descDist(mean/med/max) 1.73/1.5/5 (null mean 1.12) TpathLog 0.01/0.01
+              greedyWork=1.15 (null 1.20) DFS s=  0.56% (verified 22/22, capHits 0) E=4.90 E/s=872.9 | oneDraw nullDFS s=  0.69% E=7.05 E/s=1022.9 (proxy 1287.3)
+sdist_mod16   descE 0.3521/0.4681(-75.92)  lm 0.2724/0.2340(+10.54) [#1067]  reachT 0.33/0.44(-0.87) [cnt    13 vs   17.2]
+              grTrap 0.9977/0.9972(+0.81)  rwTrap 0.9975/0.9970(+0.82)  Rmean 3.92/5.73(-21.42)  logP 0.00/1.00(+inf)
+              basins trapped=1064/1072 maxBasin% 0.33/0.43 maxTrapBasin% 0.33/0.43 descDist(mean/med/max) 0.54/0.0/2 (null mean 0.79) TpathLog 0.00/0.01
+              greedyWork=1.01 (null 1.06) DFS s=  0.33% (verified 13/13, capHits 0) E=3.92 E/s=1180.0 | oneDraw nullDFS s=  0.36% E=5.67 E/s=1586.9 (proxy 1300.3)
+bit_runs      descE 0.3139/0.4205(-62.15)  lm 0.3250/0.2744(+10.53) [#1273]  reachT 0.43/0.38(+0.57) [cnt    17 vs   15.1]
+              grTrap 0.9962/0.9974(-2.12)  rwTrap 0.9960/0.9972(-2.40)  Rmean 3.15/4.31(-25.34)  logP 0.00/1.00(+inf)
+              basins trapped=1270/1278 maxBasin% 0.28/0.41 maxTrapBasin% 0.28/0.41 descDist(mean/med/max) 1.12/1.0/4 (null mean 0.66) TpathLog 0.00/0.00
+              greedyWork=0.85 (null 0.94) DFS s=  0.43% (verified 17/17, capHits 0) E=3.15 E/s=724.8 | oneDraw nullDFS s=  0.38% E=4.37 E/s=1140.9 (proxy 1122.0)
+max_one_run   descE 0.2884/0.3811(-39.10)  lm 0.3847/0.3478(+7.98) [#1507]  reachT 0.33/0.37(-0.54) [cnt    13 vs   14.7]
+              grTrap 0.9972/0.9974(-0.56)  rwTrap 0.9973/0.9972(+0.22)  Rmean 2.72/3.56(-22.60)  logP 0.00/0.00(+0.00)
+              basins trapped=1502/1510 maxBasin% 0.23/0.28 maxTrapBasin% 0.23/0.28 descDist(mean/med/max) 0.54/0.0/2 (null mean 0.54) TpathLog 0.00/0.00
+              greedyWork=0.72 (null 0.77) DFS s=  0.33% (verified 13/13, capHits 0) E=2.71 E/s=817.6 | oneDraw nullDFS s=  0.38% E=3.59 E/s=936.7 (proxy 951.6)
+popcount      descE 0.3111/0.4174(-57.22)  lm 0.3490/0.2776(+17.87) [#1367]  reachT 0.33/0.41(-0.65) [cnt    13 vs   16.1]
+              grTrap 0.9969/0.9970(-0.13)  rwTrap 0.9973/0.9970(+0.42)  Rmean 3.08/4.23(-29.01)  logP 0.00/1.00(+inf)
+              basins trapped=1364/1372 maxBasin% 0.31/0.40 maxTrapBasin% 0.31/0.40 descDist(mean/med/max) 0.54/0.0/2 (null mean 0.66) TpathLog 0.00/0.00
+              greedyWork=0.81 (null 0.94) DFS s=  0.33% (verified 13/13, capHits 0) E=3.08 E/s=926.8 | oneDraw nullDFS s=  0.33% E=4.23 E/s=1273.5 (proxy 1025.6)
+  [planted h=dist(v,T)] descE=0.3842 lm=8/3917 (0.20%) reachT=100.00% greedyTrap=0.000 rwTrap=0.000 Rmean=21.60 DFS s=100.00% verified=3917/3917 E=10.93 E/s=10.93
+
+### T8009  n=7963  b=13  L=8  controls=24  DFS_CAP=512
+euc_len       descE 0.3248/0.4344(-82.30)  lm 0.3151/0.2606(+16.65) [#2509]  reachT 0.18/0.20(-0.51) [cnt    14 vs   16.0]
+              grTrap 0.9987/0.9987(+0.32)  rwTrap 0.9987/0.9985(+0.44)  Rmean 3.31/4.65(-37.49)  logP 0.00/1.00(+inf)
+              basins trapped=2507/2515 maxBasin% 0.18/0.23 maxTrapBasin% 0.18/0.23 descDist(mean/med/max) 0.79/0.0/3 (null mean 0.65) TpathLog 0.00/0.00
+              greedyWork=0.89 (null 0.98) DFS s=  0.18% (verified 14/14, capHits 0) E=3.30 E/s=1878.9 | oneDraw nullDFS s=  0.25% E=4.64 E/s=1849.1 (proxy 2315.0)
+euc_len_xy    descE 0.4340/0.4328(+0.99)  lm 0.2538/0.2630(-2.22) [#2021]  reachT 0.23/0.20(+0.52) [cnt    18 vs   15.9]
+              grTrap 0.9981/0.9986(-1.41)  rwTrap 0.9982/0.9986(-1.04)  Rmean 4.69/4.62(+2.01)  logP 1.00/1.00(+0.00)
+              basins trapped=2019/2027 maxBasin% 0.26/0.22 maxTrapBasin% 0.26/0.22 descDist(mean/med/max) 0.83/1.0/3 (null mean 0.65) TpathLog 0.00/0.00
+              greedyWork=1.01 (null 0.98) DFS s=  0.23% (verified 18/18, capHits 0) E=4.69 E/s=2073.1 | oneDraw nullDFS s=  0.14% E=4.55 E/s=3293.3 (proxy 2315.8)
+cf_max_quot   descE 0.3619/0.4861(-106.32)  lm 0.2789/0.2234(+20.56) [#2221]  reachT 0.16/0.24(-1.00) [cnt    13 vs   19.4]
+              grTrap 0.9986/0.9985(+0.33)  rwTrap 0.9988/0.9984(+1.02)  Rmean 4.32/6.54(-27.12)  logP 1.00/1.00(+0.00)
+              basins trapped=2218/2226 maxBasin% 0.16/0.24 maxTrapBasin% 0.16/0.24 descDist(mean/med/max) 0.62/0.0/3 (null mean 0.90) TpathLog 0.00/0.00
+              greedyWork=1.01 (null 1.10) DFS s=  0.16% (verified 13/13, capHits 0) E=4.32 E/s=2645.3 | oneDraw nullDFS s=  0.40% E=6.46 E/s=1608.2 (proxy 2687.8)
+conv_bits     descE 0.3115/0.4152(-82.34)  lm 0.3158/0.2555(+22.61) [#2515]  reachT 0.16/0.21(-0.72) [cnt    13 vs   16.7]
+              grTrap 0.9989/0.9986(+0.83)  rwTrap 0.9987/0.9985(+0.56)  Rmean 3.12/4.22(-36.83)  logP 0.00/1.00(+inf)
+              basins trapped=2512/2520 maxBasin% 0.19/0.24 maxTrapBasin% 0.19/0.24 descDist(mean/med/max) 0.54/0.0/2 (null mean 0.74) TpathLog 0.00/0.00
+              greedyWork=0.92 (null 1.01) DFS s=  0.16% (verified 13/13, capHits 0) E=3.11 E/s=1908.0 | oneDraw nullDFS s=  0.18% E=4.18 E/s=2376.5 (proxy 2015.6)
+gcd_xy        descE 0.3122/0.3025(+7.61)  lm 0.6061/0.6078(-2.60) [#4826]  reachT 0.16/0.15(+0.38) [cnt    13 vs   12.2]
+              grTrap 0.9987/0.9989(-2.62)  rwTrap 0.9987/0.9988(-1.46)  Rmean 2.94/2.89(+2.47)  logP 0.00/0.00(+0.00)
+              basins trapped=4822/4830 maxBasin% 0.06/0.08 maxTrapBasin% 0.06/0.08 descDist(mean/med/max) 0.38/0.0/1 (null mean 0.39) TpathLog 0.00/0.00
+              greedyWork=0.40 (null 0.40) DFS s=  0.16% (verified 13/13, capHits 0) E=2.94 E/s=1801.9 | oneDraw nullDFS s=  0.16% E=2.93 E/s=1792.9 (proxy 1878.3)
+gcd_x_pm1     descE 0.3052/0.4089(-84.91)  lm 0.4183/0.3932(+11.39) [#3331]  reachT 0.11/0.21(-2.23) [cnt     9 vs   16.7]
+              grTrap 0.9989/0.9988(+0.39)  rwTrap 0.9990/0.9986(+1.60)  Rmean 3.11/4.32(-36.54)  logP 0.00/1.00(+inf)
+              basins trapped=3329/3337 maxBasin% 0.10/0.11 maxTrapBasin% 0.10/0.11 descDist(mean/med/max) 0.11/0.0/1 (null mean 0.74) TpathLog 0.00/0.00
+              greedyWork=0.67 (null 0.67) DFS s=  0.11% (verified 9/9, capHits 0) E=3.11 E/s=2747.3 | oneDraw nullDFS s=  0.18% E=4.32 E/s=2455.9 (proxy 2056.5)
+gcd_xpy_pm1   descE 0.4301/0.4067(+20.58)  lm 0.3756/0.3954(-9.86) [#2991]  reachT 0.16/0.20(-0.83) [cnt    13 vs   15.8]
+              grTrap 0.9989/0.9987(+0.54)  rwTrap 0.9988/0.9986(+0.98)  Rmean 4.46/4.26(+6.54)  logP 1.00/0.92(+0.30)
+              basins trapped=2988/2996 maxBasin% 0.10/0.11 maxTrapBasin% 0.10/0.11 descDist(mean/med/max) 0.46/0.0/2 (null mean 0.61) TpathLog 0.00/0.00
+              greedyWork=0.68 (null 0.66) DFS s=  0.16% (verified 13/13, capHits 0) E=4.46 E/s=2732.3 | oneDraw nullDFS s=  0.18% E=4.30 E/s=2443.6 (proxy 2150.0)
+dist_sq       descE 0.3691/0.4923(-154.12)  lm 0.2561/0.2106(+17.14) [#2039]  reachT 0.16/0.25(-1.20) [cnt    13 vs   19.8]
+              grTrap 0.9986/0.9985(+0.21)  rwTrap 0.9986/0.9984(+0.37)  Rmean 4.53/6.83(-26.96)  logP 1.00/1.00(+0.00)
+              basins trapped=2037/2045 maxBasin% 0.20/0.27 maxTrapBasin% 0.20/0.27 descDist(mean/med/max) 0.69/0.0/3 (null mean 0.99) TpathLog 0.00/0.00
+              greedyWork=1.08 (null 1.16) DFS s=  0.16% (verified 13/13, capHits 0) E=4.52 E/s=2770.8 | oneDraw nullDFS s=  0.23% E=6.61 E/s=2924.3 (proxy 2748.2)
+dist_pow2     descE 0.3738/0.4997(-202.99)  lm 0.2503/0.2005(+17.36) [#1993]  reachT 0.18/0.26(-0.93) [cnt    14 vs   20.6]
+              grTrap 0.9986/0.9985(+0.24)  rwTrap 0.9986/0.9984(+0.37)  Rmean 4.65/7.24(-29.14)  logP 1.00/1.00(+0.00)
+              basins trapped=1991/1999 maxBasin% 0.24/0.29 maxTrapBasin% 0.24/0.29 descDist(mean/med/max) 0.50/0.0/2 (null mean 1.10) TpathLog 0.00/0.00
+              greedyWork=1.14 (null 1.21) DFS s=  0.18% (verified 14/14, capHits 0) E=4.65 E/s=2644.3 | oneDraw nullDFS s=  0.16% E=7.18 E/s=4399.8 (proxy 2793.8)
+sdist_mod16   descE 0.3497/0.4683(-95.18)  lm 0.2903/0.2332(+22.49) [#2312]  reachT 0.15/0.23(-1.24) [cnt    12 vs   18.3]
+              grTrap 0.9986/0.9986(+0.04)  rwTrap 0.9986/0.9985(+0.49)  Rmean 3.82/5.75(-34.69)  logP 0.00/1.00(+inf)
+              basins trapped=2310/2318 maxBasin% 0.19/0.23 maxTrapBasin% 0.19/0.23 descDist(mean/med/max) 0.42/0.0/2 (null mean 0.87) TpathLog 0.00/0.00
+              greedyWork=0.96 (null 1.06) DFS s=  0.15% (verified 12/12, capHits 0) E=3.82 E/s=2531.7 | oneDraw nullDFS s=  0.21% E=5.79 E/s=2710.1 (proxy 2496.6)
+bit_runs      descE 0.3187/0.4215(-65.90)  lm 0.3284/0.2741(+26.07) [#2615]  reachT 0.15/0.21(-1.43) [cnt    12 vs   16.5]
+              grTrap 0.9987/0.9986(+0.58)  rwTrap 0.9988/0.9985(+1.21)  Rmean 3.17/4.34(-48.61)  logP 0.00/1.00(+inf)
+              basins trapped=2613/2621 maxBasin% 0.16/0.22 maxTrapBasin% 0.16/0.22 descDist(mean/med/max) 0.42/0.0/2 (null mean 0.67) TpathLog 0.00/0.00
+              greedyWork=0.86 (null 0.95) DFS s=  0.15% (verified 12/12, capHits 0) E=3.17 E/s=2100.3 | oneDraw nullDFS s=  0.16% E=4.30 E/s=2631.2 (proxy 2093.1)
+max_one_run   descE 0.2884/0.3848(-45.93)  lm 0.3942/0.3455(+16.28) [#3139]  reachT 0.18/0.18(-0.13) [cnt    14 vs   14.4]
+              grTrap 0.9987/0.9987(+0.00)  rwTrap 0.9986/0.9986(-0.20)  Rmean 2.76/3.63(-29.15)  logP 0.00/0.00(+0.00)
+              basins trapped=3134/3142 maxBasin% 0.13/0.15 maxTrapBasin% 0.13/0.15 descDist(mean/med/max) 0.57/0.0/2 (null mean 0.58) TpathLog 0.00/0.00
+              greedyWork=0.71 (null 0.78) DFS s=  0.18% (verified 14/14, capHits 0) E=2.76 E/s=1567.4 | oneDraw nullDFS s=  0.16% E=3.63 E/s=2225.5 (proxy 2006.2)
+popcount      descE 0.3187/0.4221(-64.43)  lm 0.3302/0.2727(+18.16) [#2629]  reachT 0.19/0.20(-0.14) [cnt    15 vs   15.7]
+              grTrap 0.9984/0.9986(-0.65)  rwTrap 0.9984/0.9985(-0.30)  Rmean 3.19/4.36(-33.82)  logP 0.00/1.00(+inf)
+              basins trapped=2625/2633 maxBasin% 0.16/0.23 maxTrapBasin% 0.16/0.23 descDist(mean/med/max) 0.60/0.0/2 (null mean 0.60) TpathLog 0.00/0.00
+              greedyWork=0.85 (null 0.95) DFS s=  0.19% (verified 15/15, capHits 0) E=3.19 E/s=1692.0 | oneDraw nullDFS s=  0.26% E=4.29 E/s=1628.6 (proxy 2213.6)
+  [planted h=dist(v,T)] descE=0.3837 lm=8/7963 (0.10%) reachT=100.00% greedyTrap=0.000 rwTrap=0.000 Rmean=24.04 DFS s=100.00% verified=7963/7963 E=12.31 E/s=12.31
+
+### T16001  n=16193  b=14  L=8  controls=14  DFS_CAP=512
+euc_len       descE 0.3257/0.4347(-89.40)  lm 0.3138/0.2602(+29.85) [#5081]  reachT 0.08/0.10(-1.04) [cnt    13 vs   16.2]
+              grTrap 0.9993/0.9994(-0.27)  rwTrap 0.9993/0.9993(+0.18)  Rmean 3.36/4.66(-44.76)  logP 0.00/1.00(+inf)
+              basins trapped=5078/5086 maxBasin% 0.08/0.12 maxTrapBasin% 0.08/0.12 descDist(mean/med/max) 0.54/0.0/2 (null mean 0.70) TpathLog 0.00/0.00
+              greedyWork=0.90 (null 0.99) DFS s=  0.08% (verified 13/13, capHits 0) E=3.36 E/s=4187.4 | oneDraw nullDFS s=  0.10% E=4.61 E/s=4395.5 (proxy 4658.0)
+euc_len_xy    descE 0.4339/0.4359(-2.25)  lm 0.2575/0.2595(-1.03) [#4169]  reachT 0.13/0.09(+2.45) [cnt    21 vs   14.9]
+              grTrap 0.9992/0.9994(-2.21)  rwTrap 0.9991/0.9993(-4.72)  Rmean 4.68/4.70(-0.97)  logP 1.00/1.00(+0.00)
+              basins trapped=4165/4173 maxBasin% 0.12/0.11 maxTrapBasin% 0.12/0.11 descDist(mean/med/max) 0.90/1.0/3 (null mean 0.64) TpathLog 0.00/0.00
+              greedyWork=1.00 (null 0.99) DFS s=  0.13% (verified 21/21, capHits 0) E=4.67 E/s=3604.8 | oneDraw nullDFS s=  0.08% E=4.68 E/s=5831.1 (proxy 5123.0)
+cf_max_quot   descE 0.3650/0.4878(-178.91)  lm 0.2705/0.2186(+29.51) [#4381]  reachT 0.21/0.12(+1.65) [cnt    34 vs   19.9]
+              grTrap 0.9988/0.9993(-1.78)  rwTrap 0.9988/0.9992(-2.17)  Rmean 4.33/6.62(-35.19)  logP 1.00/1.00(+0.00)
+              basins trapped=4378/4386 maxBasin% 0.12/0.14 maxTrapBasin% 0.12/0.14 descDist(mean/med/max) 2.21/2.5/5 (null mean 0.97) TpathLog 0.00/0.00
+              greedyWork=1.03 (null 1.12) DFS s=  0.21% (verified 34/34, capHits 0) E=4.33 E/s=2061.8 | oneDraw nullDFS s=  0.09% E=6.75 E/s=7285.1 (proxy 5399.6)
+conv_bits     descE 0.3156/0.4162(-166.17)  lm 0.3093/0.2546(+31.60) [#5009]  reachT 0.06/0.09(-1.31) [cnt    10 vs   14.9]
+              grTrap 0.9994/0.9993(+0.22)  rwTrap 0.9995/0.9993(+0.96)  Rmean 3.19/4.25(-67.17)  logP 0.00/1.00(+inf)
+              basins trapped=5005/5013 maxBasin% 0.09/0.12 maxTrapBasin% 0.09/0.12 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.63) TpathLog 0.00/0.00
+              greedyWork=0.92 (null 1.02) DFS s=  0.06% (verified 10/10, capHits 0) E=3.19 E/s=5158.7 | oneDraw nullDFS s=  0.10% E=4.25 E/s=4043.8 (proxy 4630.3)
+gcd_xy        descE 0.3118/0.3010(+15.06)  lm 0.6080/0.6095(-2.98) [#9846]  reachT 0.07/0.08(-1.13) [cnt    11 vs   13.7]
+              grTrap 0.9994/0.9994(+0.06)  rwTrap 0.9994/0.9994(+0.38)  Rmean 2.93/2.87(+4.83)  logP 0.00/0.00(+0.00)
+              basins trapped=9842/9850 maxBasin% 0.03/0.04 maxTrapBasin% 0.03/0.04 descDist(mean/med/max) 0.27/0.0/1 (null mean 0.50) TpathLog 0.00/0.00
+              greedyWork=0.40 (null 0.40) DFS s=  0.07% (verified 11/11, capHits 0) E=2.93 E/s=4318.1 | oneDraw nullDFS s=  0.10% E=2.85 E/s=2883.5 (proxy 3392.6)
+gcd_x_pm1     descE 0.2916/0.3898(-119.69)  lm 0.4505/0.4264(+22.01) [#7295]  reachT 0.07/0.09(-1.60) [cnt    11 vs   14.6]
+              grTrap 0.9994/0.9994(+0.00)  rwTrap 0.9995/0.9994(+1.31)  Rmean 2.90/3.92(-38.07)  logP 0.00/0.00(+0.00)
+              basins trapped=7290/7298 maxBasin% 0.05/0.05 maxTrapBasin% 0.05/0.05 descDist(mean/med/max) 0.36/0.0/2 (null mean 0.58) TpathLog 0.00/0.00
+              greedyWork=0.61 (null 0.61) DFS s=  0.07% (verified 11/11, capHits 0) E=2.90 E/s=4270.5 | oneDraw nullDFS s=  0.10% E=3.94 E/s=3749.2 (proxy 4339.6)
+gcd_xpy_pm1   descE 0.4180/0.3901(+32.35)  lm 0.4100/0.4282(-21.99) [#6639]  reachT 0.11/0.09(+0.61) [cnt    18 vs   15.4]
+              grTrap 0.9994/0.9994(-0.22)  rwTrap 0.9993/0.9993(-0.66)  Rmean 4.09/3.94(+7.57)  logP 1.00/0.00(+inf)
+              basins trapped=6636/6644 maxBasin% 0.04/0.05 maxTrapBasin% 0.04/0.05 descDist(mean/med/max) 0.67/1.0/2 (null mean 0.66) TpathLog 0.00/0.00
+              greedyWork=0.62 (null 0.61) DFS s=  0.11% (verified 18/18, capHits 0) E=4.09 E/s=3675.0 | oneDraw nullDFS s=  0.09% E=3.96 E/s=4275.1 (proxy 4159.4)
+dist_sq       descE 0.3711/0.4948(-218.06)  lm 0.2582/0.2062(+29.94) [#4181]  reachT 0.09/0.12(-1.09) [cnt    14 vs   19.6]
+              grTrap 0.9992/0.9993(-0.29)  rwTrap 0.9993/0.9992(+0.42)  Rmean 4.52/7.03(-40.48)  logP 1.00/1.00(+0.00)
+              basins trapped=4179/4187 maxBasin% 0.09/0.15 maxTrapBasin% 0.09/0.15 descDist(mean/med/max) 0.50/0.0/2 (null mean 1.00) TpathLog 0.00/0.00
+              greedyWork=1.07 (null 1.18) DFS s=  0.09% (verified 14/14, capHits 0) E=4.51 E/s=5222.2 | oneDraw nullDFS s=  0.10% E=6.99 E/s=6659.5 (proxy 5816.9)
+dist_pow2     descE 0.3747/0.5000(-242.66)  lm 0.2517/0.1999(+29.07) [#4075]  reachT 0.09/0.12(-0.93) [cnt    14 vs   19.8]
+              grTrap 0.9993/0.9993(-0.04)  rwTrap 0.9993/0.9992(+0.72)  Rmean 4.68/7.28(-33.26)  logP 1.00/1.00(+0.00)
+              basins trapped=4071/4079 maxBasin% 0.11/0.16 maxTrapBasin% 0.11/0.16 descDist(mean/med/max) 0.64/0.0/3 (null mean 0.95) TpathLog 0.00/0.00
+              greedyWork=1.11 (null 1.21) DFS s=  0.09% (verified 14/14, capHits 0) E=4.68 E/s=5411.4 | oneDraw nullDFS s=  0.17% E=7.15 E/s=4289.6 (proxy 5959.9)
+sdist_mod16   descE 0.3528/0.4685(-126.95)  lm 0.2780/0.2330(+40.54) [#4501]  reachT 0.06/0.12(-1.77) [cnt    10 vs   20.0]
+              grTrap 0.9994/0.9993(+0.91)  rwTrap 0.9994/0.9992(+1.14)  Rmean 4.01/5.78(-39.43)  logP 0.00/1.00(+inf)
+              basins trapped=4499/4507 maxBasin% 0.10/0.12 maxTrapBasin% 0.10/0.12 descDist(mean/med/max) 0.30/0.0/2 (null mean 0.96) TpathLog 0.00/0.00
+              greedyWork=1.01 (null 1.06) DFS s=  0.06% (verified 10/10, capHits 0) E=4.01 E/s=6495.2 | oneDraw nullDFS s=  0.07% E=5.77 E/s=7785.8 (proxy 4678.5)
+bit_runs      descE 0.3182/0.4244(-85.71)  lm 0.3297/0.2701(+35.95) [#5339]  reachT 0.10/0.10(-0.05) [cnt    16 vs   16.3]
+              grTrap 0.9991/0.9993(-1.74)  rwTrap 0.9992/0.9993(-0.28)  Rmean 3.22/4.42(-38.82)  logP 0.00/1.00(+inf)
+              basins trapped=5337/5345 maxBasin% 0.08/0.12 maxTrapBasin% 0.08/0.12 descDist(mean/med/max) 0.94/0.5/4 (null mean 0.68) TpathLog 0.00/0.00
+              greedyWork=0.86 (null 0.96) DFS s=  0.10% (verified 16/16, capHits 0) E=3.22 E/s=3257.6 | oneDraw nullDFS s=  0.12% E=4.46 E/s=3805.1 (proxy 4390.7)
+max_one_run   descE 0.2885/0.3842(-121.46)  lm 0.3934/0.3496(+18.60) [#6371]  reachT 0.06/0.09(-1.46) [cnt    10 vs   14.0]
+              grTrap 0.9994/0.9993(+0.77)  rwTrap 0.9995/0.9993(+1.29)  Rmean 2.76/3.63(-44.10)  logP 0.00/0.00(+0.00)
+              basins trapped=6367/6375 maxBasin% 0.07/0.08 maxTrapBasin% 0.07/0.08 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.49) TpathLog 0.00/0.00
+              greedyWork=0.71 (null 0.77) DFS s=  0.06% (verified 10/10, capHits 0) E=2.76 E/s=4467.0 | oneDraw nullDFS s=  0.08% E=3.64 E/s=4528.3 (proxy 4193.5)
+popcount      descE 0.3214/0.4240(-117.98)  lm 0.3213/0.2711(+36.38) [#5203]  reachT 0.06/0.11(-2.63) [cnt    10 vs   17.4]
+              grTrap 0.9994/0.9993(+1.20)  rwTrap 0.9995/0.9992(+2.10)  Rmean 3.25/4.39(-63.29)  logP 0.00/1.00(+inf)
+              basins trapped=5201/5209 maxBasin% 0.09/0.12 maxTrapBasin% 0.09/0.12 descDist(mean/med/max) 0.20/0.0/1 (null mean 0.73) TpathLog 0.00/0.00
+              greedyWork=0.88 (null 0.96) DFS s=  0.06% (verified 10/10, capHits 0) E=3.25 E/s=5265.4 | oneDraw nullDFS s=  0.11% E=4.39 E/s=3949.6 (proxy 4082.5)
+  [planted h=dist(v,T)] descE=0.3830 lm=8/16193 (0.05%) reachT=100.00% greedyTrap=0.000 rwTrap=0.000 Rmean=26.50 DFS s=100.00% verified=16193/16193 E=13.69 E/s=13.69
+
+4. AGGREGATE OVER CURVES AND HEIGHTS
+------------------------------------------------------------------------------
+For each metric and height family: median z over curves (range), and
+number of curves with z>+2 (observed exceeds random reassignment) / z<-2.
+z is vs the same-multiset permutation null.
+height        metric                    medianZ     minZ     maxZ  #>+2  #<-2 #nonfin
+euc_len       desc_edge_frac             -44.93   -89.40    -8.54     0     8       0
+euc_len       lm_frac                     11.60     0.98    29.85     7     0       0
+euc_len       reach_T_frac                -0.75    -1.33     0.37     0     0       0
+euc_len       greedy_trapped_frac         -0.39    -1.02     0.50     0     0       0
+euc_len       randwalk_trap_frac           0.16    -0.90     0.82     0     0       0
+euc_len       r_size_mean                -18.31   -44.76    -3.09     0     8       0
+euc_len       r_size_median               -2.03    -2.63    -1.43     0     7       6
+euc_len       log2_cntAll_median          -0.57    -1.89    -0.46     0     5       5
+euc_len       log2_cntT_mean_all          -0.88    -1.26     0.19     0     0       0
+euc_len       log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+euc_len       greedy_work_mean            -5.19   -12.85    -0.55     0     6       0
+euc_len       max_basin_frac              -2.29    -2.92    -0.13     0     5       0
+euc_len       max_trapped_basin_frac      -2.29    -2.92    -0.13     0     5       0
+
+euc_len_xy    desc_edge_frac               0.89    -2.25     1.38     0     1       0
+euc_len_xy    lm_frac                     -0.64    -2.22     0.25     0     1       0
+euc_len_xy    reach_T_frac                 1.15    -0.85     3.46     3     0       0
+euc_len_xy    greedy_trapped_frac         -1.60    -4.31     0.31     0     2       0
+euc_len_xy    randwalk_trap_frac          -1.49    -4.72     0.34     0     3       0
+euc_len_xy    r_size_mean                  1.01    -0.97     2.01     1     0       0
+euc_len_xy    r_size_median                0.00     0.00     1.39     0     0       0
+euc_len_xy    log2_cntAll_median           0.00    -0.38     1.67     0     0       0
+euc_len_xy    log2_cntT_mean_all           1.62    -0.40     3.59     4     0       0
+euc_len_xy    log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+euc_len_xy    greedy_work_mean             0.67     0.20     1.94     0     0       0
+euc_len_xy    max_basin_frac               0.01    -0.93     2.43     1     0       0
+euc_len_xy    max_trapped_basin_frac       0.01    -0.93     2.43     1     0       0
+
+cf_max_quot   desc_edge_frac             -68.08  -178.91   -14.03     0     8       0
+cf_max_quot   lm_frac                      8.12     1.25    29.51     7     0       0
+cf_max_quot   reach_T_frac                -1.19    -1.62     1.65     0     0       0
+cf_max_quot   greedy_trapped_frac          0.18    -1.78     1.01     0     0       0
+cf_max_quot   randwalk_trap_frac           0.68    -2.17     1.45     0     1       0
+cf_max_quot   r_size_mean                -17.18   -35.19    -4.19     0     8       0
+cf_max_quot   r_size_median               -1.95    -2.95    -0.95     0     7       6
+cf_max_quot   log2_cntAll_median           0.00    -2.79     0.00     0     5       4
+cf_max_quot   log2_cntT_mean_all          -1.03    -1.62     1.03     0     0       0
+cf_max_quot   log2_cntT_median_reach      -0.06    -0.27     0.00     0     0       0
+cf_max_quot   greedy_work_mean            -3.68    -8.13    -0.80     0     5       0
+cf_max_quot   max_basin_frac              -1.76    -3.04    -0.57     0     4       0
+cf_max_quot   max_trapped_basin_frac      -1.76    -3.04    -0.57     0     4       0
+
+conv_bits     desc_edge_frac             -44.12  -166.17    -9.17     0     8       0
+conv_bits     lm_frac                     12.22     1.69    31.60     7     0       0
+conv_bits     reach_T_frac                -0.59    -1.48     1.57     0     0       0
+conv_bits     greedy_trapped_frac         -0.13    -1.37     0.83     0     0       0
+conv_bits     randwalk_trap_frac           0.07    -2.55     1.24     0     1       0
+conv_bits     r_size_mean                -20.23   -67.17    -4.64     0     8       0
+conv_bits     r_size_median               -5.09    -8.83    -1.35     0     7       6
+conv_bits     log2_cntAll_median          -1.39    -7.62    -0.46     0     6       5
+conv_bits     log2_cntT_mean_all          -0.63    -1.47     1.44     0     0       0
+conv_bits     log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+conv_bits     greedy_work_mean            -5.14   -12.10     0.47     0     6       0
+conv_bits     max_basin_frac              -1.90    -3.04    -0.72     0     2       0
+conv_bits     max_trapped_basin_frac      -1.90    -3.04    -0.72     0     2       0
+
+gcd_xy        desc_edge_frac               3.71     0.72    15.06     6     0       0
+gcd_xy        lm_frac                     -0.74    -2.98     1.13     0     2       0
+gcd_xy        reach_T_frac                 0.59    -1.13     1.09     0     0       0
+gcd_xy        greedy_trapped_frac         -1.50    -2.72     0.06     0     3       0
+gcd_xy        randwalk_trap_frac          -0.89    -1.71     0.72     0     0       0
+gcd_xy        r_size_mean                  0.55    -0.38     4.83     2     0       0
+gcd_xy        r_size_median                0.00     0.00     0.00     0     0       0
+gcd_xy        log2_cntAll_median           0.00     0.00     0.00     0     0       0
+gcd_xy        log2_cntT_mean_all           0.63    -1.02     1.14     0     0       0
+gcd_xy        log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+gcd_xy        greedy_work_mean            -0.64    -2.09     0.65     0     1       0
+gcd_xy        max_basin_frac              -1.75    -2.50    -0.91     0     3       0
+gcd_xy        max_trapped_basin_frac      -1.72    -2.50    -0.91     0     3       0
+
+gcd_x_pm1     desc_edge_frac             -40.49  -119.69    -7.02     0     8       0
+gcd_x_pm1     lm_frac                      6.27     0.16    22.01     6     0       0
+gcd_x_pm1     reach_T_frac                -0.63    -2.23     0.09     0     1       0
+gcd_x_pm1     greedy_trapped_frac         -0.26    -2.89     0.41     0     2       0
+gcd_x_pm1     randwalk_trap_frac           0.45    -1.39     1.60     0     0       0
+gcd_x_pm1     r_size_mean                -18.53   -38.07    -2.21     0     8       0
+gcd_x_pm1     r_size_median                0.00    -2.79     0.00     0     4       3
+gcd_x_pm1     log2_cntAll_median           0.00    -1.43     0.00     0     3       3
+gcd_x_pm1     log2_cntT_mean_all          -0.80    -2.21    -0.12     0     1       0
+gcd_x_pm1     log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+gcd_x_pm1     greedy_work_mean            -0.04    -4.19     1.22     0     3       0
+gcd_x_pm1     max_basin_frac              -0.63    -1.20     0.16     0     0       0
+gcd_x_pm1     max_trapped_basin_frac      -0.63    -1.20     0.16     0     0       0
+
+gcd_xpy_pm1   desc_edge_frac               8.42     2.19    32.35     8     0       0
+gcd_xpy_pm1   lm_frac                     -4.19   -21.99    -0.59     0     5       0
+gcd_xpy_pm1   reach_T_frac                 0.22    -1.08     2.18     1     0       0
+gcd_xpy_pm1   greedy_trapped_frac         -0.26    -3.46     0.54     0     3       0
+gcd_xpy_pm1   randwalk_trap_frac          -0.34    -3.28     0.98     0     2       0
+gcd_xpy_pm1   r_size_mean                  3.25    -1.04     7.57     4     0       0
+gcd_xpy_pm1   r_size_median                0.00    -0.06     0.31     2     0       2
+gcd_xpy_pm1   log2_cntAll_median           0.00     0.00     0.61     2     0       2
+gcd_xpy_pm1   log2_cntT_mean_all           0.29    -1.02     2.21     2     0       0
+gcd_xpy_pm1   log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+gcd_xpy_pm1   greedy_work_mean             1.31    -0.12     5.19     3     0       0
+gcd_xpy_pm1   max_basin_frac              -0.78    -1.70    -0.28     0     0       0
+gcd_xpy_pm1   max_trapped_basin_frac      -0.78    -1.70    -0.28     0     0       0
+
+dist_sq       desc_edge_frac             -66.31  -218.06   -10.81     0     8       0
+dist_sq       lm_frac                     10.68     2.58    29.94     8     0       0
+dist_sq       reach_T_frac                -1.06    -1.81    -0.04     0     0       0
+dist_sq       greedy_trapped_frac          0.07    -1.03     0.81     0     0       0
+dist_sq       randwalk_trap_frac           0.39    -0.67     1.43     0     0       0
+dist_sq       r_size_mean                -14.36   -40.48    -3.12     0     8       0
+dist_sq       r_size_median               -3.84    -6.17    -1.28     0     7       3
+dist_sq       log2_cntAll_median           0.00    -0.79     0.00     0     1       1
+dist_sq       log2_cntT_mean_all          -0.98    -1.82    -0.50     0     0       0
+dist_sq       log2_cntT_median_reach      -0.06    -0.17     0.00     0     0       0
+dist_sq       greedy_work_mean            -3.91   -15.81    -1.07     0     5       0
+dist_sq       max_basin_frac              -2.44    -3.44    -0.50     0     5       0
+dist_sq       max_trapped_basin_frac      -2.44    -3.44    -0.50     0     5       0
+
+dist_pow2     desc_edge_frac             -82.19  -242.66   -18.81     0     8       0
+dist_pow2     lm_frac                      9.60     4.36    29.07     8     0       0
+dist_pow2     reach_T_frac                -1.11    -1.43     0.03     0     0       0
+dist_pow2     greedy_trapped_frac          0.24    -0.19     0.81     0     0       0
+dist_pow2     randwalk_trap_frac           0.70    -0.46     1.07     0     0       0
+dist_pow2     r_size_mean                -14.46   -33.26    -4.68     0     8       0
+dist_pow2     r_size_median               -4.79    -8.37    -2.85     0     8       3
+dist_pow2     log2_cntAll_median          -0.24    -2.63     0.00     0     2       1
+dist_pow2     log2_cntT_mean_all          -1.09    -1.37    -0.51     0     0       0
+dist_pow2     log2_cntT_median_reach      -0.18    -0.38     0.00     0     0       0
+dist_pow2     greedy_work_mean            -3.06    -9.72    -1.36     0     6       0
+dist_pow2     max_basin_frac              -2.05    -2.54    -0.40     0     4       0
+dist_pow2     max_trapped_basin_frac      -2.05    -2.50    -0.40     0     4       0
+
+sdist_mod16   desc_edge_frac             -48.36  -126.95   -13.94     0     8       0
+sdist_mod16   lm_frac                      8.29     2.10    40.54     8     0       0
+sdist_mod16   reach_T_frac                -0.88    -1.80    -0.76     0     0       0
+sdist_mod16   greedy_trapped_frac          0.72     0.04     1.24     0     0       0
+sdist_mod16   randwalk_trap_frac           0.60    -0.09     1.50     0     0       0
+sdist_mod16   r_size_mean                -14.89   -39.43    -3.53     0     8       0
+sdist_mod16   r_size_median               -2.17    -2.66    -1.67     0     7       6
+sdist_mod16   log2_cntAll_median           0.00    -3.49     0.00     0     6       5
+sdist_mod16   log2_cntT_mean_all          -0.97    -1.74    -0.71     0     0       0
+sdist_mod16   log2_cntT_median_reach       0.00    -0.23     0.00     0     0       0
+sdist_mod16   greedy_work_mean            -2.07    -9.36    -1.48     0     5       0
+sdist_mod16   max_basin_frac              -1.37    -1.95     0.29     0     0       0
+sdist_mod16   max_trapped_basin_frac      -1.37    -1.95     0.29     0     0       0
+
+bit_runs      desc_edge_frac             -36.36   -85.71    -8.15     0     8       0
+bit_runs      lm_frac                      8.25     2.39    35.95     8     0       0
+bit_runs      reach_T_frac                -0.76    -1.61     0.57     0     0       0
+bit_runs      greedy_trapped_frac         -0.44    -2.12     0.68     0     1       0
+bit_runs      randwalk_trap_frac           0.29    -2.40     1.21     0     1       0
+bit_runs      r_size_mean                -15.21   -48.61    -3.22     0     8       0
+bit_runs      r_size_median               -1.20    -1.84    -0.55     0     6       6
+bit_runs      log2_cntAll_median          -0.76    -2.11    -0.11     0     5       4
+bit_runs      log2_cntT_mean_all          -0.88    -1.56     0.27     0     0       0
+bit_runs      log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+bit_runs      greedy_work_mean            -3.87   -17.96    -0.50     0     5       0
+bit_runs      max_basin_frac              -2.19    -3.95    -0.18     0     5       0
+bit_runs      max_trapped_basin_frac      -2.19    -3.95    -0.17     0     5       0
+
+max_one_run   desc_edge_frac             -32.96  -121.46    -4.18     0     8       0
+max_one_run   lm_frac                      7.84     2.59    18.60     8     0       0
+max_one_run   reach_T_frac                -0.62    -1.46     0.22     0     0       0
+max_one_run   greedy_trapped_frac         -0.02    -1.68     0.77     0     0       0
+max_one_run   randwalk_trap_frac          -0.04    -1.43     1.29     0     0       0
+max_one_run   r_size_mean                -17.31   -44.10    -2.28     0     8       0
+max_one_run   r_size_median                0.00     0.00     0.00     0     0       0
+max_one_run   log2_cntAll_median           0.00     0.00     0.00     0     0       0
+max_one_run   log2_cntT_mean_all          -0.71    -1.44    -0.15     0     0       0
+max_one_run   log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+max_one_run   greedy_work_mean            -4.91   -10.40    -1.85     0     7       0
+max_one_run   max_basin_frac              -1.63    -3.17    -1.02     0     3       0
+max_one_run   max_trapped_basin_frac      -1.62    -3.17    -1.02     0     3       0
+
+popcount      desc_edge_frac             -42.57  -117.98    -7.39     0     8       0
+popcount      lm_frac                      8.51     2.59    36.38     8     0       0
+popcount      reach_T_frac                -0.55    -2.63     0.26     0     1       0
+popcount      greedy_trapped_frac         -0.39    -1.46     1.20     0     0       0
+popcount      randwalk_trap_frac           0.06    -1.27     2.10     1     0       0
+popcount      r_size_mean                -19.53   -63.29    -3.97     0     8       0
+popcount      r_size_median               -0.78    -1.07    -0.50     0     6       6
+popcount      log2_cntAll_median          -0.75    -6.17     0.00     0     4       3
+popcount      log2_cntT_mean_all          -0.62    -2.61     0.11     0     1       0
+popcount      log2_cntT_median_reach       0.00     0.00     0.00     0     0       0
+popcount      greedy_work_mean            -4.71   -12.57    -1.58     0     5       0
+popcount      max_basin_frac              -2.08    -2.77    -1.75     0     5       0
+popcount      max_trapped_basin_frac      -2.08    -2.77    -1.75     0     5       0
+
+Summary over the 13 heights x 8 curves = 104 observed tests per metric:
+(median/range over finite z; nonfinite z = zero-variance null with observed != null)
+  desc_edge_frac           medianZ=-31.00  range=[-242.66,+32.35]  #z>+2= 14  #z<-2= 81  #nonfinite=0
+  lm_frac                  medianZ= +6.41  range=[-21.99,+40.54]  #z>+2= 75  #z<-2=  8  #nonfinite=0
+  reach_T_frac             medianZ= -0.72  range=[ -2.63, +3.46]  #z>+2=  4  #z<-2=  2  #nonfinite=0
+  greedy_trapped_frac      medianZ= -0.08  range=[ -4.31, +1.24]  #z>+2=  0  #z<-2= 11  #nonfinite=0
+  randwalk_trap_frac       medianZ= +0.22  range=[ -4.72, +2.10]  #z>+2=  1  #z<-2=  8  #nonfinite=0
+  r_size_mean              medianZ=-12.54  range=[-67.17, +7.57]  #z>+2=  7  #z<-2= 80  #nonfinite=0
+  log2_cntT_mean_all       medianZ= -0.77  range=[ -2.61, +3.59]  #z>+2=  6  #z<-2=  2  #nonfinite=0
+  max_trapped_basin_frac   medianZ= -1.66  range=[ -3.95, +2.43]  #z>+2=  1  #z<-2= 36  #nonfinite=0
+
+5. TERMINAL-REACH ENRICHMENT AND SEARCH COST
+------------------------------------------------------------------------------
+reachT_count observed vs null mean for every height/curve; ratio obs/null
+and z.  (A useful descent would show reachT_count >> L and >> null.)
+largest 15 observed/null reachT ratios among 104 tests:
+  T101    euc_len_xy    count=   28 (= 3.50*L)  null=  14.7  ratio= 1.91  z=+3.46
+  T16001  cf_max_quot   count=   34 (= 4.25*L)  null=  19.9  ratio= 1.71  z=+1.65
+  T4001   euc_len_xy    count=   25 (= 3.12*L)  null=  16.4  ratio= 1.52  z=+2.95
+  T3001   gcd_xpy_pm1   count=   23 (= 2.88*L)  null=  15.2  ratio= 1.51  z=+2.18
+  T3001   conv_bits     count=   24 (= 3.00*L)  null=  16.5  ratio= 1.46  z=+1.57
+  T16001  euc_len_xy    count=   21 (= 2.62*L)  null=  14.9  ratio= 1.41  z=+2.45
+  T101    gcd_xpy_pm1   count=   19 (= 2.38*L)  null=  13.9  ratio= 1.36  z=+1.79
+  T2003   euc_len_xy    count=   21 (= 2.62*L)  null=  15.8  ratio= 1.33  z=+1.46
+  T1009   euc_len_xy    count=   19 (= 2.38*L)  null=  15.8  ratio= 1.21  z=+0.84
+  T3001   gcd_xy        count=   15 (= 1.88*L)  null=  12.7  ratio= 1.19  z=+1.09
+  T16001  gcd_xpy_pm1   count=   18 (= 2.25*L)  null=  15.4  ratio= 1.17  z=+0.61
+  T4001   gcd_xy        count=   15 (= 1.88*L)  null=  12.8  ratio= 1.17  z=+0.92
+  T211    gcd_xy        count=   14 (= 1.75*L)  null=  12.1  ratio= 1.16  z=+0.95
+  T4001   gcd_xpy_pm1   count=   16 (= 2.00*L)  null=  13.8  ratio= 1.16  z=+0.86
+  T2003   gcd_xy        count=   14 (= 1.75*L)  null=  12.2  ratio= 1.15  z=+0.80
+smallest 5 ratios:
+  T16001  popcount      count=   10 (= 1.25*L)  null=  17.4  ratio= 0.57  z=-2.63
+  T211    dist_pow2     count=   11 (= 1.38*L)  null=  19.5  ratio= 0.56  z=-1.43
+  T8009   gcd_x_pm1     count=    9 (= 1.12*L)  null=  16.7  ratio= 0.54  z=-2.23
+  T211    sdist_mod16   count=   10 (= 1.25*L)  null=  19.6  ratio= 0.51  z=-1.80
+  T16001  sdist_mod16   count=   10 (= 1.25*L)  null=  20.0  ratio= 0.50  z=-1.77
+
+Observed reachT_count distribution: [(13, 20), (14, 16), (12, 13), (10, 12), (11, 9), (15, 9), (17, 5), (19, 4), (16, 4), (18, 3), (21, 2), (28, 1)]
+Null reachT_count (rounded mean) range: 12.1 .. 21.8
+L = 8
+
+DFS search work (all-start simulation; attempts = uniform random starts;
+E = mean examined nonterminal vertices per attempt; s = verified fraction;
+E/s = mean examined vertices per recovered scalar; height cost factor r*D
+not included in E).
+curve        n height         DFS_s%       E       E/s  null_s%  null_E  null_E/s  sqrt(n)
+T101       107 euc_len         12.15    2.95      24.3    13.08    3.89      29.7    10.34
+T101       107 euc_len_xy      26.17    3.13      12.0    10.28    3.38      32.9    10.34
+T101       107 conv_bits       13.08    2.49      19.0    10.28    3.71      36.1    10.34
+T101       107 gcd_xy          11.21    2.28      20.3    10.28    2.24      21.8    10.34
+T101       107 dist_sq          9.35    3.18      34.0    16.82    3.62      21.5    10.34
+T101       107 dist_pow2       11.21    2.82      25.2    21.50    4.51      21.0    10.34
+T101       107 bit_runs        11.21    2.86      25.5    18.69    3.23      17.3    10.34
+T101       107 popcount        12.15    2.47      20.3    20.56    3.17      15.4    10.34
+T211       227 euc_len          4.85    2.87      59.2     5.29    3.36      63.5    15.07
+T211       227 euc_len_xy       5.73    4.18      72.9     6.17    3.82      61.9    15.07
+T211       227 conv_bits        4.41    2.95      67.0     5.73    3.76      65.7    15.07
+T211       227 gcd_xy           6.17    2.50      40.6     4.41    2.57      58.3    15.07
+T211       227 dist_sq          4.85    3.16      65.2     8.37    4.50      53.8    15.07
+T211       227 dist_pow2        4.85    3.85      79.5     5.29    6.35     120.2    15.07
+T211       227 bit_runs         4.41    2.85      64.6     6.61    3.74      56.7    15.07
+T211       227 popcount         5.29    2.72      51.4     8.37    3.26      38.9    15.07
+T1009     1013 euc_len          1.18    3.18     268.4     2.47    4.15     168.0    31.83
+T1009     1013 euc_len_xy       1.88    4.39     234.1     1.38    4.38     316.6    31.83
+T1009     1013 conv_bits        1.18    2.98     251.8     2.37    4.29     180.9    31.83
+T1009     1013 gcd_xy           0.99    2.82     285.7     1.48    2.75     185.9    31.83
+T1009     1013 dist_sq          1.38    4.17     301.9     2.57    5.98     233.1    31.83
+T1009     1013 dist_pow2        1.28    4.46     347.4     3.06    7.08     231.3    31.83
+T1009     1013 bit_runs         0.99    3.25     328.8     0.99    4.20     425.9    31.83
+T1009     1013 popcount         0.99    2.97     300.7     1.58    4.05     256.4    31.83
+T2003     2039 euc_len          0.64    3.17     497.5     0.69    4.38     638.3    45.16
+T2003     2039 euc_len_xy       1.03    4.58     445.1     0.78    4.47     569.9    45.16
+T2003     2039 conv_bits        0.69    2.96     431.7     0.98    4.20     427.8    45.16
+T2003     2039 gcd_xy           0.69    2.89     420.4     0.78    2.86     364.9    45.16
+T2003     2039 dist_sq          0.64    4.23     662.8     1.18    6.38     542.5    45.16
+T2003     2039 dist_pow2        0.64    4.65     729.5     1.47    7.11     483.2    45.16
+T2003     2039 bit_runs         0.78    2.96     377.7     0.88    4.20     476.2    45.16
+T2003     2039 popcount         0.74    3.13     425.3     0.74    4.03     547.9    45.16
+T3001     3019 euc_len          0.60    3.14     527.2     0.40    4.41    1108.9    54.95
+T3001     3019 euc_len_xy       0.63    4.54     721.6     0.56    4.61     819.1    54.95
+T3001     3019 conv_bits        0.79    3.08     388.0     0.56    4.31     766.2    54.95
+T3001     3019 gcd_xy           0.50    2.88     579.8     0.33    2.94     889.0    54.95
+T3001     3019 dist_sq          0.63    4.50     715.2     0.63    6.53    1038.3    54.95
+T3001     3019 dist_pow2        0.40    4.87    1226.2     0.53    7.32    1381.9    54.95
+T3001     3019 bit_runs         0.43    3.32     771.2     0.43    4.34    1007.5    54.95
+T3001     3019 popcount         0.56    3.08     546.1     0.56    4.15     737.1    54.95
+T4001     3917 euc_len          0.38    3.39     884.0     0.49    4.55     938.6    62.59
+T4001     3917 euc_len_xy       0.64    4.61     721.7     0.41    4.66    1140.8    62.59
+T4001     3917 conv_bits        0.43    3.23     745.1     0.59    4.24     721.4    62.59
+T4001     3917 gcd_xy           0.38    2.90     756.7     0.38    2.88     752.3    62.59
+T4001     3917 dist_sq          0.41    4.46    1091.1     0.28    6.54    2328.8    62.59
+T4001     3917 dist_pow2        0.56    4.90     872.9     0.69    7.05    1022.9    62.59
+T4001     3917 bit_runs         0.43    3.15     724.8     0.38    4.37    1140.9    62.59
+T4001     3917 popcount         0.33    3.08     926.8     0.33    4.23    1273.5    62.59
+T8009     7963 euc_len          0.18    3.30    1878.9     0.25    4.64    1849.1    89.24
+T8009     7963 euc_len_xy       0.23    4.69    2073.1     0.14    4.55    3293.3    89.24
+T8009     7963 conv_bits        0.16    3.11    1908.0     0.18    4.18    2376.5    89.24
+T8009     7963 gcd_xy           0.16    2.94    1801.9     0.16    2.93    1792.9    89.24
+T8009     7963 dist_sq          0.16    4.52    2770.8     0.23    6.61    2924.3    89.24
+T8009     7963 dist_pow2        0.18    4.65    2644.3     0.16    7.18    4399.8    89.24
+T8009     7963 bit_runs         0.15    3.17    2100.3     0.16    4.30    2631.2    89.24
+T8009     7963 popcount         0.19    3.19    1692.0     0.26    4.29    1628.6    89.24
+T16001   16193 euc_len          0.08    3.36    4187.4     0.10    4.61    4395.5   127.25
+T16001   16193 euc_len_xy       0.13    4.67    3604.8     0.08    4.68    5831.1   127.25
+T16001   16193 conv_bits        0.06    3.19    5158.7     0.10    4.25    4043.8   127.25
+T16001   16193 gcd_xy           0.07    2.93    4318.1     0.10    2.85    2883.5   127.25
+T16001   16193 dist_sq          0.09    4.51    5222.2     0.10    6.99    6659.5   127.25
+T16001   16193 dist_pow2        0.09    4.68    5411.4     0.17    7.15    4289.6   127.25
+T16001   16193 bit_runs         0.10    3.22    3257.6     0.12    4.46    3805.1   127.25
+T16001   16193 popcount         0.06    3.25    5265.4     0.11    4.39    3949.6   127.25
+
+Planted positive control (h = directed graph distance to T):
+curve        n      s%     verified       E      E/s  sqrt(n)
+T101       107  100.00      107/107    3.64     3.64    10.34
+T211       227  100.00      227/227    5.24     5.24    15.07
+T1009     1013  100.00    1013/1013    8.31     8.31    31.83
+T2003     2039  100.00    2039/2039    9.71     9.71    45.16
+T3001     3019  100.00    3019/3019   10.44    10.44    54.95
+T4001     3917  100.00    3917/3917   10.93    10.93    62.59
+T8009     7963  100.00    7963/7963   12.31    12.31    89.24
+T16001   16193  100.00  16193/16193   13.69    13.69   127.25
+
+Planted-control metrics vs arithmetic/random ranges (all curves):
+  planted lm_frac: 0.05% .. 7.48%  (random-null ranges 20.0% .. 64.1%)
+  planted reachT_frac: 1.0000 on all curves (observed arithmetic max 0.2617)
+  planted greedy/rw trap: 0/0 on all curves (observed arithmetic min greedyTrap 0.8598, min rwTrap 0.8277)
+  planted DFS s=1, verified n/n all curves; E/s range 3.64 .. 13.69
+
+6. CHECKS / ASSERTIONS
+------------------------------------------------------------------------------
+All assertions passed:
+  * every fixture orbit has exact size n and [n]G=O; terminal points match;
+  * point-level +G,-G,2P,-P equals scalar maps k+1,k-1,2k,-k on all/sampled vertices;
+  * reachability via bitsets, descending distance and path counts agree;
+  * DFS success count equals reach_T_count when cap not hit; every
+    recovered scalar checked by independent ec_mul(k,G)==Q and equals
+    the true start scalar in the all-start simulation;
+  * planted height has exactly L local minima, reach 1, zero traps, DFS
+    recovers and verifies all n scalars on every curve.
+Total runtime: 28.26 s
+==============================================================================

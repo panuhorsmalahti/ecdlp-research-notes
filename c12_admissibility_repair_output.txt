@@ -1,0 +1,206 @@
+﻿==============================================================================
+C12-13: deterministic admissibility repair for composite odd blocks
+CM matrix-gate sqrt6 route: Q -> Q' = Q + [u]P, equations A + uB = O
+==============================================================================
+
+==============================================================================
+SECTION 1: CURVE / ODD-BLOCK / ORDER INVENTORY
+==============================================================================
+T = pi_p - 1 = (A-1)I + B J kills every rational point in every row.
+Group invariants: G_odd ~ Z/n1 x Z/n2, n1 | n2; cyclic iff n1=1.
+
+label         jt   p  #E  c Nodd   (n1,n2) cyc beta  pi=(A,B)   T=(a0,b0) #2tor
+j0 p13 b4      0  13  21  1   21   (1, 21)   Y    3   (-3, 1)     (-4, 1)     0
+j0 p19 b5      0  19  27  1   27    (3, 9)   N    7   (-2, 3)     (-3, 3)     0
+j0 p31 b11     0  31  25  1   25    (5, 5)   N    5    (6, 5)      (5, 5)     0
+j0 p61 b4      0  61  75  1   75   (5, 15)   N   13   (-4, 5)     (-5, 5)     0
+j0 p73 b2      0  73  81  1   81    (9, 9)   N    8    (1, 9)      (0, 9)     0
+j0 p7 b2       0   7   9  1    9    (3, 3)   N    2    (1, 3)      (0, 3)     0
+j0 p7 b1       0   7  12  4    3    (1, 3)   Y    2  (-3, -2)    (-4, -2)     3
+j1728 p13 a7   1  13  18  2    9    (3, 3)   N    5   (-2, 3)     (-3, 3)     1
+j1728 p29 a2   1  29  26  2   13   (1, 13)   Y   12   (2, -5)     (1, -5)     1
+j1728 p37 a2   1  37  50  2   25   (1, 25)   Y    6   (-6, 1)     (-7, 1)     1
+j1728 p41 a6   1  41  50  2   25    (5, 5)   N    9   (-4, 5)     (-5, 5)     1
+j1728 p73 a5   1  73  90  2   45   (3, 15)   N   27   (-8, 3)     (-9, 3)     1
+j1728 p113 a5  1 113  98  2   49    (7, 7)   N   15    (8, 7)      (7, 7)     1
+
+  beta polynomial, phi^3=1 / phi^2=-1, #E = p+1-trace, and
+  orientation A + B*beta = 0 mod p checked on all curves.
+
+==============================================================================
+SECTION 2: FIXED SMALL-INDEX W_t / W_pair BASES (EXTRACTION)
+==============================================================================
+  j0 p13 b4        W_t=[1, 12, 1, 12]  W_pair=[12, 1, 4, 4, 3, 12]
+  j0 p19 b5        W_t=[1, 18, 1, 18]  W_pair=[18, 1, 10, 10, 17, 18]
+  j0 p31 b11       W_t=[1, 30, 1, 30]  W_pair=[30, 1, 12, 12, 18, 30]
+  j0 p61 b4        W_t=[1, 60, 1, 60]  W_pair=[60, 1, 19, 19, 16, 60]
+  j0 p73 b2        W_t=[1, 72, 1, 72]  W_pair=[72, 1, 24, 24, 3, 72]
+  j0 p7 b2         no admissible rank-4 4-tuple on this curve
+  j0 p7 b1         no admissible rank-4 4-tuple on this curve
+  j1728 p13 a7     W_t=[1, 12, 1, 12]  W_pair=[6, 1, 7, 7, 12, 8]
+  j1728 p29 a2     W_t=[1, 28, 1, 28]  W_pair=[12, 1, 13, 13, 28, 14]
+  j1728 p37 a2     W_t=[1, 36, 1, 36]  W_pair=[2, 1, 4, 4, 36, 6]
+  j1728 p41 a6     W_t=[1, 40, 1, 40]  W_pair=[4, 1, 7, 7, 40, 10]
+  j1728 p73 a5     W_t=[1, 72, 1, 72]  W_pair=[2, 1, 3, 3, 72, 4]
+  j1728 p113 a5    W_t=[1, 112, 1, 112]  W_pair=[4, 1, 10, 10, 112, 16]
+  admissible rank-4 samples checked: 11; rank-2 samples: 11
+  Extracted fixed-base facts (verified above):
+    rank 4: W_{e_i}=1, W_{e_i+e_j}=1, W_{t_i} in {+1,-1} ALWAYS;
+    j=0: only W_{t1+t4}, W_{t2+t3}, W_{t2+t4} can vanish, and each
+         vanishing forces an x-collision (see Section 3 equations);
+    j=1728: every W_pair is +/-1 or an x-difference; its vanishing
+         also forces an x-collision; W_t1+t2 adds the B=O fixed
+         condition R2=R1 <=> (phi-1)P=0.
+    rank 2: j=0 W_t and W_pair are +/-1; j=1728 W_pair = x(phiP)-x(P)
+
+==============================================================================
+SECTION 3: EXHAUSTIVE A+uB=O, FORBIDDEN CLASSES, BOUNDS
+==============================================================================
+For each eligible P (rank-2 admissible), every Q in G_odd\{O} is scanned
+over the exact period ord(P).  Actual admissibility is the raw column/net
+predicate.  Core equations: E1 (R3=O), E2 (zero y; empty on odd block),
+E3 (6 cross collisions), E4 (2 pair (3,4) collisions).  W_t/W_pair
+equations are also tested for redundancy.
+
+j0 p13 b4        P[max]=(2, 5) ordP=21 Qcount=20 some=20 allbad= 0 fullok= 0 | bad/period=9..9/21 | member(allbad)=20(0) nonmem(some/allbad)=0:0/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 21,21,7,21 | K_core=9 | first admissible u examples [((0, 2), 1), ((0, 11), 1), ((2, 5), 1)]
+j0 p13 b4        P[small]=(7, 3) ordP= 7 Qcount=20 some=14 allbad= 6 fullok= 0 | bad/period=1..7/7 | member(allbad)=6(6) nonmem(some/allbad)=14:14/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 7,7,7,7 | K_core=9 | first admissible u examples [((0, 2), 1), ((0, 11), 1), ((2, 5), 0)]
+j0 p19 b5        P[max]=(1, 5) ordP= 9 Qcount=26 some=26 allbad= 0 fullok= 0 | bad/period=2..5/9 | member(allbad)=8(0) nonmem(some/allbad)=18:18/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 9,9,3,9 | K_core=9 | first admissible u examples [((0, 9), 1), ((0, 10), 1), ((1, 5), 1)]
+j0 p19 b5        P[small]=(8, 2) ordP= 3 Qcount=26 some=18 allbad= 8 fullok=18 | bad/period=0..3/3 | member(allbad)=2(2) nonmem(some/allbad)=24:18/6
+                 orders P,phiP,(1-phi)P,(1+phi)P = 3,3,3,3 | K_core=9 | first admissible u examples [((1, 5), 0), ((1, 14), 0), ((5, 4), 0)]
+j0 p31 b11       P[max]=(2, 9) ordP= 5 Qcount=24 some=24 allbad= 0 fullok=10 | bad/period=0..3/5 | member(allbad)=4(0) nonmem(some/allbad)=20:20/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 5,5,5,5 | K_core=9 | first admissible u examples [((2, 9), 1), ((2, 22), 3), ((3, 10), 0)]
+j0 p61 b4        P[max]=(2, 16) ordP=15 Qcount=74 some=74 allbad= 0 fullok=30 | bad/period=0..5/15 | member(allbad)=14(0) nonmem(some/allbad)=60:60/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 15,15,5,15 | K_core=9 | first admissible u examples [((0, 2), 1), ((0, 59), 1), ((1, 26), 0)]
+j0 p61 b4        P[small]=(1, 26) ordP= 5 Qcount=74 some=74 allbad= 0 fullok=50 | bad/period=0..3/5 | member(allbad)=4(0) nonmem(some/allbad)=70:70/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 5,5,5,5 | K_core=9 | first admissible u examples [((0, 2), 1), ((0, 59), 1), ((1, 26), 1)]
+j0 p73 b2        P[max]=(1, 21) ordP= 9 Qcount=80 some=80 allbad= 0 fullok=36 | bad/period=0..3/9 | member(allbad)=8(0) nonmem(some/allbad)=72:72/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 9,9,9,9 | K_core=9 | first admissible u examples [((0, 32), 1), ((0, 41), 1), ((1, 21), 1)]
+j0 p73 b2        P[small]=(18, 33) ordP= 3 Qcount=80 some=72 allbad= 8 fullok=72 | bad/period=0..3/3 | member(allbad)=2(2) nonmem(some/allbad)=78:72/6
+                 orders P,phiP,(1-phi)P,(1+phi)P = 3,3,3,3 | K_core=9 | first admissible u examples [((1, 21), 0), ((1, 52), 0), ((5, 28), 0)]
+j0 p7 b2         P[max]=(3, 1) ordP= 3 Qcount= 8 some= 0 allbad= 8 fullok= 0 | bad/period=3..3/3 | member(allbad)=2(2) nonmem(some/allbad)=6:0/6
+                 orders P,phiP,(1-phi)P,(1+phi)P = 3,3,3,3 | K_core=9 | first admissible u examples []
+j0 p7 b1         no rank-2 admissible nonfixed odd P (fixed P exceptions only)
+j1728 p13 a7     P[max]=(3, 3) ordP= 3 Qcount= 8 some= 6 allbad= 2 fullok= 0 | bad/period=1..3/3 | member(allbad)=2(2) nonmem(some/allbad)=6:6/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 3,3,3,3 | K_core=10 | first admissible u examples [((4, 1), 0), ((4, 12), 0), ((9, 5), 0)]
+j1728 p29 a2     P[max]=(6, 5) ordP=13 Qcount=12 some=12 allbad= 0 fullok= 0 | bad/period=5..5/13 | member(allbad)=12(0) nonmem(some/allbad)=0:0/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 13,13,13,13 | K_core=10 | first admissible u examples [((6, 5), 1), ((6, 24), 3), ((7, 3), 0)]
+j1728 p37 a2     P[max]=(1, 15) ordP=25 Qcount=24 some=24 allbad= 0 fullok= 0 | bad/period=5..5/25 | member(allbad)=24(0) nonmem(some/allbad)=0:0/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 25,25,25,25 | K_core=10 | first admissible u examples [((1, 15), 1), ((1, 22), 3), ((3, 12), 0)]
+j1728 p37 a2     P[small]=(16, 13) ordP= 5 Qcount=24 some=20 allbad= 4 fullok=20 | bad/period=0..5/5 | member(allbad)=4(4) nonmem(some/allbad)=20:20/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 5,5,5,5 | K_core=10 | first admissible u examples [((1, 15), 0), ((1, 22), 0), ((3, 12), 0)]
+j1728 p41 a6     P[max]=(2, 15) ordP= 5 Qcount=24 some=20 allbad= 4 fullok=20 | bad/period=0..5/5 | member(allbad)=4(4) nonmem(some/allbad)=20:20/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 5,5,5,5 | K_core=10 | first admissible u examples [((5, 14), 0), ((5, 27), 0), ((9, 2), 0)]
+j1728 p73 a5     P[max]=(1, 15) ordP=15 Qcount=44 some=44 allbad= 0 fullok= 0 | bad/period=1..3/15 | member(allbad)=14(0) nonmem(some/allbad)=30:30/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 15,15,15,15 | K_core=10 | first admissible u examples [((1, 15), 1), ((1, 58), 3), ((2, 23), 0)]
+j1728 p73 a5     P[small]=(12, 6) ordP= 3 Qcount=44 some=42 allbad= 2 fullok=36 | bad/period=0..3/3 | member(allbad)=2(2) nonmem(some/allbad)=42:42/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 3,3,3,3 | K_core=10 | first admissible u examples [((1, 15), 0), ((1, 58), 0), ((2, 23), 0)]
+j1728 p113 a5    P[max]=(2, 40) ordP= 7 Qcount=48 some=48 allbad= 0 fullok=28 | bad/period=0..3/7 | member(allbad)=6(0) nonmem(some/allbad)=42:42/0
+                 orders P,phiP,(1-phi)P,(1+phi)P = 7,7,7,7 | K_core=10 | first admissible u examples [((2, 40), 1), ((2, 73), 3), ((8, 10), 0)]
+
+  Aggregates over all tested (curve, P, Q):
+    Q-pairs tested=660; some admissible=618; ALL-u-bad=42; full-period-ok=320
+    member pairs=138 (allbad 24); nonmember pairs=522 (some adm 504, allbad 18)
+    equation-union checks=660; bound checks=4620; non-core redundancy checks=7944
+    max actual bad/period fraction = 1.000 at j0 p13 b4 P=(7, 3) Q=(7, 3)
+    max bad fraction among repairable pairs = 0.600 at j0 p31 b11 P=(2, 9) Q=(2, 9)
+
+==============================================================================
+SECTION 4: B=O, ZERO ORDINATES, MIXED BLOCK, NONMEMBERS, NONCYCLIC
+==============================================================================
+-- 4.1  B=O fixed P exceptions (all u forbidden, stop/fallback) --
+  j0 p7 b1 P=(0, 1) fixed reasons=['x(P)=x(phiP)_same']; all Q,u inadmissible=True
+  j0 p13 b4 P=(0, 2) (order 3, phi(P)=P) reasons=['x(P)=x(phiP)_same']; all Q,u inadmissible=True
+  j1728 p29 a2 P=T2=(0,0): reasons=['y(P)=0', '2P=O', 'y(phiP)=0', 'x(P)=x(phiP)_same']; A=2P=O with B=O => all u forbidden
+-- 4.2  zero ordinate E2: A=Q-T2, B=P (mixed full group vs odd block) --
+  full Q=(3, 27) (2-component T2=(0,0)), Pproj=(23, 27), x=12
+  before projection: zero-y class u=7 mod 13 (R3=T2, y3=0); odd-block membership fails for every u
+  after projection: zero-y equation has 0 solutions; admissible pattern=[False, False, False, True, True, True, False, True, True, False, True, True, True]; first u*=3, x'=2, x=(x'-u*) mod13=12
+-- 4.3  nonmembers, noncyclic group/order tests (j0 p19 b5, Z/3 x Z/9) --
+  Z/3 x Z/9 confirmed (n1,n2)=(3,9); |G|=27, P=(1, 5) ord=9, |<P>|=9
+  orders of P,phiP,(1-phi)P,(1+phi)P = 9,9,3,9 (order drop (1-phi)P: 9 -> 3)
+  nonmember counts: 18; example Qnm=(8, 2) order=3 satisfies 9*Qnm=O but Qnm not in <P>
+  order-kill test alone would wrongly accept A=Qnm for B=P; actual solutions of A+uB=O: []
+  nonmember with admissible shifts Q=(7, 5): admissible u mod 9=[2, 3, 4, 5, 6, 7, 8]; Q+uP stays outside <P> for all u; scalar slice xP=Q' has no solution
+  j0 p7 b2 (Z/3 x Z/3, #E=9): all 64 (P,Q) pairs and all 3 shifts inadmissible = True (entire search interval covered)
+
+==============================================================================
+SECTION 5: REPAIR EXAMPLES, COVERAGE vs INTERVAL, FALLBACK
+==============================================================================
+-- 5.1  main repair example: j0 p13 b4, E:y^2=x^3+4/F13, P=(2,5), ord(P)=21 --
+  target x=20, Q=[x]P=(2, 8); T=pi-1=(-4,1), Y=3
+  u=0: Q'=(2, 8)  admissible=False  reasons=['xcol13_opp(vertical)', 'xcol24_opp(vertical)']
+  u=1: Q'=None  admissible=False  reasons=['col3=O', 'col4=O']
+  u=2: Q'=(2, 5)  admissible=False  reasons=['xcol13_same(tangent)', 'xcol24_same(tangent)']
+  u=3: Q'=(12, 9)  admissible=True  reasons=[]
+  u=4: Q'=(8, 3)  admissible=True  reasons=[]
+  u=5: Q'=(6, 5)  admissible=False  reasons=['xcol23_same(tangent)']
+  first admissible shift u*=3; Q'=(12, 9)=[2]P; x'=2; x=(x'-u*) mod 21=20
+  core forbidden classes for this target (r mod ord(B)):
+    E1:R3=O                          u == 1 (mod 21)  [ord(B)=21]
+    E3:R3=+P                         u == 2 (mod 21)  [ord(B)=21]
+    E3:R3=-P                         u == 0 (mod 21)  [ord(B)=21]
+    E3:R3=+phiP                      u == 5 (mod 21)  [ord(B)=21]
+    E3:R3=-phiP                      u == 18 (mod 21)  [ord(B)=21]
+    E3:R3=+phiinvP                   u == 17 (mod 21)  [ord(B)=21]
+    E3:R3=-phiinvP                   u == 6 (mod 21)  [ord(B)=21]
+    E4:R4=R3 (1-phi)R3=O             u == 1 (mod 7)  [ord(B)=7]
+    E4:R4=-R3 (1+phi)R3=O            u == 1 (mod 21)  [ord(B)=21]
+    L= 1: actual bad= 1, covered all=True, sum ceil(L/m_e) over core B!=O = 9 (bound), over nonempty classes = 9
+    L= 2: actual bad= 2, covered all=True, sum ceil(L/m_e) over core B!=O = 9 (bound), over nonempty classes = 9
+    L= 3: actual bad= 3, covered all=True, sum ceil(L/m_e) over core B!=O = 9 (bound), over nonempty classes = 9
+    L= 4: actual bad= 3, covered all=False, sum ceil(L/m_e) over core B!=O = 9 (bound), over nonempty classes = 9
+    L= 7: actual bad= 5, covered all=False, sum ceil(L/m_e) over core B!=O = 9 (bound), over nonempty classes = 9
+    L=12: actual bad= 6, covered all=False, sum ceil(L/m_e) over core B!=O = 10 (bound), over nonempty classes = 10
+    L=16: actual bad= 7, covered all=False, sum ceil(L/m_e) over core B!=O = 11 (bound), over nonempty classes = 11
+  => interval [0,3) is covered (u=0,1,2 all forbidden); [0,4) is not.
+-- 5.2  small-torsion coverage: same curve, P7=(7,3) ord 7, Q in <P7> --
+  P7=(7, 3) ord=7, phiP7=(8, 3); collision targets {O,+/-P,+-phiP,+-phi^-1P} size=7 = |<P7>|=7
+  actual admissibility pattern mod 7 = [False, False, False, False, False, False, False]; all u blocked. first few reasons [(0, (7, 3), ['xcol13_same(tangent)']), (1, (11, 3), ['xcol14_same(tangent)']), (2, (8, 10), ['xcol23_opp(vertical)'])]
+  => forbidden classes cover all of Z (all intervals); stop/fallback.
+-- 5.3  j1728 p13 a7 odd block Z/3 x Z/3 (N_odd=9) --
+  P=(3, 3) ord=3, phiP=(10, 2); Q count=8: allbad=2, partial=6, full-ok=0
+  example allbad Q=(3, 3) (all 3 residues forbidden); example repairable Q=(4, 1) pattern=[True, False, True]
+-- 5.4  j1728 p29 a2 repair example (odd block N=13) --
+  P=(6, 5) ord=13, phiP=(23, 2), target x=12, Q=[x]P=(6, 24)
+    u=0: admissible=False reasons=['xcol13_opp(vertical)', 'xcol24_opp(vertical)']
+    u=1: admissible=False reasons=['col3=O', 'col4=O']
+    u=2: admissible=False reasons=['xcol13_same(tangent)', 'xcol24_same(tangent)']
+    u=3: admissible=True reasons=[]
+    u=4: admissible=True reasons=[]
+  admissible residues mod 13: 8/13; first u*=3; x'=(12+3) mod13=2; x=(2-3) mod13=12
+
+==============================================================================
+SECTION 6: SHIFTED-LOG RECOVERY AND GATE SUPPORT ON TOY CURVES
+==============================================================================
+-- 6.1  j0 p13 b4: T=(-4, 1), Y=3, steps=[('I', -1, 0), ('I', -1, 1), ('J', 1, 0)]
+  P=(2, 5), shift u*=3, Q'=(12, 9), x'=2 (check x=(x'-u*) mod21=20)
+    x'= 0: R_v=O? False W_v=12 Omega= 0 support_ok=True
+    x'= 1: R_v=O? False W_v=10 Omega= 0 support_ok=True
+    x'= 2: R_v=O? True  W_v= 0 Omega= 4 support_ok=True
+    x'= 3: R_v=O? False W_v= 9 Omega= 0 support_ok=True
+    x'= 4: R_v=O? False W_v= 9 Omega= 0 support_ok=True
+    x'= 5: R_v=O? False W_v= 1 Omega= 0 support_ok=True
+    x'= 6: R_v=O? False W_v= 8 Omega= 0 support_ok=True
+    x'=20: R_v=O? False W_v= 5 Omega= 0 support_ok=True
+  gate solution x'=2; recovered x=(x'-u*) mod21=20; [x]P==Q: True
+-- 6.2  j1728 p29 a2: beta=12, pi=(2, -5), T=(1, -5), Y=3, steps=[('I', 1, 0), ('J', -1, 0), ('J', -1, 0), ('J', -1, 1)]
+  odd projection [2]*R_full: P=(23, 27) ord=13, x=12, Q'=[2]P=(7, 26), x'=2
+    x'= 0: R_v=O? False W_v=28 Omega= 0 support_ok=True
+    x'= 1: R_v=O? False W_v=13 Omega= 0 support_ok=True
+    x'= 2: R_v=O? True  W_v= 0 Omega= 6 support_ok=True
+    x'= 3: R_v=O? False W_v=25 Omega= 0 support_ok=True
+    x'= 4: R_v=O? False W_v=20 Omega= 0 support_ok=True
+    x'= 5: R_v=O? False W_v=24 Omega= 0 support_ok=True
+    x'=12: R_v=O? False W_v= 2 Omega= 0 support_ok=True
+  gate solution x'=2; recovered x=(x'-u*) mod13=12; [x]P==Q: True
+-- 6.3  gate support verified on two composite/small curves above;
+  both use shifted target Q'=Q+[u*]P with u*=3, x'=2, x=20 or 12.
+
+==============================================================================
+TOTAL ASSERTIONS: checks=13554 fails=0
+Runtime: 4.431 s
+VERDICT: ALL C12-13 ADMISSIBILITY REPAIR CHECKS PASSED
+==============================================================================

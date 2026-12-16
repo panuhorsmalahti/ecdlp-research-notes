@@ -1,0 +1,231 @@
+
+==============================================================================
+SECTION 1: Exact C11-04 fixture rebuilt (GR(27,3), shell table, cone support)
+==============================================================================
+Fixture: p=3, e=2, m=3, M0=27, D_w=9=p^e D' (D'=1)
+Shell: h=2 levels, table a=[3, 0, 1, 0, 2], shifted factor=225; outer support=30/60
+Ranges: P[-6,4], E[-1,6], s_P=7, s_E=2, E*=6
+T1 direct ring sum=(0, 9, 0); H_can low=[(19, 0, 0), (0, 12, 0)]; 9*H_can mod27=(9, 0)
+Off-support cancellation: 30/30; negative E off-support=8; negative P support=10
+
+==============================================================================
+SECTION 2: Published uniform bound from arithmetic.tex (8.1) and inequality checks
+==============================================================================
+Paper arithmetic.tex (8.1): deg Z <= D_Z=(m-1)W; ||Z||_1 <= U_Z=(2C+1)^s M0^h (mM0)^W
+  fixture values: s=7 (3 outer + 4 shell digits), C=2, h=2, m=3, M0=27, W=21
+  (2C+1)^s = 78125; M0^h = 729; (mM0)^W = 81^21
+  U_pub = 681872153756852533272765428084119323440738203125
+  log2(U_pub) = 158.9001 bits (159 bits); mantissa=1.866223 * 2^158
+  collapsed outer s=3 variant U_pub_outer = 1090995446010964053236424684934590917505181125 (log2=149.6124)
+  max positive exponent sum on domain = 20 <= W=21
+  max table weight/product: full per-tuple <= 9, uniform M0^h=729
+  actual max base norm=51 vs uniform mM0=81
+
+==============================================================================
+SECTION 3: Reconstructed integer polynomials Z(X) and compatibility
+==============================================================================
+Base reps: U=[1, 1, 3] |U|1=5; lambda=[0, 1, 0] |lam|1=1; lambda^-1=[0, 25, 26] |linv|1=51; centered linv=[0, -2, -1] |.|1=3
+  Z_oracle (C11-04 exact):
+    deg=33, max|coeff|=4865525206425 (43 bits, log2=42.1457), ||Z||_1=36646882029900 (log2=45.0588), zeros=4/34
+    reduce mod (27,f~)=(0, 9, 0); build time=0.006358 s
+  Z_centered (-2X-X^2 inverse):
+    deg=33, max|coeff|=17101374075 (34 bits, log2=33.9934), ||Z||_1=126811278900 (log2=36.8839), zeros=4/34
+    reduce mod (27,f~)=(0, 9, 0); build time=0.006860 s
+  Z_support (no lambda_inv, E>=0):
+    deg=27, max|coeff|=1923630525 (31 bits, log2=30.8412), ||Z||_1=14090746500 (log2=33.7140), zeros=0/28
+    reduce mod (27,f~)=(0, 9, 0); build time=0.007129 s
+Z_oracle - Z_centered coefficientwise multiple of 27: True
+Z_oracle - Z_support reduces to zero mod (27,f~): True; reduces agree=(0, 9, 0)
+Zero low coefficients of Z_oracle: [0, 0, 0, 0]; first nonzero index=4
+Oracle sample coefficients head=[0, 0, 0, 0, 562500, 5107500, 31017150, 130630050, 434038050]; tail=[-1142159711175, -487335825675, -150610379400, -26944058700]
+
+==============================================================================
+SECTION 4: Representative norms, individual/joint bounds, ellipsoid relaxation, controls
+==============================================================================
+Bases/norms: ||U||_1=5 (log2=2.3219); ||lambda||_1=1 (log2=0.0000); ||lambda^-1||_1=51 (log2=5.6724); centered ||lambda^-1||_1=3 (log2=1.5850)
+Individual exponent maxima: e_U max=11 at (l,nu,k,E)=[(1, -2, -2, 5)]; e_L max=8 at (l,nu,k,e_U)=[(-1, -2, -2, 9), (-1, 2, 1, 7)]; e_linv=2 constant
+W = 11+8+2 = 21 (uniform oracle budget W=21)
+  bound check U_pub vs Z_oracle: log2(U)=158.9001, maxcoeff log2=42.1457, l1 log2=45.0588, holds=True
+  bound check U_or vs Z_oracle: log2(U)=49.6067, maxcoeff log2=42.1457, l1 log2=45.0588, holds=True
+  bound check U_or_sum vs Z_oracle: log2(U)=45.2022, maxcoeff log2=42.1457, l1 log2=45.0588, holds=True
+  bound check U_cent vs Z_centered: log2(U)=41.4318, maxcoeff log2=33.9934, l1 log2=36.8839, holds=True
+  bound check U_cent_sum vs Z_centered: log2(U)=37.0273, maxcoeff log2=33.9934, l1 log2=36.8839, holds=True
+  bound check U_supp vs Z_support: log2(U)=38.2619, maxcoeff log2=30.8412, l1 log2=33.7140, holds=True
+  bound check U_supp_sum vs Z_support: log2(U)=33.8574, maxcoeff log2=30.8412, l1 log2=33.7140, holds=True
+  control: U_cent_sum log2=37.0273 < Z_oracle maxcoeff log2=42.1457 and < ||Z_oracle||_1 log2=45.0588 -> bound only valid with centered evaluator
+
+Integer-norm bounds at lambda* (bits; all include N_tuples=30 and shell scalar 225):
+  published uniform U_pub          = 2^158.9001 (159 bits) [same bound really (mM0)^W]
+  individual maxima oracle bases   = 2^49.6067 (50 bits) U_or=857263183593750
+  exact term-norm sum oracle       = 2^45.2022 (46 bits) U_or_sum=40479281718750
+  individual maxima centered inv   = 2^41.4318 (42 bits) U_cent=2966308593750
+  exact term-norm sum centered     = 2^37.0273 (38 bits) U_cent_sum=140066718750
+  individual maxima support-only   = 2^38.2619 (39 bits) U_supp=329589843750
+  exact term-norm sum support-only = 2^33.8574 (34 bits) U_supp_sum=15562968750
+
+Joint optimization and ellipsoidal relaxation (objective log2-norm product, bits):
+  total bound = log2(N_tuples=30 * W_max=225) + objective = 12.7203 + objective
+  actual U,lam,linv (w_L=0, const=2log51):
+    individual-max obj = 36.8861; exact joint max = 36.8861; saving exact over ind = 0.0000 bits
+    ellipsoid(support split) = 36.8861; ellipsoid(full box) = 38.9997; dominated by individual max? False
+    total log2 bound (add 12.7203): ind=49.6067, exact=49.6067, ell_supp=49.6067
+  two_expensive wV=log2(3):
+    individual-max obj = 38.2209; exact joint max = 36.6359; saving exact over ind = 1.5850 bits
+    ellipsoid(support split) = 40.1333; ellipsoid(full box) = 46.5508; dominated by individual max? True
+    total log2 bound (add 12.7203): ind=50.9416, exact=49.3566, ell_supp=52.8540
+  two_expensive wV=log2(51):
+    individual-max obj = 70.9206; exact joint max = 66.2768; saving exact over ind = 4.6439 bits
+    ellipsoid(support split) = 80.4714; ellipsoid(full box) = 96.8510; dominated by individual max? True
+    total log2 bound (add 12.7203): ind=83.6413, exact=78.9974, ell_supp=93.1921
+  simultaneous both on eU (norms 5,3):
+    individual-max obj = 42.9758; exact joint max = 42.9758; saving exact over ind = 0.0000 bits
+    ellipsoid(support split) = 42.9758; ellipsoid(full box) = 46.5322; dominated by individual max? False
+    total log2 bound (add 12.7203): ind=55.6965, exact=55.6965, ell_supp=55.6965
+  repeated U split e1+e2=eU:
+    individual-max obj = 30.1851; exact joint max = 25.5412; saving exact over ind = 4.6439 bits
+    ellipsoid(support split) = 25.5412; ellipsoid(full box) = 27.6548; dominated by individual max? False
+    total log2 bound (add 12.7203): ind=42.9057, exact=38.2619, ell_supp=38.2619
+
+Special representative controls:
+  root-of-unity sign -1: paper [0,M0) rep=26 (|.|1=26), centered=-1 (|.|1=1): log saving=4.7004 bits per factor
+  scalar base c=2 (degree 0): ||2||_1=2; c=1 or -1 centered norm=1 (free)
+  monomial lambda*=X: ||X||_1=1 -> log weight 0 (its exponent E+2 does not affect height bound)
+  order of X in R^x = 234; X^233 = lambda^-1 = [0, 25, 26], centered norm 3
+  order-based rewrite lambda^-1 -> X^233 as monomial has norm 1 but degree 233 (degree blowup; not used)
+
+==============================================================================
+SECTION 5: Auxiliary-prime selection, interpolation, signed CRT validation
+==============================================================================
+Degree accounting: oracle W=21 -> uniform D_Z=42, individual max D=33 (actual 33)
+  support-only W_supp=max(e_U+E)=16 -> uniform D_Z=32, individual max D=27 (actual 27)
+
+Auxiliary-prime runs (all validated by exact interpolation + signed CRT):
+  S0_published_uniform_D42:
+    bases=['U', 'lambda', 'lambda_inv'], D=42, sumdeg=5, threshold ell>49, log2(2U)=159.9001
+    primes(24)=[53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167]; last=167; product=1566048823713218975984077330277556350013219609547 (161 bits, log2=160.0997)
+    X points/prime=43; main X points=1032; check points=24; outer support terms=30960 (full tuples x81 = 2507760)
+    primitive power/log entries=2562+2586=5148; CRT register bound=7237 bits; skipped roots=[3, 4, 1, 3, 2, 1, 1, 2, 3, 2, 2, 3, 1, 2, 3, 2, 1, 2, 1, 1, 1, 3, 1, 2]; primitive roots=[2, 2, 2, 2, 7, 5, 3, 2, 3, 5, 2, 5, 2, 6, 3, 3, 2, 3, 2, 2, 6, 5, 2, 5]; trials=57
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+  S1_oracle_ind_D42:
+    bases=['U', 'lambda', 'lambda_inv'], D=42, sumdeg=5, threshold ell>49, log2(2U)=50.6067
+    primes(9)=[53, 59, 61, 67, 71, 73, 79, 83, 89]; last=89; product=38655288426304091 (56 bits, log2=55.1015)
+    X points/prime=43; main X points=387; check points=9; outer support terms=11610 (full tuples x81 = 940410)
+    primitive power/log entries=626+635=1261; CRT register bound=2498 bits; skipped roots=[3, 4, 1, 3, 2, 1, 1, 2, 3]; primitive roots=[2, 2, 2, 2, 7, 5, 3, 2, 3]; trials=19
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+  S1D_oracle_ind_Dind33:
+    bases=['U', 'lambda', 'lambda_inv'], D=33, sumdeg=5, threshold ell>40, log2(2U)=50.6067
+    primes(9)=[41, 43, 47, 53, 59, 61, 67, 71, 73]; last=73; product=5488629279099587 (53 bits, log2=52.2854)
+    X points/prime=34; main X points=306; check points=9; outer support terms=9180 (full tuples x81 = 743580)
+    primitive power/log entries=506+515=1021; CRT register bound=1966 bits; skipped roots=[2, 2, 1, 3, 4, 1, 3, 1, 1]; primitive roots=[6, 3, 5, 2, 2, 2, 2, 7, 5]; trials=25
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+  S1e_oracle_termsum_Dind33:
+    bases=['U', 'lambda', 'lambda_inv'], D=33, sumdeg=5, threshold ell>40, log2(2U)=46.2022
+    primes(9)=[41, 43, 47, 53, 59, 61, 67, 71, 73]; last=73; product=5488629279099587 (53 bits, log2=52.2854)
+    X points/prime=34; main X points=306; check points=9; outer support terms=9180 (full tuples x81 = 743580)
+    primitive power/log entries=506+515=1021; CRT register bound=1816 bits; skipped roots=[2, 2, 1, 3, 4, 1, 3, 1, 1]; primitive roots=[6, 3, 5, 2, 2, 2, 2, 7, 5]; trials=25
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+  S2_centered_ind_D42:
+    bases=['U', 'lambda', 'lambda_inv'], D=42, sumdeg=5, threshold ell>49, log2(2U)=42.4318
+    primes(8)=[53, 59, 61, 67, 71, 73, 79, 83]; last=83; product=434329083441619 (49 bits, log2=48.6258)
+    X points/prime=43; main X points=344; check points=8; outer support terms=10320 (full tuples x81 = 835920)
+    primitive power/log entries=538+546=1084; CRT register bound=2142 bits; skipped roots=[3, 3, 1, 3, 1, 1, 1, 1]; primitive roots=[2, 2, 2, 2, 7, 5, 3, 2]; trials=17
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+  S2D_centered_ind_Dind33:
+    bases=['U', 'lambda', 'lambda_inv'], D=33, sumdeg=5, threshold ell>40, log2(2U)=42.4318
+    primes(8)=[41, 43, 47, 53, 59, 61, 67, 71]; last=71; product=75186702453419 (47 bits, log2=46.0955)
+    X points/prime=34; main X points=272; check points=8; outer support terms=8160 (full tuples x81 = 660960)
+    primitive power/log entries=434+442=876; CRT register bound=1686 bits; skipped roots=[1, 1, 1, 3, 3, 1, 3, 1]; primitive roots=[6, 3, 5, 2, 2, 2, 2, 7]; trials=21
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+  S2e_centered_termsum_Dind33:
+    bases=['U', 'lambda', 'lambda_inv'], D=33, sumdeg=5, threshold ell>40, log2(2U)=38.0273
+    primes(7)=[41, 43, 47, 53, 59, 61, 67]; last=67; product=1058967640189 (40 bits, log2=39.9458)
+    X points/prime=34; main X points=238; check points=7; outer support terms=7140 (full tuples x81 = 578340)
+    primitive power/log entries=364+371=735; CRT register bound=1534 bits; skipped roots=[1, 1, 1, 3, 3, 1, 3]; primitive roots=[6, 3, 5, 2, 2, 2, 2]; trials=15
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+  S3D_support_ind_Dind27:
+    bases=['U', 'lambda'], D=27, sumdeg=3, threshold ell>32, log2(2U)=39.2619
+    primes(8)=[37, 41, 43, 47, 53, 59, 61, 67]; last=67; product=39181802686993 (46 bits, log2=45.1552)
+    X points/prime=28; main X points=224; check points=8; outer support terms=6720 (full tuples x81 = 544320)
+    primitive power/log entries=400+408=808; CRT register bound=1298 bits; skipped roots=[3, 1, 1, 1, 2, 3, 1, 3]; primitive roots=[2, 6, 3, 5, 2, 2, 2, 2]; trials=16
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+  S3e_support_termsum_Dind27:
+    bases=['U', 'lambda'], D=27, sumdeg=3, threshold ell>32, log2(2U)=34.8574
+    primes(7)=[37, 41, 43, 47, 53, 59, 61]; last=61; product=584803025179 (40 bits, log2=39.0892)
+    X points/prime=28; main X points=196; check points=7; outer support terms=5880 (full tuples x81 = 476280)
+    primitive power/log entries=334+341=675; CRT register bound=1171 bits; skipped roots=[3, 1, 1, 1, 2, 3, 1]; primitive roots=[2, 6, 3, 5, 2, 2, 2]; trials=15
+    validated: interpolated Z mod each ell, extra check point, signed CRT exact, reduce T1=(0, 9, 0)
+
+Additional count-only variant (uniform support-only D_Z=32, no individual degree):
+  [count-only] S3u_support_ind_DZ32: D=32, threshold ell>37, nprimes=7, primes=[41, 43, 47, 53, 59, 61, 67], X points=231, outer terms=6930, product log2=39.9458
+
+Failed-candidate control: centered term-sum bound & 7 primes with UN-rewritten oracle evaluator
+  product=1058967640189 (log2=39.9458, half log2=38.9458); Z_oracle max|coeff|=4865525206425 (log2=42.1457)
+  signed CRT recovered coefficients mismatching exact Z_oracle: 12/34; bound check U_cent_sum>=||Z_oracle||_1 fails (control confirmed)
+  post-hoc only (NOT an a-priori bound): actual max|coeff(Z_support)|=1923630525 (log2=30.8412) would need 6 primes [37, 41, 43, 47, 53, 59], X points=168; excluded from algorithm accounting.
+
+==============================================================================
+SECTION 6: Cost accounting, savings, overhead, runtime, verdict
+==============================================================================
+Overhead timings (toy, Python, deterministic):
+  norm table calculation (1000 reps of 4 polynomials): 72.949 ms total = 0.072949 ms each
+  support-domain pass for joint/degree maxima (1000 reps): 441.297 ms total
+  ellipsoid trust-region relaxation (100 reps, 3 boxes): 440.544 ms total = 4.405442 ms each
+  folded exact term-norm sum 30 terms (1000 reps): 590.816 ms total
+  unfolded 2430-tuple term-norm sum (1 rep): 186.680 ms
+  integer Z variants build times: oracle=6.358 ms, centered=6.860 ms, support=7.129 ms
+
+Scheme summary table:
+scheme                              log2U   D  npr last  Xpts  terms   tbl CRTbits   run_s
+------------------------------------------------------------------------------------------
+S0_published_uniform_D42         158.9001  42   24  167  1032  30960  5148    7237  0.3245
+S1_oracle_ind_D42                 49.6067  42    9   89   387  11610  1261    2498  0.1272
+S1D_oracle_ind_Dind33             49.6067  33    9   73   306   9180  1021    1966  0.0759
+S1e_oracle_termsum_Dind33         45.2022  33    9   73   306   9180  1021    1816  0.0925
+S2_centered_ind_D42               41.4318  42    8   83   344  10320  1084    2142  0.1317
+S2D_centered_ind_Dind33           41.4318  33    8   71   272   8160   876    1686  0.0916
+S2e_centered_termsum_Dind33       37.0273  33    7   67   238   7140   735    1534  0.0793
+S3D_support_ind_Dind27            38.2619  27    8   67   224   6720   808    1298  0.0571
+S3e_support_termsum_Dind27        33.8574  27    7   61   196   5880   675    1171  0.0483
+
+Key comparisons:
+  S1 individual maxima vs S0 published: primes 9 vs 24 (-15, -62.5%); X points 387 vs 1032 (-645, -62.5%); outer terms 11610 vs 30960 (-19350, -62.5%)
+  S3e best support+termsum vs S0 published: primes 7 vs 24 (-17, -70.8%); X points 196 vs 1032 (-836, -81.0%); outer terms 5880 vs 30960 (-25080, -81.0%)
+  S3e best support+termsum vs S1 oracle baseline: primes 7 vs 9 (-2, -22.2%); X points 196 vs 387 (-191, -49.4%); outer terms 5880 vs 11610 (-5730, -49.4%)
+  S1D individual degree only vs S1 oracle baseline: primes 9 vs 9 (+0, +0.0%); X points 306 vs 387 (-81, -20.9%); outer terms 9180 vs 11610 (-2430, -20.9%)
+
+Stage-by-stage X-point / outer-term savings:
+  S0 published uniform -> S1 individual maxima: 1032 -> 387 X pts (-62.5%), 24 -> 9 primes
+  S1 -> S1D individual degree bound: 387 -> 306 X pts (-20.9%), primes stay 9
+  S1D -> S2D centered lambda_inv rep: 306 -> 272 X pts (-11.1%), 9 -> 8 primes
+  S2D -> S3D support-only rewrite + individual degree 27: 272 -> 224 X pts (-17.6%), primes stay 8
+  S3D -> S3e exact term-norm sum: 224 -> 196 X pts (-12.5%), 8 -> 7 primes
+  Joint optimization/ellipsoid on actual bases: 0 X-point / 0 prime reduction (0 bits); dominated/equal.
+  All measured aux run times total: 1.0281 s
+  Measured toy timing balance: S1 aux run 0.1272s -> S3e aux run 0.0483s (saved 0.0789s).
+    cheap per-group overhead: norm=0.000073s + domain pass=0.000441s + folded 30-term sum=0.000591s = 0.001105s << saved 0.0789s.
+    unfolded 2430-tuple term-norm enumeration=0.1867s > saved 0.0789s (naive tuple enumeration would erase the toy saving; shell folding or DP is needed).
+    ellipsoid relaxation=0.0044s per call but gives 0 bit reduction on actual bases.
+
+Assertions passed=356, failed=0
+total deterministic runtime = 2.9484 s
+peak tracemalloc Python memory = 166.718 KiB
+
+Verdict (toy exact only; no O(n^(1/3))/ECDLP/leading-constant claim):
+  - Individual representative norms + representative/degree/term-sum hygiene reduce toy CRT
+    height 159 -> 50 (published->individual) -> 38 (support-only max) / 34 (exact term sum) bits,
+    primes 24 -> 9 -> 7, X-point evaluations 1032 -> 387 -> 196 (-81.0% vs published, -49.4% vs oracle),
+    outer support terms 30960 -> 11610 -> 5880.
+  - Joint optimization adds 0 bits on the actual C11-04 bases: ||lambda||_1=1 (monomial weight 0),
+    lambda_inv has constant exponent s_E=2 (large-height base always at max), only U varies.
+  - Ellipsoidal relaxation is tight/equal only because the max is at a box corner (wL=0);
+    with two expensive variable bases it is dominated by individual maxima (39.60 > 38.22 > 36.64;
+    79.50 > 70.92 > 66.28 bits). Repeated-base merging gives the only nontrivial joint gain (2 log2 5).
+  - Toy overhead: folded 30-term norm sum + 60-point domain pass + norms are tiny vs the
+    0.0789s aux-run saving (0.001105s vs 0.0789s), BUT naive unfolded 2430-tuple
+    enumeration costs 0.1867s > 0.0789s (would erase the saving), and ellipsoid calls add
+    ~3.2 ms each for 0 bit gain. Asymptotically all accounting is D_*-level hidden work;
+    tuple enumeration and nonconvex joint optimization can cost as much as the auxiliary savings;
+    large-height bases can attain maxima simultaneously. STOP the expensive joint-optimization
+    branch; retain cheap centered-rep/monomial/support/degree/term-sum accounting (with shell
+    folding/DP, not brute tuple enumeration) as a hidden-factor optimization only.
+  - No change to leading L-constant sqrt(12), no practical 256-bit gain, no subexhaustive claim.

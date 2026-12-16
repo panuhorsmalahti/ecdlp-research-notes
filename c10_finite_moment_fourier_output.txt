@@ -1,0 +1,59 @@
+C10 finite-field first-moment and centered-Fourier toy audit
+========================================================================
+
+PART A: first-moment logarithm formula
+Formula (member h=g^x, 0<=x<r, M=q-1=c*r):
+  H(M)=c, S(M)=c*x + r*c*(c-1)/2
+  x = (S(M) - r*binom(c,2)) / c  exactly; modulo q:
+  x = c^{-1}*(S(M) - r*binom(c,2)) mod q, since gcd(c,q)=1, 0<=x<r<=q-1.
+  Nonmember: H(M)=S(M)=0 (must guard before inversion of c).
+
+FIELD F_7: p=7 m=1 q=7 M=6; cases=36 members=21 nonmembers=15 identity_targets=6 repeated_multiplicity=9 proper_subgroup_members=9
+  order histogram (order:number of bases)={1: 1, 2: 1, 3: 2, 6: 2}; bases_order_gt_p=0 member_pairs_order_gt_p=0 member_pairs_x_ge_p=0; full-range h=1 count recovers c and r=M/c for every base; all checks PASS
+FIELD F_16: p=2 m=4 q=16 M=15; cases=225 members=147 nonmembers=78 identity_targets=15 repeated_multiplicity=27 proper_subgroup_members=27
+  order histogram (order:number of bases)={1: 1, 3: 2, 5: 4, 15: 8}; bases_order_gt_p=14 member_pairs_order_gt_p=146 member_pairs_x_ge_p=118; full-range h=1 count recovers c and r=M/c for every base; all checks PASS
+FIELD F_25: p=5 m=2 q=25 M=24; cases=576 members=301 nonmembers=275 identity_targets=24 repeated_multiplicity=109 proper_subgroup_members=109
+  order histogram (order:number of bases)={1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 8: 4, 12: 4, 24: 8}; bases_order_gt_p=18 member_pairs_order_gt_p=284 member_pairs_x_ge_p=194; full-range h=1 count recovers c and r=M/c for every base; all checks PASS
+
+FINITE-FIELD TOTAL: cases=837 members=469 nonmembers=368 identity_targets=45 repeated_multiplicity=145 proper_subgroup_members=145
+MOD-p LOSS CHECK: member_pairs_with_order_gt_p=430 member_pairs_with_x_ge_p=312; mod-p formula matches x mod p in all cases, but cannot distinguish x from x+p when r>p. Mod-q reconstruction is needed.
+
+CYCLIC ADDITIVE GROUPS Z/N (full range M=N; x=(S-r*binom(c,2))/c exactly)
+  N=5: cases=25 members=21 nonmembers=4 identity=5 proper_member=1 c_nonunit_mod_N=1 order_hist={1: 1, 5: 4} PASS
+  N=6: cases=36 members=21 nonmembers=15 identity=6 proper_member=9 c_nonunit_mod_N=9 order_hist={1: 1, 2: 1, 3: 2, 6: 2} PASS
+  N=7: cases=49 members=43 nonmembers=6 identity=7 proper_member=1 c_nonunit_mod_N=1 order_hist={1: 1, 7: 6} PASS
+  N=8: cases=64 members=43 nonmembers=21 identity=8 proper_member=11 c_nonunit_mod_N=11 order_hist={1: 1, 2: 1, 4: 2, 8: 4} PASS
+  N=9: cases=81 members=61 nonmembers=20 identity=9 proper_member=7 c_nonunit_mod_N=7 order_hist={1: 1, 3: 2, 9: 6} PASS
+  N=10: cases=100 members=63 nonmembers=37 identity=10 proper_member=23 c_nonunit_mod_N=23 order_hist={1: 1, 2: 1, 5: 4, 10: 4} PASS
+  N=12: cases=144 members=77 nonmembers=67 identity=12 proper_member=29 c_nonunit_mod_N=29 order_hist={1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 12: 4} PASS
+  N=15: cases=225 members=147 nonmembers=78 identity=15 proper_member=27 c_nonunit_mod_N=27 order_hist={1: 1, 3: 2, 5: 4, 15: 8} PASS
+  N=16: cases=256 members=171 nonmembers=85 identity=16 proper_member=43 c_nonunit_mod_N=43 order_hist={1: 1, 2: 1, 4: 2, 8: 4, 16: 8} PASS
+CYCLIC TOTAL: cases=980 members=647 nonmembers=333 identity=88 proper_member=151 c_nonunit_mod_N=151 (exact integer division used; modular c^-1 only exists in the field case because gcd(c,q)=1)
+
+PART B: centered auxiliary-prime representatives and exact DFT
+f(j)=centered(w^j mod l), m=l-1; exact Z[zeta_m] arithmetic.
+F_t=sum_u f(u) zeta^{-tu}, S_t=sum_P zeta^{tP}.
+Full inversion: (1/m) sum_t F_t S_t = sum_P f(P).
+
+PRIME l=5: w=2 m=4 phi_degree=2 even_F_zero=True even_zero_count=2 odd_pair_identity=True antiperiodic=True
+  box=[(0, 2), (0, 2), (0, 2), (0, 2)] points=16 distinct_P_mod_m=4 orig_positive_freqs=2 centered_positive_odd_candidates=1 centered_positive_nonzero=1 nonzero_F_centered_full=2/4 nonzero_F_nn_full=3/4
+  direct_nn=33 direct_c=8 nn_mod_l=3 c_mod_l=3 difference=25 divisible_by_l=True full_and_paired_inversion_nn=33 centered=8 PASS
+PRIME l=7: w=3 m=6 phi_degree=2 even_F_zero=True even_zero_count=3 odd_pair_identity=True antiperiodic=True
+  box=[(0, 2), (0, 2), (0, 2), (0, 2)] points=16 distinct_P_mod_m=5 orig_positive_freqs=3 centered_positive_odd_candidates=2 centered_positive_nonzero=1 nonzero_F_centered_full=2/6 nonzero_F_nn_full=4/6
+  direct_nn=48 direct_c=-1 nn_mod_l=6 c_mod_l=6 difference=49 divisible_by_l=True full_and_paired_inversion_nn=48 centered=-1 PASS
+PRIME l=11: w=2 m=10 phi_degree=4 even_F_zero=True even_zero_count=5 odd_pair_identity=True antiperiodic=True
+  box=[(0, 2), (0, 2), (0, 2), (0, 2)] points=16 distinct_P_mod_m=8 orig_positive_freqs=5 centered_positive_odd_candidates=3 centered_positive_nonzero=3 nonzero_F_centered_full=5/10 nonzero_F_nn_full=6/10
+  direct_nn=90 direct_c=2 nn_mod_l=2 c_mod_l=2 difference=88 divisible_by_l=True full_and_paired_inversion_nn=90 centered=2 PASS
+PRIME l=13: w=2 m=12 phi_degree=4 even_F_zero=True even_zero_count=6 odd_pair_identity=True antiperiodic=True
+  box=[(0, 2), (0, 2), (0, 2), (0, 2)] points=16 distinct_P_mod_m=8 orig_positive_freqs=6 centered_positive_odd_candidates=3 centered_positive_nonzero=3 nonzero_F_centered_full=6/12 nonzero_F_nn_full=7/12
+  direct_nn=84 direct_c=19 nn_mod_l=6 c_mod_l=6 difference=65 divisible_by_l=True full_and_paired_inversion_nn=84 centered=19 PASS
+PRIME l=17: w=3 m=16 phi_degree=8 even_F_zero=True even_zero_count=8 odd_pair_identity=True antiperiodic=True
+  box=[(0, 2), (0, 2), (0, 2), (0, 2)] points=16 distinct_P_mod_m=9 orig_positive_freqs=8 centered_positive_odd_candidates=4 centered_positive_nonzero=4 nonzero_F_centered_full=8/16 nonzero_F_nn_full=9/16
+  direct_nn=125 direct_c=-11 nn_mod_l=6 c_mod_l=6 difference=136 divisible_by_l=True full_and_paired_inversion_nn=125 centered=-11 PASS
+PRIME l=29: w=2 m=28 phi_degree=12 even_F_zero=True even_zero_count=14 odd_pair_identity=True antiperiodic=True
+  box=[(0, 2), (0, 2), (0, 2), (0, 2)] points=16 distinct_P_mod_m=9 orig_positive_freqs=14 centered_positive_odd_candidates=7 centered_positive_nonzero=7 nonzero_F_centered_full=14/28 nonzero_F_nn_full=15/28
+  direct_nn=111 direct_c=24 nn_mod_l=24 c_mod_l=24 difference=87 divisible_by_l=True full_and_paired_inversion_nn=111 centered=24 PASS
+
+Note: existing reference prime_residue (dlog.py) already pairs t with q-t and evaluates positive frequencies t=1..q/2, including the self-conjugate t=q/2. Centered tables additionally remove even t and the t=0 term; the positive-frequency count falls from m/2 to about m/4 (at most one bit of work).
+
+runtime_seconds=0.0284

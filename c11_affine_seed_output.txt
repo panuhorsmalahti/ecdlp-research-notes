@@ -1,0 +1,694 @@
+========================================================================================
+c11_affine_seed_toy.py -- C11-13 affine seeds, parity Voronoi list and mod-3 Dijkstra
+Exact integer/rational arithmetic; deterministic; no ECDLP/O(n^(1/3)) claim.
+========================================================================================
+Runtime starts at t=0.00s
+
+PART 1. Deterministic exact test battery
+----------------------------------------------------------------------------------------
+Float-free exact arithmetic; each case runs both h=0 and h=c shifts.
+Reference: exact Fincke-Pohst sphere enumeration in certified radius R^2.
+Methods: rational LLL -> Zhang prefix parity list A -> seed CV -> mod-3 Dijkstra.
+
+[CASE] r2_Z_unimod  rank=2  elapsed=0.00s
+  B rows=[[1, 0], [0, 1]]  D rows=[[1, 0], [0, 1]]  t_c=[1, 0]
+  bitlen: B=1 D=1 H=1 Hred=1 U=1 A_z=1 A_amb=1 t_c=1
+  LLL: loops=1 swaps=0 size_red=0; |A|=6 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+  Prefix totals: queries=5 scales=17 descents=0 checks=34 tie_classes=2
+  SHIFT h=0 t=[0, 0] (bits=0):
+    reference: R2=2 points=9 enum_nodes=13 parities=4 ties_ref=9 global_min=0
+    seed: z=(0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=9 settled=9 relax=54 pushes=10 updates=9 stale=1 dup_settled=27 dup_nonimprove=18 max_pq=7
+    verify: mismatches=0 tied_found=9 ties_ref=9 twoV_viol=0 uniq_viol=0 buckets=4 first=None
+  SHIFT h=c t=[1, 0] (bits=1):
+    reference: R2=2 points=9 enum_nodes=13 parities=4 ties_ref=9 global_min=0
+    seed: z=(-1, 0) norm=0 scales=3 descents=1 checks=19
+    dijkstra: nodes=9 settled=9 relax=54 pushes=10 updates=9 stale=1 dup_settled=27 dup_nonimprove=18 max_pq=7
+    verify: mismatches=0 tied_found=9 ties_ref=9 twoV_viol=0 uniq_viol=0 buckets=4 first=None
+
+[CASE] r2_2I_deep  rank=2  elapsed=0.00s
+  B rows=[[2, 0], [0, 2]]  D rows=[[1, 0], [0, 1]]  t_c=[5, 5]
+  bitlen: B=2 D=1 H=3 Hred=3 U=1 A_z=1 A_amb=2 t_c=3
+  LLL: loops=1 swaps=0 size_red=0; |A|=6 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      0        40    2    6
+  Prefix totals: queries=5 scales=20 descents=0 checks=40 tie_classes=2
+  SHIFT h=0 t=[0, 0] (bits=0):
+    reference: R2=8 points=9 enum_nodes=13 parities=4 ties_ref=9 global_min=0
+    seed: z=(0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=9 settled=9 relax=54 pushes=10 updates=9 stale=1 dup_settled=27 dup_nonimprove=18 max_pq=7
+    verify: mismatches=0 tied_found=9 ties_ref=9 twoV_viol=0 uniq_viol=0 buckets=4 first=None
+  SHIFT h=c t=[5, 5] (bits=3):
+    reference: R2=2 points=4 enum_nodes=7 parities=4 ties_ref=4 global_min=2
+    seed: z=(-2, -2) norm=2 scales=6 descents=4 checks=46
+    dijkstra: nodes=9 settled=9 relax=54 pushes=9 updates=8 stale=0 dup_settled=27 dup_nonimprove=19 max_pq=7
+    verify: mismatches=0 tied_found=4 ties_ref=4 twoV_viol=0 uniq_viol=0 buckets=4 first=None
+
+[CASE] r2_Droot_hex  rank=2  elapsed=0.00s
+  B rows=[[1, 0], [0, 1]]  D rows=[[2, 1], [1, 2]]  t_c=[1, 0]
+  bitlen: B=1 D=2 H=2 Hred=2 U=1 A_z=1 A_amb=1 t_c=1
+  LLL: loops=1 swaps=0 size_red=1; |A|=6 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      1        41    2    6
+  Prefix totals: queries=5 scales=20 descents=1 checks=41 tie_classes=2
+  SHIFT h=0 t=[0, 0] (bits=0):
+    reference: R2=2 points=7 enum_nodes=11 parities=4 ties_ref=7 global_min=0
+    seed: z=(0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=9 settled=9 relax=54 pushes=9 updates=8 stale=0 dup_settled=27 dup_nonimprove=19 max_pq=7
+    verify: mismatches=0 tied_found=7 ties_ref=7 twoV_viol=0 uniq_viol=0 buckets=4 first=None
+  SHIFT h=c t=[1, 0] (bits=1):
+    reference: R2=2 points=7 enum_nodes=11 parities=4 ties_ref=7 global_min=0
+    seed: z=(-1, 0) norm=0 scales=4 descents=1 checks=25
+    dijkstra: nodes=9 settled=9 relax=54 pushes=9 updates=8 stale=0 dup_settled=27 dup_nonimprove=19 max_pq=7
+    verify: mismatches=0 tied_found=7 ties_ref=7 twoV_viol=0 uniq_viol=0 buckets=4 first=None
+
+[CASE] r2_near_sing  rank=2  elapsed=0.00s
+  B rows=[[2, 0], [0, 1]]  D rows=[[49, 49], [49, 50]]  t_c=[1, 0]
+  bitlen: B=2 D=6 H=8 Hred=6 U=2 A_z=2 A_amb=2 t_c=1
+  LLL: loops=3 swaps=2 size_red=3; |A|=6 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     28      1        57    2    6
+  Prefix totals: queries=5 scales=28 descents=1 checks=57 tie_classes=2
+  SHIFT h=0 t=[0, 0] (bits=0):
+    reference: R2=50 points=11 enum_nodes=15 parities=4 ties_ref=7 global_min=0
+    seed: z=(0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=9 settled=9 relax=54 pushes=9 updates=8 stale=0 dup_settled=27 dup_nonimprove=19 max_pq=7
+    verify: mismatches=0 tied_found=7 ties_ref=7 twoV_viol=0 uniq_viol=0 buckets=4 first=None
+  SHIFT h=c t=[1, 0] (bits=1):
+    reference: R2=49 points=10 enum_nodes=14 parities=4 ties_ref=4 global_min=1
+    seed: z=(0, -1) norm=1 scales=5 descents=1 checks=33
+    dijkstra: nodes=9 settled=9 relax=54 pushes=9 updates=8 stale=0 dup_settled=27 dup_nonimprove=19 max_pq=7
+    verify: mismatches=0 tied_found=4 ties_ref=4 twoV_viol=0 uniq_viol=0 buckets=4 first=None
+
+[CASE] r3_Z_unimod  rank=3  elapsed=0.01s
+  B rows=[[1, 0, 0], [0, 1, 0], [0, 0, 1]]  D rows=[[1, 0, 0], [0, 1, 0], [0, 0, 1]]  t_c=[1, 0, 0]
+  bitlen: B=1 D=1 H=1 Hred=1 U=1 A_z=1 A_amb=1 t_c=1
+  LLL: loops=2 swaps=0 size_red=0; |A|=14 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+  Prefix totals: queries=22 scales=81 descents=0 checks=418 tie_classes=6
+  SHIFT h=0 t=[0, 0, 0] (bits=0):
+    reference: R2=3 points=27 enum_nodes=40 parities=8 ties_ref=27 global_min=0
+    seed: z=(0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=27 settled=27 relax=378 pushes=33 updates=32 stale=6 dup_settled=189 dup_nonimprove=157 max_pq=26
+    verify: mismatches=0 tied_found=27 ties_ref=27 twoV_viol=0 uniq_viol=0 buckets=8 first=None
+  SHIFT h=c t=[1, 0, 0] (bits=1):
+    reference: R2=3 points=27 enum_nodes=40 parities=8 ties_ref=27 global_min=0
+    seed: z=(-1, 0, 0) norm=0 scales=3 descents=1 checks=43
+    dijkstra: nodes=27 settled=27 relax=378 pushes=33 updates=32 stale=6 dup_settled=189 dup_nonimprove=157 max_pq=26
+    verify: mismatches=0 tied_found=27 ties_ref=27 twoV_viol=0 uniq_viol=0 buckets=8 first=None
+
+[CASE] r3_2I_deep  rank=3  elapsed=0.00s
+  B rows=[[2, 0, 0], [0, 2, 0], [0, 0, 2]]  D rows=[[1, 0, 0], [0, 1, 0], [0, 0, 1]]  t_c=[5, 5, 5]
+  bitlen: B=2 D=1 H=3 Hred=3 U=1 A_z=1 A_amb=2 t_c=3
+  LLL: loops=2 swaps=0 size_red=0; |A|=14 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      0        40    2    6
+    3:    7     17     76      0       456    4   14
+  Prefix totals: queries=22 scales=96 descents=0 checks=496 tie_classes=6
+  SHIFT h=0 t=[0, 0, 0] (bits=0):
+    reference: R2=12 points=27 enum_nodes=40 parities=8 ties_ref=27 global_min=0
+    seed: z=(0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=27 settled=27 relax=378 pushes=33 updates=32 stale=6 dup_settled=189 dup_nonimprove=157 max_pq=26
+    verify: mismatches=0 tied_found=27 ties_ref=27 twoV_viol=0 uniq_viol=0 buckets=8 first=None
+  SHIFT h=c t=[5, 5, 5] (bits=3):
+    reference: R2=3 points=8 enum_nodes=15 parities=8 ties_ref=8 global_min=3
+    seed: z=(-2, -2, -2) norm=3 scales=6 descents=6 checks=109
+    dijkstra: nodes=27 settled=27 relax=378 pushes=27 updates=26 stale=0 dup_settled=189 dup_nonimprove=163 max_pq=22
+    verify: mismatches=0 tied_found=8 ties_ref=8 twoV_viol=0 uniq_viol=0 buckets=8 first=None
+
+[CASE] r3_Droot  rank=3  elapsed=0.00s
+  B rows=[[1, 0, 0], [-1, 1, 1], [0, -1, 1]]  D rows=[[1, 0, 0], [0, 1, 0], [0, 0, 1]]  t_c=[1, 0, 0]
+  bitlen: B=1 D=1 H=2 Hred=2 U=1 A_z=1 A_amb=2 t_c=1
+  LLL: loops=2 swaps=0 size_red=0; |A|=14 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      1        41    2    6
+    3:    7     17     72      7       453    4   14
+  Prefix totals: queries=22 scales=92 descents=8 checks=494 tie_classes=6
+  SHIFT h=0 t=[0, 0, 0] (bits=0):
+    reference: R2=4 points=19 enum_nodes=32 parities=8 ties_ref=19 global_min=0
+    seed: z=(0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=27 settled=27 relax=378 pushes=27 updates=26 stale=0 dup_settled=189 dup_nonimprove=163 max_pq=24
+    verify: mismatches=0 tied_found=19 ties_ref=19 twoV_viol=0 uniq_viol=0 buckets=8 first=None
+  SHIFT h=c t=[1, 0, 0] (bits=1):
+    reference: R2=3 points=14 enum_nodes=27 parities=8 ties_ref=14 global_min=1
+    seed: z=(0, 0, 0) norm=1 scales=3 descents=0 checks=42
+    dijkstra: nodes=27 settled=27 relax=378 pushes=27 updates=26 stale=0 dup_settled=189 dup_nonimprove=163 max_pq=22
+    verify: mismatches=0 tied_found=14 ties_ref=14 twoV_viol=0 uniq_viol=0 buckets=8 first=None
+
+[CASE] r3_near_sing  rank=3  elapsed=0.00s
+  B rows=[[2, 0, 0], [0, 1, 0], [0, 0, 1]]  D rows=[[25, 25, 0], [25, 26, 0], [0, 0, 1]]  t_c=[1, 0, 0]
+  bitlen: B=2 D=5 H=7 Hred=5 U=2 A_z=2 A_amb=2 t_c=1
+  LLL: loops=7 swaps=4 size_red=3; |A|=14 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     19      0        38    2    6
+    3:    7     17     87      4       538    4   14
+  Prefix totals: queries=22 scales=106 descents=4 checks=576 tie_classes=6
+  SHIFT h=0 t=[0, 0, 0] (bits=0):
+    reference: R2=27 points=55 enum_nodes=68 parities=8 ties_ref=21 global_min=0
+    seed: z=(0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=27 settled=27 relax=378 pushes=31 updates=30 stale=4 dup_settled=189 dup_nonimprove=159 max_pq=24
+    verify: mismatches=0 tied_found=21 ties_ref=21 twoV_viol=0 uniq_viol=0 buckets=8 first=None
+  SHIFT h=c t=[1, 0, 0] (bits=1):
+    reference: R2=26 points=52 enum_nodes=64 parities=8 ties_ref=12 global_min=1
+    seed: z=(0, -1, 0) norm=1 scales=5 descents=1 checks=77
+    dijkstra: nodes=27 settled=27 relax=378 pushes=30 updates=29 stale=3 dup_settled=189 dup_nonimprove=160 max_pq=24
+    verify: mismatches=0 tied_found=12 ties_ref=12 twoV_viol=0 uniq_viol=0 buckets=8 first=None
+
+[CASE] r4_Z_unimod  rank=4  elapsed=0.02s
+  B rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  D rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  t_c=[1, 0, 0, 0]
+  bitlen: B=1 D=1 H=1 Hred=1 U=1 A_z=1 A_amb=1 t_c=1
+  LLL: loops=3 swaps=0 size_red=0; |A|=30 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+    4:   15     53    221      0      3094    8   30
+  Prefix totals: queries=75 scales=302 descents=0 checks=3512 tie_classes=14
+  SHIFT h=0 t=[0, 0, 0, 0] (bits=0):
+    reference: R2=4 points=89 enum_nodes=141 parities=16 ties_ref=81 global_min=0
+    seed: z=(0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=109 updates=108 stale=28 dup_settled=1215 dup_nonimprove=1107 max_pq=90
+    verify: mismatches=0 tied_found=81 ties_ref=81 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+  SHIFT h=c t=[1, 0, 0, 0] (bits=1):
+    reference: R2=4 points=89 enum_nodes=141 parities=16 ties_ref=81 global_min=0
+    seed: z=(-1, 0, 0, 0) norm=0 scales=3 descents=1 checks=91
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=109 updates=108 stale=28 dup_settled=1215 dup_nonimprove=1107 max_pq=90
+    verify: mismatches=0 tied_found=81 ties_ref=81 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+
+[CASE] r4_2I_deep  rank=4  elapsed=0.02s
+  B rows=[[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]]  D rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  t_c=[5, 5, 5, 5]
+  bitlen: B=2 D=1 H=3 Hred=3 U=1 A_z=1 A_amb=2 t_c=3
+  LLL: loops=3 swaps=0 size_red=0; |A|=30 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      0        40    2    6
+    3:    7     17     76      0       456    4   14
+    4:   15     53    251      0      3514    8   30
+  Prefix totals: queries=75 scales=347 descents=0 checks=4010 tie_classes=14
+  SHIFT h=0 t=[0, 0, 0, 0] (bits=0):
+    reference: R2=16 points=89 enum_nodes=141 parities=16 ties_ref=81 global_min=0
+    seed: z=(0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=109 updates=108 stale=28 dup_settled=1215 dup_nonimprove=1107 max_pq=90
+    verify: mismatches=0 tied_found=81 ties_ref=81 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+  SHIFT h=c t=[5, 5, 5, 5] (bits=3):
+    reference: R2=4 points=16 enum_nodes=31 parities=16 ties_ref=16 global_min=4
+    seed: z=(-2, -2, -2, -2) norm=4 scales=6 descents=8 checks=236
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=81 updates=80 stale=0 dup_settled=1215 dup_nonimprove=1135 max_pq=72
+    verify: mismatches=0 tied_found=16 ties_ref=16 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+
+[CASE] r4_Droot  rank=4  elapsed=0.02s
+  B rows=[[1, 0, 0, 0], [-1, 1, 0, 0], [0, -1, 1, 1], [0, 0, -1, 1]]  D rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  t_c=[1, 0, 0, 0]
+  bitlen: B=1 D=1 H=2 Hred=2 U=1 A_z=2 A_amb=2 t_c=1
+  LLL: loops=3 swaps=0 size_red=2; |A|=30 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      1        41    2    6
+    3:    7     17     72      7       451    4   14
+    4:   15     53    240     52      3634    9   30
+  Prefix totals: queries=75 scales=332 descents=60 checks=4126 tie_classes=15
+  SHIFT h=0 t=[0, 0, 0, 0] (bits=0):
+    reference: R2=4 points=49 enum_nodes=95 parities=16 ties_ref=49 global_min=0
+    seed: z=(0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=84 updates=83 stale=3 dup_settled=1215 dup_nonimprove=1132 max_pq=75
+    verify: mismatches=0 tied_found=49 ties_ref=49 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+  SHIFT h=c t=[1, 0, 0, 0] (bits=1):
+    reference: R2=3 points=40 enum_nodes=77 parities=16 ties_ref=40 global_min=1
+    seed: z=(0, 0, 0, 0) norm=1 scales=3 descents=0 checks=90
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=81 updates=80 stale=0 dup_settled=1215 dup_nonimprove=1135 max_pq=73
+    verify: mismatches=0 tied_found=40 ties_ref=40 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+
+[CASE] r4_near_sing  rank=4  elapsed=0.03s
+  B rows=[[2, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  D rows=[[16, 16, 0, 0], [16, 17, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  t_c=[1, 0, 0, 0]
+  bitlen: B=2 D=5 H=7 Hred=5 U=2 A_z=2 A_amb=2 t_c=1
+  LLL: loops=12 swaps=6 size_red=3; |A|=30 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     72      0       432    4   14
+    4:   15     53    286     24      4188    8   30
+  Prefix totals: queries=75 scales=375 descents=24 checks=4654 tie_classes=14
+  SHIFT h=0 t=[0, 0, 0, 0] (bits=0):
+    reference: R2=19 points=205 enum_nodes=259 parities=16 ties_ref=63 global_min=0
+    seed: z=(0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=106 updates=105 stale=25 dup_settled=1215 dup_nonimprove=1110 max_pq=84
+    verify: mismatches=0 tied_found=63 ties_ref=63 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+  SHIFT h=c t=[1, 0, 0, 0] (bits=1):
+    reference: R2=18 points=190 enum_nodes=238 parities=16 ties_ref=36 global_min=1
+    seed: z=(0, -1, 0, 0) norm=1 scales=5 descents=1 checks=165
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=102 updates=101 stale=21 dup_settled=1215 dup_nonimprove=1114 max_pq=85
+    verify: mismatches=0 tied_found=36 ties_ref=36 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+
+[CASE] r5_Z_unimod  rank=5  elapsed=0.14s
+  B rows=[[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]  D rows=[[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=1 Hred=1 U=1 A_z=1 A_amb=1 t_c=1
+  LLL: loops=4 swaps=0 size_red=0; |A|=62 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+    4:   15     53    221      0      3094    8   30
+    5:   31    171    770      0     23100   16   62
+  Prefix totals: queries=246 scales=1072 descents=0 checks=26612 tie_classes=30
+  SHIFT h=0 t=[0, 0, 0, 0, 0] (bits=0):
+    reference: R2=5 points=333 enum_nodes=554 parities=32 ties_ref=243 global_min=0
+    seed: z=(0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=243 settled=243 relax=15066 pushes=358 updates=357 stale=115 dup_settled=7533 dup_nonimprove=7176 max_pq=311
+    verify: mismatches=0 tied_found=243 ties_ref=243 twoV_viol=0 uniq_viol=0 buckets=32 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0] (bits=1):
+    reference: R2=5 points=333 enum_nodes=554 parities=32 ties_ref=243 global_min=0
+    seed: z=(-1, 0, 0, 0, 0) norm=0 scales=3 descents=1 checks=187
+    dijkstra: nodes=243 settled=243 relax=15066 pushes=358 updates=357 stale=115 dup_settled=7533 dup_nonimprove=7176 max_pq=311
+    verify: mismatches=0 tied_found=243 ties_ref=243 twoV_viol=0 uniq_viol=0 buckets=32 first=None
+
+[CASE] r5_2I_deep  rank=5  elapsed=0.10s
+  B rows=[[2, 0, 0, 0, 0], [0, 2, 0, 0, 0], [0, 0, 2, 0, 0], [0, 0, 0, 2, 0], [0, 0, 0, 0, 2]]  D rows=[[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]  t_c=[5, 5, 5, 5, 5]
+  bitlen: B=2 D=1 H=3 Hred=3 U=1 A_z=1 A_amb=2 t_c=3
+  LLL: loops=4 swaps=0 size_red=0; |A|=62 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      0        40    2    6
+    3:    7     17     76      0       456    4   14
+    4:   15     53    251      0      3514    8   30
+    5:   31    171    899      0     26970   16   62
+  Prefix totals: queries=246 scales=1246 descents=0 checks=30980 tie_classes=30
+  SHIFT h=0 t=[0, 0, 0, 0, 0] (bits=0):
+    reference: R2=20 points=333 enum_nodes=554 parities=32 ties_ref=243 global_min=0
+    seed: z=(0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=243 settled=243 relax=15066 pushes=358 updates=357 stale=115 dup_settled=7533 dup_nonimprove=7176 max_pq=311
+    verify: mismatches=0 tied_found=243 ties_ref=243 twoV_viol=0 uniq_viol=0 buckets=32 first=None
+  SHIFT h=c t=[5, 5, 5, 5, 5] (bits=3):
+    reference: R2=5 points=32 enum_nodes=63 parities=32 ties_ref=32 global_min=5
+    seed: z=(-2, -2, -2, -2, -2) norm=5 scales=6 descents=10 checks=491
+    dijkstra: nodes=243 settled=243 relax=15066 pushes=243 updates=242 stale=0 dup_settled=7533 dup_nonimprove=7291 max_pq=226
+    verify: mismatches=0 tied_found=32 ties_ref=32 twoV_viol=0 uniq_viol=0 buckets=32 first=None
+
+[CASE] r5_Droot  rank=5  elapsed=0.10s
+  B rows=[[1, 0, 0, 0, 0], [-1, 1, 0, 0, 0], [0, -1, 1, 0, 0], [0, 0, -1, 1, 1], [0, 0, 0, -1, 1]]  D rows=[[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=2 Hred=2 U=1 A_z=2 A_amb=2 t_c=1
+  LLL: loops=4 swaps=0 size_red=5; |A|=62 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      1        41    2    6
+    3:    7     17     72      7       451    4   14
+    4:   15     53    238     41      3495    8   30
+    5:   31    171    833    357     27892   21   62
+  Prefix totals: queries=246 scales=1163 descents=406 checks=31879 tie_classes=35
+  SHIFT h=0 t=[0, 0, 0, 0, 0] (bits=0):
+    reference: R2=6 points=371 enum_nodes=626 parities=32 ties_ref=131 global_min=0
+    seed: z=(0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=243 settled=243 relax=15066 pushes=259 updates=258 stale=16 dup_settled=7533 dup_nonimprove=7275 max_pq=230
+    verify: mismatches=0 tied_found=131 ties_ref=131 twoV_viol=0 uniq_viol=0 buckets=32 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0] (bits=1):
+    reference: R2=5 points=202 enum_nodes=381 parities=32 ties_ref=122 global_min=1
+    seed: z=(0, 0, 0, 0, 0) norm=1 scales=3 descents=0 checks=186
+    dijkstra: nodes=243 settled=243 relax=15066 pushes=249 updates=248 stale=6 dup_settled=7533 dup_nonimprove=7285 max_pq=227
+    verify: mismatches=0 tied_found=122 ties_ref=122 twoV_viol=0 uniq_viol=0 buckets=32 first=None
+
+[CASE] r5_near_sing  rank=5  elapsed=0.12s
+  B rows=[[2, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]  D rows=[[9, 9, 0, 0, 0], [9, 10, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0]
+  bitlen: B=2 D=4 H=6 Hred=4 U=2 A_z=2 A_amb=2 t_c=1
+  LLL: loops=17 swaps=8 size_red=3; |A|=62 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+    4:   15     53    239      0      3346    8   30
+    5:   31    171    971    118     30971   16   62
+  Prefix totals: queries=246 scales=1291 descents=118 checks=34735 tie_classes=30
+  SHIFT h=0 t=[0, 0, 0, 0, 0] (bits=0):
+    reference: R2=13 points=557 enum_nodes=740 parities=32 ties_ref=189 global_min=0
+    seed: z=(0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=243 settled=243 relax=15066 pushes=357 updates=356 stale=114 dup_settled=7533 dup_nonimprove=7177 max_pq=289
+    verify: mismatches=0 tied_found=189 ties_ref=189 twoV_viol=0 uniq_viol=0 buckets=32 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0] (bits=1):
+    reference: R2=12 points=450 enum_nodes=596 parities=32 ties_ref=108 global_min=1
+    seed: z=(0, -1, 0, 0, 0) norm=1 scales=4 descents=1 checks=279
+    dijkstra: nodes=243 settled=243 relax=15066 pushes=342 updates=341 stale=99 dup_settled=7533 dup_nonimprove=7192 max_pq=294
+    verify: mismatches=0 tied_found=108 ties_ref=108 twoV_viol=0 uniq_viol=0 buckets=32 first=None
+
+[CASE] r6_Z_unimod  rank=6  elapsed=0.68s
+  B rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  D rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=1 Hred=1 U=1 A_z=1 A_amb=1 t_c=1
+  LLL: loops=5 swaps=0 size_red=0; |A|=126 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+    4:   15     53    221      0      3094    8   30
+    5:   31    171    770      0     23100   16   62
+    6:   63    473   2261      0    140182   32  126
+  Prefix totals: queries=719 scales=3333 descents=0 checks=166794 tie_classes=62
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=6 points=1341 enum_nodes=2255 parities=64 ties_ref=729 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=729 settled=729 relax=91854 pushes=1170 updates=1169 stale=441 dup_settled=45927 dup_nonimprove=44758 max_pq=1048
+    verify: mismatches=0 tied_found=729 ties_ref=729 twoV_viol=0 uniq_viol=0 buckets=64 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0, 0] (bits=1):
+    reference: R2=6 points=1341 enum_nodes=2255 parities=64 ties_ref=729 global_min=0
+    seed: z=(-1, 0, 0, 0, 0, 0) norm=0 scales=3 descents=1 checks=379
+    dijkstra: nodes=729 settled=729 relax=91854 pushes=1170 updates=1169 stale=441 dup_settled=45927 dup_nonimprove=44758 max_pq=1048
+    verify: mismatches=0 tied_found=729 ties_ref=729 twoV_viol=0 uniq_viol=0 buckets=64 first=None
+
+[CASE] r6_2I_deep  rank=6  elapsed=0.44s
+  B rows=[[2, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0], [0, 0, 2, 0, 0, 0], [0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 2]]  D rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  t_c=[5, 5, 5, 5, 5, 5]
+  bitlen: B=2 D=1 H=3 Hred=3 U=1 A_z=1 A_amb=2 t_c=3
+  LLL: loops=5 swaps=0 size_red=0; |A|=126 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      0        40    2    6
+    3:    7     17     76      0       456    4   14
+    4:   15     53    251      0      3514    8   30
+    5:   31    171    899      0     26970   16   62
+    6:   63    473   2602      0    161324   32  126
+  Prefix totals: queries=719 scales=3848 descents=0 checks=192304 tie_classes=62
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=24 points=1341 enum_nodes=2255 parities=64 ties_ref=729 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=729 settled=729 relax=91854 pushes=1170 updates=1169 stale=441 dup_settled=45927 dup_nonimprove=44758 max_pq=1048
+    verify: mismatches=0 tied_found=729 ties_ref=729 twoV_viol=0 uniq_viol=0 buckets=64 first=None
+  SHIFT h=c t=[5, 5, 5, 5, 5, 5] (bits=3):
+    reference: R2=6 points=64 enum_nodes=127 parities=64 ties_ref=64 global_min=6
+    seed: z=(-2, -2, -2, -2, -2, -2) norm=6 scales=6 descents=12 checks=1002
+    dijkstra: nodes=729 settled=729 relax=91854 pushes=729 updates=728 stale=0 dup_settled=45927 dup_nonimprove=45199 max_pq=696
+    verify: mismatches=0 tied_found=64 ties_ref=64 twoV_viol=0 uniq_viol=0 buckets=64 first=None
+
+[CASE] r6_Droot  rank=6  elapsed=0.41s
+  B rows=[[1, 0, 0, 0, 0, 0], [-1, 1, 0, 0, 0, 0], [0, -1, 1, 0, 0, 0], [0, 0, -1, 1, 0, 0], [0, 0, 0, -1, 1, 1], [0, 0, 0, 0, -1, 1]]  D rows=[[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=2 Hred=2 U=2 A_z=3 A_amb=2 t_c=1
+  LLL: loops=7 swaps=1 size_red=13; |A|=126 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      1        41    2    6
+    3:    7     17     72      7       451    4   14
+    4:   15     53    238     41      3495    8   30
+    5:   31    171    833    357     27892   21   62
+    6:   63    473   2459   1050    168558   33  126
+  Prefix totals: queries=719 scales=3622 descents=1456 checks=200437 tie_classes=68
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=6 points=857 enum_nodes=1577 parities=64 ties_ref=377 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=729 settled=729 relax=91854 pushes=760 updates=759 stale=31 dup_settled=45927 dup_nonimprove=45168 max_pq=699
+    verify: mismatches=0 tied_found=377 ties_ref=377 twoV_viol=0 uniq_viol=0 buckets=64 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0, 0] (bits=1):
+    reference: R2=5 points=484 enum_nodes=964 parities=64 ties_ref=364 global_min=1
+    seed: z=(0, 0, 0, 0, 0, 0) norm=1 scales=3 descents=0 checks=378
+    dijkstra: nodes=729 settled=729 relax=91854 pushes=757 updates=756 stale=28 dup_settled=45927 dup_nonimprove=45171 max_pq=692
+    verify: mismatches=0 tied_found=364 ties_ref=364 twoV_viol=0 uniq_viol=0 buckets=64 first=None
+
+[CASE] r6_near_sing  rank=6  elapsed=0.57s
+  B rows=[[2, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  D rows=[[9, 9, 0, 0, 0, 0], [9, 10, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0]
+  bitlen: B=2 D=4 H=6 Hred=4 U=2 A_z=2 A_amb=2 t_c=1
+  LLL: loops=22 swaps=10 size_red=3; |A|=126 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+    4:   15     53    221      0      3094    8   30
+    5:   31    171    866      0     25980   16   62
+    6:   63    473   2852    396    189322   32  126
+  Prefix totals: queries=719 scales=4020 descents=396 checks=218814 tie_classes=62
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=14 points=2559 enum_nodes=3459 parities=64 ties_ref=567 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=729 settled=729 relax=91854 pushes=1186 updates=1185 stale=457 dup_settled=45927 dup_nonimprove=44742 max_pq=981
+    verify: mismatches=0 tied_found=567 ties_ref=567 twoV_viol=0 uniq_viol=0 buckets=64 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0, 0] (bits=1):
+    reference: R2=13 points=1882 enum_nodes=2558 parities=64 ties_ref=324 global_min=1
+    seed: z=(0, -1, 0, 0, 0, 0) norm=1 scales=4 descents=1 checks=567
+    dijkstra: nodes=729 settled=729 relax=91854 pushes=1137 updates=1136 stale=408 dup_settled=45927 dup_nonimprove=44791 max_pq=995
+    verify: mismatches=0 tied_found=324 ties_ref=324 twoV_viol=0 uniq_viol=0 buckets=64 first=None
+
+[CASE] r7_Z_unimod  rank=7  elapsed=3.40s
+  B rows=[[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]]  D rows=[[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=1 Hred=1 U=1 A_z=1 A_amb=1 t_c=1
+  LLL: loops=6 swaps=0 size_red=0; |A|=254 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+    4:   15     53    221      0      3094    8   30
+    5:   31    171    770      0     23100   16   62
+    6:   63    473   2261      0    140182   32  126
+    7:  127   1461   7614      0    959364   64  254
+  Prefix totals: queries=2180 scales=10947 descents=0 checks=1126158 tie_classes=126
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=7 points=5449 enum_nodes=9048 parities=128 ties_ref=2187 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=2187 settled=2187 relax=555498 pushes=3804 updates=3803 stale=1617 dup_settled=277749 dup_nonimprove=273946 max_pq=3475
+    verify: mismatches=0 tied_found=2187 ties_ref=2187 twoV_viol=0 uniq_viol=0 buckets=128 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0, 0, 0] (bits=1):
+    reference: R2=7 points=5449 enum_nodes=9048 parities=128 ties_ref=2187 global_min=0
+    seed: z=(-1, 0, 0, 0, 0, 0, 0) norm=0 scales=3 descents=1 checks=763
+    dijkstra: nodes=2187 settled=2187 relax=555498 pushes=3804 updates=3803 stale=1617 dup_settled=277749 dup_nonimprove=273946 max_pq=3475
+    verify: mismatches=0 tied_found=2187 ties_ref=2187 twoV_viol=0 uniq_viol=0 buckets=128 first=None
+
+[CASE] r7_2I_deep  rank=7  elapsed=2.36s
+  B rows=[[2, 0, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0, 0], [0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 2]]  D rows=[[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]]  t_c=[5, 5, 5, 5, 5, 5, 5]
+  bitlen: B=2 D=1 H=3 Hred=3 U=1 A_z=1 A_amb=2 t_c=3
+  LLL: loops=6 swaps=0 size_red=0; |A|=254 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      0        40    2    6
+    3:    7     17     76      0       456    4   14
+    4:   15     53    251      0      3514    8   30
+    5:   31    171    899      0     26970   16   62
+    6:   63    473   2602      0    161324   32  126
+    7:  127   1461   8838      0   1113588   64  254
+  Prefix totals: queries=2180 scales=12686 descents=0 checks=1305892 tie_classes=126
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=28 points=5449 enum_nodes=9048 parities=128 ties_ref=2187 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=2187 settled=2187 relax=555498 pushes=3804 updates=3803 stale=1617 dup_settled=277749 dup_nonimprove=273946 max_pq=3475
+    verify: mismatches=0 tied_found=2187 ties_ref=2187 twoV_viol=0 uniq_viol=0 buckets=128 first=None
+  SHIFT h=c t=[5, 5, 5, 5, 5, 5, 5] (bits=3):
+    reference: R2=7 points=128 enum_nodes=255 parities=128 ties_ref=128 global_min=7
+    seed: z=(-2, -2, -2, -2, -2, -2, -2) norm=7 scales=6 descents=14 checks=2025
+    dijkstra: nodes=2187 settled=2187 relax=555498 pushes=2187 updates=2186 stale=0 dup_settled=277749 dup_nonimprove=275563 max_pq=2122
+    verify: mismatches=0 tied_found=128 ties_ref=128 twoV_viol=0 uniq_viol=0 buckets=128 first=None
+
+[CASE] r7_Droot  rank=7  elapsed=2.35s
+  B rows=[[1, 0, 0, 0, 0, 0, 0], [-1, 1, 0, 0, 0, 0, 0], [0, -1, 1, 0, 0, 0, 0], [0, 0, -1, 1, 0, 0, 0], [0, 0, 0, -1, 1, 0, 0], [0, 0, 0, 0, -1, 1, 1], [0, 0, 0, 0, 0, -1, 1]]  D rows=[[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=2 Hred=2 U=2 A_z=3 A_amb=2 t_c=1
+  LLL: loops=10 swaps=2 size_red=17; |A|=254 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      1        41    2    6
+    3:    7     17     72      7       451    4   14
+    4:   15     53    238     41      3495    8   30
+    5:   31    171    833    357     27892   21   62
+    6:   63    473   2459   1050    168558   33  126
+    7:  127   1461   8148   4621   1102260   65  254
+  Prefix totals: queries=2180 scales=11770 descents=6077 checks=1302697 tie_classes=133
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=8 points=5391 enum_nodes=9400 parities=128 ties_ref=1107 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=2187 settled=2187 relax=555498 pushes=2426 updates=2425 stale=239 dup_settled=277749 dup_nonimprove=275324 max_pq=2265
+    verify: mismatches=0 tied_found=1107 ties_ref=1107 twoV_viol=0 uniq_viol=0 buckets=128 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0, 0, 0] (bits=1):
+    reference: R2=7 points=3502 enum_nodes=6369 parities=128 ties_ref=1094 global_min=1
+    seed: z=(0, 0, 0, 0, 0, 0, 0) norm=1 scales=3 descents=0 checks=762
+    dijkstra: nodes=2187 settled=2187 relax=555498 pushes=2400 updates=2399 stale=213 dup_settled=277749 dup_nonimprove=275350 max_pq=2239
+    verify: mismatches=0 tied_found=1094 ties_ref=1094 twoV_viol=0 uniq_viol=0 buckets=128 first=None
+
+[CASE] r7_near_sing  rank=7  elapsed=2.76s
+  B rows=[[2, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]]  D rows=[[9, 9, 0, 0, 0, 0, 0], [9, 10, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0, 0]
+  bitlen: B=2 D=4 H=6 Hred=4 U=2 A_z=2 A_amb=2 t_c=1
+  LLL: loops=27 swaps=12 size_red=3; |A|=254 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+    4:   15     53    221      0      3094    8   30
+    5:   31    171    770      0     23100   16   62
+    6:   63    473   2517      0    156054   32  126
+    7:  127   1461   9557   1750   1315323   64  254
+  Prefix totals: queries=2180 scales=13146 descents=1750 checks=1497989 tie_classes=126
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=15 points=11441 enum_nodes=15652 parities=128 ties_ref=1701 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=2187 settled=2187 relax=555498 pushes=3903 updates=3902 stale=1716 dup_settled=277749 dup_nonimprove=273847 max_pq=3298
+    verify: mismatches=0 tied_found=1701 ties_ref=1701 twoV_viol=0 uniq_viol=0 buckets=128 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0, 0, 0] (bits=1):
+    reference: R2=14 points=8222 enum_nodes=11468 parities=128 ties_ref=972 global_min=1
+    seed: z=(0, -1, 0, 0, 0, 0, 0) norm=1 scales=4 descents=1 checks=1143
+    dijkstra: nodes=2187 settled=2187 relax=555498 pushes=3747 updates=3746 stale=1560 dup_settled=277749 dup_nonimprove=274003 max_pq=3350
+    verify: mismatches=0 tied_found=972 ties_ref=972 twoV_viol=0 uniq_viol=0 buckets=128 first=None
+
+[CASE] r8_2I_deep  rank=8  elapsed=13.03s
+  B rows=[[2, 0, 0, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0, 0, 0], [0, 0, 2, 0, 0, 0, 0, 0], [0, 0, 0, 2, 0, 0, 0, 0], [0, 0, 0, 0, 2, 0, 0, 0], [0, 0, 0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 0, 0, 2]]  D rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  t_c=[5, 5, 5, 5, 5, 5, 5, 5]
+  bitlen: B=2 D=1 H=3 Hred=3 U=1 A_z=1 A_amb=2 t_c=3
+  LLL: loops=7 swaps=0 size_red=0; |A|=510 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      0        40    2    6
+    3:    7     17     76      0       456    4   14
+    4:   15     53    251      0      3514    8   30
+    5:   31    171    899      0     26970   16   62
+    6:   63    473   2602      0    161324   32  126
+    7:  127   1461   8838      0   1113588   64  254
+    8:  255   3953  24949      0   6337046  128  510
+  Prefix totals: queries=6133 scales=37635 descents=0 checks=7642938 tie_classes=254
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=32 points=21697 enum_nodes=35449 parities=256 ties_ref=6561 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=6561 settled=6561 relax=3346110 pushes=12309 updates=12308 stale=5748 dup_settled=1673055 dup_nonimprove=1660747 max_pq=11535
+    verify: mismatches=0 tied_found=6561 ties_ref=6561 twoV_viol=0 uniq_viol=0 buckets=256 first=None
+  SHIFT h=c t=[5, 5, 5, 5, 5, 5, 5, 5] (bits=3):
+    reference: R2=8 points=256 enum_nodes=511 parities=256 ties_ref=256 global_min=8
+    seed: z=(-2, -2, -2, -2, -2, -2, -2, -2) norm=8 scales=6 descents=16 checks=4072
+    dijkstra: nodes=6561 settled=6561 relax=3346110 pushes=6561 updates=6560 stale=0 dup_settled=1673055 dup_nonimprove=1666495 max_pq=6432
+    verify: mismatches=0 tied_found=256 ties_ref=256 twoV_viol=0 uniq_viol=0 buckets=256 first=None
+
+[CASE] r8_Droot  rank=8  elapsed=13.88s
+  B rows=[[1, 0, 0, 0, 0, 0, 0, 0], [-1, 1, 0, 0, 0, 0, 0, 0], [0, -1, 1, 0, 0, 0, 0, 0], [0, 0, -1, 1, 0, 0, 0, 0], [0, 0, 0, -1, 1, 0, 0, 0], [0, 0, 0, 0, -1, 1, 0, 0], [0, 0, 0, 0, 0, -1, 1, 1], [0, 0, 0, 0, 0, 0, -1, 1]]  D rows=[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0, 0, 0]
+  bitlen: B=1 D=1 H=2 Hred=2 U=2 A_z=3 A_amb=2 t_c=1
+  LLL: loops=13 swaps=3 size_red=21; |A|=510 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     20      1        41    2    6
+    3:    7     17     72      7       451    4   14
+    4:   15     53    238     41      3495    8   30
+    5:   31    171    833    357     27892   21   62
+    6:   63    473   2459   1050    168558   33  126
+    7:  127   1461   8148   4621   1102260   65  254
+    8:  255   3953  23541  13931   6211858  129  510
+  Prefix totals: queries=6133 scales=35311 descents=20008 checks=7514555 tie_classes=262
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=8 points=13713 enum_nodes=24919 parities=256 ties_ref=3297 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=6561 settled=6561 relax=3346110 pushes=7527 updates=7526 stale=966 dup_settled=1673055 dup_nonimprove=1665529 max_pq=7009
+    verify: mismatches=0 tied_found=3297 ties_ref=3297 twoV_viol=0 uniq_viol=0 buckets=256 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0, 0, 0, 0] (bits=1):
+    reference: R2=7 points=7984 enum_nodes=15380 parities=256 ties_ref=3280 global_min=1
+    seed: z=(0, 0, 0, 0, 0, 0, 0, 0) norm=1 scales=3 descents=0 checks=1530
+    dijkstra: nodes=6561 settled=6561 relax=3346110 pushes=7504 updates=7503 stale=943 dup_settled=1673055 dup_nonimprove=1665552 max_pq=7106
+    verify: mismatches=0 tied_found=3280 ties_ref=3280 twoV_viol=0 uniq_viol=0 buckets=256 first=None
+
+[CASE] r8_near_sing  rank=8  elapsed=16.76s
+  B rows=[[2, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  D rows=[[4, 4, 0, 0, 0, 0, 0, 0], [4, 5, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 1]]  t_c=[1, 0, 0, 0, 0, 0, 0, 0]
+  bitlen: B=2 D=3 H=5 Hred=3 U=2 A_z=2 A_amb=2 t_c=1
+  LLL: loops=31 swaps=13 size_red=2; |A|=510 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     17      0        34    2    6
+    3:    7     17     64      0       384    4   14
+    4:   15     53    221      0      3094    8   30
+    5:   31    171    770      0     23100   16   62
+    6:   63    473   2261      0    140182   32  126
+    7:  127   1461   8788      0   1107288   64  254
+    8:  255   3953  24748   5420   6977138  128  510
+  Prefix totals: queries=6133 scales=36869 descents=5420 checks=8251220 tie_classes=254
+  SHIFT h=0 t=[0, 0, 0, 0, 0, 0, 0, 0] (bits=0):
+    reference: R2=11 points=18123 enum_nodes=27723 parities=256 ties_ref=5103 global_min=0
+    seed: z=(0, 0, 0, 0, 0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=6561 settled=6561 relax=3346110 pushes=12648 updates=12647 stale=6087 dup_settled=1673055 dup_nonimprove=1660408 max_pq=11279
+    verify: mismatches=0 tied_found=5103 ties_ref=5103 twoV_viol=0 uniq_viol=0 buckets=256 first=None
+  SHIFT h=c t=[1, 0, 0, 0, 0, 0, 0, 0] (bits=1):
+    reference: R2=10 points=11394 enum_nodes=17619 parities=256 ties_ref=2916 global_min=1
+    seed: z=(-1, 1, 0, 0, 0, 0, 0, 0) norm=1 scales=4 descents=1 checks=2168
+    dijkstra: nodes=6561 settled=6561 relax=3346110 pushes=11862 updates=11861 stale=5301 dup_settled=1673055 dup_nonimprove=1661194 max_pq=10949
+    verify: mismatches=0 tied_found=2916 ties_ref=2916 twoV_viol=0 uniq_viol=0 buckets=256 first=None
+
+[CASE] r4_rational_norm  rank=4  elapsed=0.01s
+  B rows=[[2, 0, 0, 0], [-2, 2, 0, 0], [0, -2, 2, 2], [0, 0, -2, 2]]  D rows=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]  t_c=[2, 0, 0, 0]
+  bitlen: B=2 D=1 H=4 Hred=4 U=1 A_z=2 A_amb=3 t_c=2
+  LLL: loops=3 swaps=0 size_red=2; |A|=30 A_ref_ok=True
+  Prefix levels (level: classes queries scales descents checks ties list_size):
+    1:    1      0      0      0         0    0    2
+    2:    3      5     21      1        43    2    6
+    3:    7     17     80      7       499    4   14
+    4:   15     53    275     52      4124    9   30
+  Prefix totals: queries=75 scales=376 descents=60 checks=4666 tie_classes=15
+  SHIFT h=0 t=[0, 0, 0, 0] (bits=0):
+    reference: R2=16 points=49 enum_nodes=95 parities=16 ties_ref=49 global_min=0
+    seed: z=(0, 0, 0, 0) norm=0 scales=0 descents=0 checks=0
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=84 updates=83 stale=3 dup_settled=1215 dup_nonimprove=1132 max_pq=75
+    verify: mismatches=0 tied_found=49 ties_ref=49 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+  SHIFT h=c t=[2, 0, 0, 0] (bits=2):
+    reference: R2=12 points=40 enum_nodes=77 parities=16 ties_ref=40 global_min=4
+    seed: z=(0, 0, 0, 0) norm=4 scales=4 descents=0 checks=120
+    dijkstra: nodes=81 settled=81 relax=2430 pushes=81 updates=80 stale=0 dup_settled=1215 dup_nonimprove=1135 max_pq=73
+    verify: mismatches=0 tied_found=40 ties_ref=40 twoV_viol=0 uniq_viol=0 buckets=16 first=None
+
+========================================================================================
+PART 2. Proved vs empirical exponential bases and full cost ledger
+========================================================================================
+Symbols: r = lattice rank (r=2s in MachineFi Theorem 2(ii)).
+Proved conditional (given A(Lambda) and one seed per shift h in {0,c}):
+  Dijkstra nodes 3^r, edges |A|=2(2^r-1)<2^{r+1}.
+  Relaxations < 2*3^r*2^r = 2*6^r; heap ops O(log 3^r)=O(r) comparisons;
+  space O(3^r) coset records; output tied minimizers <= 2*3^r (one per coset/h);
+  arithmetic on polynomial bit length => O(6^r * poly(L)) time, O(3^r * poly(L)) space.
+  One seed CV query per shift h=c0: <= 3^r descents/scale * |A|<2^{r+1} scans
+  * O(L) scales = O(6^r * poly(L)), still same base 6; h=0 seed is z=0.
+Proved upper bound for building A(Lambda) from scratch by Zhang prefix-LLL/Voronoi:
+  Q_i <= 2^i*(2^{i/2}+1) targets at prefix i; each target CV query in rank i-1
+  uses <=3^{i-1} descents/scale * |A_{i-1}|<2^i entries/scan * O(L) scales.
+  Total <= O(L * sum_i 2^i*2^{i/2}*3^{i-1}*2^i) = O(L * (6*2^{3/2})^r)
+  = O(L * 16.970563^r) = O(L * 2^{4.084963 r}) > 6^r = 2^{2.584963 r}.
+Empirical counts below are actual operations on deterministic small exact cases;
+they are not a proof of a lower bound or of an asymptotic constant.
+
+Per-rank empirical totals (sum over cases at that rank):
+  rank cases prefix_queries prefix_descents prefix_checks dijkstra_relax dijkstra_pushes elapsed_s
+     2     4             20                2           172            432              75      0.01
+       proved: prefix_bound=2^8.170 > claimed 6^r=2^5.170; conditional Dijkstra+seed=O*(6^r)=O*(2^5.170), space O*(3^r)=O*(2^3.170)
+     3     4             88               12          1984           3024             241      0.02
+       proved: prefix_bound=2^12.255 > claimed 6^r=2^7.755; conditional Dijkstra+seed=O*(6^r)=O*(2^7.755), space O*(3^r)=O*(2^4.755)
+       empirical per-case-avg ratio rank 3/2: prefix_queries=4.400 prefix_descents=6.000 prefix_checks=11.535 dijkstra_relax=7.000
+     4     5            375              144         20968          24300             946      0.10
+       proved: prefix_bound=2^16.340 > claimed 6^r=2^10.340; conditional Dijkstra+seed=O*(6^r)=O*(2^10.340), space O*(3^r)=O*(2^6.340)
+       empirical per-case-avg ratio rank 4/3: prefix_queries=3.409 prefix_descents=9.600 prefix_checks=8.455 dijkstra_relax=6.429
+     5     4            984              524        124206         120528            2524      0.46
+       proved: prefix_bound=2^20.425 > claimed 6^r=2^12.925; conditional Dijkstra+seed=O*(6^r)=O*(2^12.925), space O*(3^r)=O*(2^7.925)
+       empirical per-case-avg ratio rank 5/4: prefix_queries=3.280 prefix_descents=4.549 prefix_checks=7.404 dijkstra_relax=6.200
+     6     4           2876             1852        778349         734832            8079      2.11
+       proved: prefix_bound=2^24.510 > claimed 6^r=2^15.510; conditional Dijkstra+seed=O*(6^r)=O*(2^15.510), space O*(3^r)=O*(2^9.510)
+       empirical per-case-avg ratio rank 6/5: prefix_queries=2.923 prefix_descents=3.534 prefix_checks=6.267 dijkstra_relax=6.097
+     7     4           8720             7827       5232736        4443984           26075     10.87
+       proved: prefix_bound=2^28.595 > claimed 6^r=2^18.095; conditional Dijkstra+seed=O*(6^r)=O*(2^18.095), space O*(3^r)=O*(2^11.095)
+       empirical per-case-avg ratio rank 7/6: prefix_queries=3.032 prefix_descents=4.226 prefix_checks=6.723 dijkstra_relax=6.048
+     8     3          18399            25428      23408713       20076660           58411     43.67
+       proved: prefix_bound=2^32.680 > claimed 6^r=2^20.680; conditional Dijkstra+seed=O*(6^r)=O*(2^20.680), space O*(3^r)=O*(2^12.680)
+       empirical per-case-avg ratio rank 8/7: prefix_queries=2.813 prefix_descents=4.332 prefix_checks=5.965 dijkstra_relax=6.024
+
+Totals:
+  cases=28  prefix_queries=31462  prefix_descents=35789  prefix_checks=29567128
+  dijkstra_settled=65736  dijkstra_relax=25403760  tied_minima_found=38917  reference_points=131829
+  verification failures=0
+
+========================================================================================
+PART 3. Rational normalization test and stopping-rule verdict
+========================================================================================
+Rational test F=(1/2)*D4_chain, G=(1/2)I4, c=(1/4)e1:
+  q0=4 (clears F/2,c), g0=2 (clears G); normalized B=2*D4_chain, D=I4, t=2e1.
+  Result row above verifies exact agreement of normalized algorithm/reference.
+
+Stopping rule (C11-13):
+  - Affine seeds share preprocessing: one LLL + one parity list A(Lambda) + prefix
+    hierarchy + one global seed CV for h=c0 (+ known seed 0 for h=0) + mod-3
+    Dijkstra per shift; no multiplicative per-translate full CVP cost.
+  - Conditional on A(Lambda) and seed supplied, all 2*2^r half-translates and all
+    tied minimizers are recovered with proved time O*(6^r) and space O*(3^r).
+  - From scratch, the known Zhang prefix-LLL/Voronoi construction of A(Lambda) has
+    proved upper bound O*(16.9706^r)=O*(2^{4.085 r}), which EXCEEDS the claimed
+    6^r = 2^{2.585 r} budget, and no sharing theorem reducing it below 6^r is known.
+  - Therefore STOP the unconditional fully-charged O*(6^{2s}) complexity claim.
+    Algebraic coset-collapse validity and mod-3 uniqueness are unaffected.
+  - No O(n^(1/3)), practical ECDLP, or leading-constant claim is made.
+
+========================================================================================
+ALL DONE. Deterministic total runtime: 57.24s
+========================================================================================

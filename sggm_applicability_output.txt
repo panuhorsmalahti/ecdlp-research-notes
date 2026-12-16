@@ -1,0 +1,188 @@
+sggm_applicability_toy.py -- deterministic SGGM applicability checks
+Python: 3.13.14; command: python sggm_applicability_toy.py
+Scope: diagnostic finite checks ONLY; not an ECDLP lower bound proof.
+==============================================================================
+SECTION 1: THEOREM 3.2 / B.1 ALGEBRA CHECKS
+==============================================================================
+  Prime-order checks use n = q = N (N prime, listed).
+
+  Exact prime-order RHS: delta(3T+2) + ((3T+1)^2+1)/N
+  N=101, delta=1/101, eps=1/2: first T with RHS>=eps is 2
+    T=0: RHS=4/101 (0.039604)
+    T=1: RHS=22/101 (0.217822)
+    T=2: RHS=58/101 (0.574257)
+    T=3: RHS=112/101 (1.108911)
+  PASS: exact RHS strictly increasing in T>=0 and in delta>=0.
+
+  Explicit constant lower bound check (T>=1):
+    Claim: Adv>=eps implies T >= min{eps/(10 delta), sqrt(eps N/34)}.
+    N=101 delta=1/101: Tcrit=2, explicit_lower_bound=1.2187, check PASS
+    N=101 delta=1/1000: Tcrit=2, explicit_lower_bound=1.2187, check PASS
+    N=101 delta=1/1000000: Tcrit=3, explicit_lower_bound=1.2187, check PASS
+    N=1009 delta=1/1009: Tcrit=7, explicit_lower_bound=3.8520, check PASS
+    N=1009 delta=1/1000: Tcrit=7, explicit_lower_bound=3.8520, check PASS
+    N=1009 delta=1/1000000: Tcrit=8, explicit_lower_bound=3.8520, check PASS
+    N=1000003 delta=1/1000003: Tcrit=236, explicit_lower_bound=121.2680, check PASS
+    N=1000003 delta=1/1000: Tcrit=122, explicit_lower_bound=50.0000, check PASS
+    N=1000003 delta=1/1000000: Tcrit=236, explicit_lower_bound=121.2680, check PASS
+    N=1000000007 delta=1/1000000007: Tcrit=7454, explicit_lower_bound=3834.8250, check PASS
+    N=1000000007 delta=1/1000: Tcrit=166, explicit_lower_bound=50.0000, check PASS
+    N=1000000007 delta=1/1000000: Tcrit=7289, explicit_lower_bound=3834.8250, check PASS
+    N=2305843009213693951 delta=1/2305843009213693951: Tcrit=357913941, explicit_lower_bound=184145203.6243, check PASS
+    N=2305843009213693951 delta=1/1000: Tcrit=166, explicit_lower_bound=50.0000, check PASS
+    N=2305843009213693951 delta=1/1000000: Tcrit=166666, explicit_lower_bound=50000.0000, check PASS
+  Tighter split bound: min{eps/(6 delta)-2/3, (sqrt(eps N/2 -1)-1)/3} check:
+    N=1000003 delta=1/1000: Tcrit=122, split_bound=82.6667 (term1=82.67, term2=166.33) PASS
+    N=1000003 delta=1/1000000: Tcrit=236, split_bound=166.3332 (term1=83332.67, term2=166.33) PASS
+    N=1000000007 delta=1/1000: Tcrit=166, split_bound=82.6667 (term1=82.67, term2=5270.13) PASS
+    N=1000000007 delta=1/1000000: Tcrit=7289, split_bound=5270.1294 (term1=83332.67, term2=5270.13) PASS
+    N=2305843009213693951 delta=1/1000: Tcrit=166, split_bound=82.6667 (term1=82.67, term2=253083374.66) PASS
+    N=2305843009213693951 delta=1/1000000: Tcrit=166666, split_bound=83332.6667 (term1=83332.67, term2=253083374.66) PASS
+
+  Constant-advantage delta threshold at T=ceil(N^(1/3)), eps=1/2:
+    delta_thresh = (eps - ((3T+1)^2+1)/N) / (3T+2)
+    (RHS > eps for delta > delta_thresh: theorem gives no constant-adv bound.)
+    N=1000003 T=101: delta_thresh=1.336339e-03, delta_thresh*T=0.134970, m_thresh=delta*N=1.3363e+03, N/(6T)=1.6502e+03, N^(2/3)=1.0000e+04
+    N=1000000007 T=1001: delta_thresh=1.633864e-04, delta_thresh*T=0.163550, m_thresh=delta*N=1.6339e+05, N/(6T)=1.6650e+05, N^(2/3)=1.0000e+06
+    N=2305843009213693951 T=1321123: delta_thresh=1.261535e-07, delta_thresh*T=0.166664, m_thresh=delta*N=2.9089e+11, N/(6T)=2.9089e+11, N^(2/3)=1.7454e+12
+  PASS: delta threshold behavior matches direct RHS evaluation.
+
+  Composite-order check n=46 q=23 delta=1/5 T=2: RHS=1231/230 (n/q=2 factor present). PASS
+
+  Theorem B.1 algebra proxy (logs hidden): S*T^2/q + delta*T
+    q=1000000007, S=1, delta=1/10000: if T < min(eps/(2 delta)=1666.67, sqrt(eps q/(2S))=12909.94) then proxy < eps
+    PASS: proxy < eps whenever T is below both explicit thresholds (up to the paper's ~O log factors).
+==============================================================================
+SECTION 2: EXACT DEFINITION 3.1 CONSTRAINED-BY-STAR TESTS
+==============================================================================
+  empty star: |L|=5 |Ca|=0 |Cb|=0 |C|=0 delta=0 C=[]
+  identity-only star: |L|=5 |Ca|=1 |Cb|=0 |C|=1 delta=1/5 C=[0]
+  one nonidentity pair 1*2=3: |L|=5 |Ca|=3 |Cb|=1 |C|=4 delta=4/5 C=[0, 1, 2, 3]
+  product equals operand (1*2=1,2*1=1): |L|=5 |Ca|=3 |Cb|=0 |C|=3 delta=3/5 C=[0, 1, 2]
+  asymmetric one-sided 1*2=1: |L|=5 |Ca|=2 |Cb|=0 |C|=2 delta=2/5 C=[0, 1]
+  synthetic-decomp-check: |L|=4 |Ca|=0 |Cb|=0 |C|=0 delta=0 C=[]
+  synthetic-decomp-check: |L|=4 |Ca|=0 |Cb|=0 |C|=0 delta=0 C=[]
+  synthetic-decomp-check: |L|=4 |Ca|=2 |Cb|=3 |C|=4 delta=1 C=[0, 1, 2, 3]
+  synthetic-decomp-check: |L|=4 |Ca|=3 |Cb|=0 |C|=3 delta=3/4 C=[0, 1, 2]
+  synthetic-decomp-check: |L|=4 |Ca|=2 |Cb|=2 |C|=2 delta=1/2 C=[1, 3]
+  synthetic-decomp-check: |L|=4 |Ca|=4 |Cb|=2 |C|=4 delta=1 C=[0, 1, 2, 3]
+  PASS: optimized Def-3.1 decomposition equals naive definition on 6 synthetic stars and all edge cases.
+
+==============================================================================
+SECTION 3: TINY ADDITIVE SMALL-SUM STARS ON Z_N (N PRIME)
+==============================================================================
+  Labels 0..N-1, identity 0, star(0,j)=j, star(i,j)=i+j if i,j>=1
+  and integer sum i+j < B.  Compatibility check: output=(i+j) mod N.
+  PASS: exhaustive enumeration for N in [5, 7, 11, 13, 17, 19, 23, 29, 31], all B=1..N: |C|=1 for B<=2 and |C|=B for 3<=B<=N; formula_ok=True.
+
+  Detailed sample N=31 (q=31), T=4 diagnostic:
+  B  |defined|  |Ca|  |Cb|  |C|  delta      monoid  UF
+   1 |   61 |    1 |    0 |   1 | 1/31      True    True 
+   2 |   61 |    1 |    0 |   1 | 1/31      True    True 
+   3 |   62 |    2 |    1 |   3 | 3/31      True    True 
+   4 |   64 |    3 |    2 |   4 | 4/31      True    True 
+   6 |   71 |    5 |    4 |   6 | 6/31      True    True 
+   8 |   82 |    7 |    6 |   8 | 8/31      True    True 
+  12 |  116 |   11 |   10 |  12 | 12/31     True    True 
+  16 |  166 |   15 |   14 |  16 | 16/31     True    True 
+  20 |  232 |   19 |   18 |  20 | 20/31     True    True 
+  24 |  314 |   23 |   22 |  24 | 24/31     True    True 
+  28 |  412 |   27 |   26 |  28 | 28/31     True    True 
+  31 |  496 |   30 |   29 |  31 | 1         True    True 
+  PASS: additive small-sum stars satisfy monoid axioms and unique factorization (primes are 1 and labels >= B).
+
+  Threshold illustration N=1000003, T=101, eps=1/2:
+    delta_thresh(T=101)=1.336339e-03; B threshold = 1336.3 = O(0.5 N/(3T))
+    B=     10 delta=1.00e-05 RHS=0.0955 <eps
+    B=    100 delta=1.00e-04 RHS=0.1229 <eps
+    B=   1000 delta=1.00e-03 RHS=0.3974 <eps
+    B=   3300 delta=3.30e-03 RHS=1.0989 >=eps (bound vacuous at eps)
+    B=  10000 delta=1.00e-02 RHS=3.1424 >=eps (bound vacuous at eps)
+    B= 100000 delta=1.00e-01 RHS=30.5923 >=eps (bound vacuous at eps)
+
+  Tiny-case bound diagnostic (shows finite-size constants are vacuous; not a practical lower bound):
+    N=5 delta=1/5: RHS(T=0..3)=[0.8, 4.4, 11.6, 22.4]
+    N=5 delta=1/2: RHS(T=0..3)=[1.4, 5.9, 14.0, 25.7]
+    N=5 delta=1: RHS(T=0..3)=[2.4, 8.4, 18.0, 31.2]
+    N=7 delta=1/7: RHS(T=0..3)=[0.5714, 3.1429, 8.2857, 16.0]
+    N=7 delta=1/2: RHS(T=0..3)=[1.2857, 4.9286, 11.1429, 19.9286]
+    N=7 delta=1: RHS(T=0..3)=[2.2857, 7.4286, 15.1429, 25.4286]
+    N=53 delta=1/53: RHS(T=0..3)=[0.0755, 0.4151, 1.0943, 2.1132]
+    N=53 delta=1/2: RHS(T=0..3)=[1.0377, 2.8208, 4.9434, 7.4057]
+    N=53 delta=1: RHS(T=0..3)=[2.0377, 5.3208, 8.9434, 12.9057]
+    N=101 delta=1/101: RHS(T=0..3)=[0.0396, 0.2178, 0.5743, 1.1089]
+    N=101 delta=1/2: RHS(T=0..3)=[1.0198, 2.6683, 4.495, 6.5]
+    N=101 delta=1: RHS(T=0..3)=[2.0198, 5.1683, 8.495, 12.0]
+  Note: for N=53, even delta=1/N has RHS>=1 by T=2; the bound is useless at tiny N beyond T=1.
+
+==============================================================================
+SECTION 4: PAPER MODEL-1 MULTIPLICATIVE SMALL-INTEGER STAR (F_47^*)
+==============================================================================
+  p=47, group order n=p-1=46, largest prime divisor q=23.
+  Star defined on identity row and i*j<=B over integers (no wrap).
+  B   |C|   delta_exact   B/(p-1) upper    monoid  UF
+   1    1   1/46          1/46            True    True 
+   2    1   1/46          1/23            True    True 
+   3    1   1/46          3/46            True    True 
+   4    3   3/46          2/23            True    True 
+   5    3   3/46          5/46            True    True 
+   8    6   3/23          4/23            True    True 
+  10    9   9/46          5/23            True    True 
+  16   14   7/23          8/23            True    True 
+  20   16   8/23          10/23           True    True 
+  23   19   19/46         1/2             True    True 
+  30   26   13/23         15/23           True    True 
+  40   36   18/23         20/23           True    True 
+  46   41   41/46         1               True    True 
+  PASS: exact |C| = 1 + max(0,floor(B/2)-1) + #{composite k in (B/2,B]} <= B; the paper's B/(p-1) is an upper bound, not exact.
+  Example B=10: |C|=9, delta=9/46; Theorem-3.2 RHS n=46,q=23,T=2 = 243/46 (using upper bound delta=10/46 gives 259/46).
+
+==============================================================================
+SECTION 5: TINY PRIME-ORDER ELLIPTIC CURVE E/F_41 (ORDER 53)
+==============================================================================
+  Curve: y^2 = x^3 + 1x + 20 over F_41; #E(F_p)=53; prime=True; p=41; N>p=True.
+  Elliptic addition closure verified for all 53^2 pairs; basepoint (0, 15) has order 53.
+
+  Closed-box star S_closed(B): defined if x(P),x(Q),x(P+Q) < B
+  (plus identity row; inverse pairs P+Q=O left undefined).
+  B   #pts_x<B   |C|   delta        RHS(T=4)  Tcrit(eps=.5)  id_ok comm_ok assoc_ok
+   1      2        1   1/53           3.4717   2              True  True   True 
+   2      2        1   1/53           3.4717   2              True  True   True 
+   3      2        1   1/53           3.4717   2              True  True   True 
+   4      4        1   1/53           3.4717   2              True  True   True 
+   6      4        1   1/53           3.4717   2              True  True   True 
+   8      8        1   1/53           3.4717   2              True  True   True 
+  10     10        5   5/53           4.5283   1              True  True   False
+  14     16       15   15/53          7.1698   0              True  True   False
+  20     22       23   23/53          9.2830   0              True  True   False
+  30     38       39   39/53         13.5094   0              True  True   False
+  41     52       53   1             17.2075   0              True  True   False
+  PASS: closed-box stars satisfy identity and commutativity; constrained labels lie in x-box (plus identity).
+  IMPORTANT: associativity FAILS for 5/11 tested B; first failure: B=10: RHS undefined at ((7, 1),(7, 1),(7, 40)).
+  Reason: x(P)<B selects both P and -P, so a chain can cancel via an inverse pair while the RHS intermediate P+(-P)=O is undefined.
+  Hence the closed-box star is NOT a literal Def-2.2 structured label space at those B (diagnostic delta only; Theorem-3.2 proof does not use associativity/UF, only agreement + constrained count).
+  Note: for N=53 the exact RHS at T=4 exceeds 1 even for small delta; Tcrit is tiny.  This is finite-size vacuity, not a practical bound.
+  Strict Def-2.2 unique factorization is not exhaustively checked for these curve stars; at B=p no primes remain for N=53 (UF fails), and the Theorem-3.2 proof does not use UF.
+
+  Input-box star S_input(B): defined if x(P),x(Q)<B, output P+Q even if x(P+Q)>=B.
+  B   #pts_x<B   |C|   delta        note
+   4      4       13   13/53        outputs outside box add to C via (b)
+   8      8       37   37/53        outputs outside box add to C via (b)
+  10     10       39   39/53        outputs outside box add to C via (b)
+  14     16       53   1            outputs outside box add to C via (b)
+  20     22       53   1            outputs outside box add to C via (b)
+  30     38       53   1            outputs outside box add to C via (b)
+  PASS: #points with x<B <= 2B holds for every tested B (trivial because at most 2 y per x).
+  Deterministic bound used in analysis: delta <= (1 + 2B)/N for closed-box star (for N=53 and B<=41).
+
+==============================================================================
+SECTION 6: BRUTE-FORCE STRUCTURED-LABELING EXISTENCE CONTROL (Z_5)
+==============================================================================
+  Compatible star (identity row + 1*1=2 on Z_5): valid labelings = 8 > 0  [positive control]
+  Incompatible star (identity row + 1*1=1 on Z_5): valid labelings = 0 == 0  [negative control]
+  Star identity row + 1*1=2, 1*2=3 on Z_5: valid labelings = 4 (may be >0; shows compatibility is concrete).
+  PASS: brute-force existence/nonexistence controls behave as expected.
+
+==============================================================================
+ALL CHECKS COMPLETED. Elapsed: 0.081 s
+==============================================================================

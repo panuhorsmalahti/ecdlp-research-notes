@@ -1,0 +1,256 @@
+==============================================================================
+DISJOINTNESS / EXACT-COVER REPRESENTATION TOY (Priority 3)
+==============================================================================
+Command: python disjointness_representation_toy.py > disjointness_representation_output.txt
+Working directory: workspace
+Python: 3.13.14  Platform: Windows
+Deterministic seeds; z3 available: True
+No O(n^(1/3)) or ECDLP claim. All sizes are diagnostic tiny toys.
+
+Precomputed 4096 = 2^(4*3) unary constraints for r=4, L=3
+Precomputed 65536 = 2^(4*4) unary constraints for r=4, L=4
+Precomputed 64 = 2^(3*2) unary constraints for r=3, L=2
+Precomputed 256 = 2^(4*2) unary constraints for r=4, L=2
+
+------------------------------------------------------------------------------
+1. EXACT CURVE FIXTURES: truth tensor, pairwise join, minimum d
+------------------------------------------------------------------------------
+M1 E13_19 k1 s1 r4L3: E/F_13: y^2=x^3+0x+2, #E=n=19 (prime), G=(1, 4), Q=[1]G
+  r=4 L=3 L^r=81 |R|=4 b=5 b/3=1.667 floor(b/3)=1
+  scalar tensor == EC tensor on all 81 tuples: True
+  scalars=[[5, 3, 9], [2, 8, 13], [14, 12, 7], [4, 15, 16]]
+  list construction EC adds=67 (rL=12 scalar multiplications); target Q EC adds=2; tensor EC adds=324
+  valid tuples=[(2, 1, 2, 1), (2, 0, 1, 2), (1, 1, 1, 2), (1, 2, 2, 2)]
+  pairwise join |J(R)|=7, extra |J(R)\R|=3 FAIL (pairwise-only impossible) example_extra=(1, 1, 2, 2)
+  safe constraints=48 nonzero exclusion masks=29 maximal masks=17 max_exclusion=61
+  exact minimum d=3 (EXCEEDS b/3=1.667)
+
+M2 E13_19 k5 s1 r4L3: E/F_13: y^2=x^3+0x+2, #E=n=19 (prime), G=(1, 4), Q=[5]G
+  r=4 L=3 L^r=81 |R|=3 b=5 b/3=1.667 floor(b/3)=1
+  scalar tensor == EC tensor on all 81 tuples: True
+  scalars=[[5, 3, 9], [2, 8, 13], [14, 12, 7], [4, 15, 16]]
+  list construction EC adds=67 (rL=12 scalar multiplications); target Q EC adds=5; tensor EC adds=324
+  valid tuples=[(0, 1, 2, 0), (1, 2, 1, 1), (0, 1, 0, 2)]
+  pairwise join |J(R)|=3, extra |J(R)\R|=0 PASS (R=J(R))
+  safe constraints=96 nonzero exclusion masks=69 maximal masks=66 max_exclusion=54
+  exact minimum d=3 (EXCEEDS b/3=1.667)
+
+M3 E11_13 k5 s1 r4L3: E/F_11: y^2=x^3+1x+6, #E=n=13 (prime), G=(2, 4), Q=[5]G
+  r=4 L=3 L^r=81 |R|=5 b=4 b/3=1.333 floor(b/3)=1
+  scalar tensor == EC tensor on all 81 tuples: True
+  scalars=[[3, 10, 2], [5, 11, 4], [7, 6, 9], [1, 12, 8]]
+  list construction EC adds=59 (rL=12 scalar multiplications); target Q EC adds=5; tensor EC adds=324
+  valid tuples=[(0, 0, 2, 0), (1, 1, 2, 0), (2, 1, 1, 1), (0, 1, 2, 2), (1, 2, 2, 2)]
+  pairwise join |J(R)|=7, extra |J(R)\R|=2 FAIL (pairwise-only impossible) example_extra=(0, 1, 2, 0)
+  safe constraints=20 nonzero exclusion masks=8 maximal masks=8 max_exclusion=45
+  exact minimum d=NONE (not representable for ANY d); unavoidable false positives F_inf=10
+
+M4 E13_19 k5 s1 r4L4: E/F_13: y^2=x^3+0x+2, #E=n=19 (prime), G=(1, 4), Q=[5]G
+  r=4 L=4 L^r=256 |R|=15 b=5 b/3=1.667 floor(b/3)=1
+  scalar tensor == EC tensor on all 256 tuples: True
+  scalars=[[5, 3, 9, 2], [8, 13, 14, 12], [7, 4, 15, 16], [1, 10, 18, 17]]
+  list construction EC adds=89 (rL=16 scalar multiplications); target Q EC adds=5; tensor EC adds=1024
+  valid tuples=[(1, 1, 0, 0), (3, 2, 0, 0), (0, 2, 1, 0), (3, 0, 1, 1), (0, 1, 2, 1), (2, 0, 3, 1), (1, 2, 3, 1), (0, 3, 3, 1), (0, 1, 0, 2), (2, 3, 1, 2), (3, 0, 2, 2), (0, 2, 0, 3), (2, 1, 1, 3), (1, 0, 2, 3), (3, 0, 3, 3)]
+  pairwise join |J(R)|=58, extra |J(R)\R|=43 FAIL (pairwise-only impossible) example_extra=(0, 1, 0, 0)
+  safe constraints=4 nonzero exclusion masks=0 maximal masks=0 max_exclusion=0
+  exact minimum d=NONE (not representable for ANY d); unavoidable false positives F_inf=241
+
+------------------------------------------------------------------------------
+2. RECONSTRUCTION, FAST SUBSET CONVOLUTION, SAT CROSS-CHECK (main fixtures)
+------------------------------------------------------------------------------
+M1 E13_19 k1 s1 r4L3: d_min=3 masks S=[[7, 2, 0], [6, 4, 5], [7, 1, 0], [7, 3, 0]]
+  recovered accepted tuples=4 == |R|=4; true=4 false=0
+  subset-convolution count=4 (2^d=8, rL=12); reconstruction brute L^r=81 tuple checks; verify EC adds=16
+  Z3 exact status d=1..3: d=1:UNSAT, d=2:UNSAT, d=3:SAT  (matches d_min=3)
+
+M2 E13_19 k5 s1 r4L3: d_min=3 masks S=[[0, 1, 7], [7, 0, 2], [5, 0, 6], [1, 4, 2]]
+  recovered accepted tuples=3 == |R|=3; true=3 false=0
+  subset-convolution count=3 (2^d=8, rL=12); reconstruction brute L^r=81 tuple checks; verify EC adds=12
+  Z3 exact status d=1..3: d=1:UNSAT, d=2:UNSAT, d=3:SAT  (matches d_min=3)
+
+M3 E11_13 k5 s1 r4L3: exact infeasible for all d by exhaustive safe-constraint certificate; F_inf=10
+  Z3 exact status d=1:UNSAT, d=2:UNSAT, d=3:UNSAT (consistent with infeasibility; all-d infeasibility from safe-constraint exhaustion)
+
+M4 E13_19 k5 s1 r4L4: exact infeasible for all d by exhaustive safe-constraint certificate; F_inf=241
+  Z3 exact status d=1:UNSAT, d=2:UNSAT (consistent with infeasibility; all-d infeasibility from safe-constraint exhaustion)
+
+------------------------------------------------------------------------------
+3. ONE-SIDED BOUNDED FALSE POSITIVES (exact max-coverage table + EC verification)
+------------------------------------------------------------------------------
+M1 E13_19 k1 s1 r4L3: |R|=4 invalid=77 Finf=0 max_d_table=3
+  d : F_min(d) : max_invalid_excluded : combos_checked
+  0 :    77    :     0                : 0
+  1 :    16    :    61                : 17
+  2 :     3    :    74                : 136
+  3 :     0    :    77                : 680
+  d=0 verified: accepted=81 true=4 false=77 EC_verify_adds=324 false_example=(0, 0, 0, 0)
+  d=1 verified: accepted=20 true=4 false=16 EC_verify_adds=80 false_example=(1, 0, 2, 0)
+  d=2 verified: accepted=7 true=4 false=3 EC_verify_adds=28 false_example=(2, 1, 2, 0)
+  d=3 verified: accepted=4 true=4 false=0 EC_verify_adds=16
+
+M2 E13_19 k5 s1 r4L3: |R|=3 invalid=78 Finf=0 max_d_table=3
+  d : F_min(d) : max_invalid_excluded : combos_checked
+  0 :    78    :     0                : 0
+  1 :    24    :    54                : 66
+  2 :     6    :    72                : 2145
+  3 :     0    :    78                : 45760
+  d=0 verified: accepted=81 true=3 false=78 EC_verify_adds=324 false_example=(0, 0, 0, 0)
+  d=1 verified: accepted=27 true=3 false=24 EC_verify_adds=108 false_example=(0, 1, 0, 0)
+  d=2 verified: accepted=9 true=3 false=6 EC_verify_adds=36 false_example=(0, 1, 0, 0)
+  d=3 verified: accepted=3 true=3 false=0 EC_verify_adds=12
+
+M3 E11_13 k5 s1 r4L3: |R|=5 invalid=76 Finf=10 max_d_table=2
+  d : F_min(d) : max_invalid_excluded : combos_checked
+  0 :    76    :     0                : 0
+  1 :    31    :    45                : 8
+  2 :    10    :    66                : 28
+  d=0 verified: accepted=81 true=5 false=76 EC_verify_adds=324 false_example=(0, 0, 0, 0)
+  d=1 verified: accepted=36 true=5 false=31 EC_verify_adds=144 false_example=(1, 0, 2, 0)
+  d=2 verified: accepted=15 true=5 false=10 EC_verify_adds=60 false_example=(1, 0, 2, 0)
+  exact (F=0) impossible for every d; minimum attainable F=10
+
+M4 E13_19 k5 s1 r4L4: |R|=15 invalid=241 Finf=241 max_d_table=0
+  d : F_min(d) : max_invalid_excluded : combos_checked
+  0 :   241    :     0                : 0
+  d=0 verified: accepted=256 true=15 false=241 EC_verify_adds=1024 false_example=(0, 0, 0, 0)
+  exact (F=0) impossible for every d; minimum attainable F=241
+
+------------------------------------------------------------------------------
+4. PLANTED EXACT-COVER CONTROLS (masks given publicly; comparable L/|R|)
+------------------------------------------------------------------------------
+P1 r4L3 d2 (|R|=3, matches M2 size): r=4 L=3 planted_d=2 |R|=3 pairwise extra=0
+  planted masks=[[3, 0, 2], [2, 1, 2], [3, 1, 2], [0, 3, 2]]
+  planted relation tuples=[(1, 0, 1, 0), (1, 2, 1, 0), (1, 1, 2, 0)]
+  safe=192 exclusion_masks=135 maximal=63 exact_min_d=2 feasible=True
+  recovered d=2 masks=[[3, 0, 3], [3, 1, 3], [3, 0, 2], [0, 3, 3]]
+  recovered acceptance==planted_R: True; witnesses recovered=3; fsc_count=3; false_witnesses=0
+  Z3: d=1:UNSAT, d=2:SAT
+  public planted-mask verification: accepted=3 fsc=3 false=0
+
+P2 r4L3 d2 (|R|=4, matches M1 size): r=4 L=3 planted_d=2 |R|=4 pairwise extra=1
+  planted masks=[[2, 3, 3], [3, 0, 3], [0, 3, 1], [0, 3, 1]]
+  planted relation tuples=[(1, 1, 0, 0), (2, 1, 0, 0), (0, 1, 2, 0), (0, 1, 0, 2)]
+  safe=80 exclusion_masks=47 maximal=17 exact_min_d=2 feasible=True
+  recovered d=2 masks=[[2, 3, 3], [3, 0, 3], [0, 3, 1], [0, 3, 1]]
+  recovered acceptance==planted_R: True; witnesses recovered=4; fsc_count=4; false_witnesses=0
+  Z3: d=1:UNSAT, d=2:SAT
+  public planted-mask verification: accepted=4 fsc=4 false=0
+
+P3 r4L3 d2 (|R|=5, matches M3 size): r=4 L=3 planted_d=2 |R|=5 pairwise extra=2
+  planted masks=[[2, 2, 3], [3, 0, 2], [3, 0, 1], [2, 1, 0]]
+  planted relation tuples=[(0, 1, 1, 1), (1, 1, 1, 1), (2, 1, 1, 2), (0, 1, 2, 2), (1, 1, 2, 2)]
+  safe=80 exclusion_masks=47 maximal=17 exact_min_d=2 feasible=True
+  recovered d=2 masks=[[1, 1, 3], [3, 0, 3], [3, 0, 2], [3, 2, 0]]
+  recovered acceptance==planted_R: True; witnesses recovered=5; fsc_count=5; false_witnesses=0
+  Z3: d=1:UNSAT, d=2:SAT
+  public planted-mask verification: accepted=5 fsc=5 false=0
+
+P4 r4L4 d2 (|R|=15, matches M4 size): r=4 L=4 planted_d=2 |R|=15 pairwise extra=4
+  planted masks=[[2, 2, 0, 1], [0, 3, 2, 0], [3, 1, 2, 3], [1, 3, 0, 1]]
+  planted relation tuples=[(2, 0, 2, 0), (2, 3, 2, 0), (2, 0, 0, 2), (2, 3, 0, 2), (0, 0, 1, 2), (1, 0, 1, 2), (2, 2, 1, 2), (0, 3, 1, 2), (1, 3, 1, 2), (3, 0, 2, 2), (3, 3, 2, 2), (2, 0, 3, 2), (2, 3, 3, 2), (2, 0, 2, 3), (2, 3, 2, 3)]
+  safe=28 exclusion_masks=16 maximal=13 exact_min_d=2 feasible=True
+  recovered d=2 masks=[[2, 2, 0, 1], [0, 3, 2, 0], [3, 1, 2, 3], [1, 3, 0, 1]]
+  recovered acceptance==planted_R: True; witnesses recovered=15; fsc_count=15; false_witnesses=0
+  Z3: d=1:UNSAT, d=2:SAT
+  public planted-mask verification: accepted=15 fsc=15 false=0
+
+------------------------------------------------------------------------------
+5. RANDOM RELATION CONTROLS (same L, same |R| as matched fixture)
+------------------------------------------------------------------------------
+RND1 r4L3 |R|=3 (M2 size) seed=11: |R|=3 pairwise_extra=0 safe=192 exclusion_masks=142 maximal=76 exact_min_d=None feasible=False Finf=1
+  R=[(0, 1, 0, 2), (2, 1, 0, 2), (2, 2, 1, 2)]
+
+RND2 r4L3 |R|=4 (M1 size) seed=12: |R|=4 pairwise_extra=3 safe=48 exclusion_masks=29 maximal=17 exact_min_d=3 feasible=True Finf=0
+  R=[(1, 2, 0, 1), (2, 2, 1, 1), (0, 2, 0, 2), (1, 1, 1, 2)]
+  reconstructed d=3 exact_R=True fsc=4 false=0
+
+RND3 r4L3 |R|=5 (M3 size) seed=13: |R|=5 pairwise_extra=2 safe=18 exclusion_masks=8 maximal=8 exact_min_d=None feasible=False Finf=10
+  R=[(0, 0, 2, 0), (2, 1, 2, 0), (2, 0, 0, 1), (0, 2, 0, 1), (1, 0, 1, 1)]
+
+RND4 r4L4 |R|=15 (M4 size) seed=14: |R|=15 pairwise_extra=15 safe=4 exclusion_masks=0 maximal=0 exact_min_d=None feasible=False Finf=241
+  R=[(1, 1, 2, 0), (2, 1, 3, 0), (0, 3, 3, 0), (2, 0, 3, 1), (2, 3, 3, 1), (2, 0, 0, 2), (2, 1, 0, 2), (2, 2, 0, 2), (1, 1, 1, 2), (3, 2, 1, 2), (1, 0, 2, 2), (1, 2, 0, 3), (3, 2, 0, 3), (2, 1, 2, 3), (2, 3, 2, 3)]
+
+------------------------------------------------------------------------------
+6. BOUNDED UNIONS: R = union of a representations of universe size d
+------------------------------------------------------------------------------
+M1 E13_19 k1 s1 r4L3: |R|=4
+  d=1: min a = INFEASIBLE for this d (no cover of R by accepted sets subset R)
+  d=2: min a = 2; verified each R_l subset R, union=R; cost factor a*2^d = 8
+
+M2 E13_19 k5 s1 r4L3: |R|=3
+  d=1: min a = INFEASIBLE for this d (no cover of R by accepted sets subset R)
+  d=2: min a = 2; verified each R_l subset R, union=R; cost factor a*2^d = 8
+
+M3 E11_13 k5 s1 r4L3: |R|=5
+  d=1: min a = INFEASIBLE for this d (no cover of R by accepted sets subset R)
+  d=2: min a = 3; verified each R_l subset R, union=R; cost factor a*2^d = 12
+
+M5 E23_29 k3 s1 r4L3 (singleton witness): |R|=1 d_min=2 R=[(1, 0, 0, 1)]
+  d=1: min a = INFEASIBLE
+  d=2: min a = 1; verified exact union; cost factor a*2^d = 4
+
+------------------------------------------------------------------------------
+7. EXHAUSTIVE MASK SYNTHESIS ON TINY (L,d) + CROSS-CHECKS
+------------------------------------------------------------------------------
+T1 r3L2 E13_19 k3 s1: r=3 L=2 |R|=1 R=[(0, 0, 0)] safe-synthesis d_min=2
+  exhaustive ordered d=1: mask assignments checked=64 (=2^(6)), exact hits=0
+    Z3 d=1: UNSAT (agrees with exhaustive hits>0: True)
+  exhaustive ordered d=2: mask assignments checked=4096 (=2^(12)), exact hits=96
+    first hit masks=[[0, 2], [0, 2], [3, 0]]; accepted=|R|=1; fsc=1; verified
+    Z3 d=2: SAT (agrees with exhaustive hits>0: True)
+  exhaustive ordered d=3: mask assignments checked=262144 (=2^(18)), exact hits=6906
+    first hit masks=[[0, 4], [0, 4], [7, 0]]; accepted=|R|=1; fsc=1; verified
+    Z3 d=3: SAT (agrees with exhaustive hits>0: True)
+
+T2 r4L2 E11_13 k2 s1: r=4 L=2 |R|=1 R=[(0, 0, 1, 1)] safe-synthesis d_min=2
+  exhaustive ordered d=1: mask assignments checked=256 (=2^(8)), exact hits=0
+    Z3 d=1: UNSAT (agrees with exhaustive hits>0: True)
+  exhaustive ordered d=2: mask assignments checked=65536 (=2^(16)), exact hits=420
+    first hit masks=[[0, 2], [0, 2], [2, 0], [0, 3]]; accepted=|R|=1; fsc=1; verified
+    Z3 d=2: SAT (agrees with exhaustive hits>0: True)
+
+------------------------------------------------------------------------------
+8. TARGET CHANGES AND GENERATOR / LIST CHANGES (same curve E13_19, r4L3)
+------------------------------------------------------------------------------
+Same generator G and same public scalar lists, varying target k:
+  k : |R| : exact_min_d : Finf : pairwise_extra
+   1:   4 :          3 :    0 :  3
+   2:   7 :       None :   74 : 10
+   5:   3 :          3 :    0 :  0
+   8:   7 :       None :   74 :  6
+  11:   2 :          3 :    0 :  0
+  18:   2 :          2 :    0 :  0
+
+Replacement generator G2=[2]G, same LIST POINTS and target Q re-expressed in G2 basis:
+  relabeled target scalar k'=10; relation tensor unchanged from M1: True
+Fresh public scalar lists (new seed), same curve E13_19, r4L3:
+  seed k : |R| : exact_min_d : Finf : pairwise_extra
+     4  1:   4 :       None :    8 :  2
+     4  5:   4 :          3 :    0 :  0
+     5  1:   5 :          4 :    0 :  1
+     5  5:   4 :          4 :    0 :  1
+
+------------------------------------------------------------------------------
+9. COST SUMMARY (diagnostic existence vs public discovery/exploitation)
+------------------------------------------------------------------------------
+Symbolic: T = C_list + C_encoding + O~(rL + 2^d) + C_recon + F*C_verify
+          d <= b/3 + o(b), L <= B = n^(1/3+o(1)); union of a reps costs factor a.
+M1 E13_19 k1 s1 r4L3: n=19 b=5 b/3=1.667 L=3 rL=12 L^r=81 2^(rL)=4096 exact_min_d=3 Finf=0
+M2 E13_19 k5 s1 r4L3: n=19 b=5 b/3=1.667 L=3 rL=12 L^r=81 2^(rL)=4096 exact_min_d=3 Finf=0
+M3 E11_13 k5 s1 r4L3: n=13 b=4 b/3=1.333 L=3 rL=12 L^r=81 2^(rL)=4096 exact_min_d=None Finf=10
+M4 E13_19 k5 s1 r4L4: n=19 b=5 b/3=1.667 L=4 rL=16 L^r=256 2^(rL)=65536 exact_min_d=None Finf=241
+Diagnostic encoding work used here: full truth tensor L^r tuple checks
+(with EC verification r-1 adds per tuple) plus exhaustive 2^(rL) unary
+constraint enumeration and exact set cover; tiny exhaustive mask search
+additionally costs 2^(rLd). None of these is a public affordable encoding
+procedure at B=n^(1/3): L^r is B^r and 2^(rL) is n^(Theta(n^(1/3))).
+For planted controls the masks are given as public input (cost O(rLd)),
+so witness recovery is cheap once masks exist; for the curve relations
+the masks were found only from the full validity tensor (diagnostic).
+Stopping rule triggered by encoding/discovery unaffordability and by
+exact infeasibility at higher witness count; no scalar recovery claim.
+
+==============================================================================
+RUNTIME_SECONDS: 12.509
+END OF OUTPUT
+==============================================================================

@@ -1,0 +1,47 @@
+﻿=== 1. Explicit counterexamples to uniform full column rank ===
+C1 strict M>N, r=0: p=7 a=1 b=4 n=5 G=(4, 3) y I=[0, 1] r=0 S=(1, 2, 3); M=3 N=2 rank=1 nullity=1 zero_rows=0
+  svals=[None, 3, 4, 3, 4]
+  kernel=[1, 1] polys=[[1], [1]] primitive=True residual=0
+C2 square, r=1, p1=1: p=13 a=7 b=7 n=11 G=(2, 4) y I=[0, 1] r=1 S=(1, 2, 3, 4); M=4 N=4 rank=3 nullity=1 zero_rows=0
+  svals=[None, 4, 8, 4, 9, 10, 3, 4, 9, 5, 9]
+  kernel=[3, 8, 1, 0] polys=[[3, 8], [1, 0]] primitive=True residual=0
+C3 strict M>N, r=1: p=13 a=8 b=6 n=11 G=(2, 2) y I=[0, 1] r=1 S=(1, 2, 3, 4, 5); M=5 N=4 rank=3 nullity=1 zero_rows=0
+  svals=[None, 2, 7, 7, 1, 6, 7, 12, 6, 6, 11]
+  kernel=[10, 5, 4, 1] polys=[[10, 5], [4, 1]] primitive=True residual=0
+C4 n>p, square, r=1: p=13 a=0 b=2 n=19 G=(1, 4) x I=[0, 1, 2] r=1 S=(1, 2, 3, 4, 5, 6); M=6 N=6 rank=5 nullity=1 zero_rows=0
+  svals=[None, 1, 2, 6, 10, 5, 4, 9, 3, 12, 12, 3, 9, 4, 5, 10, 6, 2, 1]
+  kernel=[0, 4, 9, 1, 8, 1] polys=[[0, 4], [9, 1], [8, 1]] primitive=True residual=0
+C5 p=101 square, r=1: p=101 a=44 b=30 n=11 G=(23, 33) x I=[0, 1] r=1 S=(1, 2, 3, 4); M=4 N=4 rank=3 nullity=1 zero_rows=0
+  svals=[None, 23, 49, 30, 84, 46, 46, 84, 30, 49, 23]
+  kernel=[3, 64, 50, 1] polys=[[3, 64], [50, 1]] primitive=True residual=0
+
+=== 2. T101/T211 square full-rank controls (empirical) ===
+CONTROL T101 x I=[0, 1] r=1 m=1..4: M=N=4 rank=4 nullity=0
+CONTROL T101 x I=[0, 1] r=2 m=10..15: M=N=6 rank=6 nullity=0
+CONTROL T101 y I=[0, 1] r=1 m=1..4: M=N=4 rank=4 nullity=0
+CONTROL T101 y I=[0, 1] r=2 m=10..15: M=N=6 rank=6 nullity=0
+CONTROL T211 x I=[0, 1] r=1 m=1..4: M=N=4 rank=4 nullity=0
+CONTROL T211 x I=[0, 1] r=2 m=10..15: M=N=6 rank=6 nullity=0
+CONTROL T211 y I=[0, 1] r=1 m=1..4: M=N=4 rank=4 nullity=0
+CONTROL T211 y I=[0, 1] r=2 m=10..15: M=N=6 rank=6 nullity=0
+
+=== 3. Monic order-1 finite-difference bound sanity (affine inconsistent) ===
+  T101 x r=1 M=9 > bound=8: inconsistent=True rankA=2 rankAug=3
+  T101 x r=2 M=12 > bound=11: inconsistent=True rankA=3 rankAug=4
+  T101 y r=1 M=12 > bound=11: inconsistent=True rankA=2 rankAug=3
+  T101 y r=2 M=16 > bound=15: inconsistent=True rankA=3 rankAug=4
+  T101 y r=3 M=20 > bound=19: inconsistent=True rankA=4 rankAug=5
+  T211 x r=1 M=9 > bound=8: inconsistent=True rankA=2 rankAug=3
+  T211 x r=2 M=12 > bound=11: inconsistent=True rankA=3 rankAug=4
+  T211 y r=1 M=12 > bound=11: inconsistent=True rankA=2 rankAug=3
+  T211 y r=2 M=16 > bound=15: inconsistent=True rankA=3 rankAug=4
+  T211 y r=3 M=20 > bound=19: inconsistent=True rankA=4 rankAug=5
+
+=== 4. Deterministic p=101 random-curve sample ===
+RANDOM p=101 sample: 120 curves seed=1, square prefix cases=552, primitive rank drops=4 (r>=1 drops=2)
+  sample_hit (0, 90, 17, (3, 4), 'x', 2, 0, 2, [[97], [2], [1]])
+  sample_hit (44, 30, 11, (23, 33), 'x', 1, 1, 3, [[3, 64], [50, 1]])
+  sample_hit (61, 32, 29, (11, 32), 'x', 2, 0, 2, [[74], [3], [1]])
+  sample_hit (45, 54, 7, (38, 50), 'y', 1, 1, 3, [[62, 100], [56, 1]])
+
+Elapsed internal 0.29s

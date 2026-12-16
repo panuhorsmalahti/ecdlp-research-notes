@@ -1,0 +1,110 @@
+Central extension / elliptic chord geometry toy
+Fixtures: E11_13(p=11,a=1,b=6,n=13,G=(2, 4)), E17_11(p=17,a=2,b=6,n=11,G=(1, 3)), E23_31(p=23,a=5,b=1,n=31,G=(0, 1)), T101(p=101,a=59,b=6,n=107,G=(78, 4)), T211(p=211,a=166,b=158,n=227,G=(155, 121))
+Python: 3.13.14 | numpy: 2.5.5
+==============================================================================
+1. EXACT FORMAL CONTROLS: CARRY COCYCLE, EXTRACTION, COBOUNDARY
+==============================================================================
+  E11_13  n= 13 carry cocycle violations(all n^3)=0 Lambda(i)=i all=True extraction k=4->4; coboundary c_f violations=0, Lambda(all tested)=0, Lambda(G)=0 -> rejected
+  E17_11  n= 11 carry cocycle violations(all n^3)=0 Lambda(i)=i all=True extraction k=4->4; coboundary c_f violations=0, Lambda(all tested)=0, Lambda(G)=0 -> rejected
+  E23_31  n= 31 carry cocycle violations(all n^3)=0 Lambda(i)=i all=True extraction k=4->4; coboundary c_f violations=0, Lambda(all tested)=0, Lambda(G)=0 -> rejected
+  T101    n=107 carry cocycle violations(all n^3)=0 Lambda(i)=i all=True extraction k=37->37; coboundary c_f violations=0, Lambda(all tested)=0, Lambda(G)=0 -> rejected
+  T211    n=227 carry cocycle violations(all n^3)=0 Lambda(i)=i all=True extraction k=73->73; coboundary c_f violations=0, Lambda(all tested)=0, Lambda(G)=0 -> rejected
+  Carry class Lambda(G)=1, nonsplit; coboundary Lambda=0, useless.
+  (Coboundary Lambda checked for all P on n<=31 and P=0..4 on larger n.)
+
+==============================================================================
+2. 16-FEATURE SPAN DIAGNOSTIC (COCYCLE EQUATIONS WITH THIRD ARG G)
+==============================================================================
+  Features (all reduced into F_n): slope_m, intercept_h, m^2, h^2, m*h, m^3, h^3, xP, yP, xR, yR, coord_carry_packed, parity_bits_packed, half_field_bits_packed, identity_indicators_packed, tangent_plus_2*vertical
+  E11_13  n= 13 feat_span_constraint_rank=16/16 with_carry_rank=16/16 kernel_dim=1; carry_in_feature_span=No (eval rank 16->17); planted carry defect=0 Lambda(G)=1 detected=Yes
+  E17_11  n= 11 feat_span_constraint_rank=16/16 with_carry_rank=16/16 kernel_dim=1; carry_in_feature_span=No (eval rank 16->17); planted carry defect=0 Lambda(G)=1 detected=Yes
+  E23_31  n= 31 feat_span_constraint_rank=16/16 with_carry_rank=16/16 kernel_dim=1; carry_in_feature_span=No (eval rank 16->17); planted carry defect=0 Lambda(G)=1 detected=Yes
+  T101    n=107 feat_span_constraint_rank=16/16 with_carry_rank=16/16 kernel_dim=1; carry_in_feature_span=No (eval rank 16->17); planted carry defect=0 Lambda(G)=1 detected=Yes
+  T211    n=227 feat_span_constraint_rank=16/16 with_carry_rank=16/16 kernel_dim=1; carry_in_feature_span=No (eval rank 16->17); planted carry defect=0 Lambda(G)=1 detected=Yes
+
+==============================================================================
+3. EXACT CHORD GEOMETRY AND ARBITRARY-LOOKUP RANKS
+==============================================================================
+  E11_13  p= 11 n= 13 triples=  28 (distinct=16, tangent/repeated=12, vertical=0, unique_lines=28, line_collisions=0)
+           2-proj cols=  34 rank=  26->aug=  26 | perm-RHS aug=  27 | random-RHS aug=  27
+           4-proj cols=  56 rank=  28->aug=  28 | perm-RHS aug=  28 | random-RHS aug=  28
+  E17_11  p= 17 n= 11 triples=  20 (distinct=10, tangent/repeated=10, vertical=0, unique_lines=20, line_collisions=0)
+           2-proj cols=  39 rank=  20->aug=  20 | perm-RHS aug=  20 | random-RHS aug=  20
+           4-proj cols=  64 rank=  20->aug=  20 | perm-RHS aug=  20 | random-RHS aug=  20
+  E23_31  p= 23 n= 31 triples= 160 (distinct=130, tangent/repeated=30, vertical=0, unique_lines=160, line_collisions=0)
+           2-proj cols=  76 rank=  73->aug=  74 | perm-RHS aug=  74 | random-RHS aug=  74
+           4-proj cols= 122 rank= 117->aug= 118 | perm-RHS aug= 118 | random-RHS aug= 118
+  T101    p=101 n=107 triples=1908 (distinct=1802, tangent/repeated=106, vertical=0, unique_lines=1908, line_collisions=0)
+           2-proj cols= 308 rank= 305->aug= 306 | perm-RHS aug= 306 | random-RHS aug= 306
+           4-proj cols= 510 rank= 505->aug= 506 | perm-RHS aug= 506 | random-RHS aug= 506
+  T211    p=211 n=227 triples=8588 (distinct=8362, tangent/repeated=226, vertical=0, unique_lines=8588, line_collisions=0)
+           2-proj cols= 648 rank= 645->aug= 646 | perm-RHS aug= 646 | random-RHS aug= 646
+           4-proj cols=1070 rank=1065->aug=1066 | perm-RHS aug=1066 | random-RHS aug=1066
+  Reproduction targets matched: T101 305->306, 505->506; T211 645->646, 1065->1066.
+
+==============================================================================
+4. MINIMUM-RANK LINE COMPLETION: r=0,1,2,3 ON SMALL FIXTURES
+==============================================================================
+  Partial matrix L(m,h) indexed by slope m x intercept h; unspecified
+  entries free.  rank<=r iff exist a_m,b_h in F_n^r with
+  a_m.b_h = w_t - u_i-u_j-u_k on every observed triple.  u_1=0 gauge
+  (u_i -> u_i + alpha*i leaves sum on triples unchanged).
+  E11_13  T= 28 M=11 H=11 bipartite_components=1 cyclomatic=7
+           exact r=0 RREF: rank(A_u)=11, rank([A_u|w])=12, w in im A_u? False (so min rank >= 1 exactly)
+           exact r=1: explicit u witness (u1=0, u2..u12=[3, 4, 8, 2, 0, 4, 0, 5, 0, 8, 11]) yields exact rank-1 factors (M=11,H=11), all 28 triples verified; min rank = 1 exactly
+           r=2,3: feasible exactly by monotonicity (rank-1 witness + zero factors)
+           survivor cocycle check: symmetry_viol=0, norm_viol=0, cocycle_viol(all n^3)=0, mismatch_with_carry=0, Lambda(G)=1, k=4->4
+           -> valid cocycle, BUT factors are unrestricted length-p lookup tables / discovered from scalar labels/exhaustive orbit.
+              C_build Theta(n) table construction, C_c ~ p lookup; REJECT per stopping rule.
+
+  E17_11  T= 20 M=14 H=15 bipartite_components=9 cyclomatic=0
+           exact r=0 RREF: rank(A_u)=9, rank([A_u|w])=10, w in im A_u? False (so min rank >= 1 exactly)
+           exact r=1: forest graph -> constructive rank-1 completion with u=0 exists (factors M=14,H=15); min rank = 1 exactly
+           survivor cocycle check: symmetry_viol=0, norm_viol=0, cocycle_viol(all n^3)=0, mismatch_with_carry=0, Lambda(G)=1, k=4->4
+           -> valid cocycle, BUT factors are unrestricted length-p lookup tables (E11 also length-n u table), found via exhaustive
+              scalar orbit/labels; C_c ~ p table lookup, C_build Theta(n) diagnostic. REJECT per cost/stopping rule.
+
+  E23_31  T=160 M=23 H=23 bipartite_components=1 cyclomatic=115
+           exact r=0 RREF: rank(A_u)=29, rank([A_u|w])=30, w in im A_u? False (so min rank >= 1 exactly)
+           exact r=1: K22 minors=510, minor coeff-matrix rank=462/466 monomials; constant 1 in linear span of K22 minors? True (certificate support=443)
+           -> EXACT dual obstruction certificate: sum lambda_i * (2x2 minor_i) = 1 in F_31[u2..u30],
+              so no u can make all K22 minors vanish; rank<=1 completion impossible. r=1 infeasible EXACT.
+              certificate nonzero terms=443; first terms=[((0, 1, 1, 19), 10), ((0, 2, 1, 15), 7), ((0, 2, 1, 19), 8), ((0, 2, 1, 22), 12), ((0, 2, 15, 19), 21), ((0, 2, 15, 22), 17)]
+           control planted rank1+potentials on E23: explicit witness rank<=1 (all K22 minors vanish at upl); constant 1 in K22 span? False (must be False; false-certificate check passed)
+           control planted rank2+potentials on E23: explicit factor table witness verified on all 160 triples
+           control planted rank3+potentials on E23: explicit factor table witness verified on all 160 triples
+           control altered random RHS on E23: K22 rank=462, constant 1 in span? True (support=443); altered RHS is not a cocycle, diagnostic comparison only.
+           r=2,3 on E23: no compact exact certificate found; K33 cubics (66 in 29 vars) do not span constant 1
+              linearly (rank 66, e0 span False). Bounded search only; see bounded_search note below.
+
+  Bounded search for E23_31 r=2,3 (clearly marked; NOT a proof):
+    z3 bitvector factor formulation r=2: unknown(timeout) (timeout 2500 ms; bounded, inconclusive if unknown)
+    z3 bitvector factor formulation r=3: unknown(timeout) (timeout 2500 ms; bounded, inconclusive if unknown)
+
+==============================================================================
+5. GENERATOR AND COORDINATE-CHANGE CONTROLS
+==============================================================================
+  E11_13: replacement generator G'=[2]G: 2-proj rank 26->26 (same as 26->26), 4-proj rank 28->28 (same as 28->28)
+  E11_13: coordinate scaling x'=2^2 x, y'=2^3 y -> curve a'=5,b'=10: 2-proj rank 26->26, 4-proj rank 28->28 (triples=28)
+  E23_31: replacement generator G'=[2]G: 2-proj rank 73->74 (same as 73->74), 4-proj rank 117->118 (same as 117->118)
+  E23_31: coordinate scaling x'=2^2 x, y'=2^3 y -> curve a'=11,b'=18: 2-proj rank 73->74, 4-proj rank 117->118 (triples=160)
+
+==============================================================================
+SUMMARY / VERDICT
+==============================================================================
+  * Exact positive control: c_carry is symmetric normalized cocycle on
+    Z/n, Lambda(G)=1, recovers k exactly, not a coboundary.
+  * 16-feature span: constraint rank 16/16 on all five fixtures; no
+    nonzero cocycle in span; adding carry gives kernel dim1 (detected).
+  * Lookup reproduction: T101 305->306 / 505->506; T211 645->646 /
+    1065->1066; E11/E17/E23 lookup ranks reported above.
+  * Min-rank: E11_13 and E17_11 exact min rank = 1 (explicit rank-1
+    factors, extend to carry cocycle exactly) -- but factors are
+    unrestricted length-p lookup tables found from scalar labels/
+    exhaustive orbit tables; REJECTED per cost/stopping rule.
+  * E23_31: exact r=0 and r=1 infeasible (K22 dual certificate:
+    linear combination of 510 2x2 minors equals 1 in F_31[u]).
+    r=2,3: bounded search only, inconclusive; no survivor/certificate.
+  * No compact arithmetic formula for factors; no O(n^(1/3))/ECDLP claim.
+  Total runtime: 50.84 s
+==============================================================================

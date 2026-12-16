@@ -1,0 +1,54 @@
+Miller-function character / embedding-degree obstruction toy
+Prime-order E/F_p: E(F_p)=Z/n; rational pairing and F_p^* characters.
+
+--- T101 p=101 a=59 b=6 n=107 G=(78, 4) ---
+  n-1 factors={2: 1, 53: 1}; embedding degree k=ord_n(p)=53; log2(p^k)=352.9 vs rho log2 sqrt(n)=3.4
+  gcd(n,p-1)=1; n|p-1? False; order-n elements of F_p^* exist? False
+
+--- T211 p=211 a=166 b=158 n=227 G=(155, 121) ---
+  n-1 factors={2: 1, 113: 1}; embedding degree k=ord_n(p)=226; log2(p^k)=1745.0 vs rho log2 sqrt(n)=3.9
+  gcd(n,p-1)=1; n|p-1? False; order-n elements of F_p^* exist? False
+
+--- T1009 p=1009 a=1 b=14 n=1013 G=(0, 425) ---
+  n-1 factors={2: 2, 11: 1, 23: 1}; embedding degree k=ord_n(p)=23; log2(p^k)=229.5 vs rho log2 sqrt(n)=5.0
+  gcd(n,p-1)=1; n|p-1? False; order-n elements of F_p^* exist? False
+
+--- T2003 p=2003 a=896 b=1219 n=2039 G=(1, 46) ---
+  n-1 factors={2: 1, 1019: 1}; embedding degree k=ord_n(p)=2038; log2(p^k)=22352.7 vs rho log2 sqrt(n)=5.5
+  gcd(n,p-1)=1; n|p-1? False; order-n elements of F_p^* exist? False
+
+--- T3001 p=3001 a=1159 b=1467 n=3019 G=(1, 714) ---
+  n-1 factors={2: 1, 3: 1, 503: 1}; embedding degree k=ord_n(p)=1509; log2(p^k)=17430.8 vs rho log2 sqrt(n)=5.8
+  gcd(n,p-1)=1; n|p-1? False; order-n elements of F_p^* exist? False
+
+--- T4001 p=4001 a=2763 b=1486 n=3917 G=(3, 1329) ---
+  n-1 factors={2: 2, 11: 1, 89: 1}; embedding degree k=ord_n(p)=3916; log2(p^k)=46859.4 vs rho log2 sqrt(n)=6.0
+  gcd(n,p-1)=1; n|p-1? False; order-n elements of F_p^* exist? False
+
+Miller function f_{n,G}(Q) on Q=kG (T101/T211/T1009):
+  T101: evaluated k=88/106, evaluation-skipped (intermediate 0/pole) k count=18
+    distinct f values=63; most common=[(12, 3), (64, 3), (67, 2)]
+    multiplicative-character ratio f(k1)f(k2)/f(k1+k2): distinct=57/88; random control distinct=60/88
+    value-order distinct counts: f=8 orders, random=9 orders
+
+  T211: evaluated k=206/226, evaluation-skipped (intermediate 0/pole) k count=20
+    distinct f values=134; most common=[(38, 7), (91, 4), (206, 4)]
+    multiplicative-character ratio f(k1)f(k2)/f(k1+k2): distinct=132/206; random control distinct=133/206
+    value-order distinct counts: f=13 orders, random=16 orders
+
+  T1009: evaluated k=982/1012, evaluation-skipped (intermediate 0/pole) k count=30
+    distinct f values=634; most common=[(7, 6), (913, 6), (159, 5)]
+    multiplicative-character ratio f(k1)f(k2)/f(k1+k2): distinct=448/600; random control distinct=434/600
+    value-order distinct counts: f=28 orders, random=28 orders
+
+Obstruction summary:
+ * gcd(n,p-1)=1 in all fixtures: any homomorphism E(F_p)->F_p^*
+   is trivial; no rational order-n multiplicative character exists.
+ * E(F_p) is one cyclic subgroup, so the Weil pairing restricted to
+   E(F_p)xE(F_p) is trivial (alternating on a cyclic group).
+ * Nontrivial pairings need E[n] over F_{p^k}, k=ord_n(p).  Measured
+   k = [53, 226, 23, 2038, 1509, 3916] so p^k is huge; MOV/FR
+   is a small-embedding-degree special-curve attack, not generic.
+ * Miller values f(kG) are not a multiplicative character times a
+   constant (ratios spread over ~p values like random controls).
+No generic sub-rho/n^(1/3) algorithm; practical objective unmet.

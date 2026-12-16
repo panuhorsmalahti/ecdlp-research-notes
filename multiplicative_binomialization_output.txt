@@ -1,0 +1,201 @@
+Multiplicative binomialization of inverse scalar-multiplication circuits: exact toy
+Command: python multiplicative_binomialization_toy.py
+Python: 3.13.14
+Deterministic seeds: fixture/scale/random-control loops use fixed seeds (no OS entropy).
+
+[1] Fixtures (prime-order subgroup order n, b=ceil(log2 n)=5)
+label kind     p   params                 #E(Fp) n  b  G
+W101  weier   101 a=1, b=28           92    23 5  (4, 46)
+W103  weier   103 a=3, b=9            124   31 5  (13, 44)
+W107  weier   107 a=1, b=10           92    23 5  (1, 36)
+E101  edwards 101 d=27                  93    23 5  (5, 95)
+E103  edwards 103 d=57                  125   31 5  (2, 33)
+  Curve orders: W101 92=4*23, W103 124=4*31, W107 92=4*23; E101 92=4*23, E103 124=4*31.
+  Only the prime-order subgroup is used for scalar chains; formulas are also valid on full curves.
+
+[2] Exact formula verification
+  Exhaustive subgroup pairs (including P=Q/P=-Q) and 300 random projective rescalings per fixture.
+  fixture tests mismatches
+  W101    784     0
+  W103    1200    0
+  W107    784     0
+  E101    784     0
+  E103    1200    0
+  TOTAL   4752    0  (multiplication/addition formulas verified exactly)
+
+[3] Generic projective gadgets: torus variables and exact SNF
+  Inputs are free torus variables at a zero-free generic point (subgroup points with projective scales).
+  model          op     in  m   sM  sA  rankM rankAll delta  SNF_D        free rootMult symbolic(nonzero/total,maxdeg)
+  jacobian       double 3   20  13  4   13    17      4      [1]          7    [1]      20/20,12
+  jacobian       add    6   28  16  6   16    22      6      [1]          12   [1]      28/28,13
+  homogeneous    double 3   20  13  4   13    17      4      [1]          7    [1]      20/20,6
+  homogeneous    add    6   26  14  6   14    20      6      [1]          12   [1]      26/26,8
+  edwards_std    double 3   15  9   3   9     12      3      [1]          6    [1]      15/15,8
+  edwards_std    add    6   24  11  7   11    18      7      [1]          13   [1]      24/24,8
+  edwards_low    double 3   15  9   3   9     12      3      [1]          6    [1]      15/15,8
+  edwards_low    add    6   22  12  4   12    16      4      [1]          10   [1]      22/22,8
+  Note: raw gate monomial matrices are triangular with unit pivots, hence SNF invariant factors are all 1.
+        Free torus dimension = #input variables + #additive gates; no root multiplicity.
+
+[4] Zero-wire exceptional inputs for generic gadget formulas (affine subgroup inputs, scale 1)
+  model          op     total_pairs zero_wire_pairs fraction   leading first-zero wires
+  jacobian       double 22          0              0.00000    -
+  jacobian       add    484         66             0.13636    add_H:44, add_VmX3:22
+  homogeneous    double 22          0              0.00000    -
+  homogeneous    add    484         66             0.13636    add_u:22, add_v2X1Z2_m_w:22, add_v:22
+  edwards_std    double 22          0              0.00000    -
+  edwards_std    add    484         24             0.04959    add_H:22, add_prod_m_C:2
+  edwards_low    double 22          0              0.00000    -
+  edwards_low    add    484         22             0.04545    add_Nx:22
+  Doubling has no zero wires on nonzero subgroup points.  Addition formulas can have zero intermediate
+  or output wires on degenerate pairs (mostly P=-Q/P=Q or x3=0); these are marked exceptional, not torus points.
+
+[5] Fixed-branch scalar-multiplication chains (binary double-and-add, b=5, k=1..n-1)
+  Each scalar k is one branch; k=1 has no operations and is listed as an exception.  All k=2..n-1
+  had no zero wires and nonzero target coordinates in these fixtures, so no chain branch was dropped.
+  Models: jacobian, homogeneous, edwards_std (7-add generic formula), edwards_low (4-add formula).
+  Schedules: proj = projective output, endpoint equality imposed projectively (2 additive rows);
+             norm_end = projective chain then normalize final output (2 monomial endpoint pins);
+             norm_each = normalize after every doubling/addition (Z=1 fed to next operation).
+
+[5A] Additive-defect ranges over valid branches (k=2..n-1); each cell is min-max (or single value)
+  fixture model          sched      valid exc  dbl  add  norm  m      sM_total sA_gates extra(a/m) delta  gate_red free
+  W101    jacobian       proj       21    1    1-4  0-3  0     19-113 15-83    4-30       2/0        4-30   0        4-30
+  W101    jacobian       norm_end   21    1    1-4  0-3  1     22-116 20-88    4-30       0/2        2-28   2        2-28
+  W101    jacobian       norm_each  21    1    1-4  0-3  1-6   22-141 20-113   4-30       0/2        2-28   2        2-28
+  W101    homogeneous    proj       21    1    1-4  0-3  0     17-111 13-81    4-30       2/0        4-30   0        4-30
+  W101    homogeneous    norm_end   21    1    1-4  0-3  1     20-114 18-86    4-30       0/2        2-28   2        2-28
+  W101    homogeneous    norm_each  21    1    1-4  0-3  1-6   20-129 18-101   4-30       0/2        2-28   2        2-28
+  W103    jacobian       proj       29    1    1-4  0-3  0     19-130 15-96    4-34       2/0        4-34   0        4-34
+  W103    jacobian       norm_end   29    1    1-4  0-3  1     22-133 20-101   4-34       0/2        2-32   2        2-32
+  W103    jacobian       norm_each  29    1    1-4  0-3  1-7   22-163 20-131   4-34       0/2        2-32   2        2-32
+  W103    homogeneous    proj       29    1    1-4  0-3  0     17-128 13-94    4-34       2/0        4-34   0        4-34
+  W103    homogeneous    norm_end   29    1    1-4  0-3  1     20-131 18-99    4-34       0/2        2-32   2        2-32
+  W103    homogeneous    norm_each  29    1    1-4  0-3  1-7   20-149 18-117   4-34       0/2        2-32   2        2-32
+  E101    edwards_std    proj       21    1    1-4  0-3  0     12-87  9-60     3-27       2/0        3-27   0        3-27
+  E101    edwards_std    norm_end   21    1    1-4  0-3  1     15-90  14-65    3-27       0/2        1-25   2        1-25
+  E101    edwards_std    norm_each  21    1    1-4  0-3  1-6   15-105 14-80    3-27       0/2        1-25   2        1-25
+  E101    edwards_low    proj       21    1    1-4  0-3  0     12-84  9-63     3-21       2/0        3-21   0        3-21
+  E101    edwards_low    norm_end   21    1    1-4  0-3  1     15-87  14-68    3-21       0/2        1-19   2        1-19
+  E101    edwards_low    norm_each  21    1    1-4  0-3  1-6   15-102 14-83    3-21       0/2        1-19   2        1-19
+  E103    edwards_std    proj       29    1    1-4  0-3  0     12-99  9-69     3-30       2/0        3-30   0        3-30
+  E103    edwards_std    norm_end   29    1    1-4  0-3  1     15-102 14-74    3-30       0/2        1-28   2        1-28
+  E103    edwards_std    norm_each  29    1    1-4  0-3  1-7   15-120 14-92    3-30       0/2        1-28   2        1-28
+  E103    edwards_low    proj       29    1    1-4  0-3  0     12-96  9-72     3-24       2/0        3-24   0        3-24
+  E103    edwards_low    norm_end   29    1    1-4  0-3  1     15-99  14-77    3-24       0/2        1-22   2        1-22
+  E103    edwards_low    norm_each  29    1    1-4  0-3  1-7   15-117 14-95    3-24       0/2        1-22   2        1-22
+  dbl/add/norm are per-branch operation counts.  extra(a/m) = endpoint additive rows / endpoint monomial rows.
+  Totals over 24 configurations: valid branches=600, exceptions=24 (all k=1 identity), global delta range=1..34; no nontrivial branch has delta=0.
+
+[5B] Exact SNF on representative branch k=7 (binary 111: 2 doublings + 2 additions)
+  fixture model          sched      k  m   sM_total sA_gates extra(a/m) delta SNF_rank D_set maxcoef free rootMult log2L(SNF) consistent snf_sec r+log2L(r=5)
+  W101    jacobian       proj       7  76  56       20       2/0        20    56       [1]   4       20   [1]      132.877      True 0.099 137.877
+  W101    jacobian       norm_end   7  79  61       20       0/2        18    61       [1]   4       18   [1]      119.589      True 0.127 124.589
+  W101    jacobian       norm_each  7  94  76       20       0/2        18    76       [1]   4       18   [1]      119.589      True 0.213 124.589
+  W101    homogeneous    proj       7  74  54       20       2/0        20    54       [1]   8       20   [1]      132.877      True 0.095 137.877
+  W101    homogeneous    norm_end   7  77  59       20       0/2        18    59       [1]   9       18   [1]      119.589      True 0.101 124.589
+  W101    homogeneous    norm_each  7  86  68       20       0/2        18    68       [1]   6       18   [1]      119.589      True 0.186 124.589
+  W103    jacobian       proj       7  76  56       20       2/0        20    56       [1]   4       20   [1]      133.449      True 0.102 138.449
+  W103    jacobian       norm_end   7  79  61       20       0/2        18    61       [1]   4       18   [1]      120.104      True 0.119 125.104
+  W103    jacobian       norm_each  7  94  76       20       0/2        18    76       [1]   4       18   [1]      120.104      True 0.235 125.104
+  W103    homogeneous    proj       7  74  54       20       2/0        20    54       [1]   8       20   [1]      133.449      True 0.093 138.449
+  W103    homogeneous    norm_end   7  77  59       20       0/2        18    59       [1]   9       18   [1]      120.104      True 0.112 125.104
+  W103    homogeneous    norm_each  7  86  68       20       0/2        18    68       [1]   6       18   [1]      120.104      True 0.161 125.104
+  E101    edwards_std    proj       7  58  40       18       2/0        18    40       [1]   4       18   [1]      119.589      True 0.045 124.589
+  E101    edwards_std    norm_end   7  61  45       18       0/2        16    45       [1]   4       16   [1]      106.302      True 0.047 111.302
+  E101    edwards_std    norm_each  7  70  54       18       0/2        16    54       [1]   2       16   [1]      106.302      True 0.096 111.302
+  E101    edwards_low    proj       7  56  42       14       2/0        14    42       [1]   4       14   [1]      93.014       True 0.040 98.014
+  E101    edwards_low    norm_end   7  59  47       14       0/2        12    47       [1]   4       12   [1]      79.726       True 0.070 84.726
+  E101    edwards_low    norm_each  7  68  56       14       0/2        12    56       [1]   2       12   [1]      79.726       True 0.100 84.726
+  E103    edwards_std    proj       7  58  40       18       2/0        18    40       [1]   4       18   [1]      120.104      True 0.041 125.104
+  E103    edwards_std    norm_end   7  61  45       18       0/2        16    45       [1]   4       16   [1]      106.759      True 0.047 111.759
+  E103    edwards_std    norm_each  7  70  54       18       0/2        16    54       [1]   2       16   [1]      106.759      True 0.078 111.759
+  E103    edwards_low    proj       7  56  42       14       2/0        14    42       [1]   4       14   [1]      93.414       True 0.053 98.414
+  E103    edwards_low    norm_end   7  59  47       14       0/2        12    47       [1]   4       12   [1]      80.069       True 0.050 85.069
+  E103    edwards_low    norm_each  7  68  56       14       0/2        12    56       [1]   2       12   [1]      80.069       True 0.085 85.069
+  SNF_D is the set of distinct invariant factors; rank=#invariant factors.  All chain invariants are 1,
+  so root extraction is trivial exponentiation: no nontrivial roots; free torus dimension equals additive defect.
+  In proj schedule, delta=sA_gates and gate_red=0 (the 2 projective endpoint additive rows are redundant).
+  In norm schedules, delta=sA_gates-2 and gate_red=2 (2 monomial endpoint pins absorb 2 additive gates).
+
+[5C] Full SNF sweep over every valid branch of W101 / jacobian / norm_each (heaviest variable count)
+  valid branches swept: 21; all-checks-passed: 21; exceptions: 1
+  distinct invariant-factor sets: {(1,): 21}; max |entry| in A,U,V: 4; max variables m: 141
+  SNF time total: 6.441s; max per branch: 0.700s; dense U,V memory proxy max m^2: 19881 ints
+
+[6] Full accounting at representative k=7 and r=b=5 scalar-bit branches
+  Model: T = C_transform + 2^r ( C_SNF + C_roots + L * C_verify ),  r = 5 (scalar bits),
+  L = number of torus assignments after monomial elimination = (p-1)^free * prod(root multiplicities).
+  Here C_transform = integer equation assembly (measured proxy: SNF time); all chain D=1 => C_roots=0
+  nontrivial root extractions (exponentiation only); C_verify = O(sA + m) field operations per candidate.
+  log2L(SNF)=free*log2(p-1) exactly because all root multiplicities are 1; r+log2L column is in [5B].
+  fixture model          sched      delta  free  log2L(SNF)  2^r*L bitlength  SNF maxcoef  m^2 memory
+  W101    jacobian       proj       20     20    132.877      5+132.877=137.877    4            5776
+  W101    jacobian       norm_end   18     18    119.589      5+119.589=124.589    4            6241
+  W101    jacobian       norm_each  18     18    119.589      5+119.589=124.589    4            8836
+  W101    homogeneous    proj       20     20    132.877      5+132.877=137.877    8            5476
+  W101    homogeneous    norm_end   18     18    119.589      5+119.589=124.589    9            5929
+  W101    homogeneous    norm_each  18     18    119.589      5+119.589=124.589    6            7396
+  W103    jacobian       proj       20     20    133.449      5+133.449=138.449    4            5776
+  W103    jacobian       norm_end   18     18    120.104      5+120.104=125.104    4            6241
+  W103    jacobian       norm_each  18     18    120.104      5+120.104=125.104    4            8836
+  W103    homogeneous    proj       20     20    133.449      5+133.449=138.449    8            5476
+  W103    homogeneous    norm_end   18     18    120.104      5+120.104=125.104    9            5929
+  W103    homogeneous    norm_each  18     18    120.104      5+120.104=125.104    6            7396
+  E101    edwards_std    proj       18     18    119.589      5+119.589=124.589    4            3364
+  E101    edwards_std    norm_end   16     16    106.302      5+106.302=111.302    4            3721
+  E101    edwards_std    norm_each  16     16    106.302      5+106.302=111.302    2            4900
+  E101    edwards_low    proj       14     14    93.014       5+93.014=98.014     4            3136
+  E101    edwards_low    norm_end   12     12    79.726       5+79.726=84.726     4            3481
+  E101    edwards_low    norm_each  12     12    79.726       5+79.726=84.726     2            4624
+  E103    edwards_std    proj       18     18    120.104      5+120.104=125.104    4            3364
+  E103    edwards_std    norm_end   16     16    106.759      5+106.759=111.759    4            3721
+  E103    edwards_std    norm_each  16     16    106.759      5+106.759=111.759    2            4900
+  E103    edwards_low    proj       14     14    93.414       5+93.414=98.414     4            3136
+  E103    edwards_low    norm_end   12     12    80.069       5+80.069=85.069     4            3481
+  E103    edwards_low    norm_each  12     12    80.069       5+80.069=85.069     2            4624
+  Success probability: for the correct branch, enumerating all L torus assignments and filtering with all
+  additive residuals succeeds with probability 1 but costs L; a uniform random torus assignment passes delta
+  independent additive residuals with heuristic probability ~p^{-delta} (no random-sampling shortcut).
+  Preprocessing: only trivial fixture setup (O(1) table of n subgroup points, not reused in a solver);
+  no offline table is hidden.  Full scalar branching uses 2^5=32 branches; per-branch L is exponential in delta.
+  Root extraction alone never completes a toy inverse: delta>=1 for every nontrivial branch.
+
+[7] Positive and negative controls
+  Positive pure-monomial controls over F_101^* (N=100):
+  label              p   diag(A)       SNF_D       gcds(D,100)  root_mult free total_sols planted_ok planted_found enum_found maxcoef
+  unique_coprime     101 [3, 7, 11]    [1, 1, 231] [1, 1, 1]    [1, 1, 1] 0    1          True True 1          231
+  nontrivial_roots   101 [2, 2, 1]     [1, 2, 2]   [1, 2, 2]    [1, 2, 2] 0    4          True True 4          2
+  The first control has every invariant factor coprime to N=100: unique solution via exponentiation.
+  The second has SNF diag(1,2,2): root extraction yields 4 sign roots, all enumerated and planted point found.
+
+  Negative pure-additive obstruction control: z3 = z1 + z2 over F_101, z1,z2 free.
+  m=3 sM=0 sA=1 rank_M=0 rank_all=1 delta=1 free_torus_dim=3 actual (z1,z2,z3)=(3, 5, 8)
+  SNF is empty (rank 0): no monomial constraint exists to eliminate the additive gate.
+
+  Random additive-circuit controls (4 inputs, 30 monomial gates, n_add requested additions, 20 seeds each;
+  values nonzero by construction).  Pinning the 4 inputs to their known constants mimics a fixed-branch
+  chain with no free inputs; pinning two terminal additive-gate outputs adds 2 monomial target equations.
+  requested_add trials observed_sA  delta(free)  delta(input-pinned)  delta(input+2 terminal pins)  drop  extra_pin_rows
+  8             20     8             8            8                    6                            2     2
+  14            20     14            14           14                   12                           2     2
+  20            20     20            20           20                   18                           2     2
+  One input-pinned random control SNF (n_add=14, seed=0): m=48, rank=34, D_set=[1], maxcoef=14, free=14, root_mult_set=[1], consistent=True.
+  Every random control obeys delta = s_A.  With free inputs, terminal pins raise full rank and do not
+  lower delta; once inputs are pinned (no free inputs), 2 terminal monomial pins lower delta by exactly 2,
+  matching normalized elliptic schedules.  Thus the -2 reduction is generic monomial pinning, not elliptic structure.
+
+[8] Stopping-rule verdict
+  (i) No generic gadget or fixed-branch chain had additive defect 0.  Minimum chain defect is 1 (Edwards
+      doubling-only branch k=2 under norm_end/norm_each); all other chains have defect >=2.
+  (ii) No complete toy scalar inverse by root extraction alone: all chain SNF invariant factors are 1,
+       root multiplicities are 1, and free torus dimension = delta >= 1.  Residual additive equations are genuine.
+  (iii) Normalizing output coordinates and pinning target x,y with 2 monomial equations reduces delta by
+        exactly 2 (fixed additive constant; fraction ->0 as chain length grows); random controls reproduce it.
+  (iv) Model/formula choice changes constant additive gates per operation (Jacobian 4/6, homogeneous 4/6,
+       Edwards standard 3/7 generic vs low-add 3/4 and fixed-G 3/6), but additive defect grows linearly
+       with the number of additions in the chain.  The stopping rule is triggered.
+  (v) No sub-rho, sub-cube-root, or O(n^(1/3)) algorithm is claimed; this is an exact toy diagnostic only.
+
+Elapsed wall time: 11.183 s
+End of output.

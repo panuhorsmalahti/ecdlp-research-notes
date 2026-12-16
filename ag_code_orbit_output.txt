@@ -1,0 +1,240 @@
+==============================================================================
+AG-code / list-recovery study of the x-orbit word f(k)=x([k]G)
+Deterministic diagnostic; seed = 20261216; exact arithmetic over F_p.
+No O(n^(1/3)) or ECDLP claim. Full-orbit use is diagnostic only.
+==============================================================================
+
+[0] Fixture validation (p,a,b,n prime; #E=n; G generator; x pairing)
+E17_11  p= 17 a=  2 b=  6 n= 11 G=(1, 3) N=n-1=10 #E=11
+        index domain k=1..10, residues k mod p: distinct=10 multiplicities={1: 10} n>p? False
+        max agreement of an ARBITRARY function of (k mod p)=10/10 (function on F_p, generally degree p-1)
+T101    p=101 a= 59 b=  6 n=107 G=(78, 4) N=n-1=106 #E=107
+        index domain k=1..106, residues k mod p: distinct=101 multiplicities={1: 96, 2: 5} n>p? True
+        duplicated residues=[1, 2, 3, 4, 5]; duplicated residues with equal x=[3]
+        max agreement of an ARBITRARY function of (k mod p)=102/106 (function on F_p, generally degree p-1)
+T211    p=211 a=166 b=158 n=227 G=(155, 121) N=n-1=226 #E=227
+        index domain k=1..226, residues k mod p: distinct=211 multiplicities={1: 196, 2: 15} n>p? True
+        duplicated residues=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]; duplicated residues with equal x=[8]
+        max agreement of an ARBITRARY function of (k mod p)=212/226 (function on F_p, generally degree p-1)
+
+==============================================================================
+[1] Low-degree polynomial evaluation-code tests over F_p in index z=k mod p
+    P(z)=sum_{j<D} c_j z^j; exact histogram over all p^D polynomials.
+    Repeated residues (n>p) are repeated coordinates counted per index.
+==============================================================================
+
+Fixtures E17_11: N=10, p=17, multiplicity_max=1
+D  A_max  A_max/N  list@A_max  t_uni  t_J   t_GS_low | rand_trials rand_mean rand_max p_emp | candidates
+1      2   0.2000           5      6     1         1 |          20     2.000        2 1.000 | 17
+2      3   0.3000           4      6     4         4 |          20     3.150        4 1.000 | 289
+3      6   0.6000           2      7     5         5 |          20     4.600        6 0.095 | 4913
+4      6   0.6000           2      7     6         6 |          20     5.350        6 0.381 | 83521
+5      6   0.6000          16      8     7         7 |           8     6.250        7 1.000 | 1419857
+    E17_11 D=1 nonzero-agreement histogram {2: 5}
+    E17_11 D=2 nonzero-agreement histogram {1: 92, 2: 33, 3: 4}
+    E17_11 D=3 nonzero-agreement histogram {1: 1632, 2: 519, 3: 64, 4: 4, 6: 2}
+    E17_11 D=4 nonzero-agreement histogram {1: 28488, 2: 7975, 3: 1360, 4: 140, 5: 8, 6: 2}
+    E17_11 D=5 nonzero-agreement histogram {1: 483964, 2: 136185, 3: 22600, 4: 2550, 5: 156, 6: 16}
+
+Fixtures T101: N=106, p=101, multiplicity_max=2
+D  A_max  A_max/N  list@A_max  t_uni  t_J   t_GS_low | rand_trials rand_mean rand_max p_emp | candidates
+1      2   0.0189          53     54     1         1 |          30     2.000        2 1.000 | 101
+    list sizes: L(>=2)=53, L(>=1)=53, L(>=3)=0; t_GS(clean)=1, A_max<t_GS or D=1=True (D=1 constants: t_GS=1 trivial)
+2      7   0.0660           2     55    15        11 |          30     6.800        8 0.613 | 10201
+    list sizes: L(>=7)=2, L(>=6)=12, L(>=3)=944; t_GS(clean)=11, A_max<t_GS or D=1=True
+3     10   0.0943           2     56    21        15 |           8     8.875       10 0.333 | 1030301
+    list sizes: L(>=10)=2, L(>=9)=2, L(>=3)=92303; t_GS(clean)=15, A_max<t_GS or D=1=True
+
+Fixtures T211: N=226, p=211, multiplicity_max=2
+D  A_max  A_max/N  list@A_max  t_uni  t_J   t_GS_low | rand_trials rand_mean rand_max p_emp | candidates
+1      2   0.0088         113    114     1         1 |          30     2.000        2 1.000 | 211
+    list sizes: L(>=2)=113, L(>=1)=113, L(>=3)=0; t_GS(clean)=1, A_max<t_GS or D=1=True (D=1 constants: t_GS=1 trivial)
+2      7   0.0310           4    115    22        16 |          30     7.500        8 0.968 | 44521
+    list sizes: L(>=7)=4, L(>=6)=56, L(>=3)=4130; t_GS(clean)=16, A_max<t_GS or D=1=True
+3     10   0.0442          15    116    31        22 |           3    10.000       10 1.000 | 9393931
+    list sizes: L(>=10)=15, L(>=9)=29, L(>=3)=881600; t_GS(clean)=22, A_max<t_GS or D=1=True
+
+Planted polynomial positive control on full word (degree<=2, D=3):
+  E17_11  P*(z)=2z^2+3z+5, N=10, errors=2, planted agreement=8: exact A_max=8, list@max=1, unique_recovery=True
+  T101    P*(z)=3z^2+4z+7, N=106, errors=5, planted agreement=101: exact A_max=101, list@max=1, unique_recovery=True
+  T211    P*(z)=5z^2+2z+9, N=226, errors=5, planted agreement=221: exact A_max=221, list@max=1, unique_recovery=True
+
+==============================================================================
+[2] Rational functions of degree <=1 over F_p in index z=k mod p
+    Exact over all p^3 functions: A z+B and a+b/(z-c), b!=0.
+    Poles are excluded from agreement; exact line-histogram oracle.
+==============================================================================
+Algorithm cross-check vs brute-force all p^3 on E17_11: True (sum=4913)
+Duplicate-residue cross-check (synthetic p=11, N=12, 5 words): True
+
+E17_11 : functions=p^3=4913, A_max=4, A_max/N=0.4000, list@A_max=6
+        pairwise agreement bound lambda=2, t_uni=7, t_J=5; A_max<<t_J? True
+        random controls: trials=20, mean_max=4.150, max_max=5, p_emp=1.000
+        top nonzero-agreement histogram: {1: 1656, 2: 441, 3: 56, 4: 6}
+        list sizes: L(>=4)=6, L(>=3)=62, L(>=3)=62
+
+T101   : functions=p^3=1030301, A_max=9, A_max/N=0.0849, list@A_max=2
+        pairwise agreement bound lambda=4, t_uni=56, t_J=21; A_max<<t_J? True
+        random controls: trials=5, mean_max=8.600, max_max=9, p_emp=0.667
+        top nonzero-agreement histogram: {6: 662, 7: 110, 8: 8, 9: 2}
+        list sizes: L(>=9)=2, L(>=8)=10, L(>=3)=90908
+
+T211   : functions=p^3=9393931, A_max=10, A_max/N=0.0442, list@A_max=4
+        pairwise agreement bound lambda=4, t_uni=116, t_J=31; A_max<<t_J? True
+        random controls: trials=1, mean_max=10.000, max_max=10, p_emp=1.000
+        top nonzero-agreement histogram: {7: 1062, 8: 118, 9: 12, 10: 4}
+        list sizes: L(>=10)=4, L(>=9)=16, L(>=3)=874798
+
+Planted rational positive control R*(z)=a0+b0/(z-c0), c0=0 (pole), b0!=0:
+  E17_11  pole_residue=0 nonpole_indices=10 errors=1: planted_direct_agree=9 expected=9; exact A_max=9, list@max=1, planted_is_max=True
+  T101    pole_residue=0 nonpole_indices=105 errors=3: planted_direct_agree=102 expected=102; exact A_max=102, list@max=1, planted_is_max=True
+  T211    pole_residue=0 nonpole_indices=225 errors=4: planted_direct_agree=221 expected=221; exact A_max=221, list@max=1, planted_is_max=True
+
+==============================================================================
+[3] Linear recurrence words over F_p
+    Prefix f(1..L); BM minimal linear complexity vs divisor lower bound.
+    Exact order-d recurrence agreement on valid positions k=d+1..N;
+    zero bound: each fixed recurrence agrees in <=2(d+1) positions.
+==============================================================================
+BM positive controls over F_17: geometric order1 -> d=1; planted order3 -> d=3
+
+E17_11: prefix BM
+  L= 10: BM minimal complexity d=  6; divisor lower bound ceil((L-2)/3)=  3, Abel ceil((L-1)/3)=  3; satisfies=True
+
+T101: prefix BM
+  L= 53: BM minimal complexity d= 27; divisor lower bound ceil((L-2)/3)= 17, Abel ceil((L-1)/3)= 18; satisfies=True
+  L=106: BM minimal complexity d= 53; divisor lower bound ceil((L-2)/3)= 35, Abel ceil((L-1)/3)= 35; satisfies=True
+
+T211: prefix BM
+  L=113: BM minimal complexity d= 57; divisor lower bound ceil((L-2)/3)= 37, Abel ceil((L-1)/3)= 38; satisfies=True
+  L=226: BM minimal complexity d=113; divisor lower bound ceil((L-2)/3)= 75, Abel ceil((L-1)/3)= 75; satisfies=True
+
+E17_11: exact recurrence order tests (N=10)
+d  positions  max_agree  zero_bound=2(d+1)  list@max  rand_trials rand_mean rand_max p_emp | coeff_vectors
+1          9          2                4         1           20     1.800        3 0.667 | 17
+    top nonzero-agreement histogram {1: 7, 2: 1}; list sizes L(>=2)=1, L(>=1)=8, L(>=3)=0
+2          8          3                6         2           20     3.400        5 1.000 | 289
+    top nonzero-agreement histogram {1: 88, 2: 21, 3: 2}; list sizes L(>=3)=2, L(>=2)=23, L(>=3)=2
+3          7          5                8         1           20     3.850        4 0.048 | 4913
+    top nonzero-agreement histogram {3: 24, 5: 1}; list sizes L(>=5)=1, L(>=4)=1, L(>=3)=25
+
+T101: exact recurrence order tests (N=106)
+d  positions  max_agree  zero_bound=2(d+1)  list@max  rand_trials rand_mean rand_max p_emp | coeff_vectors
+1        105          4                4         4           30     4.200        6 0.935 | 101
+    top nonzero-agreement histogram {2: 26, 4: 4}; list sizes L(>=4)=4, L(>=3)=4, L(>=3)=4
+2        104          6                6        13            5     6.400        7 1.000 | 10201
+    top nonzero-agreement histogram {4: 209, 6: 13}; list sizes L(>=6)=13, L(>=5)=13, L(>=3)=834
+
+T211: exact recurrence order tests (N=226)
+d  positions  max_agree  zero_bound=2(d+1)  list@max  rand_trials rand_mean rand_max p_emp | coeff_vectors
+1        225          4                4        16           30     4.833        7 0.968 | 211
+    top nonzero-agreement histogram {2: 40, 4: 16}; list sizes L(>=4)=16, L(>=3)=16, L(>=3)=16
+2        224          6                6        99            2     8.500        9 1.000 | 44521
+    top nonzero-agreement histogram {4: 1115, 5: 14, 6: 99}; list sizes L(>=6)=99, L(>=5)=113, L(>=3)=3815
+
+==============================================================================
+[4] AG code / function-space L(mO) evaluated on orbit points P_k=[k]G
+    Self-evaluation code C_m={ev_{P_k}(F): F in L(mO)}, genus1, dim=m.
+    Word f is exactly ev(x), x in L(2O), so F=x is trivial exact match.
+==============================================================================
+
+E17_11: m=2 code dim=2, size=p^2=289, designed distance >= N-2=8
+  exact agreement histogram (nonzero keys): {0: 208, 2: 80, 10: 1}
+  A_max=10 (unique F=x), A_max among F!=x=2, list@2=80; t_uni=ceil((N+2)/2)=6, t_J(pairwise lambda=2)=floor(sqrt(2N))+1=5; tiny_brute_ok=True
+  m=3 dim=3, size=p^3=4913: exhaustive tiny hist={0: 2592, 1: 1920, 2: 240, 3: 160, 10: 1}; A_max=10 (F=x), max among F!=x=3, list@3=160
+  m=3 thresholds: t_uni=ceil((N+3)/2)=7, t_J(pairwise lambda=3)=floor(sqrt(3N))+1=6; 3 << t_J? True
+
+T101: m=2 code dim=2, size=p^2=10201, designed distance >= N-2=104
+  exact agreement histogram (nonzero keys): {0: 4900, 2: 5300, 106: 1}
+  A_max=106 (unique F=x), A_max among F!=x=2, list@2=5300; t_uni=ceil((N+2)/2)=54, t_J(pairwise lambda=2)=floor(sqrt(2N))+1=15; tiny_brute_ok=None
+  m=3 dim=3, size=p^3=1030301: formula: triples_sum0=1802, list@3=180200; A_max=106 (unique F=x), max among F!=x=3 by zero bound, list@3=180200
+  m=3 thresholds: t_uni=ceil((N+3)/2)=55, t_J(pairwise lambda=3)=floor(sqrt(3N))+1=18; 3 << t_J? True
+
+T211: m=2 code dim=2, size=p^2=44521, designed distance >= N-2=224
+  exact agreement histogram (nonzero keys): {0: 20790, 2: 23730, 226: 1}
+  A_max=226 (unique F=x), A_max among F!=x=2, list@2=23730; t_uni=ceil((N+2)/2)=114, t_J(pairwise lambda=2)=floor(sqrt(2N))+1=22; tiny_brute_ok=None
+  m=3 dim=3, size=p^3=9393931: formula: triples_sum0=8362, list@3=1756020; A_max=226 (unique F=x), max among F!=x=3 by zero bound, list@3=1756020
+  m=3 thresholds: t_uni=ceil((N+3)/2)=115, t_J(pairwise lambda=3)=floor(sqrt(3N))+1=27; 3 << t_J? True
+
+Random-word control for L(3O) code (agreement with shuffled word):
+  E17_11: exhaustive p^3=4913, shuffled max agreement=4, list@max=4; top hist={2: 459, 3: 94, 4: 4}
+  T101: sampled 20000 random F in L(3O): max agreement shuffled=8, max agreement original word (excludes exact x)=3 (zero bound 3)
+  T211: sampled 20000 random F in L(3O): max agreement shuffled=7, max agreement original word (excludes exact x)=3 (zero bound 3)
+
+Planted AG-code positive control F*(P)=a+b x(P)+c y(P) in L(3O):
+  E17_11: planted coeffs=(2, 3, 5), 3-point indices=(1, 2, 3), det=5, recovered coeffs=(2, 3, 5), recovered=True, agreement=10/10
+  T101: planted coeffs=(2, 3, 5), 3-point indices=(1, 2, 3), det=78, recovered coeffs=(2, 3, 5), recovered=True, agreement=106/106
+  T211: planted coeffs=(2, 3, 5), 3-point indices=(1, 2, 3), det=144, recovered coeffs=(2, 3, 5), recovered=True, agreement=226/226
+
+==============================================================================
+[5] Berlekamp-Welch / Guruswami-Sudan diagnostic (tiny n/degree only)
+    Costs report matrix dimensions and counted elimination ops.
+==============================================================================
+
+Tiny E17_11 RS diagnostic: N=10, p=17, k=2 (deg<=2), P*(z)=5+3z+2z^2
+  BW e=2 (agreement>=8): status=ok rows=10 cols_with_rhs=8 unknowns=7 pivots=7 elim_ops=335 recovered_P*=True P=[5, 3, 2]
+  BW e=3 (agreement>=7): status=ok rows=10 cols_with_rhs=10 unknowns=9 pivots=9 elim_ops=502 recovered_P*=True P=[5, 3, 2]
+  BW e=4 (agreement>=6): status=nondivisible rows=10 cols_with_rhs=12 unknowns=11 pivots=10 elim_ops=710 recovered_P*=False P=None
+  GS t=6 m=2 l=5 on e=4 word: status=ok D_X=10 monomials=35 constraints=30 nullity=6 pivots=29 elim_ops=13814 root_candidates_checked=4913 bivariate_roots=1 list_size=1 contains_P*=True recovered_P*=[[5, 3, 2]]
+  GS t=6 m=2 l=5 on ACTUAL E17_11 word: status=ok monomials=35 constraints=30 nullity=7 list_size=2 list=[(7, 7, 4), (13, 15, 11)] matches_exact_poly_hist_count_at_6=True (exact=2)
+  GS t=5 m=2 l=5 on ACTUAL E17_11 word (below guaranteed radius): status=no_parameters_within_t*m D_X=None monomials=None constraints=None nullity=None list_size=None
+
+Toy-length BW positive/negative controls (distinct residues, k=2, e=10):
+  T101 planted: N=100 k=2 e=10 rows=100 cols_with_rhs=24 unknowns=23 pivots=23 elim_ops=29768 status=ok recovered=True P=[7, 4, 3]
+  T101 actual: N=100 k=2 e=10 status=inconsistent elim_ops=29856 decoded_P=None P_is_planted=False
+  T211 planted: N=211 k=2 e=10 rows=211 cols_with_rhs=24 unknowns=23 pivots=23 elim_ops=63024 status=ok recovered=True P=[9, 2, 5]
+  T211 actual: N=211 k=2 e=10 status=inconsistent elim_ops=63183 decoded_P=None P_is_planted=False
+
+==============================================================================
+[6] Summary / stopping-rule diagnostics
+==============================================================================
+Model comparison (actual max agreement vs list-decoding guarantee thresholds):
+
+E17_11 (N=10):
+  poly deg<1 (dim 1): A_max=2/10 (0.2000), list@max=5, t_uni=6, t_J=1, t_GS_low=1, random max over trials=2
+  poly deg<2 (dim 2): A_max=3/10 (0.3000), list@max=4, t_uni=6, t_J=4, t_GS_low=4, random max over trials=4
+  poly deg<3 (dim 3): A_max=6/10 (0.6000), list@max=2, t_uni=7, t_J=5, t_GS_low=5, random max over trials=6
+  poly deg<4 (dim 4): A_max=6/10 (0.6000), list@max=2, t_uni=7, t_J=6, t_GS_low=6, random max over trials=6
+  poly deg<5 (dim 5): A_max=6/10 (0.6000), list@max=16, t_uni=8, t_J=7, t_GS_low=7, random max over trials=7
+  rational deg<=1 (p^3 models): A_max=4/10 (0.4000), list@max=6, t_uni=7, t_J=5, random max=5
+  recurrence order 1: A_max=2 (zero bound 4), list@max=1, random max=3
+  recurrence order 2: A_max=3 (zero bound 6), list@max=2, random max=5
+  recurrence order 3: A_max=5 (zero bound 8), list@max=1, random max=4
+  AG self-eval L(2O): exact word x at agreement 10 (dim2, trivial); max F!=x =2, list@2=80
+  AG self-eval L(3O): exact x at 10 (trivial); max F!=x=3, list@3=160 (huge low-agreement list)
+  AG planted positive control recovered=True agreement=10/10
+
+T101 (N=106):
+  poly deg<1 (dim 1): A_max=2/106 (0.0189), list@max=53, t_uni=54, t_J=1, t_GS_low=1, random max over trials=2
+  poly deg<2 (dim 2): A_max=7/106 (0.0660), list@max=2, t_uni=55, t_J=15, t_GS_low=11, random max over trials=8
+  poly deg<3 (dim 3): A_max=10/106 (0.0943), list@max=2, t_uni=56, t_J=21, t_GS_low=15, random max over trials=10
+  rational deg<=1 (p^3 models): A_max=9/106 (0.0849), list@max=2, t_uni=56, t_J=21, random max=9
+  recurrence order 1: A_max=4 (zero bound 4), list@max=4, random max=6
+  recurrence order 2: A_max=6 (zero bound 6), list@max=13, random max=7
+  AG self-eval L(2O): exact word x at agreement 106 (dim2, trivial); max F!=x =2, list@2=5300
+  AG self-eval L(3O): exact x at 106 (trivial); max F!=x=3, list@3=180200 (huge low-agreement list)
+  AG planted positive control recovered=True agreement=106/106
+
+T211 (N=226):
+  poly deg<1 (dim 1): A_max=2/226 (0.0088), list@max=113, t_uni=114, t_J=1, t_GS_low=1, random max over trials=2
+  poly deg<2 (dim 2): A_max=7/226 (0.0310), list@max=4, t_uni=115, t_J=22, t_GS_low=16, random max over trials=8
+  poly deg<3 (dim 3): A_max=10/226 (0.0442), list@max=15, t_uni=116, t_J=31, t_GS_low=22, random max over trials=10
+  rational deg<=1 (p^3 models): A_max=10/226 (0.0442), list@max=4, t_uni=116, t_J=31, random max=10
+  recurrence order 1: A_max=4 (zero bound 4), list@max=16, random max=7
+  recurrence order 2: A_max=6 (zero bound 6), list@max=99, random max=9
+  AG self-eval L(2O): exact word x at agreement 226 (dim2, trivial); max F!=x =2, list@2=23730
+  AG self-eval L(3O): exact x at 226 (trivial); max F!=x=3, list@3=1756020 (huge low-agreement list)
+  AG planted positive control recovered=True agreement=226/226
+
+Planted polynomial controls (full word):
+  E17_11: A_max/list@max/target/recovered=(8, 1, 8, True)
+  T101: A_max/list@max/target/recovered=(101, 1, 101, True)
+  T211: A_max/list@max/target/recovered=(221, 1, 221, True)
+
+Planted rational-1 controls:
+  E17_11: planted_direct/A_max/list@max=(9, 9, 1)
+  T101: planted_direct/A_max/list@max=(102, 102, 1)
+  T211: planted_direct/A_max/list@max=(221, 221, 1)
+
+Total internal runtime: 65.721 s
+DETERMINISTIC_STUDY_DONE

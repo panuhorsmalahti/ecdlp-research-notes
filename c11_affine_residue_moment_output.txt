@@ -1,0 +1,152 @@
+C11-05 affine extraction moments via auxiliary-prime residue tables
+Exact deterministic finite toy; stdlib only; no Section 5-8 evaluator;
+no practical-ECDLP or O(n^(1/3)) claim.
+
+==============================================================================
+1. EXISTING p=1009 BALL DATA AND SMALL p=3 CONTROL DATA
+==============================================================================
+E: y^2=x^3+x+1 over F_1009, P=(0,1), verified order r=517.
+Chain [0, 1, 4, 517]; Omega(r)=396, Omega(2r)=935; sample non-solutions zero.
+Single-solution ball B=5,k=3,J=12,C=500,i0=517,t0=17:
+  reps=[((2, -2, 1), 9), ((-3, -1, 1), 11)]; m=2, F=792, integer G=409464, Gmodp=819, G/F=517 mod 1009.
+  Prefix-ball extraction: actual queries=12, recovered=517;
+  crude k*(2 floor(sqrt J)+1)=21.
+Multiplicity-3 ball (J=16): reps=[(2, -2, 1), (-3, -1, 1), (2, 3, 0)], m=3, F=179, integer G=614196.
+Two-solution ball B=5,k=4,J=16,C=625: 3 reps of 517, 1 rep of 1034.
+  F=105, integer G=1580986, G/F=316 mod 1009 (neither 517 nor 1034).
+No-solution control C=475,k=2,J=12: m(r-C)=0, F=0, G=0, no inversion.
+Small-characteristic control: F_3 curve y^2=x^3+2x+1, P=(0,1), order r3=7,
+  Omega(7)=1 mod 3; ball B=5,k=2,J=29,C=2,t=5 has 3 reps of scalar 7:
+  reps=[((0, 1), 1), ((5, 0), 25), ((-5, 2), 29)].
+  F=3*1=0 mod 3 (vanishing multiplicity), G=3*7*1=0 mod 3;
+  sphere J=1 has m=1, sphere sum=1 != 0 (fallback witness survives).
+
+==============================================================================
+2. EXACT FINITE-FOURIER COEFFICIENT CHECKS IN Z[zeta_ell]
+==============================================================================
+Exact all-residue reconstruction checked for ell in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]:
+  390 pointwise (convention, ell, residue) checks passed;
+  scaled-DFT recurrence and centered-shift identity checked for every a != 0;
+  max trig closed-form error = 1.119e-13.
+
+Amplitude-transform cost at auxiliary primes (floating display of exact magnitudes):
+  hat(w)_0=(ell-1)/2 (nonneg) or 0 (centered);
+  |hat(w)_a|=1/(2 sin(pi a/ell)) for a=1..ell-1.
+   ell  phases_nn phases_cent    mass_nn  mass_cent  log2 mass_nn  ceil  mass_nn/(ell^2/2)
+     5          5           4     4.7528     2.7528       2.2488     3          0.38022
+     7          7           6     7.6095     4.6095       2.9278     3          0.31059
+    11         11          10    13.8319     8.8319       3.7899     4          0.22863
+    13         13          12    17.1304    11.1304       4.0985     5          0.20273
+    17         17          16    24.0085    16.0085       4.5855     5          0.16615
+    19         19          18    27.5652    18.5652       4.7848     5          0.15272
+    23         23          22    34.8732    23.8732       5.1240     6          0.13185
+    29         29          28    46.2417    32.2417       5.5311     6          0.10997
+    31         31          30    50.1235    35.1235       5.6474     6          0.10432
+    37         37          36    62.0059    44.0059       5.9543     6          0.09059
+    41         41          40    70.1033    50.1033       6.1314     7          0.08341
+    43         43          42    74.1993    53.1993       6.2133     7          0.08026
+    47         47          46    82.4790    59.4790       6.3660     7          0.07468
+   101        101         100   202.4115   152.4115       7.6611     8          0.03968
+   127        127         126   263.9064   200.9064       8.0439     9          0.03272
+  (Full AUX_PRIMES list processed; mass_nn<=bound and mass_cent<=bound checked.)
+
+==============================================================================
+3. AUXILIARY-PRIME DIRECT VS FOURIER-SHIFTED SUMS ON BALL FIXTURES
+==============================================================================
+  single ball scalar 517: 29/29 primes direct==Fourier exact (both conventions).
+  large constant 1,000,517: 29/29 primes direct==Fourier exact (both conventions).
+  negative scalar -517: 29/29 primes direct==Fourier exact (both conventions).
+  Representative invariance (L -> L+ell*k for k=1,-2,3; 12 checks): passed.
+  Two digit vectors [(2, -2, 1), (-3, -1, 1)] of scalar 517: itemwise Fourier values match at all primes (58 checks).
+  multiplicity-3 ball: 29/29 primes direct==Fourier exact (both conventions).
+  two-solution ball: 29/29 primes direct==Fourier exact (both conventions).
+  p=3 vanishing multiplicity ball: 29/29 primes direct==Fourier exact (both conventions).
+  synthetic cancelled denominator: 29/29 primes direct==Fourier exact (both conventions).
+  varied affine over 179 ball vectors: 10/10 primes direct==Fourier exact (both conventions).
+  Zhang-style residue-table fixture f_{P(z) mod (ell-1)}*a_{J(z)}: 10/10 primes passed direct==Fourier.
+  Total fixture-prime pairs checked by run_fixture (both conventions + unreduced): 213.
+
+==============================================================================
+4. CRT RECONSTRUCTION AND MOMENT-DENOMINATOR CONTROLS
+==============================================================================
+CRT reconstruction of the integer affine moment (all primes in AUX_PRIMES used for test;
+minimal prefix of AUX_PRIMES used to show required modulus):
+fixture                      G_int          bound2 #primes                product          CRT(G)     Gmod p   Fmod p    ratio
+single-517                  409464          818928       6                1616615          409464        819      792      517
+large-const              792409464      1584818928       9            33426748355       792409464        395      792      598
+negative-517               -409464          818928       6                1616615         -409464        190      792      492
+mult-3                      614196         1228392       6                1616615          614196        724      179      517
+two-solutions              1580986         3161972       7               37182145         1580986        892      105      316
+p3-mult-3                       21              42       3                    385              21          0        0   NO-INV
+cancelled-denom             838574         1677148       7               37182145          838574         95        0   NO-INV
+Negative scalar representative L_neg=-(C+val): G_neg/F1 = -517 = 492 mod 1009;
+  the local residues/CRT reconstruct the signed integer -409464 exactly.
+Zero-denominator controls: F=0 (p=3 multiplicity 3; synthetic 396+613=1009) ->
+  no inverse performed; exact local identity still holds; fallback must be prefix/sphere.
+Nonzero F but multiple solutions: ratio 316 is not a solution; one-solution hypothesis fails.
+
+==============================================================================
+5. COST ACCOUNTING: PHASE OVERHEAD, MASS, PREFIX SCHEDULE, DEPLOYED BOUND
+==============================================================================
+Toy phase-overhead ledger (residue primes = minimal AUX prefix for 2*max|G|).
+Per prime ell the ordinary f-table has (ell-1) Fourier frequencies; the amplitude
+expansion adds ell (nonneg) or ell-1 (centered) phases per frequency.
+  R_total = sum ell(ell-1) / sum(ell-1); R_cent/R_extra = sum (ell-1)^2 / sum(ell-1).
+fixture            primes sum_ell sum_ell-1 R_total  R_cent  vs_actual  vs_crude
+single-517              6      72        66  14.273  13.273    EXCEEDS       WIN
+large-const             9     155       146  21.849  20.849    EXCEEDS   EXCEEDS
+negative-517            6      72        66  14.273  13.273    EXCEEDS       WIN
+mult-3                  6      72        66  14.273  13.273    EXCEEDS       WIN
+two-solutions           7      95        88  16.455  15.455    EXCEEDS       WIN
+p3-mult-3               3      23        20   8.600   7.600        WIN       WIN
+cancelled-denom         7      95        88  16.455  15.455    EXCEEDS       WIN
+  Toy prefix extraction actual=12, crude bound=21 unweighted ball queries.
+  Fixtures with R_total < actual prefix: ['p3-mult-3'].
+  Fixtures with R_total < crude prefix:  ['single-517', 'negative-517', 'mult-3', 'two-solutions', 'p3-mult-3', 'cancelled-denom'].
+  All p=1009 ball fixtures exceed the actual 12-query prefix cost; only large-constant
+  exceeds the crude 21-query bound too.  The small p=3 fixture (3 primes) stays below
+  the actual prefix cost, but its tiny modulus product does not resemble the deployed
+  U_Z-driven auxiliary-prime schedule.  Threshold primes ell~100 exceed it massively.
+  ell= 13: phases nn/cent=13/12; mass nn=17.130, cent=11.130; extra outer-mass precision ~5 bits; local integer bound +log2 ell=3.70 bits.
+  ell= 37: phases nn/cent=37/36; mass nn=62.006, cent=44.006; extra outer-mass precision ~6 bits; local integer bound +log2 ell=5.21 bits.
+  ell=101: phases nn/cent=101/100; mass nn=202.411, cent=152.411; extra outer-mass precision ~8 bits; local integer bound +log2 ell=6.66 bits.
+  ell=127: phases nn/cent=127/126; mass nn=263.906, cent=200.906; extra outer-mass precision ~9 bits; local integer bound +log2 ell=6.99 bits.
+
+Deployed 256-bit parameters (n_paper=259): a=17, B=65537, J*=17*2^30=18,253,611,008.
+  R=floor sqrt J*=135105; prefix schedule k0*(2R+1) <= 4323376 (~2^22.04);
+  full radius scan J*+1=18253611009 (~2^34.09).
+Lower bound on auxiliary CRT height from arithmetic.tex U_Z=(2C+1)^s M0^h (m M0)^W
+  (prime field m=1, C>=R=135105, W>=3(R^2+1), s>=1, h>=0, M0>=p>2^255):
+  (2R+1)=270211, J0>=R^2+1=18253361026, W>=3J0=54760083078,
+  log2(2U_Z) >= 1.396382e+13 bits (about 2^43.67).
+  Elementary largest-prime lower bound: X > log2(2U_Z)/44 = 3.174e+11.
+  Consecutive-prime scale estimate X ~ log2(2U_Z)*ln2 = 9.679e+12.
+  Compare prefix schedule 4.323e+06 and radius scan 1.825e+10:
+  X_elem / prefix = 7.341e+04; X_elem / radius = 17.386.
+  Thus under the paper's own U_Z bound, the amplitude-phase multiplier ell for the
+  required large auxiliary primes exceeds both the prefix-ball schedule and radius scan.
+  Consequently the finite-improvement stopping rule triggers for the Fourier encoding;
+  asymptotically ell <= O(D_*) only changes D_* to D_*^O(1), leaving sqrt(12) unchanged.
+  (If ell can be kept <= ~k0(2R+1) in a genuinely smaller-CRT implementation, the
+   residual phase overhead could still be a finite win; not established by the paper bound.)
+
+Comparison summary:
+  * O(kB) prefix recovery: actual bound k0(2R+1) ~ 66 B at 256-bit (B=65537,k0<=16);
+    toy actual 12/21 queries. Fourier moment costs R_total*T_ball; R_total<prefix only
+    for small average auxiliary primes.
+  * Separate per-digit moments: one affine amplitude costs ell-1 extra phases/prime;
+    k separate digit amplitudes cost k(ell-1) extra phases/prime (factor ~k worse in
+    phases) and only reduce the CRT height factor from max|L| (~p) to ~B/2, saving
+    ~log2(p/B) ~240 CRT bits at 256-bit, not enough to offset k~16; one affine moment
+    dominates.
+  * C10-5 continuous augmented recurrence: O(1) extra scalar rows per face/order, no
+    ell phase multiplier, denominator l+1+2j / U=lcm(1..2N+2) (+1 modulus bit), error
+    +n bits; cheaper in principle but unimplemented/unproved in the actual evaluator;
+    the residue method is an exact modular fallback, not a proven cost win.
+  * Exact modular identity verified vs actual evaluator integration: the former is
+    exact in Z[zeta_ell] and tested above; the latter (linear phase shift accepted
+    by the Section 8 numerical/CRT pipeline, complex coefficients, precision and
+    extra CRT primes) remains unproved and unmeasured.
+
+Runtime: 1.264 s; exact assertions passed: 2153.
+End of C11-05 toy output.

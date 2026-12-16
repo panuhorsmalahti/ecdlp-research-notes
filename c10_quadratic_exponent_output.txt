@@ -1,0 +1,522 @@
+c10_quadratic_exponent_toy.py -- C10 Idea 15 exact feasibility study
+All arithmetic exact; toy/computational checks only, not formal proof.
+
+==============================================================================
+SECTION 1: integral quadratic basis, coordinate shifts, exact sphere, D_v
+==============================================================================
+1a. Integral basis extraction via finite differences at 0,e_i,2e_i,e_i+e_j
+    finite-difference extraction verified for s=1,2,3 (4 quadratics each)
+1b. Coordinate shift z_i = x_i + a_i; identity q(a,J) in integral basis
+    q(a,J) verified on shifted exact spheres and against explicit formula
+1c. P' = P - lambda*q: equality on exact sphere; off-sphere control
+    k=1,J=4,a=[0]: sphere equality for 6 lambdas; off-sphere changed 5/5 box points at lambda=1
+    k=2,J=5,a=[0, 0]: sphere equality for 6 lambdas; off-sphere changed 41/41 box points at lambda=1
+    k=3,J=6,a=[1, 0, -1]: sphere equality for 6 lambdas; off-sphere changed 319/319 box points at lambda=1
+    coefficient update under P' = P - lambda*q:
+      const: c0' = c0 - lambda*(sum a_i^2 - J) = c0 + lambda*(J - ||a||^2)
+      linear z_i (i<k): c_i' = c_i - lambda*(1 - 2a_i)
+      binom(z_i,2) (i<k): d_i' = d_i - 2*lambda
+      cross z_i z_j: unchanged
+1d. Uniform |z_i|<=C basis bounds |B_j|<=C^2, J0=C^2+1, positivity
+    |B_j(z)|<=C^2 verified for all basis keys, C=1,2,3,5; J0=C^2+1
+    shifted basis exponents B_j+s_j satisfy min>=1 on full domains
+1e. D_v dependence and D_v=1 support (ranks 1,2,3; rank4 control)
+    rank 1: D_v=1 vectors in [-2,2]^1: [(-1,), (1,)]
+    rank 2: D_v=1 vectors in [-2,2]^2: [(-1, -1), (-1, 0), (0, -1), (0, 1), (1, 0), (1, 1)]
+    rank 3: D_v=1 vectors in [-2,2]^3: [(-2, -2, -1), (-2, -1, -2), (-2, -1, -1), (-1, -2, -2), (-1, -2, -1), (-1, -1, -2), (-1, -1, 0), (-1, 0, -1), (-1, 0, 0), (0, -1, -1), (0, -1, 0), (0, 0, -1), (0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 2), (1, 2, 1), (1, 2, 2), (2, 1, 1), (2, 1, 2), (2, 2, 1)]
+    rank3 nonzero D_v=0 vectors: [(-2, -2, -2), (-1, -1, -1), (1, 1, 1), (2, 2, 2)]; D_v(1,1,1,1)=-2 (indefinite rank>=4)
+    W_{e1}, W_{e1+e2} have all Tate prefactor exponents 0 (D_v=1 support)
+1f. Quotient C_{b,v} exponents: gamma=(b^2-1)D_v, U_j=T_{b v_j}-T_{v_j}
+    quotient prefactor exponent formulas verified
+
+==============================================================================
+SECTION 2: actual exponent matrices/families, breakpoint lambda search, C9-1 comparison
+==============================================================================
+
+2a. Rank-1 Example 3.3 chain (E/F13, ord=9, endpoints 0,1,4,9; b=1,3,5)
+    domain: sphere x^2=4 in z=x, k=1,J=4, points=[(-2,), (2,)]
+family                           1      z1      b1
+T0 gamma                     20063    4151     390
+T1 gamma                     20063    4151     390
+T2 gamma                     20063    4151     390
+family                           1      z1      b1
+T0 U1                         9896    2062     195
+T1 U1                         9906    2063     195
+T2 U1                         9936    2066     195
+
+  [R1-Ex33-gamma / T0]  (rank1 Example3.3 chain, k=1,J=4,C=10)
+    domain size=2; coeffs: +20063*1 +4151*z1 +390*C(z1,2)
+    q coeffs: -4*1 +1*z1 +2*C(z1,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 195, 4151]
+    all breakpoints: ['-20063/4', '195', '4151']
+      lam=+0: W=9, deg=18, pairs=3, max|c|=20063, sum_bits=37, pow_cost=51
+      lam=+195: W=6, deg=12, pairs=2, max|c|=20843, sum_bits=27, pow_cost=39
+      lam=+4151: W=4, deg=8, pairs=2, max|c|=36667, sum_bits=29, pow_cost=43
+    best lam=4151; tied on (deg,W): [4151]; L1-coeff best lam=195 (weighted L1=40623)
+    reduced coeffs: +36667*1 -7912*C(z1,2)
+    W: split(lam=0)=9, reduced=4, whole_pub=28755, whole_shift=15825; B_C9_opt=min(split0,whole_shift)=9
+    degree W*K (K=2): split0=18, reduced=8, B_C9_opt=18
+    N'=1+K*W (E_*=0): split0=19, reduced=9, B_C9_opt=19
+    bit metrics: orig max_abs=20063 max_bits=15 sum_bits=37 pow_cost=51; reduced max_abs=36667 max_bits=16 sum_bits=29 pow_cost=43; L1-opt pow_cost=39
+    positivity min(B_j+s_j) over domain = 1
+
+  [R1-Ex33-gamma / T1]  (rank1 Example3.3 chain, k=1,J=4,C=10)
+    domain size=2; coeffs: +20063*1 +4151*z1 +390*C(z1,2)
+    q coeffs: -4*1 +1*z1 +2*C(z1,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 195, 4151]
+    all breakpoints: ['-20063/4', '195', '4151']
+      lam=+0: W=9, deg=18, pairs=3, max|c|=20063, sum_bits=37, pow_cost=51
+      lam=+195: W=6, deg=12, pairs=2, max|c|=20843, sum_bits=27, pow_cost=39
+      lam=+4151: W=4, deg=8, pairs=2, max|c|=36667, sum_bits=29, pow_cost=43
+    best lam=4151; tied on (deg,W): [4151]; L1-coeff best lam=195 (weighted L1=40623)
+    reduced coeffs: +36667*1 -7912*C(z1,2)
+    W: split(lam=0)=9, reduced=4, whole_pub=28755, whole_shift=15825; B_C9_opt=min(split0,whole_shift)=9
+    degree W*K (K=2): split0=18, reduced=8, B_C9_opt=18
+    N'=1+K*W (E_*=0): split0=19, reduced=9, B_C9_opt=19
+    bit metrics: orig max_abs=20063 max_bits=15 sum_bits=37 pow_cost=51; reduced max_abs=36667 max_bits=16 sum_bits=29 pow_cost=43; L1-opt pow_cost=39
+    positivity min(B_j+s_j) over domain = 1
+
+  [R1-Ex33-gamma / T2]  (rank1 Example3.3 chain, k=1,J=4,C=10)
+    domain size=2; coeffs: +20063*1 +4151*z1 +390*C(z1,2)
+    q coeffs: -4*1 +1*z1 +2*C(z1,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 195, 4151]
+    all breakpoints: ['-20063/4', '195', '4151']
+      lam=+0: W=9, deg=18, pairs=3, max|c|=20063, sum_bits=37, pow_cost=51
+      lam=+195: W=6, deg=12, pairs=2, max|c|=20843, sum_bits=27, pow_cost=39
+      lam=+4151: W=4, deg=8, pairs=2, max|c|=36667, sum_bits=29, pow_cost=43
+    best lam=4151; tied on (deg,W): [4151]; L1-coeff best lam=195 (weighted L1=40623)
+    reduced coeffs: +36667*1 -7912*C(z1,2)
+    W: split(lam=0)=9, reduced=4, whole_pub=28755, whole_shift=15825; B_C9_opt=min(split0,whole_shift)=9
+    degree W*K (K=2): split0=18, reduced=8, B_C9_opt=18
+    N'=1+K*W (E_*=0): split0=19, reduced=9, B_C9_opt=19
+    bit metrics: orig max_abs=20063 max_bits=15 sum_bits=37 pow_cost=51; reduced max_abs=36667 max_bits=16 sum_bits=29 pow_cost=43; L1-opt pow_cost=39
+    positivity min(B_j+s_j) over domain = 1
+
+  [R1-Ex33-U1 / T0]  (rank1 Example3.3 chain, k=1,J=4,C=10)
+    domain size=2; coeffs: +9896*1 +2062*z1 +195*C(z1,2)
+    q coeffs: -4*1 +1*z1 +2*C(z1,2)
+    integer lambda candidates (breakpoints c_j/q_j): [-2474, 0, 2062]
+    all breakpoints: ['-2474', '195/2', '2062']
+      lam=-2474: W=8, deg=16, pairs=2, max|c|=5143, sum_bits=26, pow_cost=34
+      lam=+0: W=9, deg=18, pairs=3, max|c|=9896, sum_bits=34, pow_cost=42
+      lam=+2062: W=4, deg=8, pairs=2, max|c|=18144, sum_bits=27, pow_cost=37
+    best lam=2062; tied on (deg,W): [2062]; L1-coeff best lam=98 (weighted L1=20111)
+    reduced coeffs: +18144*1 -3929*C(z1,2)
+    W: split(lam=0)=9, reduced=4, whole_pub=14215, whole_shift=7859; B_C9_opt=min(split0,whole_shift)=9
+    degree W*K (K=2): split0=18, reduced=8, B_C9_opt=18
+    N'=1+K*W (E_*=0): split0=19, reduced=9, B_C9_opt=19
+    bit metrics: orig max_abs=9896 max_bits=14 sum_bits=34 pow_cost=42; reduced max_abs=18144 max_bits=15 sum_bits=27 pow_cost=37; L1-opt pow_cost=32
+    positivity min(B_j+s_j) over domain = 1
+
+  [R1-Ex33-U1 / T1]  (rank1 Example3.3 chain, k=1,J=4,C=10)
+    domain size=2; coeffs: +9906*1 +2063*z1 +195*C(z1,2)
+    q coeffs: -4*1 +1*z1 +2*C(z1,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 2063]
+    all breakpoints: ['-4953/2', '195/2', '2063']
+      lam=+0: W=9, deg=18, pairs=3, max|c|=9906, sum_bits=34, pow_cost=44
+      lam=+2063: W=4, deg=8, pairs=2, max|c|=18158, sum_bits=27, pow_cost=41
+    best lam=2063; tied on (deg,W): [2063]; L1-coeff best lam=98 (weighted L1=20126)
+    reduced coeffs: +18158*1 -3931*C(z1,2)
+    W: split(lam=0)=9, reduced=4, whole_pub=14227, whole_shift=7863; B_C9_opt=min(split0,whole_shift)=9
+    degree W*K (K=2): split0=18, reduced=8, B_C9_opt=18
+    N'=1+K*W (E_*=0): split0=19, reduced=9, B_C9_opt=19
+    bit metrics: orig max_abs=9906 max_bits=14 sum_bits=34 pow_cost=44; reduced max_abs=18158 max_bits=15 sum_bits=27 pow_cost=41; L1-opt pow_cost=35
+    positivity min(B_j+s_j) over domain = 1
+
+  [R1-Ex33-U1 / T2]  (rank1 Example3.3 chain, k=1,J=4,C=10)
+    domain size=2; coeffs: +9936*1 +2066*z1 +195*C(z1,2)
+    q coeffs: -4*1 +1*z1 +2*C(z1,2)
+    integer lambda candidates (breakpoints c_j/q_j): [-2484, 0, 2066]
+    all breakpoints: ['-2484', '195/2', '2066']
+      lam=-2484: W=8, deg=16, pairs=2, max|c|=5163, sum_bits=26, pow_cost=34
+      lam=+0: W=9, deg=18, pairs=3, max|c|=9936, sum_bits=34, pow_cost=41
+      lam=+2066: W=4, deg=8, pairs=2, max|c|=18200, sum_bits=27, pow_cost=36
+    best lam=2066; tied on (deg,W): [2066]; L1-coeff best lam=98 (weighted L1=20171)
+    reduced coeffs: +18200*1 -3937*C(z1,2)
+    W: split(lam=0)=9, reduced=4, whole_pub=14263, whole_shift=7875; B_C9_opt=min(split0,whole_shift)=9
+    degree W*K (K=2): split0=18, reduced=8, B_C9_opt=18
+    N'=1+K*W (E_*=0): split0=19, reduced=9, B_C9_opt=19
+    bit metrics: orig max_abs=9936 max_bits=14 sum_bits=34 pow_cost=41; reduced max_abs=18200 max_bits=15 sum_bits=27 pow_cost=36; L1-opt pow_cost=32
+    positivity min(B_j+s_j) over domain = 1
+
+2b. Rank-2 log-search net v(x)=(i,-1), i=10+x1+5x2, sphere k=2,J=5
+family                           1      z1      z2      b1      b2     c12
+T1 gammaLambda               22236    4346   25630     390    9750    1950
+T1 U1                         9906    2063   12265     195    4875     975
+T1 U2                          110       0       0       0       0       0
+
+  [R2-log-T1-gammaLambda / gammaLambda]  (rank2 logsearch v=(i,-1), k=2,J=5)
+    domain size=8; coeffs: +22236*1 +4346*z1 +25630*z2 +390*C(z1,2) +9750*C(z2,2) +1950*z1*z2
+    q coeffs: -5*1 +1*z1 +1*z2 +2*C(z1,2) +2*C(z2,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 195, 4346, 4875, 25630]
+    all breakpoints: ['-22236/5', '195', '4346', '4875', '25630']
+      lam=+0: W=24, deg=48, pairs=6, max|c|=25630, sum_bits=77, pow_cost=106
+      lam=+195: W=20, deg=40, pairs=5, max|c|=25435, sum_bits=68, pow_cost=94
+      lam=+4346: W=19, deg=38, pairs=5, max|c|=43966, sum_bits=67, pow_cost=91
+      lam=+4875: W=20, deg=40, pairs=5, max|c|=46611, sum_bits=66, pow_cost=85
+      lam=+25630: W=19, deg=38, pairs=5, max|c|=150386, sum_bits=76, pow_cost=104
+    best lam=4346; tied on (deg,W): [4346, 25630]; L1-coeff best lam=4346 (weighted L1=197576)
+    reduced coeffs: +43966*1 +21284*z2 -8302*C(z1,2) +1058*C(z2,2) +1950*z1*z2
+    W: split(lam=0)=24, reduced=19, whole_pub=91492, whole_shift=91323; B_C9_opt=min(split0,whole_shift)=24
+    degree W*K (K=2): split0=48, reduced=38, B_C9_opt=48
+    N'=1+K*W (E_*=0): split0=49, reduced=39, B_C9_opt=49
+    bit metrics: orig max_abs=25630 max_bits=15 sum_bits=77 pow_cost=106; reduced max_abs=43966 max_bits=16 sum_bits=67 pow_cost=91; L1-opt pow_cost=91
+    positivity min(B_j+s_j) over domain = 1
+
+2c. Pure small nets: rank2 v=(z1,z2) on sphere k=2,J=5; rank3 v=(z1,z2,z3) on k=3,J=6
+family                           1      z1      z2      b1      b2     c12
+W gamma                         -1       1       1       2       2      -1
+W U1                             0       0       0       1       0       0
+W U2                             0       0       0       0       1       0
+C3 gamma                         0       8       8      16      16      -8
+C3 U1                            0       3       0       8       0       0
+C3 U2                            0       0       3       0       8       0
+
+  [R2-pure-W-gamma / W-gamma]  (rank2 pure v=(z1,z2), J=5)
+    domain size=8; coeffs: -1*1 +1*z1 +1*z2 +2*C(z1,2) +2*C(z2,2) -1*z1*z2
+    q coeffs: -5*1 +1*z1 +1*z2 +2*C(z1,2) +2*C(z2,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 1]
+    all breakpoints: ['1/5', '1']
+      lam=+0: W=24, deg=48, pairs=6, max|c|=2, sum_bits=8, pow_cost=2
+      lam=+1: W=6, deg=12, pairs=2, max|c|=4, sum_bits=4, pow_cost=2
+    best lam=1; tied on (deg,W): [1]; L1-coeff best lam=1 (weighted L1=9)
+    reduced coeffs: +4*1 -1*z1*z2
+    W: split(lam=0)=24, reduced=6, whole_pub=6, whole_shift=5; B_C9_opt=min(split0,whole_shift)=5
+    degree W*K (K=2): split0=48, reduced=12, B_C9_opt=10
+    N'=1+K*W (E_*=0): split0=49, reduced=13, B_C9_opt=11
+    bit metrics: orig max_abs=2 max_bits=2 sum_bits=8 pow_cost=2; reduced max_abs=4 max_bits=3 sum_bits=4 pow_cost=2; L1-opt pow_cost=2
+    positivity min(B_j+s_j) over domain = 1
+
+  [R2-pure-C3-gamma / C3-gamma]  (rank2 pure v=(z1,z2), J=5)
+    domain size=8; coeffs: +8*z1 +8*z2 +16*C(z1,2) +16*C(z2,2) -8*z1*z2
+    q coeffs: -5*1 +1*z1 +1*z2 +2*C(z1,2) +2*C(z2,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 8]
+    all breakpoints: ['0', '8']
+      lam=+0: W=23, deg=46, pairs=5, max|c|=16, sum_bits=22, pow_cost=17
+      lam=+8: W=6, deg=12, pairs=2, max|c|=40, sum_bits=10, pow_cost=9
+    best lam=8; tied on (deg,W): [8]; L1-coeff best lam=8 (weighted L1=80)
+    reduced coeffs: +40*1 -8*z1*z2
+    W: split(lam=0)=23, reduced=6, whole_pub=56, whole_shift=33; B_C9_opt=min(split0,whole_shift)=23
+    degree W*K (K=2): split0=46, reduced=12, B_C9_opt=46
+    N'=1+K*W (E_*=0): split0=47, reduced=13, B_C9_opt=47
+    bit metrics: orig max_abs=16 max_bits=5 sum_bits=22 pow_cost=17; reduced max_abs=40 max_bits=6 sum_bits=10 pow_cost=9; L1-opt pow_cost=9
+    positivity min(B_j+s_j) over domain = 1
+family                           1      z1      z2      z3      b1      b2      b3     c12     c13     c23
+W gamma                         -1       1       1       1       2       2       2      -1      -1      -1
+W U1                             0       0       0       0       1       0       0       0       0       0
+W U2                             0       0       0       0       0       1       0       0       0       0
+W U3                             0       0       0       0       0       0       1       0       0       0
+C3 gamma                         0       8       8       8      16      16      16      -8      -8      -8
+C3 U1                            0       3       0       0       8       0       0       0       0       0
+
+  [R3-pure-W-gamma / W-gamma]  (rank3 pure v=(z1,z2,z3), J=6)
+    domain size=24; coeffs: -1*1 +1*z1 +1*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2) -1*z1*z2 -1*z1*z3 -1*z2*z3
+    q coeffs: -6*1 +1*z1 +1*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 1]
+    all breakpoints: ['1/6', '1']
+      lam=+0: W=43, deg=86, pairs=10, max|c|=2, sum_bits=13, pow_cost=3
+      lam=+1: W=16, deg=32, pairs=4, max|c|=5, sum_bits=6, pow_cost=3
+    best lam=1; tied on (deg,W): [1]; L1-coeff best lam=1 (weighted L1=20)
+    reduced coeffs: +5*1 -1*z1*z2 -1*z1*z3 -1*z2*z3
+    W: split(lam=0)=43, reduced=16, whole_pub=9, whole_shift=9; B_C9_opt=min(split0,whole_shift)=9
+    degree W*K (K=2): split0=86, reduced=32, B_C9_opt=18
+    N'=1+K*W (E_*=0): split0=87, reduced=33, B_C9_opt=19
+    bit metrics: orig max_abs=2 max_bits=2 sum_bits=13 pow_cost=3; reduced max_abs=5 max_bits=3 sum_bits=6 pow_cost=3; L1-opt pow_cost=3
+    positivity min(B_j+s_j) over domain = 1
+
+  [R3-pure-C3-gamma / C3-gamma]  (rank3 pure v=(z1,z2,z3), J=6)
+    domain size=24; coeffs: +8*z1 +8*z2 +8*z3 +16*C(z1,2) +16*C(z2,2) +16*C(z3,2) -8*z1*z2 -8*z1*z3 -8*z2*z3
+    q coeffs: -6*1 +1*z1 +1*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 8]
+    all breakpoints: ['0', '8']
+      lam=+0: W=42, deg=84, pairs=9, max|c|=16, sum_bits=39, pow_cost=30
+      lam=+8: W=16, deg=32, pairs=4, max|c|=48, sum_bits=18, pow_cost=15
+    best lam=8; tied on (deg,W): [8]; L1-coeff best lam=8 (weighted L1=168)
+    reduced coeffs: +48*1 -8*z1*z2 -8*z1*z3 -8*z2*z3
+    W: split(lam=0)=42, reduced=16, whole_pub=72, whole_shift=65; B_C9_opt=min(split0,whole_shift)=42
+    degree W*K (K=2): split0=84, reduced=32, B_C9_opt=84
+    N'=1+K*W (E_*=0): split0=85, reduced=33, B_C9_opt=85
+    bit metrics: orig max_abs=16 max_bits=5 sum_bits=39 pow_cost=30; reduced max_abs=48 max_bits=6 sum_bits=18 pow_cost=15; L1-opt pow_cost=15
+    positivity min(B_j+s_j) over domain = 1
+
+2d. Coordinate-shift test: rank3 P_gamma = D_z(z)-1, z=x+a, sphere k=3,J=6
+
+  [R3-shift-[0, 0, 0]-Wgamma / W-gamma]  (rank3 v=z=x+a, a=[0, 0, 0], J=6)
+    domain size=24; coeffs: -1*1 +1*z1 +1*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2) -1*z1*z2 -1*z1*z3 -1*z2*z3
+    q coeffs: -6*1 +1*z1 +1*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 1]
+    all breakpoints: ['1/6', '1']
+      lam=+0: W=43, deg=86, pairs=10, max|c|=2, sum_bits=13, pow_cost=3
+      lam=+1: W=16, deg=32, pairs=4, max|c|=5, sum_bits=6, pow_cost=3
+    best lam=1; tied on (deg,W): [1]; L1-coeff best lam=1 (weighted L1=20)
+    reduced coeffs: +5*1 -1*z1*z2 -1*z1*z3 -1*z2*z3
+    W: split(lam=0)=43, reduced=16, whole_pub=9, whole_shift=9; B_C9_opt=min(split0,whole_shift)=9
+    degree W*K (K=2): split0=86, reduced=32, B_C9_opt=18
+    N'=1+K*W (E_*=0): split0=87, reduced=33, B_C9_opt=19
+    bit metrics: orig max_abs=2 max_bits=2 sum_bits=13 pow_cost=3; reduced max_abs=5 max_bits=3 sum_bits=6 pow_cost=3; L1-opt pow_cost=3
+    positivity min(B_j+s_j) over domain = 1
+
+  [R3-shift-[1, 0, 0]-Wgamma / W-gamma]  (rank3 v=z=x+a, a=[1, 0, 0], J=6)
+    domain size=24; coeffs: -1*1 +1*z1 +1*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2) -1*z1*z2 -1*z1*z3 -1*z2*z3
+    q coeffs: -5*1 -1*z1 +1*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2)
+    integer lambda candidates (breakpoints c_j/q_j): [-1, 0, 1]
+    all breakpoints: ['-1', '1/5', '1']
+      lam=-1: W=46, deg=92, pairs=9, max|c|=6, sum_bits=19, pow_cost=11
+      lam=+0: W=51, deg=102, pairs=10, max|c|=2, sum_bits=13, pow_cost=3
+      lam=+1: W=29, deg=58, pairs=5, max|c|=4, sum_bits=8, pow_cost=3
+    best lam=1; tied on (deg,W): [1]; L1-coeff best lam=1 (weighted L1=37)
+    reduced coeffs: +4*1 +2*z1 -1*z1*z2 -1*z1*z3 -1*z2*z3
+    W: split(lam=0)=51, reduced=29, whole_pub=17, whole_shift=17; B_C9_opt=min(split0,whole_shift)=17
+    degree W*K (K=2): split0=102, reduced=58, B_C9_opt=34
+    N'=1+K*W (E_*=0): split0=103, reduced=59, B_C9_opt=35
+    bit metrics: orig max_abs=2 max_bits=2 sum_bits=13 pow_cost=3; reduced max_abs=4 max_bits=3 sum_bits=8 pow_cost=3; L1-opt pow_cost=3
+    positivity min(B_j+s_j) over domain = 1
+
+  [R3-shift-[1, -1, 0]-Wgamma / W-gamma]  (rank3 v=z=x+a, a=[1, -1, 0], J=6)
+    domain size=24; coeffs: -1*1 +1*z1 +1*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2) -1*z1*z2 -1*z1*z3 -1*z2*z3
+    q coeffs: -4*1 -1*z1 +3*z2 +1*z3 +2*C(z1,2) +2*C(z2,2) +2*C(z3,2)
+    integer lambda candidates (breakpoints c_j/q_j): [-1, 0, 1]
+    all breakpoints: ['-1', '1/4', '1/3', '1']
+      lam=-1: W=53, deg=106, pairs=9, max|c|=5, sum_bits=20, pow_cost=12
+      lam=+0: W=58, deg=116, pairs=10, max|c|=2, sum_bits=13, pow_cost=3
+      lam=+1: W=38, deg=76, pairs=6, max|c|=3, sum_bits=9, pow_cost=4
+    best lam=1; tied on (deg,W): [1]; L1-coeff best lam=1 (weighted L1=50)
+    reduced coeffs: +3*1 +2*z1 -2*z2 -1*z1*z2 -1*z1*z3 -1*z2*z3
+    W: split(lam=0)=58, reduced=38, whole_pub=21, whole_shift=21; B_C9_opt=min(split0,whole_shift)=21
+    degree W*K (K=2): split0=116, reduced=76, B_C9_opt=42
+    N'=1+K*W (E_*=0): split0=117, reduced=77, B_C9_opt=43
+    bit metrics: orig max_abs=2 max_bits=2 sum_bits=13 pow_cost=3; reduced max_abs=3 max_bits=2 sum_bits=9 pow_cost=4; L1-opt pow_cost=4
+    positivity min(B_j+s_j) over domain = 1
+
+2e. Sphere-embedded C9-1 pair family P=d1*d2+2x, d1,d2 in 0..4, x^2=J
+
+  [R3-embedC91-J4 / P=d1d2+2x]  (C9-1-embedded, x=+/-2, J=4)
+    domain size=50; coeffs: +2*z1 +1*z2*z3
+    q coeffs: -4*1 +1*z1 +2*C(z1,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 2]
+    all breakpoints: ['0', '2']
+      lam=+0: W=22, deg=44, pairs=2, max|c|=2, sum_bits=3, pow_cost=1
+      lam=+2: W=21, deg=42, pairs=3, max|c|=8, sum_bits=8, pow_cost=5
+    best lam=2; tied on (deg,W): [2]; L1-coeff best lam=0 (weighted L1=27)
+    reduced coeffs: +8*1 -4*C(z1,2) +1*z2*z3
+    W: split(lam=0)=22, reduced=21, whole_pub=25, whole_shift=25; B_C9_opt=min(split0,whole_shift)=22
+    degree W*K (K=2): split0=44, reduced=42, B_C9_opt=44
+    N'=1+K*W (E_*=0): split0=45, reduced=43, B_C9_opt=45
+    bit metrics: orig max_abs=2 max_bits=2 sum_bits=3 pow_cost=1; reduced max_abs=8 max_bits=4 sum_bits=8 pow_cost=5; L1-opt pow_cost=1
+    positivity min(B_j+s_j) over domain = 1
+
+2f. Original C9-1 pair families without exact sphere constraint: no-reduction controls
+
+  [C91-B31-orig-P / P=d10d11+z]  (C9-1 B3-1 original, no exact sphere identity; lam=0 only)
+    domain size=75; coeffs: +1*z3 +1*z1*z2
+    q coeffs: 0
+    integer lambda candidates (breakpoints c_j/q_j): [0]
+    all breakpoints: []
+      lam=+0: W=20, deg=40, pairs=2, max|c|=1, sum_bits=2, pow_cost=0
+    best lam=0; tied on (deg,W): [0]; L1-coeff best lam=0 (weighted L1=20)
+    reduced coeffs: +1*z3 +1*z1*z2
+    W: split(lam=0)=20, reduced=20, whole_pub=19, whole_shift=19; B_C9_opt=min(split0,whole_shift)=19
+    degree W*K (K=2): split0=40, reduced=40, B_C9_opt=38
+    N'=1+K*W (E_*=0): split0=41, reduced=41, B_C9_opt=39
+    bit metrics: orig max_abs=1 max_bits=1 sum_bits=2 pow_cost=0; reduced max_abs=1 max_bits=1 sum_bits=2 pow_cost=0; L1-opt pow_cost=0
+    positivity min(B_j+s_j) over domain = 1
+
+2g. Reduction controls: odd binom, cross term, linear, worsening lambda
+
+  [ctrl-odd-binom / C(x,2)]  (k=1,J=4, P=binom(x,2) (odd coeff; q_binom=2))
+    domain size=2; coeffs: +1*C(z1,2)
+    q coeffs: -4*1 +1*z1 +2*C(z1,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0]
+    all breakpoints: ['0', '1/2']
+      lam=+0: W=3, deg=6, pairs=1, max|c|=1, sum_bits=1, pow_cost=0
+    best lam=0; tied on (deg,W): [0]; L1-coeff best lam=0 (weighted L1=3)
+    reduced coeffs: +1*C(z1,2)
+    W: split(lam=0)=3, reduced=3, whole_pub=3, whole_shift=3; B_C9_opt=min(split0,whole_shift)=3
+    degree W*K (K=2): split0=6, reduced=6, B_C9_opt=6
+    N'=1+K*W (E_*=0): split0=7, reduced=7, B_C9_opt=7
+    bit metrics: orig max_abs=1 max_bits=1 sum_bits=1 pow_cost=0; reduced max_abs=1 max_bits=1 sum_bits=1 pow_cost=0; L1-opt pow_cost=0
+    positivity min(B_j+s_j) over domain = 1
+
+  [ctrl-cross-only / x1*x2]  (k=2,J=5, P=x1*x2 (q has no cross))
+    domain size=8; coeffs: +1*z1*z2
+    q coeffs: -5*1 +1*z1 +1*z2 +2*C(z1,2) +2*C(z2,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0]
+    all breakpoints: ['0']
+      lam=+0: W=5, deg=10, pairs=1, max|c|=1, sum_bits=1, pow_cost=0
+    best lam=0; tied on (deg,W): [0]; L1-coeff best lam=0 (weighted L1=5)
+    reduced coeffs: +1*z1*z2
+    W: split(lam=0)=5, reduced=5, whole_pub=5, whole_shift=5; B_C9_opt=min(split0,whole_shift)=5
+    degree W*K (K=2): split0=10, reduced=10, B_C9_opt=10
+    N'=1+K*W (E_*=0): split0=11, reduced=11, B_C9_opt=11
+    bit metrics: orig max_abs=1 max_bits=1 sum_bits=1 pow_cost=0; reduced max_abs=1 max_bits=1 sum_bits=1 pow_cost=0; L1-opt pow_cost=0
+    positivity min(B_j+s_j) over domain = 1
+
+  [ctrl-linear-only / x1]  (k=2,J=5, P=x1; any lam!=0 adds binom pairs)
+    domain size=8; coeffs: +1*z1
+    q coeffs: -5*1 +1*z1 +1*z2 +2*C(z1,2) +2*C(z2,2)
+    integer lambda candidates (breakpoints c_j/q_j): [0, 1]
+    all breakpoints: ['0', '1']
+      lam=+0: W=5, deg=10, pairs=1, max|c|=1, sum_bits=1, pow_cost=0
+      lam=+1: W=14, deg=28, pairs=4, max|c|=5, sum_bits=8, pow_cost=5
+    best lam=0; tied on (deg,W): [0]; L1-coeff best lam=0 (weighted L1=5)
+    reduced coeffs: +1*z1
+    W: split(lam=0)=5, reduced=5, whole_pub=5, whole_shift=5; B_C9_opt=min(split0,whole_shift)=5
+    degree W*K (K=2): split0=10, reduced=10, B_C9_opt=10
+    N'=1+K*W (E_*=0): split0=11, reduced=11, B_C9_opt=11
+    bit metrics: orig max_abs=1 max_bits=1 sum_bits=1 pow_cost=0; reduced max_abs=1 max_bits=1 sum_bits=1 pow_cost=0; L1-opt pow_cost=0
+    positivity min(B_j+s_j) over domain = 1
+
+2h. Summary across all optimized base-exponent families
+    optimized base-exponent families: 45
+    reduced basis-split strictly beats lambda=0 basis-split: 29
+    reduced basis-split strictly beats B_C9=min(split0,whole_shift): 24
+    ties B_C9: 13; loses to B_C9: 8
+    nonzero optimal lambda: 29; families with max coefficient bit growth: 28
+    total integer lambda candidates evaluated: 162; optimization time so far: 0.0018s
+
+    Compact family table (K=2, E_*=0; N=1+2*W):
+    family                         base         lam* W_split  W_red  W_Bc9 N_split  N_red  N_Bc9    p0    p1 bits_max(orig->red)
+    R1-Ex33-gamma                  T0           4151      9      4      9     19      9     19     3     2 15->16
+    R1-Ex33-gamma                  T1           4151      9      4      9     19      9     19     3     2 15->16
+    R1-Ex33-gamma                  T2           4151      9      4      9     19      9     19     3     2 15->16
+    R1-Ex33-U1                     T0           2062      9      4      9     19      9     19     3     2 14->15
+    R1-Ex33-U1                     T1           2063      9      4      9     19      9     19     3     2 14->15
+    R1-Ex33-U1                     T2           2066      9      4      9     19      9     19     3     2 14->15
+    R1-Ex33-2digit-gamma           T0           4151     24     19     24     49     39     49     6     5 15->16
+    R1-Ex33-2digit-gamma           T1           4151     24     19     24     49     39     49     6     5 15->16
+    R1-Ex33-2digit-gamma           T2           4151     24     19     24     49     39     49     6     5 15->16
+    R1-Ex33-2digit-U1              T0           2062     24     19     24     49     39     49     6     5 14->15
+    R1-Ex33-2digit-U1              T1           2063     24     19     24     49     39     49     6     5 14->15
+    R1-Ex33-2digit-U1              T2           2066     24     19     24     49     39     49     6     5 14->15
+    R2-log-T1-gammaLambda          gammaLambda  4346     24     19     24     49     39     49     6     5 15->16
+    R2-log-T1-U1                   U1           2063     24     19     24     49     39     49     6     5 14->15
+    R2-log-T1-U2                   U2              0      1      1      1      3      3      3     1     1 7->7
+    R2-log-all                     gammaLambda  4346     24     19     24     49     39     49     6     5 15->16
+    R2-log-all                     U1           2062     24     19     24     49     39     49     6     5 14->15
+    R2-log-all                     U2              0      1      1      1      3      3      3     1     1 7->7
+    R2-log-all                     gammaLambda  4346     24     19     24     49     39     49     6     5 15->16
+    R2-log-all                     U1           2063     24     19     24     49     39     49     6     5 14->15
+    R2-log-all                     U2              0      1      1      1      3      3      3     1     1 7->7
+    R2-log-all                     gammaLambda  4346     24     19     24     49     39     49     6     5 15->16
+    R2-log-all                     U1           2066     24     19     24     49     39     49     6     5 14->15
+    R2-log-all                     U2              0      1      1      1      3      3      3     1     1 7->7
+    R2-pure-W-gamma                W-gamma         1     24      6      5     49     13     11     6     2 2->3
+    R2-pure-W-U1                   W-U1            0      4      4      4      9      9      9     1     1 1->1
+    R2-pure-C3-gamma               C3-gamma        8     23      6     23     47     13     47     5     2 5->6
+    R2-pure-C5-gamma               C5-gamma       24     23      6     23     47     13     47     5     2 6->7
+    R3-pure-W-gamma                W-gamma         1     43     16      9     87     33     19    10     4 2->3
+    R3-pure-W-U1                   W-U1            0      4      4      4      9      9      9     1     1 1->1
+    R3-pure-C3-gamma               C3-gamma        8     42     16     42     85     33     85     9     4 5->6
+    R3-pure-C3-U1                  C3-U1           0      9      9      9     19     19     19     2     2 4->4
+    R3-shift-[0, 0, 0]-Wgamma      W-gamma         1     43     16      9     87     33     19    10     4 2->3
+    R3-shift-[1, 0, 0]-Wgamma      W-gamma         1     51     29     17    103     59     35    10     5 2->3
+    R3-shift-[1, -1, 0]-Wgamma     W-gamma         1     58     38     21    117     77     43    10     6 2->2
+    R3-embedC91-J1                 P=d1d2+2x       0     20     20     20     41     41     41     2     2 2->2
+    R3-embedC91-J4                 P=d1d2+2x       2     22     21     22     45     43     45     2     3 2->4
+    R3-embedC91-J9                 P=d1d2+2x       0     24     24     24     49     49     49     2     2 2->2
+    R3-embedC91-J16                P=d1d2+2x       0     26     26     26     53     53     53     2     2 2->2
+    C91-B31-orig-P                 P=d10d11+z      0     20     20     19     41     41     39     2     2 1->1
+    C91-B32-orig-P1P2              P1=nu*k+l       0     12     12     11     25     25     23     2     2 1->1
+    C91-B32-orig-P1P2              P2=k^2-l        0     11     11      7     23     23     15     3     3 2->2
+    ctrl-odd-binom                 C(x,2)          0      3      3      3      7      7      7     1     1 1->1
+    ctrl-cross-only                x1*x2           0      5      5      5     11     11     11     1     1 1->1
+    ctrl-linear-only               x1              0      5      5      5     11     11     11     1     1 1->1
+
+==============================================================================
+SECTION 3: exhaustive small-coefficient grid on exact sphere k=2,J=5
+==============================================================================
+    domain points=8; basis weights w=u+s: ('1',):1, ('z', 0):5, ('z', 1):5, ('b', 0):4, ('b', 1):4, ('c', 0, 1):5
+    identity q=-5*1 +1*z1 +1*z2 +2*C(z1,2) +2*C(z2,2)
+    total: 9375
+    zero_poly: 1
+    red_beats_split: 6204
+    red_beats_C9: 2210
+    red_ties_C9: 1224
+    red_loses_C9: 5940
+    lam_nonzero_best: 6204
+    lam_nonzero_beats_C9: 2210
+    unique_best_zero: 1802
+    ties_key_lambda: 3792
+    bits_grew_best: 5460
+    no_integral_breakpoint_except_0: 134
+    candidate lambda evaluations: 27194; grid time: 0.142s
+
+==============================================================================
+SECTION 4: exact interpolation coefficient tests, late division, negative controls
+==============================================================================
+
+IZ1. Z/289, K=2, sphere x^2=4 (x=+-2), P=x^2-1, q=x^2-4, lambda=1
+    P coeffs=-1*1 +1*z1 +2*C(z1,2); q=-4*1 +1*z1 +2*C(z1,2)
+    lambda candidates=[0, 1]; best lam=1, reduced W=1, N'=3
+    reduced basis-split N'=3 (nodes=3, groups=1); low coeff equal 34*S_ref: True
+    D_w=34=17*2 (D'=2): divisible by 17=True; multiply by (2^-1 mod 17)=9 recovers S_ref mod 17
+    lambda=0 basis-split: W=9, N=19 > 16 nonzero residues (infeasible on Z/289)
+    C9-1 whole-pair signed-shift baseline: l=u=3, s_sh=-2, N=3; low coeff match=True
+    off-sphere control J'=9: reduced constant-3 differs in 2/3 low coefficients (true P=8 at x=+-3)
+
+IZ2. Z/289, K=2, sphere x1^2+x2^2=5, P=x1^2+x2^2+2x1, lambda=1 -> 2x1+5
+    domain points=[(-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), (2, -1), (2, 1)]
+    P coeffs=+3*z1 +1*z2 +2*C(z1,2) +2*C(z2,2)
+    lambda candidates=[0, 1, 3]; best lam=1; reduced W=6, N'=13 (groups=4, nodes=13)
+    baseline split lam=0: W=18, N=37; whole-shift: l=1,u=9, W=9, N=19
+    D_w=34 (D'=2) recovered mod 17: True; reduced N'=13<=16 < whole-shift 19 < split 37
+    reduced pairs: key=('z', 0) coeff=2 W=[U^2] shift=3 (u=2, w=5); key=('1',) coeff=5 W=[U^5] shift=0 (u=1, w=1)
+    common factor U_sh = ([U^2])^3 = U^6; one series inverse/undo per group
+    denominator: D_w=34=p^e D' (p=17,e=1,D'=2); clearing weights unchanged; recovery after undo divides by 17 and multiplies by 2^-1 mod 17
+    off-sphere control J'=10: 2/3 low coefficients differ; 8/8 pointwise node values differ at lambda=2
+
+IZ3. GR(27,5), K=2, Example 6.2 cleared weights (D_w=9 and 18), labels+sphere
+    domain size=1250 (625 label pairs x 2 sphere points)
+    P coeffs=-1*1 +1*z1 +2*C(z1,2) +1*z2*z4
+    lambda candidates=[0, 1]; best lam=1; reduced coeffs=+3*1 +1*z2*z4
+    W: split0=26, reduced=18, whole_shift=17; N: split0=53, reduced=37, whole_shift=35
+    D_w=9 (D'=1): N'=37 nodes=37 groups=10; low= D_w*S_ref: True; divisible by 9: True; recovered mod 3 matches: True
+    D_w=18 =9*2 (D'=2): N'=37 nodes=37 groups=10; low= D_w*S_ref: True; divisible by 9: True; recovered mod 3 matches: True
+    C9-1 whole-pair signed-shift baseline: s_sh=-2, N=35; low coeff match=True
+
+IZ4. GR(27,5), K=2, signed difference H_A-H_B on nu in {-1,0,1}, sphere J=5
+    domain size=24 (8 sphere points x 3 nu values)
+    P_V coeffs=+3*z1 +1*z2 +2*C(z1,2) +2*C(z2,2) +1*z1*z3
+    P_V lambda candidates=[0, 1, 3]; best lam=1; reduced=+5*1 +2*z1 +1*z1*z3
+    P_W coeffs=+1*z3 +2*C(z3,2) +1*z1*z2
+    P_W lambda candidates=[0]; best lam=0; reduced=+1*z3 +2*C(z3,2) +1*z1*z2
+    W totals: split0=33, reduced=21, B_C9_opt=19; N': split0=67, reduced=43, B_C9=39
+    reduced N'=43 (nodes=43, groups=16); low=9*S_ref: True; divisible by 9: True; recovered mod3 matches: True
+    off-support points nu=0: 8; reduced exponent values match original on all
+    premature asymmetric support-only substitution (P_W -> P_W-(nu^2-1) on side A only): 2/3 low coefficients wrong (off-support nu=0 cancellation broken)
+    at off-support example z=(-2, -1, 0): P_W(z)=2, PWs(z)=3 (differ); truncated side-A and side-B factors differ, so off-support residual is nonzero
+    support-only shift on P=nu gives P_s=nu+2(nu^2-1); at nu=0 value=-2, with shift s=2 exponent=0 <=0 (strict positivity fails off-support)
+    (If the same support-only polynomial is used on both sides, off-support terms still cancel algebraically, but full-domain positivity/bounds must be checked.)
+
+    interpolation cases reduced=5, baselines=2, recovered mod p=5, D'!=1 cases=3
+    low-coefficient equality checks counted: 36; off-sphere mismatched coefficients=4; off-support mismatched coefficients=2
+
+==============================================================================
+SECTION 5: ball aggregation interaction (inequality ||x||^2 <= J)
+==============================================================================
+5a. k=1,J=4: exact sphere points=[(-2,), (2,)] unchanged; interior ball points changed=3/3
+    z=(-1,): ||x||^2=1, Q=-3, P=0 vs P'=3
+    z=(0,): ||x||^2=0, Q=-4, P=-1 vs P'=3
+    z=(1,): ||x||^2=1, Q=-3, P=0 vs P'=3
+    ball truncated sum differs in 2/3 low coefficients over Z/289
+    per-shell reductions: shells J'=0,1,4 give constants {0: -1, 1: 0, 4: 3} (three different polynomials required)
+5b. B=5,k=3,J=12: two reps [(2, -2, 1), (-3, -1, 1)] both represent scalar 17; norms=[9, 11] (both < J=12)
+5c. k=2,J=2: ball points=9, quadratic basis dim=6, evaluation rank=6 => no nonzero quadratic identity on full ball
+5c. k=3,J=2: ball points=19, quadratic basis dim=10, evaluation rank=10 => no nonzero quadratic identity on full ball
+5d. exceptional k=2,J=1 ball: points=5, rank=5/6; only kernel direction is cross x1*x2 (also vanishes on sphere J=1)
+
+==============================================================================
+SUMMARY
+==============================================================================
+Assertions passed: 1933; failed: 0
+Families optimized (base-exponent rows): 45
+Integer lambda candidates evaluated (families+grid): 27372
+Low-coefficient equalities checked: 36
+Interpolation reduced cases: 5; baseline cases: 2; recovered mod p: 5; D'!=1 cases: 3
+Off-sphere mismatched low coefficients (controls): 4
+Off-support mismatched low coefficients (controls): 2
+Ball interior changed points: 3; ball low-coefficient mismatches: 2
+Grid counts: total=9375, red_beats_split=6204, red_beats_C9=2210, ties=1224, loses_C9=5940
+Timing: optimization=0.1443s, interpolation=0.1573s
+Elapsed seconds: 0.355
+ALL CHECKS PASSED

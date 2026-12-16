@@ -1,0 +1,322 @@
+Weighted read-once branching-program cut ranks of scalar graph
+command: python scalar_graph_branching_toy.py
+interpreter: python.exe
+seed_control=163; workers=8; exact finite-field toys; no ECDLP or O(n^(1/3)) claim
+
+[0] Fixtures, public encoding, injectivity, preliminary regression
+  T101: p=101 a=59 b=6 n=107 G=(78, 4); #E=n ok; sbits=7 xbits=7 m=15 (2*sbits+1=15); n ones; injective=yes; infinity=(s=0,x=p=101,sign=0)
+    n^(1/3)=4.7475; n^(1/6)=2.1789
+  T211: p=211 a=166 b=158 n=227 G=(155, 121); #E=n ok; sbits=8 xbits=8 m=17 (2*sbits+1=17); n ones; injective=yes; infinity=(s=0,x=p=211,sign=0)
+    n^(1/3)=6.1002; n^(1/6)=2.4699
+  E11_13: p=11 a=1 b=6 n=13 G=(2, 4); #E=n ok; sbits=4 xbits=4 m=9; injective=yes
+  E17_11: p=17 a=2 b=6 n=11 G=(1, 3); #E=n ok; sbits=4 xbits=5 m=10; injective=yes
+  E23_31: p=23 a=19 b=9 n=31 G=(0, 20); #E=n ok; sbits=5 xbits=5 m=11; injective=yes
+  All encodings are injective public maps of the n orbit points (x=p sentinel; sign = y parity; sign=0 at infinity).
+
+[0b] Internal exactness checks
+  leaf-stripping/core ranks match direct dense Gaussian on 80/80 random sparse bipartite matrices over F2,F3,F101
+  subset-DP recurrence verified against all 5!=120 orderings on synthetic m=5 relation (value=4)
+
+[1] Balanced-cut exact scan: T101/T211 primary encoding
+  T101 primary: partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 10, 11, 12, 13); max=107; avg=68.486; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=2730
+    rank_F3  : min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 10, 11, 12, 13); max=107; avg=68.486; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=2730
+    rank_F101: min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 10, 11, 12, 13); max=107; avg=68.486; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=2730
+    rows_sup: min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 10, 11, 12, 13); max=107; avg=69.120; p10/p50/p90=64/69/74
+    nonzero_rows: min=46 at (s=1,x=6,sign=0); avg=73.095; cols_sup_min=54 (avg=71.620)
+    triangular_minor(min,exact): 46 at (s=1,x=6,sign=0); avg=68.486
+    induced_matching(min,greedy LB): 42 at (s=1,x=6,sign=0); avg=60.922
+    core_nonempty_cuts=46 (max_core_edges=8); fielddependent_rank_cuts=0
+    regression: min rows_sup=46 (Codex diagnostic 46); random seed 163 target 54 reported in [2]
+    scaling: min_rank2=46 = n^0.819; vs n^(1/3)=4.747, n^(1/6)=2.179, ratio_to_n^(1/6)=21.11x; same cut attains min rank and min rows_sup=True
+  T211 primary: partitions=24310 (listed/al scanned=24310) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=140.450; p10/p50/p90=132/141/148; cuts_with_rank<rows_sup=17390
+    rank_F3  : min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=140.450; p10/p50/p90=132/141/148; cuts_with_rank<rows_sup=17389
+    rank_F101: min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=140.450; p10/p50/p90=132/141/148; cuts_with_rank<rows_sup=17389
+    rows_sup: min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=141.961; p10/p50/p90=134/142/150
+    nonzero_rows: min=92 at (s=2,x=6,sign=0); avg=150.000; cols_sup_min=112 (avg=148.256)
+    triangular_minor(min,exact): 92 at (s=2,x=6,sign=0); avg=140.450
+    induced_matching(min,greedy LB): 80 at (s=2,x=6,sign=0); avg=122.742
+    core_nonempty_cuts=424 (max_core_edges=16); fielddependent_rank_cuts=7
+      examples: (s=4,x=3,sign=1):F2/F3/F101=144/145/145; (s=4,x=3,sign=1):F2/F3/F101=148/149/149; (s=4,x=4,sign=0):F2/F3/F101=150/151/151; (s=6,x=2,sign=0):F2/F3/F101=153/154/154
+    regression: min rows_sup=92 (Codex diagnostic 92); random seed 163 target 114 reported in [2]
+    scaling: min_rank2=92 = n^0.834; vs n^(1/3)=6.100, n^(1/6)=2.470, ratio_to_n^(1/6)=37.25x; same cut attains min rank and min rows_sup=True
+
+[2] Controls: random point-label permutations and generator changes
+  T101 random_perm_seed=163: partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=68.827; p10/p50/p90=64/69/73; cuts_with_rank<rows_sup=2816
+    rank_F3  : min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=68.827; p10/p50/p90=64/69/73; cuts_with_rank<rows_sup=2814
+    rank_F101: min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=68.827; p10/p50/p90=64/69/73; cuts_with_rank<rows_sup=2814
+    rows_sup: min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=69.416; p10/p50/p90=65/69/74
+    nonzero_rows: min=54 at (s=0,x=7,sign=0); avg=73.127; cols_sup_min=54 (avg=71.980)
+    triangular_minor(min,exact): 54 at (s=0,x=7,sign=0); avg=68.827
+    induced_matching(min,greedy LB): 45 at (s=3,x=4,sign=0); avg=61.036
+    core_nonempty_cuts=19 (max_core_edges=8); fielddependent_rank_cuts=2
+      examples: (s=3,x=4,sign=0):F2/F3/F101=67/68/68; (s=3,x=4,sign=0):F2/F3/F101=68/69/69
+    regression: random seed 163 min rows_sup=54 verified
+  T101 random_perm_seed=164: partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=69.035; p10/p50/p90=65/69/73; cuts_with_rank<rows_sup=2936
+    rank_F3  : min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=69.035; p10/p50/p90=65/69/73; cuts_with_rank<rows_sup=2936
+    rank_F101: min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=69.035; p10/p50/p90=65/69/73; cuts_with_rank<rows_sup=2936
+    rows_sup: min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=69.641; p10/p50/p90=66/69/74
+    nonzero_rows: min=54 at (s=0,x=7,sign=0); avg=73.342; cols_sup_min=54 (avg=72.235)
+    triangular_minor(min,exact): 54 at (s=0,x=7,sign=0); avg=69.035
+    induced_matching(min,greedy LB): 49 at (s=3,x=3,sign=1); avg=61.450
+    core_nonempty_cuts=26 (max_core_edges=8); fielddependent_rank_cuts=1
+      examples: (s=3,x=3,sign=1):F2/F3/F101=67/68/68
+  T101 random_perm_seed=165: partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=68.315; p10/p50/p90=64/68/73; cuts_with_rank<rows_sup=2897
+    rank_F3  : min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=68.315; p10/p50/p90=64/68/73; cuts_with_rank<rows_sup=2896
+    rank_F101: min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=68.315; p10/p50/p90=64/68/73; cuts_with_rank<rows_sup=2896
+    rows_sup: min=54 at (s=0,x=7,sign=0) bits=(7, 8, 9, 10, 11, 12, 13); max=107; avg=68.929; p10/p50/p90=64/69/74
+    nonzero_rows: min=54 at (s=0,x=7,sign=0); avg=72.870; cols_sup_min=54 (avg=71.496)
+    triangular_minor(min,exact): 54 at (s=0,x=7,sign=0); avg=68.315
+    induced_matching(min,greedy LB): 48 at (s=2,x=5,sign=0); avg=60.575
+    core_nonempty_cuts=32 (max_core_edges=6); fielddependent_rank_cuts=2
+      examples: (s=4,x=2,sign=1):F2/F3/F101=63/64/64; (s=3,x=3,sign=1):F2/F3/F101=64/65/65
+  T211 random_perm_seed=163: partitions=24310 (listed/al scanned=24310) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=114 at (s=0,x=8,sign=0) bits=(8, 9, 10, 11, 12, 13, 14, 15); max=227; avg=141.405; p10/p50/p90=135/141/148; cuts_with_rank<rows_sup=18097
+    rank_F3  : min=114 at (s=0,x=8,sign=0) bits=(8, 9, 10, 11, 12, 13, 14, 15); max=227; avg=141.406; p10/p50/p90=135/141/148; cuts_with_rank<rows_sup=18093
+    rank_F101: min=114 at (s=0,x=8,sign=0) bits=(8, 9, 10, 11, 12, 13, 14, 15); max=227; avg=141.406; p10/p50/p90=135/141/148; cuts_with_rank<rows_sup=18093
+    rows_sup: min=114 at (s=0,x=8,sign=0) bits=(8, 9, 10, 11, 12, 13, 14, 15); max=227; avg=142.817; p10/p50/p90=136/143/149
+    nonzero_rows: min=114 at (s=0,x=8,sign=0); avg=151.183; cols_sup_min=114 (avg=148.780)
+    triangular_minor(min,exact): 114 at (s=0,x=8,sign=0); avg=141.405
+    induced_matching(min,greedy LB): 101 at (s=4,x=4,sign=0); avg=124.197
+    core_nonempty_cuts=422 (max_core_edges=8); fielddependent_rank_cuts=14
+      examples: (s=5,x=3,sign=0):F2/F3/F101=140/141/141; (s=4,x=4,sign=0):F2/F3/F101=141/142/142; (s=3,x=5,sign=0):F2/F3/F101=143/144/144; (s=4,x=4,sign=0):F2/F3/F101=142/143/143
+    regression: random seed 163 min rows_sup=114 verified
+  T211 random_perm_seed=164: partitions=24310 (listed/al scanned=24310) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=114 at (s=0,x=8,sign=0) bits=(8, 9, 10, 11, 12, 13, 14, 15); max=227; avg=141.181; p10/p50/p90=135/141/148; cuts_with_rank<rows_sup=18012
+    rank_F3  : min=114 at (s=0,x=8,sign=0) bits=(8, 9, 10, 11, 12, 13, 14, 15); max=227; avg=141.182; p10/p50/p90=135/141/148; cuts_with_rank<rows_sup=18007
+    rank_F101: min=114 at (s=0,x=8,sign=0) bits=(8, 9, 10, 11, 12, 13, 14, 15); max=227; avg=141.182; p10/p50/p90=135/141/148; cuts_with_rank<rows_sup=18007
+    rows_sup: min=114 at (s=0,x=8,sign=0) bits=(8, 9, 10, 11, 12, 13, 14, 15); max=227; avg=142.569; p10/p50/p90=136/142/149
+    nonzero_rows: min=114 at (s=0,x=8,sign=0); avg=150.347; cols_sup_min=114 (avg=149.010)
+    triangular_minor(min,exact): 114 at (s=0,x=8,sign=0); avg=141.181
+    induced_matching(min,greedy LB): 104 at (s=3,x=5,sign=0); avg=123.613
+    core_nonempty_cuts=353 (max_core_edges=8); fielddependent_rank_cuts=15
+      examples: (s=5,x=2,sign=1):F2/F3/F101=143/144/144; (s=5,x=2,sign=1):F2/F3/F101=144/145/145; (s=4,x=3,sign=1):F2/F3/F101=142/143/143; (s=4,x=3,sign=1):F2/F3/F101=141/142/142
+  T101 generator=[2]G: partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 11, 12); max=107; avg=68.046; p10/p50/p90=63/68/73; cuts_with_rank<rows_sup=2911
+    rank_F3  : min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 11, 12); max=107; avg=68.046; p10/p50/p90=63/68/73; cuts_with_rank<rows_sup=2910
+    rank_F101: min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 11, 12); max=107; avg=68.046; p10/p50/p90=63/68/73; cuts_with_rank<rows_sup=2910
+    rows_sup: min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 11, 12); max=107; avg=68.746; p10/p50/p90=64/69/74
+    nonzero_rows: min=46 at (s=1,x=6,sign=0); avg=72.524; cols_sup_min=54 (avg=71.472)
+    triangular_minor(min,exact): 46 at (s=1,x=6,sign=0); avg=68.046
+    induced_matching(min,greedy LB): 39 at (s=1,x=6,sign=0); avg=60.267
+    core_nonempty_cuts=49 (max_core_edges=20); fielddependent_rank_cuts=2
+      examples: (s=4,x=3,sign=0):F2/F3/F101=64/65/65; (s=3,x=3,sign=1):F2/F3/F101=68/69/69
+  T101 generator=[3]G: partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=45 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 12, 13); max=107; avg=69.992; p10/p50/p90=65/70/75; cuts_with_rank<rows_sup=2543
+    rank_F3  : min=45 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 12, 13); max=107; avg=69.992; p10/p50/p90=65/70/75; cuts_with_rank<rows_sup=2542
+    rank_F101: min=45 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 12, 13); max=107; avg=69.992; p10/p50/p90=65/70/75; cuts_with_rank<rows_sup=2542
+    rows_sup: min=45 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 12, 13); max=107; avg=70.572; p10/p50/p90=65/71/76
+    nonzero_rows: min=45 at (s=1,x=6,sign=0); avg=74.491; cols_sup_min=54 (avg=72.812)
+    triangular_minor(min,exact): 45 at (s=1,x=6,sign=0); avg=69.992
+    induced_matching(min,greedy LB): 41 at (s=2,x=5,sign=0); avg=63.064
+    core_nonempty_cuts=16 (max_core_edges=12); fielddependent_rank_cuts=2
+      examples: (s=4,x=3,sign=0):F2/F3/F101=65/66/66; (s=2,x=4,sign=1):F2/F3/F101=68/69/69
+  T211 generator=[2]G: partitions=24310 (listed/al scanned=24310) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=94 at (s=1,x=7,sign=0) bits=(2, 8, 9, 10, 12, 13, 14, 15); max=227; avg=140.971; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=17272
+    rank_F3  : min=94 at (s=1,x=7,sign=0) bits=(2, 8, 9, 10, 12, 13, 14, 15); max=227; avg=140.972; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=17266
+    rank_F101: min=94 at (s=1,x=7,sign=0) bits=(2, 8, 9, 10, 12, 13, 14, 15); max=227; avg=140.972; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=17266
+    rows_sup: min=94 at (s=1,x=7,sign=0) bits=(2, 8, 9, 10, 12, 13, 14, 15); max=227; avg=142.427; p10/p50/p90=134/142/151
+    nonzero_rows: min=94 at (s=1,x=7,sign=0); avg=150.410; cols_sup_min=111 (avg=148.655)
+    triangular_minor(min,exact): 94 at (s=1,x=7,sign=0); avg=140.971
+    induced_matching(min,greedy LB): 87 at (s=2,x=6,sign=0); avg=123.554
+    core_nonempty_cuts=399 (max_core_edges=26); fielddependent_rank_cuts=13
+      examples: (s=4,x=4,sign=0):F2/F3/F101=138/139/139; (s=3,x=5,sign=0):F2/F3/F101=139/140/140; (s=5,x=3,sign=0):F2/F3/F101=141/142/142; (s=5,x=3,sign=0):F2/F3/F101=136/137/137
+  T211 generator=[3]G: partitions=24310 (listed/al scanned=24310) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=96 at (s=1,x=7,sign=0) bits=(2, 9, 10, 11, 12, 13, 14, 15); max=227; avg=142.405; p10/p50/p90=135/142/150; cuts_with_rank<rows_sup=16781
+    rank_F3  : min=96 at (s=1,x=7,sign=0) bits=(2, 9, 10, 11, 12, 13, 14, 15); max=227; avg=142.405; p10/p50/p90=135/142/150; cuts_with_rank<rows_sup=16780
+    rank_F101: min=96 at (s=1,x=7,sign=0) bits=(2, 9, 10, 11, 12, 13, 14, 15); max=227; avg=142.405; p10/p50/p90=135/142/150; cuts_with_rank<rows_sup=16780
+    rows_sup: min=96 at (s=1,x=7,sign=0) bits=(2, 9, 10, 11, 12, 13, 14, 15); max=227; avg=143.778; p10/p50/p90=136/144/152
+    nonzero_rows: min=96 at (s=1,x=7,sign=0); avg=151.790; cols_sup_min=114 (avg=149.835)
+    triangular_minor(min,exact): 96 at (s=1,x=7,sign=0); avg=142.405
+    induced_matching(min,greedy LB): 91 at (s=1,x=7,sign=0); avg=125.446
+    core_nonempty_cuts=117 (max_core_edges=12); fielddependent_rank_cuts=8
+      examples: (s=6,x=1,sign=1):F2/F3/F101=141/142/142; (s=5,x=2,sign=1):F2/F3/F101=127/128/128; (s=6,x=2,sign=0):F2/F3/F101=145/146/146; (s=3,x=4,sign=1):F2/F3/F101=142/143/143
+
+[3] Fixed public variable orderings (profile over all cuts t)
+  T101 primary (bits: scalar 0..6, x 7..13, sign 14); balanced prefix t=7
+    block_LSB                order=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] max_rows=107 max_rank2/3/101=107/107/107; balanced_cut(t=7) rows/rank2/3/101=107/107/107/107
+    block_MSB                order=[6, 5, 4, 3, 2, 1, 0, 13, 12, 11, 10, 9, 8, 7, 14] max_rows=107 max_rank2/3/101=107/107/107; balanced_cut(t=7) rows/rank2/3/101=107/107/107/107
+    interleave_LSB           order=[0, 7, 1, 8, 2, 9, 3, 10, 4, 11, 5, 12, 6, 13, 14] max_rows=76 max_rank2/3/101=76/76/76; balanced_cut(t=7) rows/rank2/3/101=76/76/76/76
+    interleave_MSB           order=[6, 13, 5, 12, 4, 11, 3, 10, 2, 9, 1, 8, 0, 7, 14] max_rows=70 max_rank2/3/101=66/66/66; balanced_cut(t=7) rows/rank2/3/101=64/64/64/64
+    bit_reversal_interleave  order=[0, 13, 1, 12, 2, 11, 3, 10, 4, 9, 5, 8, 6, 7, 14] max_rows=75 max_rank2/3/101=70/70/70; balanced_cut(t=7) rows/rank2/3/101=68/68/68/68
+    reverse_all              order=[14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0] max_rows=107 max_rank2/3/101=107/107/107; balanced_cut(t=7) rows/rank2/3/101=80/80/80/80
+  T211 primary (bits: scalar 0..7, x 8..15, sign 16); balanced prefix t=8
+    block_LSB                order=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] max_rows=227 max_rank2/3/101=227/227/227; balanced_cut(t=8) rows/rank2/3/101=227/227/227/227
+    block_MSB                order=[7, 6, 5, 4, 3, 2, 1, 0, 15, 14, 13, 12, 11, 10, 9, 8, 16] max_rows=227 max_rank2/3/101=227/227/227; balanced_cut(t=8) rows/rank2/3/101=227/227/227/227
+    interleave_LSB           order=[0, 8, 1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15, 16] max_rows=150 max_rank2/3/101=146/146/146; balanced_cut(t=8) rows/rank2/3/101=150/146/146/146
+    interleave_MSB           order=[7, 15, 6, 14, 5, 13, 4, 12, 3, 11, 2, 10, 1, 9, 0, 8, 16] max_rows=158 max_rank2/3/101=155/155/155; balanced_cut(t=8) rows/rank2/3/101=132/132/132/132
+    bit_reversal_interleave  order=[0, 15, 1, 14, 2, 13, 3, 12, 4, 11, 5, 10, 6, 9, 7, 8, 16] max_rows=143 max_rank2/3/101=134/134/134; balanced_cut(t=8) rows/rank2/3/101=134/133/133/133
+    reverse_all              order=[16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0] max_rows=227 max_rank2/3/101=227/227/227; balanced_cut(t=8) rows/rank2/3/101=171/171/171/171
+
+[4] Complete-ordering subset DP: min_order max_cut metric
+  E11_13 primary m=9 subsets=512 (ALL subsets, exact)
+    DP optimal max rows_sup=7 order=[7, 6, 5, 4, 3, 2, 8, 1, 0]
+    DP optimal max rank_F2=7 order=[7, 6, 4, 3, 2, 8, 5, 1, 0]
+    DP optimal max rank_F3=7 order=[7, 6, 4, 3, 2, 8, 5, 1, 0]
+    DP optimal max rank_F101=7 order=[7, 6, 4, 3, 2, 8, 5, 1, 0]
+  E17_11 primary m=10 subsets=1024 (ALL subsets, exact)
+    DP optimal max rows_sup=6 order=[8, 7, 4, 5, 6, 3, 2, 9, 1, 0]
+    DP optimal max rank_F2=6 order=[5, 4, 2, 6, 3, 9, 8, 7, 1, 0]
+    DP optimal max rank_F3=6 order=[5, 4, 2, 6, 3, 9, 8, 7, 1, 0]
+    DP optimal max rank_F101=6 order=[5, 4, 2, 6, 3, 9, 8, 7, 1, 0]
+  E23_31 primary m=11 subsets=2048 (ALL subsets, exact)
+    DP optimal max rows_sup=14 order=[5, 4, 3, 1, 0, 7, 10, 9, 8, 6, 2]
+    DP optimal max rank_F2=13 order=[10, 9, 6, 2, 7, 8, 1, 5, 4, 3, 0]
+    DP optimal max rank_F3=13 order=[10, 9, 6, 2, 7, 8, 1, 5, 4, 3, 0]
+    DP optimal max rank_F101=13 order=[10, 9, 6, 2, 7, 8, 1, 5, 4, 3, 0]
+  T101 primary m=15 subsets=32768 (2^(m-1)=16384 canonical cuts; EXACT all subsets, time=1.70s)
+    DP optimal max rows_sup=54 order=[13, 12, 10, 7, 2, 8, 11, 9, 6, 14, 5, 4, 3, 1, 0]; balanced_min_rows=46
+    DP optimal max rank_F2=54 order=[13, 12, 10, 7, 2, 8, 11, 9, 6, 14, 5, 4, 3, 1, 0]; balanced_min_rank=46
+    DP optimal max rank_F3=54 order=[13, 12, 10, 7, 2, 8, 11, 9, 6, 14, 5, 4, 3, 1, 0]; balanced_min_rank=46
+    DP optimal max rank_F101=54 order=[13, 12, 10, 7, 2, 8, 11, 9, 6, 14, 5, 4, 3, 1, 0]; balanced_min_rank=46
+  T211 primary m=17 subsets=131072 (2^(m-1)=65536 canonical cuts; EXACT all subsets, time=14.87s)
+    DP optimal max rows_sup=114 order=[15, 14, 13, 8, 2, 10, 12, 11, 9, 7, 16, 6, 5, 4, 3, 1, 0]; balanced_min_rows=92
+    DP optimal max rank_F2=113 order=[15, 14, 13, 12, 2, 9, 11, 8, 5, 10, 16, 7, 6, 4, 3, 1, 0]; balanced_min_rank=92
+    DP optimal max rank_F3=113 order=[15, 14, 13, 12, 2, 9, 11, 8, 5, 10, 16, 7, 6, 4, 3, 1, 0]; balanced_min_rank=92
+    DP optimal max rank_F101=113 order=[15, 14, 13, 12, 2, 9, 11, 8, 5, 10, 16, 7, 6, 4, 3, 1, 0]; balanced_min_rank=92
+
+[5] Alternative elementary public point encodings (exhaustive balanced unless marked sample/partial)
+  T101 encoding=lesser (m=15): partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 10, 11, 12, 13); max=107; avg=68.238; p10/p50/p90=63/68/73; cuts_with_rank<rows_sup=2781
+    rank_F3  : min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 10, 11, 12, 13); max=107; avg=68.238; p10/p50/p90=63/68/73; cuts_with_rank<rows_sup=2781
+    rank_F101: min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 10, 11, 12, 13); max=107; avg=68.238; p10/p50/p90=63/68/73; cuts_with_rank<rows_sup=2781
+    rows_sup: min=46 at (s=1,x=6,sign=0) bits=(2, 7, 8, 10, 11, 12, 13); max=107; avg=68.885; p10/p50/p90=64/69/74
+    nonzero_rows: min=46 at (s=1,x=6,sign=0); avg=73.050; cols_sup_min=54 (avg=71.270)
+    triangular_minor(min,exact): 46 at (s=1,x=6,sign=0); avg=68.238
+    induced_matching(min,greedy LB): 39 at (s=2,x=5,sign=0); avg=60.723
+    core_nonempty_cuts=17 (max_core_edges=8); fielddependent_rank_cuts=0
+  T211 encoding=lesser (m=17): partitions=24310 (listed/al scanned=24310) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=141.154; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=17127
+    rank_F3  : min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=141.155; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=17123
+    rank_F101: min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=141.155; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=17123
+    rows_sup: min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=142.615; p10/p50/p90=134/143/151
+    nonzero_rows: min=92 at (s=2,x=6,sign=0); avg=150.721; cols_sup_min=112 (avg=148.764)
+    triangular_minor(min,exact): 92 at (s=2,x=6,sign=0); avg=141.154
+    induced_matching(min,greedy LB): 83 at (s=2,x=6,sign=0); avg=123.767
+    core_nonempty_cuts=363 (max_core_edges=16); fielddependent_rank_cuts=15
+      examples: (s=6,x=2,sign=0):F2/F3/F101=145/146/146; (s=5,x=3,sign=0):F2/F3/F101=148/149/149; (s=4,x=3,sign=1):F2/F3/F101=148/149/149; (s=3,x=4,sign=1):F2/F3/F101=141/142/142
+  T101 encoding=flag (m=16): partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=47 at (s=6,x=1,signflag=1) bits=(0, 1, 3, 4, 5, 6, 9, 14); max=107; avg=68.956; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=4715
+    rank_F3  : min=47 at (s=6,x=1,signflag=1) bits=(0, 1, 3, 4, 5, 6, 9, 14); max=107; avg=68.956; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=4715
+    rank_F101: min=47 at (s=6,x=1,signflag=1) bits=(0, 1, 3, 4, 5, 6, 9, 14); max=107; avg=68.956; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=4715
+    rows_sup: min=54 at (s=7,x=0,signflag=1) bits=(0, 1, 2, 3, 4, 5, 6, 14); max=107; avg=71.039; p10/p50/p90=66/71/76
+    nonzero_rows: min=63 at (s=4,x=2,signflag=2); avg=83.110; cols_sup_min=47 (avg=70.500)
+    triangular_minor(min,exact): 47 at (s=6,x=1,signflag=1); avg=68.956
+    induced_matching(min,greedy LB): 42 at (s=6,x=1,signflag=1); avg=61.385
+    core_nonempty_cuts=47 (max_core_edges=8); fielddependent_rank_cuts=0
+  T211 encoding=flag (m=18): partitions=24310 (listed/al scanned=24310) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=92 at (s=6,x=2,signflag=1) bits=(0, 1, 3, 4, 6, 7, 9, 11, 16); max=227; avg=140.855; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=21281
+    rank_F3  : min=92 at (s=6,x=2,signflag=1) bits=(0, 1, 3, 4, 6, 7, 9, 11, 16); max=227; avg=140.856; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=21281
+    rank_F101: min=92 at (s=6,x=2,signflag=1) bits=(0, 1, 3, 4, 6, 7, 9, 11, 16); max=227; avg=140.856; p10/p50/p90=133/141/149; cuts_with_rank<rows_sup=21281
+    rows_sup: min=112 at (s=7,x=1,signflag=1) bits=(0, 1, 3, 4, 5, 6, 7, 10, 16); max=227; avg=145.747; p10/p50/p90=137/146/154
+    nonzero_rows: min=124 at (s=4,x=4,signflag=1); avg=169.235; cols_sup_min=92 (avg=145.180)
+    triangular_minor(min,exact): 92 at (s=6,x=2,signflag=1); avg=140.855
+    induced_matching(min,greedy LB): 80 at (s=6,x=2,signflag=1); avg=123.147
+    core_nonempty_cuts=423 (max_core_edges=16); fielddependent_rank_cuts=6
+      examples: (s=4,x=4,signflag=1):F2/F3/F101=134/135/135; (s=4,x=3,signflag=2):F2/F3/F101=144/145/145; (s=4,x=3,signflag=2):F2/F3/F101=149/150/150; (s=6,x=3,signflag=0):F2/F3/F101=137/138/138
+  T101 encoding=sentinel_p1 (m=15): partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=47 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 12, 13); max=107; avg=68.618; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=2689
+    rank_F3  : min=47 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 12, 13); max=107; avg=68.618; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=2689
+    rank_F101: min=47 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 12, 13); max=107; avg=68.618; p10/p50/p90=64/69/74; cuts_with_rank<rows_sup=2689
+    rows_sup: min=47 at (s=1,x=6,sign=0) bits=(2, 7, 8, 9, 10, 12, 13); max=107; avg=69.236; p10/p50/p90=64/69/74
+    nonzero_rows: min=47 at (s=1,x=6,sign=0); avg=73.204; cols_sup_min=54 (avg=71.719)
+    triangular_minor(min,exact): 47 at (s=1,x=6,sign=0); avg=68.618
+    induced_matching(min,greedy LB): 42 at (s=1,x=6,sign=0); avg=61.066
+    core_nonempty_cuts=44 (max_core_edges=8); fielddependent_rank_cuts=0
+  T211 encoding=sentinel_p1 (m=17): partitions=24310 (listed/al scanned=24310) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=140.453; p10/p50/p90=132/141/148; cuts_with_rank<rows_sup=17370
+    rank_F3  : min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=140.453; p10/p50/p90=132/141/148; cuts_with_rank<rows_sup=17369
+    rank_F101: min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=140.453; p10/p50/p90=132/141/148; cuts_with_rank<rows_sup=17369
+    rows_sup: min=92 at (s=2,x=6,sign=0) bits=(2, 5, 8, 10, 12, 13, 14, 15); max=227; avg=141.966; p10/p50/p90=134/142/150
+    nonzero_rows: min=92 at (s=2,x=6,sign=0); avg=150.014; cols_sup_min=111 (avg=148.261)
+    triangular_minor(min,exact): 92 at (s=2,x=6,sign=0); avg=140.453
+    induced_matching(min,greedy LB): 80 at (s=2,x=6,sign=0); avg=122.735
+    core_nonempty_cuts=419 (max_core_edges=16); fielddependent_rank_cuts=6
+      examples: (s=4,x=3,sign=1):F2/F3/F101=143/144/144; (s=4,x=3,sign=1):F2/F3/F101=149/150/150; (s=4,x=4,sign=0):F2/F3/F101=149/150/150; (s=2,x=5,sign=1):F2/F3/F101=130/131/131
+  E11_13 encoding=uncompressed (m=12): partitions=462 (listed/al scanned=462) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=7 at (s=3,x=0,y=3) bits=(0, 2, 3, 8, 9, 11); max=13; avg=11.600; p10/p50/p90=10/12/13; cuts_with_rank<rows_sup=10
+    rank_F3  : min=7 at (s=3,x=0,y=3) bits=(0, 2, 3, 8, 9, 11); max=13; avg=11.600; p10/p50/p90=10/12/13; cuts_with_rank<rows_sup=10
+    rank_F101: min=7 at (s=3,x=0,y=3) bits=(0, 2, 3, 8, 9, 11); max=13; avg=11.600; p10/p50/p90=10/12/13; cuts_with_rank<rows_sup=10
+    rows_sup: min=8 at (s=3,x=0,y=3) bits=(0, 2, 3, 8, 9, 11); max=13; avg=11.623; p10/p50/p90=10/12/13
+    nonzero_rows: min=9 at (s=3,x=2,y=1); avg=12.394; cols_sup_min=7 (avg=11.602)
+    triangular_minor(min,exact): 7 at (s=3,x=0,y=3); avg=11.600
+    induced_matching(min,greedy LB): 7 at (s=3,x=0,y=3); avg=11.461
+    core_nonempty_cuts=0 (max_core_edges=0); fielddependent_rank_cuts=0
+  E17_11 encoding=uncompressed (m=14): partitions=1716 (listed/al scanned=1716) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=6 at (s=3,x=0,y=4) bits=(0, 1, 3, 9, 11, 12, 13); max=11; avg=10.263; p10/p50/p90=9/11/11; cuts_with_rank<rows_sup=1
+    rank_F3  : min=6 at (s=3,x=0,y=4) bits=(0, 1, 3, 9, 11, 12, 13); max=11; avg=10.263; p10/p50/p90=9/11/11; cuts_with_rank<rows_sup=1
+    rank_F101: min=6 at (s=3,x=0,y=4) bits=(0, 1, 3, 9, 11, 12, 13); max=11; avg=10.263; p10/p50/p90=9/11/11; cuts_with_rank<rows_sup=1
+    rows_sup: min=6 at (s=3,x=0,y=4) bits=(0, 1, 3, 9, 11, 12, 13); max=11; avg=10.264; p10/p50/p90=9/11/11
+    nonzero_rows: min=7 at (s=1,x=3,y=3); avg=10.722; cols_sup_min=6 (avg=10.271)
+    triangular_minor(min,exact): 6 at (s=3,x=0,y=4); avg=10.263
+    induced_matching(min,greedy LB): 6 at (s=3,x=2,y=2); avg=10.211
+    core_nonempty_cuts=0 (max_core_edges=0); fielddependent_rank_cuts=0
+  E23_31 encoding=uncompressed (m=15): partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced
+    rank_F2  : min=19 at (s=3,x=3,y=1) bits=(0, 2, 4, 6, 7, 9, 10); max=31; avg=27.537; p10/p50/p90=25/28/30; cuts_with_rank<rows_sup=40
+    rank_F3  : min=19 at (s=3,x=3,y=1) bits=(0, 2, 4, 6, 7, 9, 10); max=31; avg=27.537; p10/p50/p90=25/28/30; cuts_with_rank<rows_sup=40
+    rank_F101: min=19 at (s=3,x=3,y=1) bits=(0, 2, 4, 6, 7, 9, 10); max=31; avg=27.537; p10/p50/p90=25/28/30; cuts_with_rank<rows_sup=40
+    rows_sup: min=19 at (s=3,x=3,y=1) bits=(0, 2, 4, 6, 7, 9, 10); max=31; avg=27.545; p10/p50/p90=25/28/30
+    nonzero_rows: min=19 at (s=3,x=3,y=1); avg=28.319; cols_sup_min=19 (avg=27.563)
+    triangular_minor(min,exact): 19 at (s=3,x=3,y=1); avg=27.537
+    induced_matching(min,greedy LB): 16 at (s=3,x=3,y=1); avg=27.214
+    core_nonempty_cuts=0 (max_core_edges=0); fielddependent_rank_cuts=0
+  T101 encoding=uncompressed (m=21): partitions=2000 (listed/al scanned=2000) fields=F2,F3,F101 SAMPLE ONLY/PARTIAL first-2000 deterministic random balanced cuts
+    rank_F2  : min=87 at (s=1,x=6,y=3) bits=(4, 8, 9, 10, 11, 12, 13, 15, 17, 18); max=107; avg=99.704; p10/p50/p90=96/100/103; cuts_with_rank<rows_sup=14
+    rank_F3  : min=87 at (s=1,x=6,y=3) bits=(4, 8, 9, 10, 11, 12, 13, 15, 17, 18); max=107; avg=99.704; p10/p50/p90=96/100/103; cuts_with_rank<rows_sup=14
+    rank_F101: min=87 at (s=1,x=6,y=3) bits=(4, 8, 9, 10, 11, 12, 13, 15, 17, 18); max=107; avg=99.704; p10/p50/p90=96/100/103; cuts_with_rank<rows_sup=14
+    rows_sup: min=87 at (s=1,x=6,y=3) bits=(4, 8, 9, 10, 11, 12, 13, 15, 17, 18); max=107; avg=99.711; p10/p50/p90=96/100/103
+    nonzero_rows: min=89 at (s=1,x=6,y=3); avg=101.784; cols_sup_min=87 (avg=99.722)
+    triangular_minor(min,exact): 87 at (s=1,x=6,y=3); avg=99.704
+    induced_matching(min,greedy LB): 86 at (s=1,x=6,y=3); avg=99.300
+    core_nonempty_cuts=0 (max_core_edges=0); fielddependent_rank_cuts=0
+  T211 encoding=uncompressed (m=24): partitions=2000 (listed/al scanned=2000) fields=F2,F3,F101 SAMPLE ONLY/PARTIAL first-2000 deterministic random balanced cuts
+    rank_F2  : min=198 at (s=5,x=3,y=4) bits=(0, 1, 4, 6, 7, 10, 12, 13, 16, 17, 21, 23); max=227; avg=215.783; p10/p50/p90=211/216/220; cuts_with_rank<rows_sup=21
+    rank_F3  : min=198 at (s=5,x=3,y=4) bits=(0, 1, 4, 6, 7, 10, 12, 13, 16, 17, 21, 23); max=227; avg=215.783; p10/p50/p90=211/216/220; cuts_with_rank<rows_sup=21
+    rank_F101: min=198 at (s=5,x=3,y=4) bits=(0, 1, 4, 6, 7, 10, 12, 13, 16, 17, 21, 23); max=227; avg=215.783; p10/p50/p90=211/216/220; cuts_with_rank<rows_sup=21
+    rows_sup: min=198 at (s=5,x=3,y=4) bits=(0, 1, 4, 6, 7, 10, 12, 13, 16, 17, 21, 23); max=227; avg=215.793; p10/p50/p90=211/216/220
+    nonzero_rows: min=210 at (s=3,x=4,y=5); avg=221.251; cols_sup_min=198 (avg=215.798)
+    triangular_minor(min,exact): 198 at (s=5,x=3,y=4); avg=215.783
+    induced_matching(min,greedy LB): 198 at (s=5,x=5,y=2); avg=215.281
+    core_nonempty_cuts=0 (max_core_edges=0); fielddependent_rank_cuts=0
+    Note: compressed encodings with equal m have identical counts of balanced subsets; uncompressed full balanced scans have C(21,10)=352716 (T101) and C(23,11)=1352078 (T211), so those two rows are explicitly sampled (upper bounds on min).
+
+[6] Planted positive controls
+  TRANSDUCER z=(s+1) mod 256, n=128: partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced; minor bounds omitted (large core)
+    rank_F2  : min=2 at (s=3,x=3,sign=1) bits=(4, 5, 6, 11, 12, 13, 14); max=128; avg=26.258; p10/p50/p90=9/19/49; cuts_with_rank<rows_sup=0
+    rank_F3  : min=2 at (s=3,x=3,sign=1) bits=(4, 5, 6, 11, 12, 13, 14); max=128; avg=26.258; p10/p50/p90=9/19/49; cuts_with_rank<rows_sup=0
+    rank_F101: min=2 at (s=3,x=3,sign=1) bits=(4, 5, 6, 11, 12, 13, 14); max=128; avg=26.258; p10/p50/p90=9/19/49; cuts_with_rank<rows_sup=0
+    rows_sup: min=2 at (s=3,x=3,sign=1) bits=(4, 5, 6, 11, 12, 13, 14); max=128; avg=26.258; p10/p50/p90=9/19/49
+    nonzero_rows: min=9 at (s=3,x=3,sign=1); avg=47.029; cols_sup_min=2 (avg=26.258)
+    core_nonempty_cuts=5715 (max_core_edges=126); fielddependent_rank_cuts=0
+    interleave_LSB profile max rows_sup=3; per-level rows_sup=[1, 2, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 1]; max rank2/3/101=3/3/3
+  LOWRANK weighted dependent-row control (synthetic, n=107, NOT elliptic/functional)
+    planted cut A=(s=7,x=0,sign=0) bits=(0, 1, 2, 3, 4, 5, 6): nonzero_rows=51 rows_sup=50 ranks F2/F3/F101=8/8/8 ind_greedy=8 (tri omitted: large core)
+  LOWRANK_SYN balanced scan: partitions=6435 (listed/al scanned=6435) fields=F2,F3,F101 exhaustive balanced; minor bounds omitted (large core)
+    rank_F2  : min=2 at (s=2,x=4,sign=1) bits=(0, 6, 10, 11, 12, 13, 14); max=16; avg=13.126; p10/p50/p90=8/16/16; cuts_with_rank<rows_sup=2490
+    rank_F3  : min=2 at (s=2,x=4,sign=1) bits=(0, 6, 10, 11, 12, 13, 14); max=16; avg=13.137; p10/p50/p90=8/16/16; cuts_with_rank<rows_sup=2450
+    rank_F101: min=2 at (s=2,x=4,sign=1) bits=(0, 6, 10, 11, 12, 13, 14); max=16; avg=13.137; p10/p50/p90=8/16/16; cuts_with_rank<rows_sup=2450
+    rows_sup: min=2 at (s=2,x=4,sign=1) bits=(0, 6, 10, 11, 12, 13, 14); max=50; avg=18.671; p10/p50/p90=8/16/30
+    nonzero_rows: min=2 at (s=2,x=4,sign=1); avg=21.368; cols_sup_min=3 (avg=22.729)
+    core_nonempty_cuts=2310 (max_core_edges=107); fielddependent_rank_cuts=70
+      examples: (s=6,x=1,sign=0):F2/F3/F101=15/16/16; (s=6,x=1,sign=0):F2/F3/F101=15/16/16; (s=6,x=1,sign=0):F2/F3/F101=15/16/16; (s=6,x=1,sign=0):F2/F3/F101=15/16/16
+  ABP width-8 F2 read-once ABP control (seed 2026, m=15, order=0..14, planted split after 7 vars)
+    H_A weight ones=15463; distinct nonempty rows=77 (> W); exact F2 rank=8 (<= W=8); distinct prefix states L(u): nonzero=77 all=78
+
+[7] Cost accounting and pre-registered stopping checks
+  T101: n=107 b=7 W_min(rank)=46 rows_sup_min=46 W<=n^(1/6)=2.179? False; W<=n^(1/3)=4.747? False
+    dense downstream b^2*W^2=103684 (~969.0 n), memory b*W^2=14812 (~138.4 n); W=n^0.819; affordable toy threshold n^(1/6)=2.18
+    sparse target L<=B^(1+o), B=n^(1/3)=4.75; bal cut matrix already has n=107 ones; construction from enumerated orbit costs Omega(n)=107 > B -> disqualified
+    stopping triggers: (rank>>affordable)=yes; no advantage vs seed-163 random control=yes; no sparse realization=yes; full-graph-only construction=yes
+  T211: n=227 b=8 W_min(rank)=92 rows_sup_min=92 W<=n^(1/6)=2.470? False; W<=n^(1/3)=6.100? False
+    dense downstream b^2*W^2=541696 (~2386.3 n), memory b*W^2=67712 (~298.3 n); W=n^0.834; affordable toy threshold n^(1/6)=2.47
+    sparse target L<=B^(1+o), B=n^(1/3)=6.10; bal cut matrix already has n=227 ones; construction from enumerated orbit costs Omega(n)=227 > B -> disqualified
+    stopping triggers: (rank>>affordable)=yes; no advantage vs seed-163 random control=yes; no sparse realization=yes; full-graph-only construction=yes
+  VERDICT: STOP/CLOSE tested cut-rank model on these toys/fields and tested public encodings; no O(n^(1/3))/sublinear/ECDLP claim.
+  Matrices are diagnostic only: each H_A was built from the full enumerated graph (Omega(n) construction).
+
+TOTAL_INTERNAL_RUNTIME_SEC=93.37
+END

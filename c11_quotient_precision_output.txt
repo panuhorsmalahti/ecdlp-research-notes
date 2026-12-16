@@ -1,0 +1,236 @@
+C11-07 quotient vs ordinary-net precision: exact toy tests
+Exact arithmetic: Q, F_p, Z/9Z, Z/25Z; truncated series mod t^{K+1}.
+
+==============================================================================
+1. THETA / QUOTIENT FACTOR IDENTITIES AND GENERIC CONSTANT CONTROLS
+==============================================================================
+
+Generic rational branch (s=1, u=2, U(t)=2(1+t), gamma=1+t, K=8):
+  v=1: ord(W_v)=0, W_v[0]=1; ord(C_3v)=0, C_3v[0]=56; ord(C_5v)=0, C_5v[0]=31744
+  v=2: ord(W_v)=0, W_v[0]=-6; ord(C_3v)=0, C_3v[0]=344064; ord(C_5v)=0, C_5v[0]=5998935441145856
+  v=3: ord(W_v)=0, W_v[0]=56; ord(C_3v)=0, C_3v[0]=627065225216; ord(C_5v)=0, C_5v[0]=23735489838673367313624270817460224
+  Generic theta control: Z(0)=2, [t^0]Th=-1 (nonzero = 1-Z0)
+  Generic HH_3 control: [t^0]HH_3=7 = 1+Z0+...+Z0^2=7
+  Generic HH_5 control: [t^0]HH_5=31 = 1+Z0+...+Z0^4=31
+
+Generic F_101 branch (s=1, u=3, U=3(1+2t), K=12):
+  All theta/quotient factor identities pass over F_101 to t^{13}.
+
+Rank-3 generic rational branch (u=(2,3,5), K=6):
+  v=(1, 0, 0): ord(W_v)=0, ord(C_3v)=0, ord(C_5v)=0
+  v=(0, 1, 0): ord(W_v)=0, ord(C_3v)=0, ord(C_5v)=0
+  v=(0, 0, 1): ord(W_v)=0, ord(C_3v)=0, ord(C_5v)=0
+  v=(1, 1, 0): ord(W_v)=0, ord(C_3v)=0, ord(C_5v)=0
+  v=(1, 1, 1): ord(W_v)=0, ord(C_3v)=0, ord(C_5v)=0
+  v=(2, 1, 1): ord(W_v)=0, ord(C_3v)=0, ord(C_5v)=0
+  v=(1, 1, -1): ord(W_v)=0, ord(C_3v)=0, ord(C_5v)=0
+  v=(2, -1, 0): ord(W_v)=0, ord(C_3v)=0, ord(C_5v)=0
+  Rank-3 paired-branch (U -> U^{-1}) identities pass (W sign, C invariant).
+
+==============================================================================
+2. SUPPORT BRANCHES (W_v VANISHING) VS QUOTIENT b-TORSION BRANCHES
+==============================================================================
+
+F_13, u=2 (order 12), U(t)=2(1+t), K=12:
+  SUPPORT v=12 (u^v=1): ord(W_12)=1, ord(C_3,12)=0, ord(C_5,12)=0
+    first nonzero coeffs: W_12 leading=(1, 12), C_3,12 leading=(0, 3), C_5,12 leading=(0, 5)
+  endpoint identity b=3: C(0)=3, b*X0^l_b=3, X0=1
+  endpoint identity b=5: C(0)=5, b*X0^l_b=5, X0=1
+  b=3: ord(W_3v)=1 = ord(W_v)+ord(C_bv)=1+0
+  b=5: ord(W_5v)=1 = ord(W_v)+ord(C_bv)=1+0
+  v=1: Z(0)=2, ord(W)=0, ord(C3)=0, ord(C5)=0
+  v=2: Z(0)=4, ord(W)=0, ord(C3)=0, ord(C5)=0
+  v=4: Z(0)=3, ord(W)=0, ord(C3)=1, ord(C5)=0
+  v=6: Z(0)=12, ord(W)=0, ord(C3)=0, ord(C5)=0
+  v=11: Z(0)=7, ord(W)=0, ord(C3)=0, ord(C5)=0
+
+F_13, u=2, v=4 (Z(0)=2^4=3 is primitive cube root):
+  QUOTIENT TORSION v=4: ord(W_4)=0, ord(C_3,4)=1, ord(C_5,4)=0
+    first nonzero coeffs: W_4 leading=(0, 2), C_3,4 leading=(1, 6), C_5,4 leading=(0, 12)
+  Tuned tangent U(t)=2(1+t^2), v=4:
+    ord(W_4)=0, ord(C_3,4)=2, C_3,4 leading=(2, 6)
+
+F_11, u=3 (order 5), U=3(1+t), v=1, K=12:
+  ord(W_1)=0, ord(C_5,1)=1, ord(C_3,1)=0
+    first nonzero coeffs: W_1 leading=(0, 1), C_5,1 leading=(1, 6), C_3,1 leading=(0, 7)
+
+F_101 rank-3 support u=(2,3,6), v=(1,1,-1), Z(0)=1:
+  untuned a=(1,1,1): ord(W_v)=1, ord(C_3,v)=0
+  tuned   a=(1,1,2): ord(W_v)=2, ord(C_3,v)=0
+
+==============================================================================
+3. PAIRED BRANCHES (U -> U^{-1}) ON SUPPORT / TORSION BRANCHES
+==============================================================================
+
+F_13, u=2, paired branches U(t) and U(t)^-1:
+  v=1: D_v=1, sign=1, ord(W_v)=0, ord(C_3)=0, ord(C_5)=0
+  v=2: D_v=4, sign=12, ord(W_v)=0, ord(C_3)=0, ord(C_5)=0
+  v=4: D_v=16, sign=12, ord(W_v)=0, ord(C_3)=1, ord(C_5)=0
+  v=12: D_v=144, sign=12, ord(W_v)=1, ord(C_3)=0, ord(C_5)=0
+
+F_11, u=3, paired branches U(t) and U(t)^-1:
+  v=1: D_v=1, sign=1, ord(W_v)=0, ord(C_3)=0, ord(C_5)=1
+  v=2: D_v=4, sign=10, ord(W_v)=0, ord(C_3)=0, ord(C_5)=1
+  v=5: D_v=25, sign=1, ord(W_v)=1, ord(C_3)=0, ord(C_5)=0
+
+F_19, u=4, paired branches U(t) and U(t)^-1:
+  v=1: D_v=1, sign=1, ord(W_v)=0, ord(C_3)=0, ord(C_5)=0
+  v=8: D_v=64, sign=18, ord(W_v)=0, ord(C_3)=0, ord(C_5)=0
+  v=9: D_v=81, sign=1, ord(W_v)=1, ord(C_3)=0, ord(C_5)=0
+
+==============================================================================
+4. GENUINE CHAIN SUMMANDS: RANK-1 EXAMPLE 3.3 AND SIGNED CHAIN
+==============================================================================
+
+Rank-1 Example 3.3 chain A=[0, 1, 4, 9], b=[1, 3, 5], F_19, u=4 (order 9), K=12
+  v | term vals (j=0..t-1) | Omega val | RHS factor vals [C_Mv, W_Mv+2, W_Ah v+1^2..] | RHS val | identity
+   0 | (0,0,0)           | 0         | (0,0,0,0)                               | 0       | True
+   1 | (0,0,0)           | 1         | (1,0,0,0)                               | 1       | True
+       C_b,v vals=(0,0,0), W_mid vals=(0,0,0)
+   2 | (2,0,0)           | 3         | (1,0,0,2)                               | 3       | True
+   8 | (0,0,2)           | 3         | (1,0,2,0)                               | 3       | True
+       C_b,v vals=(0,0,0), W_mid vals=(0,0,0)
+       Endpoint v=8: ord(W_9)=1, W_9 leading=(1, 10);
+       before vals (0,0,2) -> after sum val 3; Omega leading=(3, 2), RHS leading=(3, 2), coeffs equal=True.
+   9 | (0,0,0)           | 0         | (0,0,0,0)                               | 0       | True
+       C_b,v vals=(0,0,0), W_mid vals=(0,0,0)
+  11 | (2,0,0)           | 3         | (1,0,0,2)                               | 3       | True
+       C_b,v vals=(0,0,0), W_mid vals=(0,0,0)
+  17 | (0,0,2)           | 3         | (1,0,2,0)                               | 3       | True
+       C_b,v vals=(0,0,0), W_mid vals=(0,0,0)
+
+  v=8:  W_9  has ord 1; v=17: W_18 has ord 1
+
+Signed chain M=9 base-5 recoding: A=[0,-1,-16,9], b=[-1,-15,25]
+  v=0: term vals=(0,0,0), Omega val=0, RHS val=0, identity=True
+  v=1: term vals=(0,0,>=13(zero mod t^13)), Omega val=>=13(zero mod t^13), RHS val=>=13(zero mod t^13), identity=True
+    v=1 has A1*v+e=(-1)*1+1=0 => W_0=0; partial-zero immunity:
+    two nonzero val-0 terms cancel identically; RHS contains W_0^2=0.
+  v=8: term vals=(0,0,1), Omega val=1, RHS val=1, identity=True
+    signed chain v=8 leading: Omega=(1, 15), RHS=(1, 15)
+  v=9: term vals=(0,0,0), Omega val=0, RHS val=0, identity=True
+
+==============================================================================
+5. GENUINE CHAIN SUMMANDS: RANK-2 AND RANK-3 NODAL CHARACTER REDUCTION
+==============================================================================
+
+Rank-2 F_19 u=(4,16), A=[0, 1, 4, 9], b=[1, 3, 5], K=10
+  v      | s=v1+2v2 mod9 | term vals | Omega val | RHS val | identity
+  (1, 0)     |  1 | (0,0,0)    | 1         | 1       | True
+  (2, 0)     |  2 | (2,0,0)    | 3         | 3       | True
+  (0, 2)     |  4 | (0,0,1)    | 1         | 1       | True
+  (1, 1)     |  3 | (0,1,0)    | 1         | 1       | True
+  (2, 3)     |  8 | (0,0,2)    | 3         | 3       | True
+  (0, 4)     |  8 | (0,0,2)    | 3         | 3       | True
+  (1, 4)     |  0 | (0,0,0)    | 0         | 0       | True
+  (0, 3)     |  6 | (0,1,0)    | 1         | 1       | True
+  rank2 endpoint v=(0,4): shifted factor W_(1,4) has ord 1; Omega ord 3, RHS ord 3
+
+Rank-3 F_19 u=(4,16,9)=4^(1,2,4), A=[0, 1, 4, 9], b=[1, 3, 5], K=10
+  v         | s=v1+2v2+4v3 mod9 | term vals | Omega val | RHS val | identity
+  (1, 0, 0)    |  1 | (0,0,0)    | 1         | 1       | True
+  (2, 0, 0)    |  2 | (2,0,0)    | 3         | 3       | True
+  (0, 0, 2)    |  8 | (0,0,2)    | 3         | 3       | True
+  (1, 1, 1)    |  7 | (1,0,0)    | 1         | 1       | True
+  (1, 0, 1)    |  5 | (0,1,0)    | 1         | 1       | True
+  (0, 1, 1)    |  6 | (0,1,0)    | 1         | 1       | True
+  (0, 0, 1)    |  4 | (0,0,1)    | 1         | 1       | True
+  Rank-2/3 factor valuations depend only on the nodal character s=v1+2v2(+4v3) mod9:
+  U_j all in the order-9 subgroup, so Z_v(0)=4^s. Same (0,0,2)->3 pattern.
+
+==============================================================================
+6. PRODUCT PRECISION ALLOCATION: EXACT IDENTITIES AND COUNTEREXAMPLES
+==============================================================================
+
+(a) Nonnegative valuations over F_101, K=10
+  vals=[0, 0, 0]: V=0, M_i=[10, 10, 10], exact=True, precisions saved=[0, 0, 0]
+  vals=[1, 2, 0, 3]: V=6, M_i=[5, 6, 4, 7], exact=True, precisions saved=[5, 4, 6, 3]
+  vals=[2, 0, 0]: V=2, M_i=[10, 8, 8], exact=True, precisions saved=[0, 2, 2]
+  vals=[3, 4]: V=7, M_i=[6, 7], exact=True, precisions saved=[4, 3]
+  vals=[1, 1, 1]: V=3, M_i=[8, 8, 8], exact=True, precisions saved=[2, 2, 2]
+
+  Sharpness test: F1=t (val 1), F2=1+3t^4+7t^5 (val 0), K=5
+    full=[0, 1, 0, 0, 0, 3], M=[5,4] gives [0, 1, 0, 0, 0, 3], M=[5,3] gives [0, 1, 0, 0, 0, 0] (differs).
+
+(b) Zero valuations: no saving (generic all-middle case)
+  5 factors with vals=[0, 0, 0, 0, 0], K=1000 => M_i=[1000, 1000, 1000, 1000, 1000]
+
+(c) Negative valuations over Q: precision M_i=K-sum_{j!=i}v_j INCREASES
+  Laurent factors vals=[-2, 1, 0], K=5 => V=-1, M_i=[4, 7, 6]
+  Common-K truncation differs at exponents/coeffs: {4: Fraction(7, 1), 5: Fraction(3, 1)}
+  (F1 has t^-2 so F2 coeff at t^7 and F3 at t^6 are needed for degree 5.)
+
+(d) Zero-divisor rings Z/9Z and Z/25Z: lower-bound valuation lemma still exact
+  Z/9Z vals=[1, 0, 2], M=[5, 4, 6]: exact=True; full=[0, 0, 0, 6, 8, 5, 1, 7]
+    with f2[4] nonzero: M exact=True, M2-1 fails=True
+  Z/25Z vals=[1, 0, 2], M=[5, 4, 6]: exact=True; full=[0, 0, 0, 6, 17, 14, 1, 7]
+    with f2[4] nonzero: M exact=True, M2-1 fails=True
+
+(e) Actual chain-factor product: common-K vs factorwise precision
+  K=12, factors=['C_9,8', 'W_74', 'W_33^2', 'W_9^2']
+  valuations=[1, 0, 0, 2], total V=3, M_i=[10, 9, 9, 11], saved coeffs=[2, 3, 3, 1]
+  exact product = common-K = factorwise: True
+
+==============================================================================
+6f. TWO-FACTOR SUPPORT PRODUCT (F_13, u=2, v=12): W_12*C_3,12=W_36
+==============================================================================
+  F_13 u=2 v=12: ord(W_12)=1, ord(C_3,12)=0, M=[12, 11] (K=12)
+  factorwise exact=True; under-truncating C to K-2 fails=True
+  tangency U=2(1+t^1): vals=[1, 0], M=[12, 11], exact=True
+  tangency U=2(1+t^2): vals=[2, 0], M=[12, 10], exact=True
+  tangency U=2(1+t^3): vals=[3, 0], M=[12, 9], exact=True
+
+==============================================================================
+7. COST ACCOUNTING: LEVELS, FREQUENCY EXPONENT, PARAMETER SCALES
+==============================================================================
+Paper parameters (search.tex): a=ceil(sqrt n), d=ceil(sqrt(12n/ceil(log2 n))), g=ceil(a/d),
+A_rad=2^ceil(n/(2a)), B=A_rad^2+1, Y=B^g, K>=max(4Y^2,128 s^2(e0+1)).
+Number of low-level tables <=2g+2, N_f<=SM (B^2 n^{O(1)})^{2g}<=SM Y^4.
+Generic all-middle group: every factor valuation 0 => M_i=K, zero saving.
+  n= 64: a=8, d=12, g=1, B=257, max_factors~59, K_min=4Y^2, V/K_min=2.233e-04
+  n=128: a=12, d=15, g=1, B=4097, max_factors~74, K_min=4Y^2, V/K_min=1.102e-06
+  n=256: a=16, d=20, g=1, B=65537, max_factors~99, K_min=4Y^2, V/K_min=5.762e-09
+  Because V/K = O(d/Y^2)=2^{-Theta(sqrt(n log n))}, one base-B digit cannot
+  be removed uniformly; delta=0, leading constant sqrt(12) unchanged.
+  Speculative map only (not realized): N_f exponent delta would change the
+  local coefficient 6 to 6-delta, giving min_alpha((6-delta)/alpha+alpha/2)=sqrt(2(6-delta)):
+    delta=0: hypothetical leading constant sqrt(2*(6-delta)) = 3.464102
+    delta=0.5: hypothetical leading constant sqrt(2*(6-delta)) = 3.316625
+    delta=1: hypothetical leading constant sqrt(2*(6-delta)) = 3.162278
+    delta=2: hypothetical leading constant sqrt(2*(6-delta)) = 2.828427
+    delta=4: hypothetical leading constant sqrt(2*(6-delta)) = 2.000000
+
+Tiny toy k-range level count (B=5), showing boundary effect only at toy K:
+  K=12, V=0: levels(K)=3, levels(K-V)=3
+  K=12, V=3: levels(K)=3, levels(K-V)=3
+  K=100, V=3: levels(K)=4, levels(K-V)=4
+  K=1000, V=5: levels(K)=6, levels(K-V)=6
+
+==============================================================================
+SUMMARY
+==============================================================================
+Assertions passed: 276
+Assertions failed: 0
+
+Exact valuation findings (summary):
+1. Generic branch: ord_t(W_v)=0 and ord_t(C_{b,v})=0 for every relevant
+   nonzero index v (theta constant 1-Z_v(0)!=0; HH_b constant Q_b(Z_v(0))!=0).
+2. Support branch Z_v(0)=1: ord(W_v)>=1 (typically 1; tangencies tunable),
+   while ord(C_{b,v})=0 and C_{b,v}(0)=b X_v(0)^{l_b} != 0.
+3. Quotient b-torsion branch Z_v(0)^b=1, Z_v(0)!=1 (requires nontrivial
+   b-th root of unity in k^*, i.e. gcd(b,p-1)>1): ord(C_{b,v})>=1,
+   while ord(W_v)=0. For prime-field k with gcd(b,p-1)=1, ord(C)=0 always.
+4. Paired branches U->U^{-1}: W_v flips by (-1)^{1-D_v}, C_{b,v} invariant;
+   valuations identical. No positive valuation is created by pairing.
+5. Genuine chain combinations (Example 3.3, signed chain, rank 2/3) satisfy
+   Omega=RHS to t^{K+1}; individual terms can have val 0 while exact
+   cancellations raise the summed valuation (e.g. (0,0,2)->3), but this is
+   a sum-level identity on special support strata, not a generic factor
+   valuation and not uniform in the all-middle configuration.
+6. Factorwise product precision M_i=K-sum_{j!=i} nu_j is exact for arbitrary
+   integer nu_i (zero/negative included; negative increases required depth).
+   Generic all-middle: nu_i=0 => M_i=K; even if all factors vanished simply,
+   sum nu_i=O(d) << K=Omega(Y^2), changing no base-B digit level / N_f~Y^4.
+
+Verdict: STOP straightforward precision-allocation proposal (C11-07 rule).
+Runtime: 0.410 s

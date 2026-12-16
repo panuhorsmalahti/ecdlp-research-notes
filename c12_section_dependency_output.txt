@@ -1,0 +1,287 @@
+C12-07 LOW-HEIGHT MULTIPLICATIVE DEPENDENCY AMONG TRANSLATED SECTIONS: EXACT TOY
+Date: 16 December 2026 | deterministic seed=20261216 | Python stdlib only | evidence tags: [PROVED] [EXACT] [TOY] [STOPPED]
+Scope: exact small-field diagnostic/falsification toy. NO O(n^(1/3)), sub-rho, or practical ECDLP claim.
+
+========================================================================================================
+SECTION 1. FORMAL DIVISOR RELATION MODEL, TARGET TRACKING, AND COST PROJECTION
+========================================================================================================
+Curve E/F_p (p>3, ordinary), prime subgroup <P> of order r, target Q=x_Q P, one-target budget
+N=b^2, b=ceil(r^(1/6)), N^(1+o(1))=r^(1/3+o(1)). Rational functions are represented in F_p(E) as
+(A(x)+yB(x))/D(x), reduced modulo y^2=f(x)=x^3+Ax+B.
+Explicit divisor: div(f)=sum n_Z [Z] over F_p-closed points Z (or geometric points with per-point
+multiplicity for closed orbits); degree zero. For genus one, a degree-zero divisor supported on
+F_p-points is principal iff its point sum is O; each concrete function supplies principality
+by construction, and every kernel row is additionally verified by the exact group law.
+Integer kernel: columns=functions f_j, rows=closed points. Split rows into auxiliary A (all closed
+points except labeled F_p points L, target Q, and O) and residual R (L,Q,O). K_A={c in Z^m: M_A c=0}.
+Formal kernel K_0={c: M_all c=0} is a subset of K_A (zero divisor: product of functions is constant).
+For c in K_A, D(c)=sum c_j div(f_j)=sum_{P in L+{Q}+{O}} n_P (P) is principal and deg 0, so
+sum n_P P=O. Target log coefficient is n_Q mod r (or n_Q - n_{-Q} if -Q is labeled). Informative
+row iff n_Q mod r != 0; then x_Q = -n_Q^{-1} sum_{R in L} n_R x_R mod r.
+A translated section of a rational map h=N/D over target value t is the polynomial s_{h,t}=N-tD
+(zeros=fiber h^{-1}(t), pole only at O of order 2 deg(h) on E for even h). Section polynomials
+remove denominator gauge: for h2=h1 o g, s_{h2,t} = prod_{factors h of s_{h1,t}} s_{h,h-composed-g},
+an exact polynomial identity. Shared branch values create repeated factors and common 2-torsion
+points; composition creates formal divisor dependencies. Neither by itself gives target residue.
+
+Cost ledger charged in this toy: map construction (Velu/isogeny + rational composition); polynomial
+factorization/splitting (distinct-degree + Cantor-Zassenhaus); symbolic gcd scans; divisor rows;
+integer SNF with column transform V and intermediate bit growth; kernel coefficient height/L1/support;
+evaluation/verification; dense matrix memory; direct pair-sum baseline. Stopping rule: stop if all
+short dependencies are formal/trivial or if informative residual support exceeds the budget b/O(b).
+
+Budget projection [PROVED scaling; no algorithm claim]:
+  pair-sum baseline 3-term target Q=-(R_i+R_j): per-trial hit prob ~b^2/(2r)=N/(2r), expected trials
+    ~2r/N, per-trial work ~b^2/2=N/2, expected total work ~r >> N=r^(1/3).
+  pair-sum baseline 4-term target R_i+Q=R_j+R_k: per-trial hit prob ~b^3/(2r)=r^(1/2)/(2r), expected
+    trials ~2 r^(1/2), per-trial work ~b^2/2=r^(1/3)/2, expected total work ~r^(5/6) >> N.
+  structured union of S full fibers (d<=81, 2d points per even fiber) covering b labels: target Q lands
+    in covered union with prob ~b/r=r^(-5/6); expected trials r^(5/6); setup >=b per trial; total >=r.
+  random labels containing a full fiber of size 2d: probability ~(b/r)^(2d), far smaller.
+  fixed-depth formal composition relation: constant pool/degree (<=81 on x-line), poly(log p) cost, but
+    residual is identically zero and target coefficient is 0; zero search saving.
+
+  fixture/r                  log2(r)          b        log2(N)   log2(b^2/r)  log2(ET_3) log2(W_3)  log2(ET_4) log2(W_4)  log2(ET_fib) log2(W_fib)
+  C67 r=41                    5.36              2       2.00        -4.36        4.36       5.36        3.36       4.36         4.36       5.36
+  C211 r=113                  6.82              3       3.17        -4.65        4.65       6.82        3.07       5.24         5.24       6.82
+  2^61-1                     61.00           1150      20.33       -41.67       41.67      61.00       31.50      50.83        50.83      61.00
+  2^127-1                   127.00        2353974      42.33       -85.67       85.67     127.00       64.50     105.83       105.83     127.00
+  2^255-19                  255.00  6219777023951      85.00      -171.00      171.00     255.00      128.50     212.50       212.50     255.00
+
+========================================================================================================
+SECTION 2. FIXTURES, CM DEGREE-2/3 ENDOMORPHISMS, DEPTH-4 MAPS, AND BRANCH VALUES
+========================================================================================================
+[C67] p=67 E: y^2=x^3+37x+56; #E(F_p)=82={2: 1, 41: 1}; r=41 prime=True; b=ceil(r^(1/6))=2; N_budget=b^2=4; trace=-14; j=27; ordinary=True
+  generator P=(10, 35) of order r=41; r-1 nonzero subgroup points enumerated; O included.
+  Velu degree-2 kernel T=(4,0): t=18, A'=14, B'=21, s=33 (sqrt u=10); X2=[58, 2, 33]/[63, 1] (deg 2).
+  Velu degree-3 kernel x(r0)=22: y_T^2=61, t_Q=15, A'=21, B'=26, s3=49; X3 num=[51, 61, 55, 49] den=[15, 23, 1] (deg 3).
+  Velu degree-3 kernel x(r0)=49: y_T^2=57, t_Q=4, A'=64, B'=4, s3=55; X3 num=[25, 36, 37, 55] den=[56, 36, 1] (deg 3).
+  Ring Z[sqrt(-2)]: generators a=sqrt(-2)=(0,1) deg2, b=1+sqrt(-2)=(1,1) deg3, c=1-sqrt(-2)=(1,-1) deg3.
+  Words enumerated to depth 4: 121; distinct endomorphism x-maps up to sign: 35; depth counts={0: 1, 1: 3, 2: 6, 3: 10, 4: 15}; degrees=[1, 2, 3, 3, 4, 6, 6, 8, 9, 9, 9, 12, 12, 16, 18, 18, 18, 24, 24, 27, 27, 27, 27, 36, 36, 36, 54, 54, 54, 54, 81, 81, 81, 81, 81].
+  Map-pair construction time: 1.224s (pairs carry (X_alpha, R_alpha) with y(alpha P)=y R_alpha(x)).
+  Endomorphism action verified on all 40 nonzero subgroup points for all 35 maps (mismatches=0); subgroup eigenvalues: sqrt(-2) -> 11 (m^2=-2 mod r), beta -> 12, betabar -> 31 (product=3=3 mod r).
+  Identity X_a o X_a = x(2P) verified on all 81 affine F_p points (mismatches=0); verify time 0.103s.
+  Branch polynomial of x:E->P^1: cubic roots e1=4 and irreducible q(z)=z^2+4z+53 (disc=5, nonsquare=True), plus infinity; odd-degree isogeny Lattes maps share finite branch values {e_i}. Maps with repeated roots in section X_alpha(z)-4D_alpha: 33/35 (max deg gcd(X-4D,(X-4D)')=40; degree-2 X2 is the exceptional squarefree-at-4 P^1 map while its E-fiber is still 2-torsion with multiplicity 2); maps with repeated roots at generic 7: 0.
+[C211] p=211 E: y^2=x^3+181x+56; #E(F_p)=226={2: 1, 113: 1}; r=113 prime=True; b=ceil(r^(1/6))=3; N_budget=b^2=9; trace=-14; j=193; ordinary=True
+  generator P=(53, 102) of order r=113; r-1 nonzero subgroup points enumerated; O included.
+  Velu degree-2 kernel T=(4,0): t=18, A'=91, B'=185, s=105 (sqrt u=59); X2=[202, 2, 105]/[207, 1] (deg 2).
+  Velu degree-3 kernel x(r0)=95: y_T^2=31, t_Q=37, A'=22, B'=196, s3=44; X3 num=[187, 89, 80, 44] den=[163, 21, 1] (deg 3).
+  Velu degree-3 kernel x(r0)=120: y_T^2=164, t_Q=126, A'=187, B'=59, s3=73; X3 num=[164, 37, 204, 73] den=[52, 182, 1] (deg 3).
+  Ring Z[sqrt(-2)]: generators a=sqrt(-2)=(0,1) deg2, b=1+sqrt(-2)=(1,1) deg3, c=1-sqrt(-2)=(1,-1) deg3.
+  Words enumerated to depth 4: 121; distinct endomorphism x-maps up to sign: 35; depth counts={0: 1, 1: 3, 2: 6, 3: 10, 4: 15}; degrees=[1, 2, 3, 3, 4, 6, 6, 8, 9, 9, 9, 12, 12, 16, 18, 18, 18, 24, 24, 27, 27, 27, 27, 36, 36, 36, 54, 54, 54, 54, 81, 81, 81, 81, 81].
+  Map-pair construction time: 1.349s (pairs carry (X_alpha, R_alpha) with y(alpha P)=y R_alpha(x)).
+  Endomorphism action verified on all 112 nonzero subgroup points for all 35 maps (mismatches=0); subgroup eigenvalues: sqrt(-2) -> 87 (m^2=-2 mod r), beta -> 88, betabar -> 27 (product=3=3 mod r).
+  Identity X_a o X_a = x(2P) verified on all 225 affine F_p points (mismatches=0); verify time 0.353s.
+  Branch polynomial of x:E->P^1: cubic roots e1=4 and irreducible q(z)=z^2+4z+197 (disc=72, nonsquare=True), plus infinity; odd-degree isogeny Lattes maps share finite branch values {e_i}. Maps with repeated roots in section X_alpha(z)-4D_alpha: 33/35 (max deg gcd(X-4D,(X-4D)')=40; degree-2 X2 is the exceptional squarefree-at-4 P^1 map while its E-fiber is still 2-torsion with multiplicity 2); maps with repeated roots at generic 7: 0.
+[T101] p=101 E: y^2=x^3+59x+6; #E(F_p)=107={107: 1}; r=107 prime=True; b=ceil(r^(1/6))=3; N_budget=b^2=9; trace=-5; j=36; ordinary=True.
+  generator P=(0, 39) of order r=107; no nonzero rational 2- or 3-torsion since #E(F_p)=107 is prime >3;
+  no F_p-rational degree-2/3 isogeny/endomorphism kernel; generic rational maps on P^1 are used instead.
+
+========================================================================================================
+SECTION 3. EXACT FACTORED DIVISORS: EXAMPLES, FACTORIZATION CERTIFICATES, AND VERIFICATION
+========================================================================================================
+  [x-4 = (x-4)] A(x) factor degrees/multiplicities: [(1, 1)] (deg A=1); divisor: -2*O + 2*(4,0)
+  [X2_section(t=4) = N2-4D2] A(x) factor degrees/multiplicities: [(2, 1)] (deg A=2); divisor: -4*O + 2*T2_orbit[53, 4, 1]
+  [Xb_section(t=4) = Nb-4Db] A(x) factor degrees/multiplicities: [(1, 1), (1, 2)] (deg A=3); divisor: -6*O + 2*(4,0) + 2*Q[58]
+  [line y-1] norm A^2-fB^2 factor degrees/multiplicities: [(1, 1), (2, 1)] (deg norm=3); divisor: 1*C(deg2:h=[9, 46, 1],r[:4]=[1, 0]) + -3*O + 1*(46,1)
+  [Ya_section(t=1) = y*Na(1)-Da(1)] norm A^2-fB^2 factor degrees/multiplicities: [(1, 1), (2, 1), (4, 1)] (deg norm=7); divisor: 1*C(deg4:h=[20, 58, 20, 34, 1],r[:4]=[7, 17, 56, 10]) + 1*C(deg2:h=[52, 21, 1],r[:4]=[34, 53]) + -7*O + 1*(4,0)
+  Interpretation on C67: x-4 = 2*(4,0)-2*O; X2_section(4)=33*(x^2+4x+53) has zeros at the
+  quadratic 2-torsion orbit {T2,T3} each order 2 and pole -4*O (branch-fiber collapse).
+  T101 explicit power-map sections x^d - t (even functions, shared branch value 0):
+    d=2: t=0 factor deg/mult=[(1, 2)], rows=3; t=5 factor deg/mult=[(1, 1), (1, 1)], rows=4, div=-4*O + 1*(45,19) + 1*(45,82) + 1*Q[56]
+    d=3: t=0 factor deg/mult=[(1, 3)], rows=3; t=5 factor deg/mult=[(1, 1), (2, 1)], rows=3, div=1*EH(deg2:h=[88, 54, 1]) + -6*O + 1*Q[54]
+    d=4: t=0 factor deg/mult=[(1, 4)], rows=3; t=5 factor deg/mult=[(1, 1), (1, 1), (1, 1), (1, 1)], rows=7, div=-8*O + 1*(37,25) + 1*(37,76) + 1*(67,45) + ...(+3 rows)
+    d=9: t=0 factor deg/mult=[(1, 9)], rows=3; t=5 factor deg/mult=[(1, 1), (2, 1), (6, 1)], rows=5, div=1*EH(deg2:h=[24, 78, 1]) + 1*EH(deg6:h=[88, 0, 0, 54, 0, 0]..) + -18*O + 1*(78,4) + ...(+1 rows)
+    d=16: t=0 factor deg/mult=[(1, 16)], rows=3; t=5 factor deg/mult=[(1, 1), (1, 1), (1, 1), (1, 1), (2, 1), (2, 1), (4, 1), (4, 1)], rows=11, div=1*EH(deg4:h=[34, 0, 0, 0, 1]) + 1*EH(deg4:h=[67, 0, 0, 0, 1]) + 1*EH(deg2:h=[8, 0, 1]) + 1*EH(deg2:h=[93, 0, 1]) + ...(+7 rows)
+    d=81: t=0 factor deg/mult=[(1, 81)], rows=3; t=5 factor deg/mult=[(1, 1), (2, 1), (6, 1), (18, 1), (54, 1)], rows=7, div=1*EH(deg18:h=[24, 0, 0, 0, 0, 0]..) + 1*EH(deg6:h=[5, 0, 0, 56, 0, 0]..) + 1*EH(deg2:h=[54, 16, 1]) + 1*EH(deg54:h=[88, 0, 0, 0, 0, 0]..) + ...(+3 rows)
+  T101 generic degree-2/3 rational maps on P^1 composed to depth 4; sections at t=7 (D=1):
+    word=2222 deg(H)=16 deg(N)=16 deg(D)=0: section factor deg/mult=[(1, 1), (1, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (4, 1)] (8 factors), rows=10
+    word=3333 deg(H)=81 deg(N)=81 deg(D)=0: section factor deg/mult=[(2, 1), (2, 1), (2, 1), (4, 1), (4, 1), (4, 1), (9, 1), (9, 1), (9, 1), (12, 1)] (11 factors), rows=12
+    word=2323 deg(H)=36 deg(N)=36 deg(D)=0: section factor deg/mult=[(1, 1), (1, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (4, 1)] (14 factors), rows=17
+    word=3232 deg(H)=36 deg(N)=36 deg(D)=0: section factor deg/mult=[(1, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1)] (15 factors), rows=16
+  T101 generic depth-4 rational-map pool: funcs=4 rows=52 rank_full=4 formal_dim=0 kdim=0.
+  Verification counters so far: unique function triples verified against all F_p zeros=21; factor calls=21, cache hits=25, total degree factored=415, max degree=81; all factor-product identities and degree balances passed (no assertion).
+
+========================================================================================================
+SECTION 4. SHARED vs DISJOINT BRANCH VALUES, COMPOSITION IDENTITIES, EXCEPTIONAL/REPEATED FIBERS
+========================================================================================================
+  --- C67 ALL35: p=67, maps=35, degrees=[1, 2, 3, 3, 4, 6, 6, 8, 9, 9, 9, 12, 12, 16, 18, 18, 18, 24, 24, 27, 27, 27, 27, 36, 36, 36, 54, 54, 54, 54, 81, 81, 81, 81, 81]
+  pool                  funcs  shared_gcdpairs sumdeg maxdeg rep_terms  rows aux rankf formal kdim div_s  gcd_s  snf_s
+  shared_branch_4          35            168   1143     27      179     77   76    35      0    0   0.80   0.22  0.05
+      top symbolic gcds: deg27:(X(3, 6)[bccc] , X(9, 0)[bbcc]); deg27:(X(3, 6)[bccc] , X(7, -4)[cccc]); deg27:(X(3, -6)[bbbc] , X(9, 0)[bbcc]); deg27:(X(3, -6)[bbbc] , X(7, 4)[bbbb])
+  shared_generic_7         35              1      1      1        0    281  280    35      0    0   4.93   0.23  0.10
+      top symbolic gcds: deg1:(X(1, -1)[c] , X(7, 4)[bbbb])
+  disjoint_branch          35              7     48     27        0    249  248    35      0    0   7.34   0.22  0.09
+      top symbolic gcds: deg27:(X(5, 1)[ccc] , X(7, -4)[cccc]); deg8:(X(0, 2)[aaa] , X(4, 0)[aaaa]); deg4:(X(2, 0)[aa] , X(4, -2)[aaab]); deg3:(X(0, 3)[abc] , X(7, -4)[cccc])
+  disjoint_generic         35              5     15      9        0    292  291    35      0    0   4.27   0.22  0.10
+      top symbolic gcds: deg9:(X(5, 1)[ccc] , X(6, 3)[abcc]); deg3:(X(3, 0)[bc] , X(4, 2)[aaac]); deg1:(X(7, -4)[cccc] , X(7, 4)[bbbb]); deg1:(X(2, 1)[ac] , X(1, -2)[bb])
+  --- C211 ALL35: p=211, maps=35, degrees=[1, 2, 3, 3, 4, 6, 6, 8, 9, 9, 9, 12, 12, 16, 18, 18, 18, 24, 24, 27, 27, 27, 27, 36, 36, 36, 54, 54, 54, 54, 81, 81, 81, 81, 81]
+  pool                  funcs  shared_gcdpairs sumdeg maxdeg rep_terms  rows aux rankf formal kdim div_s  gcd_s  snf_s
+  shared_branch_4          35            168   1143     27      129     53   52    35      0    0   1.02   0.21  0.04
+      top symbolic gcds: deg27:(X(3, 6)[bccc] , X(9, 0)[bbcc]); deg27:(X(3, 6)[bccc] , X(7, -4)[cccc]); deg27:(X(3, -6)[bbbc] , X(9, 0)[bbcc]); deg27:(X(3, -6)[bbbc] , X(7, 4)[bbbb])
+  --- C211 M10: p=211, maps=10, degrees=[1, 2, 3, 3, 4, 6, 9, 9, 18, 81]
+  pool                  funcs  shared_gcdpairs sumdeg maxdeg rep_terms  rows aux rankf formal kdim div_s  gcd_s  snf_s
+  shared_branch_4          10             18     41      9       16     14   13    10      0    0   0.00   0.01  0.00
+      top symbolic gcds: deg9:(X(1, -2)[bb] , X(7, 4)[bbbb]); deg3:(X(3, 0)[bc] , X(7, 4)[bbbb]); deg3:(X(1, -2)[bb] , X(3, 0)[bc]); deg3:(X(1, -1)[c] , X(3, 0)[bc])
+  shared_generic_7         10              0      0      0        0     35   34    10      0    0   0.85   0.00  0.00
+  disjoint_branch          10              0      0      0        0     32   31    10      0    0   0.83   0.00  0.00
+  disjoint_generic         10              0      0      0        0     38   37    10      0    0   0.85   0.01  0.00
+
+  Composition identities X_{b^k}=X_b o ... o X_b (b=1+sqrt(-2), deg(X_b)=3; depths k=2,3,4):
+  For target t0, factor s_b,t0(z)=N_b(z)-t0 D_b(z) over F_p; pool = pullback factors h_i(X_{b^{k-1}})
+  plus target section s_{b^k,t0}; formal kernel coefficients = (-multiplicity, ..., +1).
+  t0    k  deg(target) factor(degs,mult)        formal kdim  SNFdiag  vector coeffs                 maxheight bits  poly_identity
+    4    2          9 [(1, 1), (1, 2)]                1 [1, 2]     [('h0_d1_m1', -1), ('h1_d1_m2', -2), ('target_k2', 1)]        2    2  True
+    4    3         27 [(1, 1), (1, 2)]                1 [1, 2]     [('h0_d1_m1', -1), ('h1_d1_m2', -2), ('target_k3', 1)]        2    2  True
+    4    4         81 [(1, 1), (1, 2)]                1 [1, 2]     [('h0_d1_m1', -1), ('h1_d1_m2', -2), ('target_k4', 1)]        2    2  True
+    7    2          9 [(1, 1), (2, 1)]                1 [1, 1]     [('h0_d1_m1', -1), ('h1_d2_m1', -1), ('target_k2', 1)]        1    1  True
+    7    3         27 [(1, 1), (2, 1)]                1 [1, 1]     [('h0_d1_m1', -1), ('h1_d2_m1', -1), ('target_k3', 1)]        1    1  True
+    7    4         81 [(1, 1), (2, 1)]                1 [1, 1]     [('h0_d1_m1', -1), ('h1_d2_m1', -1), ('target_k4', 1)]        1    1  True
+   11    2          9 [(3, 1)]                        1 [1]        [('h0_d3_m1', -1), ('target_k2', 1)]        1    1  True
+   11    3         27 [(3, 1)]                        1 [1]        [('h0_d3_m1', -1), ('target_k3', 1)]        1    1  True
+   11    4         81 [(3, 1)]                        1 [1]        [('h0_d3_m1', -1), ('target_k4', 1)]        1    1  True
+    9    2          9 [(1, 1), (2, 1)]                1 [1, 1]     [('h0_d1_m1', -1), ('h1_d2_m1', -1), ('target_k2', 1)]        1    1  True
+    9    3         27 [(1, 1), (2, 1)]                1 [1, 1]     [('h0_d1_m1', -1), ('h1_d2_m1', -1), ('target_k3', 1)]        1    1  True
+    9    4         81 [(1, 1), (2, 1)]                1 [1, 1]     [('h0_d1_m1', -1), ('h1_d2_m1', -1), ('target_k4', 1)]        1    1  True
+
+  Exceptional/repeated/translated section controls on C67/C211:
+  [scalar-duplicate pool] funcs=4 rows=5 rank_full=2 formal_dim=2 kdim=2; vectors:
+    vec[0] nz=[('vert_line_at_2P', -1), ('x-x(2P)', 1)]
+    vec[1] nz=[('3*(x-x(2P))', 1), ('x-x(2P)', -1)]
+    -> all dependencies are formal zero-divisor scalar identities (product is a constant); no target.
+  [sign-pair vertical line, labels R,-R] funcs=1 aux_rows=0 formal_dim=0 kdim=1;
+    vec[0] nz=[('vert_xR_through_minus_pair', 1)] coeffQ=0 nQmod=0 xrec=None supp=2 l1=4 O=-2 res_support=[("('P', 40, 12)", 1), ("('P', 40, 55)", 1)]
+    -> residual R+(-R)-2O: trivial sign pair, coeffQ=0, n_Q mod r=0 (uninformative).
+  [same-y horizontal sections on C67: points (40, 12), (41, 12) share y=12] funcs=2 rows=4 formal_dim=1 kdim=1; vector=[('y-y0_from_a', -1), ('y-y0_from_b', 1)] (identical functions -> formal zero-residual duplicate).
+
+  T101 non-CM control: shared power-section branch x^d (branch value 0 at x=0) vs disjoint critical
+  translates (x-a_d)^d at distinct critical points a_d and distinct branch values b_d (sections at own branch value).
+    shared branch x^d: funcs=15 rows=3 rank_full=1 formal_dim=14 kdim=14 gcd_pairs=105 sumdeg=897 diag=[1]
+    formal kernel vectors (reduced basis, smallest first): [x^1:-1, x^2:1, x^3:1, x^4:-1] height=1; [x^1:-1, x^3:-1, x^4:1] height=1; [x^1:1, x^2:1, x^3:-1] height=1 ... basis max height=1; pair relations x^d - d*x have height d up to 81 (7 bits)
+    disjoint critical translates (x-a_d)^d: funcs=15 rows=24 rank_full=15 formal_dim=0 kdim=0 gcd_pairs=0 sumdeg=0 diag_tail=[36, 36, 36, 216, 216, 1296]
+
+========================================================================================================
+SECTION 5. GENERIC LABELED-POINT / TARGET SEARCHES (TRANSLATED SECTIONS THROUGH L AND Q)
+========================================================================================================
+  Selected maps for through-label pools: X alpha in [(1, 0), (0, 1), (1, 1), (1, -1), (2, 0), (2, 1), (1, -2), (3, 0), (4, 1), (7, 4)] (depths 0..4, deg up to 81);
+  Y beta in [(0, 1), (1, 1), (1, -1), (2, 0), (2, 1)] (non-even y( beta P), deg up to 6). Labels are selected in strict
+  generic position: distinct x, distinct y, no point = +/- the other, no two of L+{Q} lie in the same
+  fiber of any selected X_alpha or Y_beta, and no target x/y collision.
+  fixture B  pool       funcs rows aux formal kdim informative target_min_supp info_verified pair_collisions tries time
+  C67    2 evenM10      30   46  42      0    0           0 -                           0               0    5  1.84
+  C67    2 even+Y       45  112 108      0    0           0 -                           0               0    5  0.26
+  C67    4 evenM10      50   76  70      0    0           0 -                           0               0    5  3.08
+  C67    4 even+Y       75  179 173      0    0           0 -                           0               0    5  1.09
+  C67    6 evenM10      70  106  98      0    0           0 -                           0               2   10  1.31
+  C67    6 even+Y      105  242 234      0    0           0 -                           0               2   10  1.10
+  C211   3 evenM10      40   61  56      0    0           0 -                           0               0    4  1.33
+  C211   3 even+Y       60  147 142      0    0           0 -                           0               0    4  0.21
+  C211   6 evenM10      70  106  98      0    0           0 -                           0               1    7  2.35
+  C211   6 even+Y      105  243 235      0    0           0 -                           0               1    7  0.95
+  T101 generic pools: power sections x^d - x(R)^d (d in [1, 2, 3, 4, 6, 9, 16, 81]) and horizontal y-y(R):
+  T101   3 powEven      32   66  61      0    0           0 -                           0               0    3  0.07
+  T101   3 pow+Y        36   72  67      0    0           0 -                           0               0    3  0.02
+  T101   6 powEven      56  105  97      0    0           0 -                           0               1    8  0.12
+  T101   6 pow+Y        63  114 106      0    0           0 -                           0               1    8  0.05
+
+========================================================================================================
+SECTION 6. LINE POOLS, DIRECT PAIR SUMS, AND PLANTED INFORMATIVE TARGET RELATIONS
+========================================================================================================
+  Direct pair sums on L+{Q}: M=C(B+1,2) additions and hash table, O(B^2) time/memory; expected pair-sum
+  collisions ~M^2/(2r) and target-third hits ~C(B,2)/r. Line divisor pool uses one degree-3 line per pair,
+  factors its cubic norm, builds the closed-point incidence matrix, and computes integer SNF on aux rows.
+  fixture B  lines  rows aux kdim  pair_coll triple target_third inf_basis min_supp xrec_ok  div_s  snf_s  pair_s
+  C67    2      3     7   3    0         0      0            0         0 -        0/0      0.001  0.000 0.0000
+  C67    4     10    12   6    4         1      3            0         1 4        1/1      0.003  0.001 0.0000
+  C67    6     21    24  16    5         3      0            0         3 2        3/3      0.008  0.004 0.0000
+  C67    8     36    31  21   15         6      6            1         8 3        8/8      0.015  0.012 0.0001
+  C211   3      6    11   6    0         0      0            0         0 -        0/0      0.005  0.000 0.0000
+  C211   6     21    24  16    5         2      3            0         0 -        0/0      0.016  0.003 0.0000
+  C211   8     36    41  31    5         5      0            0         2 4        2/2      0.030  0.013 0.0001
+  C211  10     55    57  45   10         8      0            0         5 2        5/5      0.045  0.048 0.0001
+  T101   3      6     8   3    3         0      3            1         3 3        3/3      0.002  0.000 0.0000
+  T101   6     21    27  19    2         1      0            0         1 4        1/1      0.010  0.004 0.0000
+  T101   8     36    40  30    6         2      3            1         4 3        4/4      0.016  0.011 0.0001
+  Note: at tiny r and stress B>r^(1/6), pair-sum collisions are finite-size birthday events; all informative
+  rows found are verified target recoveries and coincide with direct pair-sum target relations. At B=b:
+    C67 B=b=2: collisions=0, target_third=0, target_collisions=0, informative_basis=0; line_time=0.0014s vs pair_time=0.00001s.
+    C211 B=b=3: collisions=0, target_third=0, target_collisions=0, informative_basis=0; line_time=0.0053s vs pair_time=0.00001s.
+    T101 B=b=3: collisions=0, target_third=1, target_collisions=0, informative_basis=3; line_time=0.0024s vs pair_time=0.00001s.
+
+  Planted / structured informative positive controls (all relations verified by group law and target recovery):
+  fixture case                         funcs rows aux formal kdim inf_match  vector / residual summary
+  C67   3-term chord Q=-(R1+R2)       10   12   6      2    4        3  min_supp=3 xrec_ok=True direct_third_hits=1
+        example: [L_R0_R1:1] residual=[("('P', 33, 37)", 1), ("('P', 20, 35)", 1), ("('P', 39, 7)", 1)] O=-3
+  C67   4-term chord R1+Q=R2+R3       10   15   9      0    1        1  min_supp=4 xrec_ok=True direct_target_collisions=1
+        example: [L_R0_Q:-1, L_R1_R2:1] residual=[("('P', 40, 55)", -1), ("('P', 53, 12)", -1), ("('P', 41, 12)", 1), ("('P', 20, 35)", 1)] O=0
+  C67   mixed even x-xQ - line(R1R2)     2    5   1      0    1        1  min_supp=3 xrec_ok=True
+        example: [line_R1_R2:-1, x-xQ:1] residual=[("('P', 39, 7)", -1), ("('P', 18, 16)", -1), ("('P', 43, 33)", 1)] O=1 (-Q shared aux cancelled)
+  C67   high-deg X2 fiber + chord+mate     3    7   3      0    1        1  min_supp=3 xrec_ok=True fiber_mate_x=38 (deg-2 fiber factorized)
+        example: [X2_section_Q:1, line_R1_R2:-1, vert_x_mate:-1] residual=[("('P', 40, 12)", 1), ("('P', 10, 32)", -1), ("('P', 26, 13)", -1)] O=1
+        note: relation is Q=R1+R2 (same as direct pair sum); X2 fiber mate +/-S outside subgroup cancelled by vertical line.
+  C211  3-term chord Q=-(R1+R2)       10   12   6      2    4        3  min_supp=3 xrec_ok=True direct_third_hits=1
+        example: [L_R0_R1:1] residual=[("('P', 18, 101)", 1), ("('P', 100, 202)", 1), ("('P', 113, 200)", 1)] O=-3
+  C211  4-term chord R1+Q=R2+R3       10   15   9      0    1        1  min_supp=4 xrec_ok=True direct_target_collisions=1
+        example: [L_R0_Q:-1, L_R1_R2:1] residual=[("('P', 20, 55)", -1), ("('P', 205, 130)", -1), ("('P', 24, 17)", 1), ("('P', 138, 186)", 1)] O=0
+  C211  mixed even x-xQ - line(R1R2)     2    5   1      0    1        1  min_supp=3 xrec_ok=True
+        example: [line_R1_R2:-1, x-xQ:1] residual=[("('P', 109, 101)", -1), ("('P', 129, 176)", -1), ("('P', 53, 109)", 1)] O=1 (-Q shared aux cancelled)
+  C211  high-deg X2 fiber + chord+mate     3    7   3      0    1        1  min_supp=3 xrec_ok=True fiber_mate_x=14 (deg-2 fiber factorized)
+        example: [X2_section_Q:1, line_R1_R2:-1, vert_x_mate:-1] residual=[("('P', 48, 200)", 1), ("('P', 165, 152)", -1), ("('P', 53, 109)", -1)] O=1
+        note: relation is Q=R1+R2 (same as direct pair sum); X2 fiber mate +/-S outside subgroup cancelled by vertical line.
+  T101  3-term chord Q=-(R1+R2)       10   13   7      2    3        3  min_supp=3 xrec_ok=True direct_third_hits=1
+        example: [L_R0_R1:1] residual=[("('P', 67, 56)", 1), ("('P', 73, 6)", 1), ("('P', 8, 9)", 1)] O=-3
+  T101  4-term chord R1+Q=R2+R3       10   15   9      0    1        1  min_supp=4 xrec_ok=True direct_target_collisions=1
+        example: [L_R0_Q:1, L_R1_R2:-1] residual=[("('P', 45, 19)", 1), ("('P', 28, 73)", 1), ("('P', 23, 20)", -1), ("('P', 17, 8)", -1)] O=0
+  T101  mixed even x-xQ - line(R1R2)     2    5   1      0    1        1  min_supp=3 xrec_ok=True
+        example: [line_R1_R2:-1, x-xQ:1] residual=[("('P', 20, 55)", -1), ("('P', 51, 15)", -1), ("('P', 53, 56)", 1)] O=1 (-Q shared aux cancelled)
+  Planted informative basis rows total=17, verified group-law+target=17 (failures=0).
+
+========================================================================================================
+SECTION 7. COST ACCOUNTING, MEMORY, RUNTIME, AND STOPPING VERDICT
+========================================================================================================
+Exact operation counts (this run, deterministic except timings):
+  polynomial multiplications=157989, raw term multiplications=88235267, gcd calls=20048, powmod calls=6790
+  factorization inputs (cache misses)=958, cache hits=754, total input degree factored=13480, max input degree=81
+  unique function triples verified on all F_p zeros=992; SNF calls=125; max |entry| bits in SNF A=532 (~161 decimal digits), in V=527 (~159 digits); SNF intermediate growth must be charged
+  max reduced kernel basis height (max |c_i|)=2 (bits=2); pairwise power-map relation x^d - d*x has height up to 81 (7 bits) before degree-combination reduction
+  max dense matrix sizes over all pools: max_rows=292, max_cols=105, max_entries=25515 (python ints; max_entries is 243x105 on C211 B=6 even+Y; factorization cache entries=375 on C67; closed-point divisor dictionaries and polynomial lists dominate live memory; tracemalloc disabled to avoid runtime distortion)
+Runtime breakdown by phase (seconds; includes exact factorization/SNF/verification):
+  map_construction                    2.573
+  section1_model                      0.000
+  section2_fixtures                   0.551
+  section3_examples                   0.607
+  section4_branch_controls           28.070
+  section5_generic_pools             13.814
+  section6_lines_planted              0.289
+  sum of measured phases             45.904
+
+Verdict and stopping rule (separating exact toy from general claims):
+  1. [EXACT] All recorded divisors are explicit factored closed-point divisors with degree balance 0;
+     every function was checked against its F_p-zero set and factor-product identity; every kernel basis
+     vector was checked by the exact group law on residual F_p-points; all informative recoveries matched x_Q.
+  2. [EXACT/TOY] Shared branch ramification creates massive symbolic-gcd sharing (C67 all35 shared branch:
+     168/595 pairs with gcd>1, sum deg 1143, only 77 closed rows vs 281 shared-generic / 249 disjoint-branch)
+     but full column rank is retained and kdim=0 on generic labels: shared ramification reduces the
+     number of auxiliary rows, not the rank. Disjoint branch values are generic (0-7 pairs, small gcd).
+  3. [EXACT] Every short integer dependency found is formal or trivial: composition-tree identities
+     (coefficients (-1,-1,-2) height 2 at shared branch t=4; (-1,-1) height 1 generic; up to depth 4),
+     scalar-duplicate/same-y duplicate sections (zero divisor), T101 power-map proportionalities
+     x^d vs x (pair height d up to 81, 7 bits; reduced kernel basis height 1 via 1+2-3=0 type degree sums),
+     and sign-pair R+(-R)-2O (coeffQ=0). None carries a nontrivial Q coefficient.
+     Cost caveat: exact SNF intermediate entries grew to hundreds of bits on tiny line-pool matrices, so
+     intermediate coefficient bits (not just final kernel height) must be charged in any scaled implementation.
+  4. [TOY] Generic translated-section pools through labels and Q (X depth 0..4 plus non-even Y) have
+     kdim=formal_dim=0 after excluding same-fiber/repeated degeneracies; no residual target row exists.
+     Degenerate pools give only zero-residual duplicates or trivial sign pairs.
+  5. [TOY/STRUCTURED] Informative positive rows (3-term/4-term chords, mixed x-xQ - line, and a depth-1
+     degree-2 X2 fiber canceled with a chord and vertical fiber-mate line) have residual support 3-5 and
+     recover x_Q exactly, but every one is a planted additive/pair-sum incidence (or requires enumerating a
+     full fiber plus extra sections); direct pair sums find the same relation with O(B^2) work and no SNF.
+  6. [STOPPED for generic ordinary prime-field ECDLP] No low-height auxiliary-cancellation dependency with
+     nontrivial Q coefficient was found on generic labels; informative rows need structured inputs (covering
+     complete fibers/chords) and residual support lies outside the asymptotic budget mechanism. The only
+     generic dependencies are formal composition/ramification gauge rows with zero residual and zero search
+     saving. Ceiling: a relation generator on structured inputs only. No O(n^(1/3)) or practical ECDLP claim.
+
+REPRODUCIBILITY: python c12_section_dependency_toy.py > c12_section_dependency_output.txt
+Total script runtime: 45.904 s (seed 20261216, pure Python stdlib, deterministic logic; timings vary).

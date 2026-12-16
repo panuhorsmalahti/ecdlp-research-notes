@@ -1,0 +1,323 @@
+Recycling hypergraph / adaptive factor-base / random-encoding toy
+Directions 3 + 7: large-prime recycling and negative controls
+Fixtures (prime-order curves):
+   T101: p=   101 n=   107 alpha=    37 G=(78, 4) Q=(28, 28)
+   T211: p=   211 n=   227 alpha=    73 G=(155, 121) Q=(79, 79)
+  T1009: p=  1009 n=  1013 alpha=   701 G=(0, 425) Q=(779, 357)
+    T16: p= 65353 n= 65003 alpha=    17 G=(1, 15165) Q=(37279, 65322)
+    T20: p=550813 n=550657 alpha=    17 G=(470175, 462863) Q=(467840, 430621)
+
+==============================================================================
+[1] ANALYTICAL RANDOM MODEL: OCCUPANCY, RANDOM HYPERGRAPH, COST
+==============================================================================
+Relation: R = uG + vQ = P1+...+Pk + L1+...+LL, |F|=B=n^beta,
+L_j outside F.  N relations -> N x M incidence matrix A (M distinct
+large primes).  Recycled independent pure-F relations = nullity(A).
+L=1: A rows are unit vectors -> nullity = N - #distinct L = excess.
+Formulas (M large-prime bins, N independent draws):
+  E[#distinct]     = M*(1-(1-1/M)^N)
+  E[excess]        = N - M*(1-(1-1/M)^N) ~ N^2/(2M)
+  E[dup pairs]     = C(N,2)/M
+  E[bins mult>=2]  = M*(1 - (1-1/M)^N - (N/M)*(1-1/M)^(N-1))
+L>=2: random L-uniform hypergraph incidence.  Two rows with one shared
+prime are NOT dependent; dependencies need balanced/even sub-structures
+(e.g. duplicate L-sets, even cycles) or a dense 2-core at N=Theta(M).
+
+1a. Occupancy check (L=1), M=1000 bins, 300 trials:
+    N  E[excess] formula  MC excess  E[dup pairs]  MC dup pairs
+   50              1.206      1.107         1.225         1.110
+  100              4.792      4.807         4.950         4.953
+  200             18.649     18.697        19.900        19.923
+  400             70.186     69.583        79.800        78.947
+
+1b. Random L-uniform hypergraph incidence nullity N-rank(A) over F_p
+    M=100 bins, 12 trials; L=1,2,3; N/M grid:
+ L   N/M    N  mean nullity      sd   occ excess (L=1)
+ 1   0.2   20         1.333   0.985              1.791
+ 1   0.4   40         6.833   1.267              6.897
+ 1   0.6   60        13.417   2.065             14.716
+ 1   0.8   80        23.667   3.055             24.752
+ 1   1.0  100        35.667   3.892             36.603
+ 1   1.2  120        48.333   2.229             49.938
+ 1   1.5  150        71.167   3.904             72.145
+
+ 2   0.2   20         0.000   0.000              1.791
+ 2   0.4   40         0.333   0.651              6.897
+ 2   0.6   60         1.000   1.128             14.716
+ 2   0.8   80         5.333   1.614             24.752
+ 2   1.0  100        15.250   1.055             36.603
+ 2   1.2  120        30.333   3.576             49.938
+ 2   1.5  150        56.083   1.929             72.145
+
+ 3   0.2   20         0.000   0.000              1.791
+ 3   0.4   40         0.000   0.000              6.897
+ 3   0.6   60         0.000   0.000             14.716
+ 3   0.8   80         0.000   0.000             24.752
+ 3   1.0  100         5.167   2.406             36.603
+ 3   1.2  120        22.917   1.676             49.938
+ 3   1.5  150        51.000   0.853             72.145
+
+1c. Random-model cost exponents (B=n^beta, k factor-base points):
+  (i)  random target sampling, L=1 always-rational leftover, no table:
+       N relations cost N; recycled rows ~ N^2/(2n); need ~B rows
+       -> N ~ sqrt(2Bn); total = sqrt(2Bn) + B^2; beta=1/3, E=2/3.
+  (i') random target sampling with FREE k-sum membership oracle (L=0):
+       attempts ~ B * n/B^k = n/B^(k-1); total n/B^(k-1) + B^2;
+       beta=1/(k+1), E=2/(k+1) (needs the missing free oracle).
+  (ii) full k-sum table + direct hits (L=0):
+       B^k + n/B^(k-1) + B^2; beta=1/(2k-1), E=k/(2k-1).
+  (ii') full k-sum table + L=1 recycling:
+       B^k + sqrt(2Bn) + B^2; balance B^(2k-1)=n; same E=k/(2k-1).
+  L>=2: nullity needs total large-prime entries NL = Theta(n) (2-core /
+       duplicate hyperedges); cost >= n^(1+o(1)), never beats k>=2 tables.
+
+ k    beta*  table E=k/(2k-1)  recycle no-table E free-oracle E=2/(k+1)  L>=2 entries
+ 2   0.3333            0.6667              0.6667                0.6667      Theta(n)
+ 3   0.2000            0.6000              0.6667                0.5000      Theta(n)
+ 4   0.1429            0.5714              0.6667                0.4000      Theta(n)
+ 5   0.1111            0.5556              0.6667                0.3333      Theta(n)
+ 6   0.0909            0.5455              0.6667                0.2857      Theta(n)
+ 7   0.0769            0.5385              0.6667                0.2500      Theta(n)
+ 8   0.0667            0.5333              0.6667                0.2222      Theta(n)
+
+Check: k=2 table E=2/3 ties no-table recycling; k>=3 table+recycling
+E=k/(2k-1) is strictly better than 2/3 and tends to 1/2 from above.
+Recycling never improves the table exponent k/(2k-1).
+At 256 bits: k=2 E=0.6667 (~2^170.7), k=3 E=0.6 (~2^153.6),
+k=5 E=5/9 (~2^142.2), k->inf E->0.5 (~2^128).
+
+==============================================================================
+[2] TOY CURVE k-SUM COLLISIONS, RANKS, AND FULL DLP RECOVERY
+==============================================================================
+2a. Full k-sum table DLP recovery (random F, B=ceil(n^(1/(2k-1)))).
+    Rows: homogeneous collision rows + target-hit rows; solve over Z/n.
+fixture  k    B multisets distinct  coll hrank APdist     att trows  rows  rank solved  x_ok    time
+   T101  2    5        15       15     0     0      9      42     7     7     6   True  True  0.000s
+   T101  3    3        10       10     0     0      7      43     4     4     4   True  True  0.000s
+   T211  2    7        28       27     1     1     13      57     8     9     8   True  True  0.000s
+   T211  3    3        10       10     0     0      7     150     5     5     4   True  True  0.000s
+  T1009  2   11        66       65     1     1     21     246    15    16    12   True  True  0.001s
+  T1009  3    4        20       20     0     0     10     186     5     5     5   True  True  0.004s
+    T16  2   41       861      855     6     6     81    5415    66    72    42   True  True  0.172s
+    T16  3   10       220      220     0     0     28    1965    11    11    11   True  True  0.017s
+    T20  2   82      3403     3393    10    10    163   26145   143   153    83   True  True  0.521s
+    T20  3   15       680      680     0     0     43   12295    16    16    16   True  True  0.238s
+    (distinct table points = target hit universe; collisions are homogeneous
+     F-only rows: for k=2 they save ~hrank target rows, a constant factor only.)
+
+2b. Collision anatomy, random F, B_coll=ceil(n^(3/(4k))) (so collisions ~ sqrt(n)).
+    'coord' uses a 2-to-1 key: curve x-coordinate (P ~ -P), generic negation
+    key (s ~ -s), or generic random 2-to-1 encoding (spurious pairs).
+    Exact-key generic Z/n control: identical counts and ranks to curve (asserted).
+fixture  k    B  multi   dist excess xpairs maxm erank coordP validP crank rndCoordP rndValidP neg=curve rnd_exact=
+   T101  2    6     21     21      0      0    1     0      1      1     1         0         0      True       True
+   T101  3    4     20     20      0      0    1     0      0      0     0         2         0      True       True
+   T211  2    8     36     35      1      1    2     1      7      7     4         2         0      True       True
+   T211  3    4     20     20      0      0    1     0      1      1     1         0         0      True       True
+  T1009  2   14    105    103      2      2    2     2      8      8     6         6         0      True       True
+  T1009  3    6     56     50      6      6    2     1      0      0     1         1         0      True       True
+    T16  2   64   2080   2047     33     34    3    32     51     51    47        34         0      True       True
+    T16  3   16    816    814      2      2    2     2      7      7     3         2         0      True       True
+    T20  2  143  10296  10215     81     81    2    81     93     93   112       110         0      True       True
+    T20  3   28   4060   4050     10     10    2    10     17     17    12        11         0      True       True
+    Curve x-key and generic negation key give identical partitions (neg=curve).
+    Random 2-to-1 encoding reproduces exact collisions and has rndCoordP ~ coordP
+    cross-point fiber pairs of similar size, but rndValidP ~ 0: those pairs are
+    spurious (no group relation), whereas curve-x pairs are valid S + S' = O rows.
+    Sign rows can add up to one rank beyond exact equality collisions (crank).
+
+2c. Structured factor bases: AP F={[i]G:i=1..B} and hidden AP
+    F={[c+i*d]G} (random c,d), B=12 on curve; x-coordinate keys.
+fixture  k         fb  multi  dist excess xpairs maxm erank validP crank  B-2
+   T101  2         ap     78    23     55    125    6    10      0    10   10
+   T101  2  hidden_ap     78    23     55    125    6    10    130    11   10
+   T101  3         ap    364    34    330   2650   21    10      0    10   10
+   T101  3  hidden_ap    364    34    330   2650   21    10   1983    11   10
+   T211  2         ap     78    23     55    125    6    10      0    10   10
+   T211  2  hidden_ap     78    23     55    125    6    10     41    11   10
+   T211  3         ap    364    34    330   2650   21    10      0    10   10
+   T211  3  hidden_ap    364    34    330   2650   21    10      5    11   10
+  T1009  2         ap     78    23     55    125    6    10      0    10   10
+  T1009  2  hidden_ap     78    23     55    125    6    10      0    10   10
+  T1009  3         ap    364    34    330   2650   21    10      0    10   10
+  T1009  3  hidden_ap    364    34    330   2650   21    10     47    11   10
+    T16  2         ap     78    23     55    125    6    10      0    10   10
+    T16  2  hidden_ap     78    23     55    125    6    10      0    10   10
+    T16  3         ap    364    34    330   2650   21    10      0    10   10
+    T16  3  hidden_ap    364    34    330   2650   21    10      0    10   10
+    T20  2         ap     78    23     55    125    6    10      0    10   10
+    T20  2  hidden_ap     78    23     55    125    6    10      0    10   10
+    T20  3         ap    364    34    330   2650   21    10      0    10   10
+    T20  3  hidden_ap    364    34    330   2650   21    10      0    10   10
+    AP k-sum points collapse to k(B-1)+1 values (vs ~B^k/k! for random F):
+    huge collision excess, but all collision rows are AP aliases; exact rank is
+    B-2 (orthogonal to all-ones and to label vector (1..B)), one less than the
+    generic B-1.  Structure creates concentration but only in the alias channel.
+
+==============================================================================
+[3] LARGE-PRIME MULTIPLICITY FROM (k-1)-SUMS (ALWAYS-RATIONAL LAST POINT)
+==============================================================================
+For random targets R=uG+vQ and every (k-1)-sum S, L=R-S is always a
+rational large prime.  Draws are all witness (k-1)-sum multisets; bins are
+M=n-1-B nonidentity points outside F.  Cross-target collisions give rows
+(c_prev-c_cur).x - (v_prev-v_cur)*alpha = u_prev-u_cur; within-target
+repeats have the same S point and are alias rows (no alpha column).
+All such rows have x-coefficients summing to 0, so the additive gauge
+x_i -> x_i + c is fixed by dropping x_0: unknowns y_i=x_i-x_0 (B-1) and
+alpha (1); full informative rank is B.  rrank/B and alrank/(B-1).
+Generic exact-key control on Z/n with the same scalars/targets: all metrics
+identical for every row (asserted).
+fixture  k         fb   B   T  draws   dist   unif_d  obs_ex  exp_ex maxm within cross   alrank   rrank solved  y_ok
+   T101  2     random   5  80    388    100     98.9     288   289.1    9      0   288      0/4     5/5   True  True
+   T101  2         ap   5  80    367     96     98.4     271   268.6    9      0   271      0/4     5/5   True  True
+   T101  2  hidden_ap   5  80    369     99     98.4     270   270.6    8      0   270      0/4     5/5   True  True
+   T101  3     random   3  80    459    103    101.8     356   357.2   10      0   356      0/2     3/3   True  True
+   T101  3         ap   3  80    461    103    101.9     358   359.1   11     22   336      1/2     3/3   True  True
+   T101  3  hidden_ap   3  80    466    101    101.9     365   364.1   12     21   344      1/2     3/3   True  True
+   T211  2     random   7  80    546    203    201.0     343   345.0    7      0   343      0/6     7/7   True  True
+   T211  2         ap   7  80    542    211    200.7     331   341.3    6      0   331      0/6     7/7   True  True
+   T211  2  hidden_ap   7  80    540    198    200.5     342   339.5    7      0   342      0/6     7/7   True  True
+   T211  3     random   3  80    469    188    195.9     281   273.1    7      0   281      0/2     3/3   True  True
+   T211  3         ap   3  80    477    181    196.9     296   280.1    8     35   261      1/2     3/3   True  True
+   T211  3  hidden_ap   3  80    479    173    197.1     306   281.9    9     33   273      1/2     3/3   True  True
+  T1009  2     random  11  80    866    585    579.8     281   286.2    5      0   281     0/10   11/11   True  True
+  T1009  2         ap  11  80    871    574    581.9     297   289.1    5      0   297     0/10   11/11   True  True
+  T1009  2  hidden_ap  11  80    842    565    569.5     277   272.5    5      0   277     0/10   11/11   True  True
+  T1009  3     random   4  80    796    549    550.6     247   245.4    5      0   247      0/3     4/4   True  True
+  T1009  3         ap   4  80    799    439    551.9     360   247.1    6    187   173      2/3     4/4   True  True
+  T1009  3  hidden_ap   4  80    793    456    549.2     337   243.8    5    194   143      2/3     4/4   True  True
+    T16  2     random  41 180   7374   6972   6970.9     402   403.1    4      0   402     0/40   41/41   True  True
+    T16  2         ap  41 180   7380   7008   6976.3     372   403.7    3      0   372     0/40   41/41   True  True
+    T16  2  hidden_ap  41 180   7380   6999   6976.3     381   403.7    2      0   381     0/40   41/41   True  True
+    T16  3     random  10  80   4400   4250   4254.4     150   145.6    3      0   150      0/9   10/10   True  True
+    T16  3         ap  10  80   4400   1477   4254.4    2923   145.6    8   2796   127      8/9   10/10   True  True
+    T16  3  hidden_ap  10  80   4400   1520   4254.4    2880   145.6    5   2880     0      8/9    0/10  False False
+    T20  2     random  82 344  28208  27570  27497.6     638   710.4    3      0   638     0/81   82/82   True  True
+    T20  2         ap  82 344  28208  27539  27497.6     669   710.4    3      0   669     0/81   82/82   True  True
+    T20  2  hidden_ap  82 344  28208  27452  27497.6     756   710.4    2      0   756     0/81   82/82   True  True
+    T20  3     random  15  80   9600   9466   9516.8     134    83.2    3      0   134     0/14   15/15   True  True
+    T20  3         ap  15  80   9600   2320   9516.8    7280    83.2    8   7280     0    13/14    0/15  False False
+    T20  3  hidden_ap  15  80   9600   2293   9516.8    7307    83.2   15   7189   118    13/14   14/15  False False
+    Generic exact-key control (Z/n + random 2-to-1 encoding present): 30/30 rows identical.
+    Reading: random F is uniform-occupancy-like (obs_ex ~ exp_ex up to generic
+    target-pair clustering); recycled cross-target rows reach full rank B and
+    recover alpha (y_ok verifies all recovered F-log differences too).  AP /
+    hidden AP show huge within-target excess (alias channel, alrank <= B-2)
+    and bursty or zero cross-target collisions: collisions cluster on few
+    target pairs (packets) and many rows are F-only aliases, so informative
+    gain per collision is lower.  At T20 k=3 AP has only 29 distinct 2-sums
+    (vs 120 for random F), so T=80 gives zero cross-target collisions; at
+    larger T (T20 k=2) AP does solve, but only at the same cost, no gain.
+
+3b. Deduped distinct-S mode (one draw per distinct (k-1)-sum point per target):
+    removes witness aliases; AP still gives packets of D consecutive exponents.
+fixture  k      fb   B   T    D  draws   dist   unif_d obs_ex exp_ex maxm cross   rrank solved
+    T16  3  random  10  80   55   4400   4250   4254.4    150  145.6    3   150   10/10   True
+    T16  3      ap  10  80   19   1520   1496   1502.4     24   17.6    2    24   10/10   True
+    T20  3  random  15  80  120   9600   9504   9516.8     96   83.2    2    96   15/15   True
+    T20  3      ap  15  80   29   2320   2320   2315.1      0    4.9    1     0    0/15  False
+
+==============================================================================
+[4] L=1 vs L=2,L=3 RECYCLING: INCIDENCE NULLITY vs RANDOM HYPERGRAPH
+==============================================================================
+Relations R = S_k(F) + L_1+...+L_L with random targets and random k-sums
+(k=2); L_j outside F; distinct column per large prime.  Observed nullity
+N-rank(A) over Z/n vs Monte Carlo random L-uniform hypergraph (M=n-1-B
+bins, 25 trials).  L=2,3 stay near 0 until N ~ Theta(M) and then jump;
+total entries N*L is already Theta(n) there, whereas L=1 needs only
+N ~ sqrt(2Bn) = o(n) entries to recycle B rows.
+
+Fixture T101: n=107, B=5, k=2, M=101 large-prime bins
+ L    N   N/M entries NL distinct L obs nullity  MC nullity     sd
+ 1   20  0.20         20         18        2.00        1.64   1.15
+ 1   40  0.40         40         34        6.00        7.24   1.51
+ 1   81  0.80         81         50       31.00       25.08   2.69
+ 1  121  1.20        121         69       52.00       50.04   2.94
+ 1  162  1.60        162         76       86.00       80.12   3.46
+
+ 2   20  0.20         40         36        0.00        0.00   0.00
+ 2   40  0.40         80         60        0.00        0.24   0.44
+ 2   81  0.80        162         83        5.00        5.72   2.84
+ 2  121  1.20        242         89       34.00       30.12   2.85
+ 2  162  1.60        324         98       64.00       65.84   1.31
+
+ 3   20  0.20         60         48        0.00        0.00   0.00
+ 3   40  0.40        120         67        0.00        0.00   0.00
+ 3   81  0.80        243         91        0.00        0.00   0.00
+ 3  121  1.20        363        101       20.00       22.56   1.53
+ 3  162  1.60        486        100       62.00       62.04   0.84
+
+
+Fixture T211: n=227, B=7, k=2, M=219 large-prime bins
+ L    N   N/M entries NL distinct L obs nullity  MC nullity     sd
+ 1   44  0.20         44         41        3.00        4.20   1.73
+ 1   88  0.40         88         79        9.00       15.08   1.85
+ 1  175  0.80        175        124       51.00       54.84   4.43
+ 1  263  1.20        263        158      105.00      110.12   4.21
+ 1  350  1.60        350        171      179.00      174.44   5.75
+
+ 2   44  0.20         88         75        0.00        0.04   0.20
+ 2   88  0.40        176        121        0.00        0.16   0.37
+ 2  175  0.80        350        181       11.00       12.20   3.30
+ 2  263  1.20        526        204       64.00       65.72   3.93
+ 2  350  1.60        700        214      136.00      141.00   2.68
+
+ 3   44  0.20        132         94        0.00        0.00   0.00
+ 3   88  0.40        264        164        0.00        0.00   0.00
+ 3  175  0.80        525        199        0.00        0.00   0.00
+ 3  263  1.20        789        214       49.00       50.56   2.83
+ 3  350  1.60       1050        216      134.00      132.44   1.33
+
+==============================================================================
+[5] ADAPTIVE GROWTH AROUND REPEATED LARGE PRIMES
+==============================================================================
+Stage 1: F0 size B0 (baseline optimal), N0 ~ sqrt(2*B0*n) relations with
+L=1.  Pick r <= B0//3 most frequent repeated large primes.  Policy P:
+promote them into F1 (B1=B0+r) and keep all stage-1 rows.  Policy N: add
+r neighbor points L+F0[j] instead (old rows do not mention them).
+Work units = table entries + target attempts (recycled rows reduce needed
+target rows).  Direct baseline Dir(B)=T(B)+(B+1)*n/T(B), T(B)=C(B+k-1,k).
+Recycling baseline Rec0 = T(B0) + sqrt(2*(B0+1)*n) (no rebuild, solves alpha).
+fixture  k  B0    N0  rep  r    rkF0     rkP defP     rkN defN W_P/Rec0 W_N/Rec0 Dir0/Rec0
+   T101  2   5    33    5  1     3/6     4/7    3     3/7    4    1.658    1.758     1.137
+   T101  3   3    25    2  1     2/4     3/5    2     2/5    3    1.674    1.810     1.345
+   T211  2   7    56    4  2     6/8    8/10    2    6/10    4    1.576    1.690     1.052
+   T211  3   3    37    3  1     3/4     4/5    1     3/5    2    1.489    1.705     1.916
+  T1009  2  11   149    8  3    9/12   12/15    3    9/15    6    1.572    1.703     1.127
+  T1009  3   4    90   10  1     4/5     5/6    1     4/6    2    1.442    1.682     2.265
+    T16  2  41  2309   43 13   40/42   53/55    2   40/55   15    1.483    1.661     1.261
+    T16  3  10  1140    7  3    7/11   10/14    4    7/14    7    1.686    1.988     2.451
+    T20  2  82  9503   80 27   80/83 107/110    3  80/110   30    1.479    1.671     1.299
+    T20  3  15  4064   24  5   15/16   20/21    1   15/21    6    1.362    1.728     2.796
+    rkF0 = rank/(B0+1) after stage-1 recycling alone; rkP = rank/(B1+1) after
+    promoting r repeated primes; rkN = rank/(B1+1) after adding r neighbors.
+    W_P/Rec0 and W_N/Rec0 compare adaptive total work to non-adaptive recycling
+    at F0 (expected cost to reach full rank B0+1; verified recycled solves are
+    in [3]).  Both policies cost more: promotion converts repeated primes into
+    equal-rank direct rows while adding unknowns and a table rebuild; neighbor
+    growth adds unknowns without any old relation referencing them.  Dir0/Rec0
+    > 1 shows recycling itself beats the direct rare-hit baseline by a constant
+    factor (avoids waiting k! times for a target hit), exponent unchanged.
+
+==============================================================================
+[6] SUMMARY / VERDICT
+==============================================================================
+- Random model: L=1 recycling is occupancy; full-table optimum reproduces
+  B=n^(1/(2k-1)), E=k/(2k-1) -> 1/2.  No-table recycling stalls at 2/3;
+  L>=2 recycling needs Theta(n) entries (2-core), never competitive.
+- Curve toys: every full-table DLP recovery verified [alpha_rec]G == Q;
+  random-F histograms match uniform occupancy and recycled cross-target rows
+  solve alpha (full gauge-fixed rank B, recovered factor-base differences ok).
+- Generic Z/n exact-key controls match curve counts/ranks/alphas identically;
+  x-coordinate behaves like negation key; random 2-to-1 fibers are spurious.
+- Structured AP/hidden-AP factor bases create huge multiplicity/excess only
+  in the alias channel (rank <= B-2), with tiny k-sum tables (worse target
+  hit rate) and bursty target-pair collisions; no exponent gain.
+- Recycling itself beats direct rare-hit tables by a constant factor (avoids
+  the k! waiting penalty) at the same exponent; adaptive promotion/neighbor
+  growth around repeated primes costs more than non-adaptive recycling at F0.
+Verdict: no non-generic concentration mechanism found; large-prime recycling
+gives no exponent gain absent a structure oracle that supplies exponent
+linearity of the factor base (which is itself non-generic knowledge).
+
+Total runtime: 29.039s

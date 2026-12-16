@@ -1,0 +1,190 @@
+Bounded-depth circuit exact toy (Idea 17)
+Date: 16 Dec 2026; deterministic; Python stdlib + scipy HiGHS MILP (with pure-Python fallback/cross-checks)
+Runtime target < 120 s; all arithmetic exact.
+
+=== 1. Prime-order toy fixtures (subgroup <G> = E(F_p)) ===
+fx   p   a  b  n   B  b  G       #affine  G order  valid bits m=2B
+F5    5   4  2  3   3  2 (3, 1)        2        3           6
+F7a   7   1  1  5   3  3 (0, 1)        4        5           6
+F7b   7   0  5  7   3  3 (3, 2)        6        7           6
+F11  11   1  5 11   4  4 (0, 4)       10       11           8
+F13  13   1  6 13   4  4 (2, 4)       12       13           8
+
+=== 2. Model P: exact metrics on zero-extended truth tables ===
+Columns: ones=#1 on promise; DNF/CNF=depth-2 exact min terms/clauses;
+DTtot/DTprom=decision-tree depth (zero-ext/promise); form=De Morgan
+formula leaf size (promise, off-promise don't care); degProm=F2 promise
+degree; ANFdeg/ANFwt=zero-extension ANF degree/weight; xorAND=exact min
+XOR-of-ANDs (m=6: exact up to 4, '>4'=not <=4; m=8: exact up to 2,
+'>2'=not <=2; ANFwt is the exact positive-monomial XOR-AND weight).
+
+fx   pred   ones  DNF  CNF DTtot DTprom form degProm ANFdeg ANFwt xorAND
+------------------------------------------------------------------------
+F5   bit0      1    1    6     6      1    1       1      6     8      1
+F5   bit1      1    1    6     6      1    1       1      6     8      1
+F5   k<2       1    1    6     6      1    1       1      6     8      1
+F5   P=G       1    1    6     6      1    1       1      6     8      1
+F7a  bit0      2    2    6     6      1    1       1      5    32      2
+F7a  bit1      2    2    6     6      1    1       1      5    16      2
+F7a  bit2      1    1    6     6      2    2       2      6    16      1
+F7a  k<3       2    2    6     6      1    1       1      5    24      2
+F7a  P=G       1    1    6     6      2    2       2      6    32      1
+F7b  bit0      3    3    7     6      2    4       1      6    12      3
+F7b  bit1      3    3    7     6      2    4       1      6    12      3
+F7b  bit2      3    3    7     6      2    4       1      6    12      3
+F7b  k<4       3    3    7     6      2    4       1      6    12      3
+F7b  P=G       1    1    6     6      2    2       2      6     8      1
+F11  bit0      5    4   10     8      2    4       1      8   120     >2
+F11  bit1      5    4   10     8      2    3       1      8    80     >2
+F11  bit2      4    4   10     8      2    2       1      7    60     >2
+F11  bit3      3    3    9     8      3    3       2      8    32     >2
+F11  k<6       5    5   12     8      3    6       1      8   116     >2
+F11  P=G       1    1    8     8      2    2       2      8   128      1
+F13  bit0      6    6   12     8      3    5       2      7    84     >2
+F13  bit1      6    6   11     8      2    4       1      7    56     >2
+F13  bit2      5    5   12     8      3    4       2      8    62     >2
+F13  bit3      5    5   12     8      3    7       2      8    72     >2
+F13  k<7       6    6   12     8      3    6       2      7    82     >2
+F13  P=G       1    1    8     8      2    2       2      8    64      1
+
+=== 2b. Positive synthesis controls (full-cube Boolean functions of coordinate bits) ===
+Expected zero-extension exact values:
+  x0:             DNF=1 CNF=1 DTtot=1 ANFdeg=1 ANFwt=1 xorAND=1 (oracle=1)
+  x0 AND y0:      DNF=1 CNF=2 DTtot=2 ANFdeg=2 ANFwt=1 xorAND=1 (oracle=1)
+  x0 XOR y0:      DNF=2 CNF=2 DTtot=2 ANFdeg=1 ANFwt=2 xorAND=2 (oracle=1)
+fx   ctrl          DNF CNF DTtot degProm ANFdeg ANFwt xorAND formLeaves
+F5   x0              1    1     1       0      1     1      1          1
+F5   x0ANDy0         1    2     2       1      2     1      1          1
+F5   x0XORy0         2    2     2       1      1     2      2          1
+F7a  x0              1    1     1       0      1     1      1          1
+F7a  x0ANDy0         1    2     2       0      2     1      1          1
+F7a  x0XORy0         2    2     2       1      1     2      2          1
+F7b  x0              1    1     1       1      1     1      1          1
+F7b  x0ANDy0         1    2     2       2      2     1      1          2
+F7b  x0XORy0         2    2     2       1      1     2      2          4
+F11  x0              1    1     1       1      1     1      1          1
+F11  x0ANDy0         1    2     2       2      2     1      1          2
+F11  x0XORy0         2    2     2       1      1     2      2          4
+F13  x0              1    1     1       1      1     1      1          1
+F13  x0ANDy0         1    2     2       2      2     1      1          2
+F13  x0XORy0         2    2     2       1      1     2      2          4
+All positive-control expectations asserted (pipeline detects planted small circuits).
+
+=== 3. Random-label controls on the same valid point set (16 permutations/predicate) ===
+Each control preserves the number of 1-labels on the n-1 valid points;
+format: actual [control min / median / max].
+
+fx   pred   |              form |           DNF |             CNF |       degProm |      ANFdeg |             ANFwt
+-------------------------------------------------------------------------------------------------------------------
+F5   bit0   |         1 [1/1/1] |     1 [1/1/1] |       6 [6/6/6] |     1 [1/1/1] |   6 [6/6/6] |         8 [8/8/8]
+F5   bit1   |         1 [1/1/1] |     1 [1/1/1] |       6 [6/6/6] |     1 [1/1/1] |   6 [6/6/6] |         8 [8/8/8]
+F5   k<2    |         1 [1/1/1] |     1 [1/1/1] |       6 [6/6/6] |     1 [1/1/1] |   6 [6/6/6] |         8 [8/8/8]
+F5   P=G    |         1 [1/1/1] |     1 [1/1/1] |       6 [6/6/6] |     1 [1/1/1] |   6 [6/6/6] |         8 [8/8/8]
+F7a  bit0   |         1 [1/1/1] |     2 [2/2/2] |       6 [6/6/6] |     1 [1/1/1] |   5 [5/5/5] |     32 [16/24/32]
+F7a  bit1   |         1 [1/1/1] |     2 [2/2/2] |       6 [6/6/6] |     1 [1/1/1] |   5 [5/5/5] |     16 [16/16/32]
+F7a  k<3    |         1 [1/1/1] |     2 [2/2/2] |       6 [6/6/6] |     1 [1/1/1] |   5 [5/5/5] |     24 [16/16/32]
+F7a  P=G    |         2 [2/2/2] |     1 [1/1/1] |       6 [6/6/6] |     2 [2/2/2] |   6 [6/6/6] |      32 [8/16/32]
+F7b  bit0   |         4 [1/3/4] |     3 [3/3/3] |       7 [7/7/7] |     1 [1/2/2] |   6 [6/6/6] |      12 [8/10/16]
+F7b  bit1   |         4 [3/3/4] |     3 [3/3/3] |       7 [7/7/7] |     1 [1/2/2] |   6 [6/6/6] |     12 [10/10/12]
+F7b  k<4    |         4 [1/3/4] |     3 [3/3/3] |       7 [7/7/7] |     1 [1/2/2] |   6 [6/6/6] |     12 [10/10/16]
+F7b  P=G    |         2 [2/2/2] |     1 [1/1/1] |       6 [6/6/6] |     2 [2/2/2] |   6 [6/6/6] |         8 [4/8/8]
+F11  bit0   |         4 [3/5/7] |     4 [4/5/5] |   10 [10/11/12] |     1 [2/2/2] |   8 [8/8/8] |   120 [32/68/128]
+F11  bit1   |         3 [3/4/7] |     4 [4/4/5] |    10 [9/10/12] |     1 [1/2/2] |   8 [8/8/8] |    80 [28/96/128]
+F11  k<6    |         6 [3/4/7] |     5 [4/5/5] |    12 [9/10/12] |     1 [1/2/2] |   8 [8/8/8] |  116 [28/112/132]
+F11  P=G    |         2 [1/2/3] |     1 [1/1/1] |       8 [8/8/8] |     2 [1/2/2] |   8 [8/8/8] |    128 [8/16/128]
+F13  bit0   |         5 [3/5/6] |     6 [5/6/6] |   12 [11/12/13] |     2 [1/2/2] |   7 [7/7/7] |     84 [52/76/88]
+F13  bit1   |         4 [3/5/6] |     6 [5/5/6] |   11 [11/12/13] |     1 [2/2/2] |   7 [7/7/7] |     56 [40/76/88]
+F13  k<7    |         6 [4/5/6] |     6 [5/6/6] |   12 [11/12/14] |     2 [1/2/2] |   7 [6/7/7] |     82 [48/72/84]
+F13  P=G    |         2 [2/3/3] |     1 [1/1/1] |       8 [8/8/8] |     2 [2/2/2] |   8 [8/8/8] |      64 [8/32/64]
+
+Scalar-bit control summary over all bits/fixtures (actual vs control ranges):
+  formula_leaves: actual range [1,7] mean 3.125; controls [1,7] mean 3.152
+  dnf           : actual range [1,6] mean 3.312; controls [1,6] mean 3.270
+  cnf           : actual range [6,12] mean 8.562; controls [6,13] mean 8.508
+  deg_promise   : actual range [1,2] mean 1.312; controls [1,2] mean 1.641
+  anf_deg       : actual range [5,8] mean 6.688; controls [5,8] mean 6.684
+  anf_weight    : actual range [8,120] mean 42.625; controls [8,136] mean 42.281
+
+Control ranks (fraction of controls with metric <= actual; higher = actual larger/harder):
+  formula_leaves: mean fraction<=actual 0.805 (min 0.19, max 1.00)
+  dnf           : mean fraction<=actual 0.959 (min 0.38, max 1.00)
+  cnf           : mean fraction<=actual 0.921 (min 0.31, max 1.00)
+  deg_promise   : mean fraction<=actual 0.728 (min 0.00, max 1.00)
+
+=== 4. Generator-relabeling controls for bit0: labels_u(k)=LSB(u*k mod n) ===
+  F5   n= 3: bit0 actual form=1 DNF=1 CNF=6 degProm=1 ANFdeg=6 ANFwt=8 | u=1..2 ranges: form 1..1, DNF 1..1, CNF 6..6, degProm 1..1, ANFdeg 6..6, ANFwt 8..8
+  F7a  n= 5: bit0 actual form=1 DNF=2 CNF=6 degProm=1 ANFdeg=5 ANFwt=32 | u=1..4 ranges: form 1..1, DNF 2..2, CNF 6..6, degProm 1..1, ANFdeg 5..5, ANFwt 16..32
+  F7b  n= 7: bit0 actual form=4 DNF=3 CNF=7 degProm=1 ANFdeg=6 ANFwt=12 | u=1..6 ranges: form 4..4, DNF 3..3, CNF 7..7, degProm 1..1, ANFdeg 6..6, ANFwt 12..12
+  F11  n=11: bit0 actual form=4 DNF=4 CNF=10 degProm=1 ANFdeg=8 ANFwt=120 | u=1..10 ranges: form 3..6, DNF 4..5, CNF 10..12, degProm 1..1, ANFdeg 8..8, ANFwt 48..136
+  F13  n=13: bit0 actual form=5 DNF=6 CNF=12 degProm=2 ANFdeg=7 ANFwt=84 | u=1..12 ranges: form 4..6, DNF 6..6, CNF 12..13, degProm 1..2, ANFdeg 7..7, ANFwt 54..88
+
+=== 5. Size growth summary with b (bit0 / LSB) ===
+fx   b  B  n   m   ones  DNF CNF DTtot DTprom form degProm ANFdeg ANFwt xorAND
+F5    2  3  3   6     1    1   6     6      1    1       1      6     8      1
+F7a   3  3  5   6     2    2   6     6      1    1       1      5    32      2
+F7b   3  3  7   6     3    3   7     6      2    4       1      6    12      3
+F11   4  4 11   8     5    4  10     8      2    4       1      8   120     >2
+F13   4  4 13   8     6    6  12     8      3    5       2      7    84     >2
+Note: b<=4 gives only 5 fixtures; values show exact finite growth, not an
+asymptotic exponent. No extrapolation to cryptographic b is claimed.
+
+=== 6. Model S: target verification [1<=s<=n-1 and Q=[s]G] ===
+Inputs: b scalar bits s + 2B coordinate bits of Q; zero-extended truth table.
+fx   b  B  mS  #cube   #ones  minDNF=n-1  DNFenum  log2(n-1)  commUpper=b  ANFdeg ANFwt  pairHullOK
+F5    2  3   8    256      2          2        2     1.0000            2       7    24      True
+F7a   3  3   9    512      4          4        4     2.0000            3       8   160      True
+F7b   3  3   9    512      6          6        6     2.5850            3       8    76      True
+F11   4  4  12   4096     10         10        -     3.3219            4      11  1116      True
+F13   4  4  12   4096     12         12        -     3.5850            4      11   792      True
+minDNF=n-1: each 1-input is isolated (any two 1-inputs' subcube hull
+contains the 0-hybrid taking scalar bits of one and target bits of the other),
+and one full minterm per 1-input achieves n-1.  The n-1 1-inputs are a
+1-fooling set, so deterministic communication >= log2(n-1).
+
+=== 7. Theoretical bound checks and finite numbers ===
+Arithmetic circuit degree/pole bound: any rational F_p-arithmetic circuit in
+inputs x,y computing a nonconstant 0/1 predicate on the n-1 affine points of
+<G> has numerator/denominator degree D0 >= (n-1)/6; hence:
+  fanin-2: depth >= log2((n-1)/6), size >= log2((n-1)/6)
+  unbounded-fanin depth d size s: s^d >= (n-1)/6
+  formula leaf size L >= (n-1)/6
+
+(For n<=7, (n-1)/6 <= 1: the finite lower bound is trivial; the asymptotic
+statement is b - O(1) as n->infinity.)
+fx   n   D_lb=(n-1)/6  max(0,log2(D_lb))  b   ceiling_D_lb
+F5    3         0.3333              0.0000  2              1
+F7a   5         0.6667              0.0000  3              1
+F7b   7         1.0000              0.0000  3              1
+F11  11         1.6667              0.7370  4              2
+F13  13         2.0000              1.0000  4              2
+
+LSB zero-extension DNF/communication bound checks:
+fx   n  M=(n-1)/2  #distinct_y_fooling  log2(fool)  ceil((n-1)/6)  DNF_min  trivial_upper_M
+F5    3          1                    1      0.0000              1        1                 1
+F7a   5          2                    2      1.0000              1        2                 2
+F7b   7          3                    2      1.0000              1        3                 3
+F11  11          5                    4      2.0000              2        4                 5
+F13  13          6                    4      2.0000              2        6                 6
+
+F2 polynomial-dimension thresholds (random labeling existence bound):
+m=2B, R(m,d)=sum_{i<=d} C(m,i); dim threshold d_min with R(m,d)>=n_pts
+fx   m  n_pts  d_dim  R(m,d_dim)  R(m,d_dim-1)  actual bit0 degProm  actual range all preds
+F5    6      2      1          7            1                    1 [1,1]
+F7a   6      4      1          7            1                    1 [1,2]
+F7b   6      6      1          7            1                    1 [1,2]
+F11   8     10      2         37            9                    1 [1,2]
+F13   8     12      2         37            9                    2 [1,2]
+Asymptotic entropy threshold: for m=2b, R(m,d)~2^(m H(d/m)); H(alpha)=1/2 at
+alpha~0.110028, so a random labeling needs d/m >= alpha, i.e. d >= ~0.2201 b.
+This is an existence/average statement for random labelings, not a proof
+about the actual ECDLP predicate.
+
+=== 8. Reproducibility summary ===
+Fixtures: 5; predicates per fixture: F5:4, F7a:5, F7b:5, F11:6, F13:6
+Controls per predicate: 16; total metric labelings: 245
+Set-cover MILP/Python cross-checks: 56 (mismatches 0)
+Scipy MILP available: True
+Total runtime: 10.13 s
+VERDICT: exact finite synthesis/control diagnostics and restricted lower
+bounds only. No Boolean-circuit lower bound for the actual ECDLP predicate
+and no O(n^(1/3)) or ECDLP algorithm claim.

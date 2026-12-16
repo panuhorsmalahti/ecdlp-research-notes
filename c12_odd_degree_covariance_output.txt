@@ -1,0 +1,42 @@
+==============================================================================
+C12-10: odd-degree (degree-3) elliptic-net covariance toy verification
+==============================================================================
+
+[1] CM j=0 example: p=13, E:y^2=x^3+4, beta=3, phi=1-zeta, K=(0,2), c=1-beta=11
+  CM j0 p13 rank2 cov                        rank=2 vecs=  82 fails=0 | R_O=6 K_hits=6 neg=56 xform=76(skip6) partial=10
+  CM j0 p13 rank2 J-cov                      rank=2 vecs=  81 fails=0 | R_O=3 K_hits=8 neg=56 v0lim=c=11 partial=6
+  CM j0 p13 rank4 J-cov                      rank=4 vecs= 625 fails=0 | R_O=33 K_hits=56 neg=544 v0lim=c=11 partial=58
+
+[2] Dual CM endomorphism phi_hat=1-zeta^2 on same E, c_hat=1-beta^2=5
+  CM j0 p13 dual rank2 cov                   rank=2 vecs=  82 fails=0 | R_O=6 K_hits=6 neg=56 xform=76(skip6) partial=10
+  CM j0 p31 dual rank2 J-cov                 rank=2 vecs=  25 fails=0 | R_O=1 K_hits=2 neg=16 v0lim=c=7 partial=2
+
+[3] Non-CM Velu degree-3 isogeny: E:y^2=x^3+x+1 -> E':y^2=x^3+7x over F_13
+  Velu non-CM rank2 cov (c=1)                rank=2 vecs=  82 fails=0 | R_O=6 K_hits=10 neg=56 xform=76(skip6) partial=8
+
+[4] Inverse-direction Velu 3-isogeny on E': kernel K'=(4,1), dual of phi
+  inverse-direction Velu rank2 cov           rank=2 vecs=  58 fails=0 | R_O=4 K_hits=12 neg=39 xform=54(skip4) partial=6
+
+[5] p-torsion edge cases and small characteristic
+  p-torsion p=7 rank2 cov                    rank=2 vecs=  50 fails=0 | R_O=8 K_hits=0 neg=33 xform=42(skip8) partial=14
+  p-torsion p=19 rank2 cov                   rank=2 vecs=  26 fails=0 | R_O=4 K_hits=0 neg=16 xform=22(skip4) partial=6
+  p=5 Velu rank1 cov                         rank=1 vecs=  18 fails=0 | R_O=2 K_hits=4 neg=8 xform=16(skip2) partial=4
+
+[6] Wrong normalization/sign/leading-coefficient controls (must fail)
+  CM j0 p13 rank2 controls                 {'wrong_c=1 mismatches': (21, 30), 'wrong exponent c^(D-1) mismatches': (13, 30), 'wrong X-sign mismatches': (25, 30), 'wrong leading coeff kappa=2 mismatches': (26, 30), 'corrected kappa scaling matches': (30, 30)}
+  Velu non-CM p13 rank2 controls           {'wrong exponent c^(D-1)': 'skipped (c=1)', 'wrong X-sign mismatches': (26, 30), 'wrong root +xK mismatches': (24, 30), 'wrong factor sign mismatches': (29, 30), 'wrong leading coeff kappa=2 mismatches': (25, 30), 'corrected kappa scaling matches': (30, 30)}
+
+[7] Degree-3 CM matrix gate: E:y^2=x^3+4/F_13, T=pi_13-1=-3I-J
+  CM j0 p13 rank2 gate           chain0 [('I', -3), ('J', -1)]           t=2 T=(-3, -1) vecs=49 sols=3 nons=46 fails=0 | sol_pzero=0 nons_pzero=0 K_nons=4 v0=3(nonann_ok=46 skip=3)
+  CM j0 p13 rank2 gate           chain1 [('J', -1), ('I', -3)]           t=2 T=(-3, -1) vecs=49 sols=3 nons=46 fails=0 | sol_pzero=0 nons_pzero=0 K_nons=4 v0=3(nonann_ok=46 skip=3)
+  CM j0 p13 rank2 gate           chain2 [('I', -1), ('I', -1), ('I', -1), ('J', -1)] t=4 T=(-3, -1) vecs=49 sols=3 nons=46 fails=0 | sol_pzero=0 nons_pzero=4 K_nons=4 v0=3(nonann_ok=46 skip=3)
+  CM j0 p13 rank4 gate           chain0 [('I', -3), ('J', -1)]           t=2 T=(-3, -1) vecs=625 sols=33 nons=592 fails=0 | sol_pzero=0 nons_pzero=0 K_nons=56 v0=3(nonann_ok=113 skip=7)
+  CM j0 p13 rank4 gate           chain1 [('J', -1), ('I', -3)]           t=2 T=(-3, -1) vecs=625 sols=33 nons=592 fails=0 | sol_pzero=0 nons_pzero=0 K_nons=56 v0=3(nonann_ok=113 skip=7)
+  CM j0 p13 rank4 gate           chain2 [('I', -1), ('I', -1), ('I', -1), ('J', -1)] t=4 T=(-3, -1) vecs=625 sols=33 nons=592 fails=0 | sol_pzero=0 nons_pzero=57 K_nons=56 v0=3(nonann_ok=113 skip=7)
+  h0/D0 accounting on t=4 chain (nI=3,nJ=1): degree1 terms=4 h0_max=7; degree3 terms<=5 h0_max<=9 (+2 ordinary nets/J-step; h1 unchanged)
+
+==============================================================================
+TOTAL ASSERTIONS: checks=8094 fails=0
+Runtime: 1.042 s
+VERDICT: ALL C12 DEGREE-3 COVARIANCE CHECKS PASSED
+==============================================================================

@@ -1,0 +1,437 @@
+====================================================================================================
+NONABELIAN COSET / MALTSEV CONSTRAINT TOY (Priority 5)
+Exact deterministic enumeration on tiny domains; no O(n^(1/3)) or ECDLP claim.
+Command: python nonabelian_coset_toy.py
+====================================================================================================
+
+----------------------------------------------------------------------------------------------------
+SECTION 1. DOMAIN {0,1}: ALL 256 TERNARY OPERATIONS; 4 MALTSEV OPS
+----------------------------------------------------------------------------------------------------
+all ternary operations on {0,1}: 256 = 2^8
+operations satisfying both Maltsev axioms: 4
+  op0: table=(0, 1, 0, 0, 1, 0, 0, 1)  (a=m(0,1,0),b=m(1,0,1))=(0, 0)  x*y:=m(x,0,y): assoc=True ident0=True inv=True heap=False  name=non-group (a=0,b=0)
+  op1: table=(0, 1, 0, 0, 1, 1, 0, 1)  (a=m(0,1,0),b=m(1,0,1))=(0, 1)  x*y:=m(x,0,y): assoc=True ident0=True inv=False heap=False  name=non-group (a=0,b=1)
+  op2: table=(0, 1, 1, 0, 1, 0, 0, 1)  (a=m(0,1,0),b=m(1,0,1))=(1, 0)  x*y:=m(x,0,y): assoc=True ident0=True inv=True heap=True  name=XOR/group-Z2 (a=1,b=0)
+  op3: table=(0, 1, 1, 0, 1, 1, 0, 1)  (a=m(0,1,0),b=m(1,0,1))=(1, 1)  x*y:=m(x,0,y): assoc=True ident0=True inv=False heap=False  name=non-group (a=1,b=1)
+  (Only op2 = XOR = x-y+z in Z_2 is a group/heap operation.  op0 even makes
+   x*y:=m(x,0,y) a group law isomorphic to Z_2, but m itself is not the associated
+   heap operation x*y^-1*z (m(0,1,0)=0 != 1); op0,op1,op3 are non-heap Maltsev ops.)
+
+Preservation counts for Boolean gadgets (arity, |R|, among all 256 ops, among 4 Maltsev ops):
+  XOR(x,y,x^y)     arity=3 size= 4  all256=  8  maltsev4=1
+  AND(x,y,x&y)     arity=3 size= 4  all256=  9  maltsev4=0
+  COPY(x,x)        arity=2 size= 2  all256=256  maltsev4=4
+  FANOUT(x,x,x)    arity=3 size= 2  all256=256  maltsev4=4
+  PIN0             arity=1 size= 1  all256=128  maltsev4=4
+  PIN1             arity=1 size= 1  all256=128  maltsev4=4
+
+Intersection XOR & AND:
+  ops preserving both (any of 256): 4
+    table=(0, 0, 0, 0, 0, 0, 0, 0)  constant-0 (trivial)
+    table=(0, 1, 0, 1, 0, 1, 0, 1)  projection z (trivial)
+    table=(0, 0, 1, 1, 0, 0, 1, 1)  projection y (trivial)
+    table=(0, 0, 0, 0, 1, 1, 1, 1)  projection x (trivial)
+  nontrivial ops preserving both: 0 (all 4 are projections/constant-0)
+  Maltsev ops preserving both: 0  <-- EMPTY
+
+Pin-constraint table for XOR and AND: every one of the 3^3 patterns (F=free,0,1).
+Pinning a coordinate keeps the relation; projection onto free coordinates is used
+(valid because every Maltsev op preserves every singleton: m(c,c,c)=c).
+  XOR: pattern | raw-size | |proj| | #Maltsev preserving | which ops
+    FFF | 4 | 4 | 1 | [2]
+    FF0 | 2 | 2 | 4 | [0, 1, 2, 3]
+    FF1 | 2 | 2 | 2 | [1, 2]
+    F0F | 2 | 2 | 4 | [0, 1, 2, 3]
+    F00 | 1 | 1 | 4 | [0, 1, 2, 3]
+    F01 | 1 | 1 | 4 | [0, 1, 2, 3]
+    F1F | 2 | 2 | 2 | [1, 2]
+    F10 | 1 | 1 | 4 | [0, 1, 2, 3]
+    F11 | 1 | 1 | 4 | [0, 1, 2, 3]
+    0FF | 2 | 2 | 4 | [0, 1, 2, 3]
+    0F0 | 1 | 1 | 4 | [0, 1, 2, 3]
+    0F1 | 1 | 1 | 4 | [0, 1, 2, 3]
+    00F | 1 | 1 | 4 | [0, 1, 2, 3]
+    000 | 1 | 1 | 4 | [0, 1, 2, 3]
+    001 | 0 | - | empty (vacuous) | -
+    01F | 1 | 1 | 4 | [0, 1, 2, 3]
+    010 | 0 | - | empty (vacuous) | -
+    011 | 1 | 1 | 4 | [0, 1, 2, 3]
+    1FF | 2 | 2 | 2 | [1, 2]
+    1F0 | 1 | 1 | 4 | [0, 1, 2, 3]
+    1F1 | 1 | 1 | 4 | [0, 1, 2, 3]
+    10F | 1 | 1 | 4 | [0, 1, 2, 3]
+    100 | 0 | - | empty (vacuous) | -
+    101 | 1 | 1 | 4 | [0, 1, 2, 3]
+    11F | 1 | 1 | 4 | [0, 1, 2, 3]
+    110 | 1 | 1 | 4 | [0, 1, 2, 3]
+    111 | 0 | - | empty (vacuous) | -
+    XOR histogram (|proj|, preserving op indices): count = {(1, (0, 1, 2, 3)): 16, (2, (0, 1, 2, 3)): 3, (2, (1, 2)): 3, (4, (2,)): 1}
+  AND: pattern | raw-size | |proj| | #Maltsev preserving | which ops
+    FFF | 4 | 4 | 0 | []
+    FF0 | 3 | 3 | 0 | []
+    FF1 | 1 | 1 | 4 | [0, 1, 2, 3]
+    F0F | 2 | 2 | 4 | [0, 1, 2, 3]
+    F00 | 2 | 2 | 4 | [0, 1, 2, 3]
+    F01 | 0 | - | empty (vacuous) | -
+    F1F | 2 | 2 | 4 | [0, 1, 2, 3]
+    F10 | 1 | 1 | 4 | [0, 1, 2, 3]
+    F11 | 1 | 1 | 4 | [0, 1, 2, 3]
+    0FF | 2 | 2 | 4 | [0, 1, 2, 3]
+    0F0 | 2 | 2 | 4 | [0, 1, 2, 3]
+    0F1 | 0 | - | empty (vacuous) | -
+    00F | 1 | 1 | 4 | [0, 1, 2, 3]
+    000 | 1 | 1 | 4 | [0, 1, 2, 3]
+    001 | 0 | - | empty (vacuous) | -
+    01F | 1 | 1 | 4 | [0, 1, 2, 3]
+    010 | 1 | 1 | 4 | [0, 1, 2, 3]
+    011 | 0 | - | empty (vacuous) | -
+    1FF | 2 | 2 | 4 | [0, 1, 2, 3]
+    1F0 | 1 | 1 | 4 | [0, 1, 2, 3]
+    1F1 | 1 | 1 | 4 | [0, 1, 2, 3]
+    10F | 1 | 1 | 4 | [0, 1, 2, 3]
+    100 | 1 | 1 | 4 | [0, 1, 2, 3]
+    101 | 0 | - | empty (vacuous) | -
+    11F | 1 | 1 | 4 | [0, 1, 2, 3]
+    110 | 0 | - | empty (vacuous) | -
+    111 | 1 | 1 | 4 | [0, 1, 2, 3]
+    AND histogram (|proj|, preserving op indices): count = {(1, (0, 1, 2, 3)): 13, (2, (0, 1, 2, 3)): 6, (3, ()): 1, (4, ()): 1}
+  Projection-vs-raw pinned-relation counts verified equal on example pin patterns.
+
+----------------------------------------------------------------------------------------------------
+SECTION 2. DOMAIN Z_3: ALL 531,441 MALTSEV OPS (COMPLETE EXHAUSTIVE)
+----------------------------------------------------------------------------------------------------
+built table of all 531441 Maltsev operations on {0,1,2}
+Indexing: m(x,y,z)=table[x*9+y*3+z]; free entries: 12 triples with x!=y, y!=z.
+Preservation counted over ALL 531,441 Maltsev operations; ZERO sampling.
+
+R_add3 = {(x,y,x+y mod 3)}, arity 3, |R|=9
+R_mul3 = {(x,y,x*y mod 3)}, arity 3, |R|=9
+  survivors for R_add3: 1
+  survivors for R_mul3: 0
+  unique R_add3 survivor table: (0, 1, 2, 2, 0, 1, 1, 2, 0, 1, 2, 0, 0, 1, 2, 2, 0, 1, 2, 0, 1, 1, 2, 0, 0, 1, 2)
+  rendered as rows x, columns y, strings over z: [012 201 120] [120 012 201] [201 120 012]
+  equals standard x-y+z mod 3: True; heap/group op: True
+  distinct relabelings of the unique survivor under all 6 permutations of Z_3: 1
+
+Pinned / auxiliary relations (projected onto free coordinates; exact counts):
+  add3 pin x=0     arity=2 |R|= 3  preserving Maltsev ops = 531441
+  add3 pin x=1     arity=2 |R|= 3  preserving Maltsev ops = 81
+  add3 pin x=2     arity=2 |R|= 3  preserving Maltsev ops = 81
+  add3 pin y=0     arity=2 |R|= 3  preserving Maltsev ops = 531441
+  add3 pin y=1     arity=2 |R|= 3  preserving Maltsev ops = 81
+  add3 pin y=2     arity=2 |R|= 3  preserving Maltsev ops = 81
+  add3 pin z=0     arity=2 |R|= 3  preserving Maltsev ops = 729
+  add3 pin z=1     arity=2 |R|= 3  preserving Maltsev ops = 729
+  add3 pin z=2     arity=2 |R|= 3  preserving Maltsev ops = 729
+  mul3 pin x=0     arity=2 |R|= 3  preserving Maltsev ops = 531441
+  mul3 pin x=1     arity=2 |R|= 3  preserving Maltsev ops = 531441
+  mul3 pin x=2     arity=2 |R|= 3  preserving Maltsev ops = 729
+  mul3 pin y=0     arity=2 |R|= 3  preserving Maltsev ops = 531441
+  mul3 pin y=1     arity=2 |R|= 3  preserving Maltsev ops = 531441
+  mul3 pin y=2     arity=2 |R|= 3  preserving Maltsev ops = 729
+  mul3 pin z=0     arity=2 |R|= 5  preserving Maltsev ops = 0
+  mul3 pin z=1     arity=2 |R|= 2  preserving Maltsev ops = 236196
+  mul3 pin z=2     arity=2 |R|= 2  preserving Maltsev ops = 118098
+  copy (x,x)       arity=2 |R|= 3  preserving Maltsev ops = 531441
+  fanout (x,x,x)   arity=3 |R|= 3  preserving Maltsev ops = 531441
+  pin constant 0   arity=1 |R|= 1  preserving Maltsev ops = 531441
+  pin constant 1   arity=1 |R|= 1  preserving Maltsev ops = 531441
+  pin constant 2   arity=1 |R|= 1  preserving Maltsev ops = 531441
+  raw-vs-projected check add3 pin x=1: raw count=81 projected count=81 (equal)
+
+Intersection of add3 and mul3 constraints on the SAME sort: 0 (mul3 alone already has 0).
+Multiplication mod 3, zero-divisor relation {xy=0}, copy/fanout/pins are all pinned above.
+Note: mul3 pin z=0 (zero divisors, 5 pairs) admits 0 Maltsev ops; mul3 itself admits 0.
+      add3 pin x=0 gives copy embedded with a constant and is preserved by all 531441 ops.
+
+----------------------------------------------------------------------------------------------------
+SECTION 3. DOMAIN SIZE 4: STRUCTURED FAMILIES + COMPLETE ADDITIVE SUBCLASSES
+----------------------------------------------------------------------------------------------------
+A ternary op on 4 elements has 4^3=64 table entries, so exhaustive search is
+4^64 = 2^128 ~ 3.4e38 operations: INFEASIBLE and NOT enumerated here.
+Structured/complete families that ARE enumerated:
+  coordinatewise lifts of 4 Boolean Maltsev ops to 2-bit words: 4
+  all 24 relabelings (conjugates) of those lifts (distinct):     16
+  group-heap operations: 3 cyclic-Z4 heaps + 1 V4/XOR heap:      4
+  union 'big' tested family:                                      19
+  For R_add4 and R_addV4 the additive-homomorphism proof (Theorem 2 in the
+  option note) makes the exhaustive linear classes below COMPLETE for all 4^64 ops:
+    R_add4:  all additive maps Z4^3 -> Z4 are x -> a*x+b*y+c*z mod 4 (64 maps).
+    R_addV4: all F2-linear maps V4^3 (6 bits) -> V4 (2 bits) (4096 maps).
+
+relation                     arity  |R|  lifts(4) relLifts(16) group(4) BIG(19)
+R_add4 (x+y mod 4)               3  16         0           0        1       1
+R_mul4 (x*y mod 4)               3  16         0           0        0       0
+R_addV4 (x XOR y)                3  16         1           1        1       1
+R_mulF4 (F4 mult)                3  16         0           0        0       0
+R_bitand (2-bit AND)             3  16         0           0        0       0
+R_zero4 (xy=0 mod 4)             2   8         0           0        0       0
+R_zeroF4 (xy=0 in F4)            2   7         0           0        0       0
+R_copy4 (x,x)                    2   4         4          16        4      19
+R_fanout4 (x,x,x)                3   4         4          16        4      19
+R_pin0                           1   1         4          16        4      19
+  Unique R_add4 survivor in big = standard Z4 op x-y+z mod 4;
+  Unique R_addV4 survivor in big = V4/XOR op x^y^z.
+  All multiplication graphs, bitwise 2-bit AND, and zero-divisor relations: 0 survivors in big.
+  R_mul4, R_mulF4 and R_bitand have 0 Maltsev preservers among ALL 4^64 ops by the
+  commutative-monoid homomorphism theorem (each is a commutative monoid with 0/identity
+  and non-invertible elements; bitwise AND on 2 bits has identity 3=11_2).
+  (Zero-divisor relations R_zero4/R_zeroF4 are not operation graphs; 0 checked in big only.)
+  Copy, fanout and singleton pins: preserved by all 19 (as forced by Maltsev axioms).
+
+Exhaustive additive-preserving classes (COMPLETE for their relations among all 4^64 ops):
+  Z4^3 additive maps (coefficients a,b,c in Z4): 64, all preserve R_add4
+    among them Maltsev: 1 with coefficients (1, 3, 1); equals z4_base: True
+  V4^3=2^6 -> V4=2^2 F2-linear maps: 4096, all are additive on V4^3
+    (linearity verified exactly on all 64 inputs of each map)
+    among them Maltsev: 1; equals v4_base: True
+  (Both classes are complete for their addition graphs by the homomorphism argument.)
+
+----------------------------------------------------------------------------------------------------
+SECTION 4. MULTI-SORTED, BIT-LEVEL AND DIMENSION-2 ENCODINGS
+----------------------------------------------------------------------------------------------------
+4A. Single-sort Boolean relations of arity > 3 (one of the 4 Boolean Maltsev ops):
+  half-adder (a,b,s,c)                       arity=4 |R|= 4  preserving Boolean Maltsev ops: 0 []
+  2-bit modular adder (a0,a1,b0,b1,s0,s1)    arity=6 |R|=16  preserving Boolean Maltsev ops: 0 []
+  2-bit multiplier (a0,a1,b0,b1,p0..p3)      arity=8 |R|=16  preserving Boolean Maltsev ops: 0 []
+
+4B. Multi-sorted Boolean wires with an INDEPENDENT Boolean Maltsev sort per wire:
+    (each wire p gets its own m_p in the 4 Boolean Maltsev ops; exact over 4^wires)
+  XOR(x,y,x^y) arity3              wires=3 candidates=4^3=    64  preserving assignments=1
+  AND(x,y,x&y) arity3              wires=3 candidates=4^3=    64  preserving assignments=0
+  half-adder arity4                wires=4 candidates=4^4=   256  preserving assignments=0
+  2-bit modular adder arity6       wires=6 candidates=4^6=  4096  preserving assignments=0
+  2-bit multiplier arity8          wires=8 candidates=4^8= 65536  preserving assignments=0
+  unique XOR per-wire assignment tuple: [(2, 2, 2)]
+  => arbitrary per-wire Boolean sorts do NOT rescue AND, half-adder, 2-bit add or 2-bit mul.
+
+4C. Dimension-2 (2-bit word) encoding compatibility, all 24 bijections phi of {0,1,2,3}:
+  m_bit in relLifts(16) x m_other in BIG(19) x phi(24) = 7296 triples
+    compatible isomorphisms (mb,mo,phi): 384
+    compatible with mo = unique R_add4 survivor (cyclic Z4 heap): 0  <-- NONE
+    compatible with mo = unique R_addV4 survivor (XOR/V4 heap):    24
+  (Compatible pairs exist only when both sorts carry isomorphic relabeled-Boolean
+   operations; NO such m_other preserves R_add4, since the unique R_add4 survivor
+   is the cyclic Z4 heap.  The additive V4/XOR case is compatible for all 24 phi.)
+  Conclusion: binary encoding of Z4 addition with compatible Maltsev ops is impossible;
+  binary encoding of V4/XOR addition works (XOR-lift on pairs, 24/24 bijections).
+
+4D. Multi-sorted quotient / homomorphism graphs (sorts G and quotient):
+  graph of sign: S3 -> Z2, compatibility with m_S3 and Boolean Maltsev ops: 1 [2]
+  graph of parity: Z4 -> Z2, compatibility with standard Z4 heap and Boolean ops: 1 [2]
+  graph of quotient A4 -> A4/V4 ~= Z3, compatible Z3 Maltsev ops among all 531441: 1
+  => quotient couplings exist exactly as group homomorphisms (abelian quotients);
+     they transport addition on the quotient, not multiplication.
+
+4E. Multi-sorted separate sorts for Z4 addition and Z4 multiplication:
+  R_mul4 alone has 0 Maltsev ops on the 4-element Z4 sort among ALL 4^64 ops
+  (commutative-monoid homomorphism theorem); hence separate sorts cannot help.
+
+----------------------------------------------------------------------------------------------------
+SECTION 5. GROUP / COSET MODEL: POSITIVE AND NEGATIVE CONTROLS
+----------------------------------------------------------------------------------------------------
+Groups: Z2, Z3, Z4, V4, Z6, S3, A4, S3xZ2.  For each group G, relations R subset G^t
+are tested with (i) exact coset test: translate R by first tuple, test subgroup in G^t;
+(ii) brute closure under coordinatewise m(x,y,z)=x y^{-1} z.  Theorem 1 asserts (i)==(ii).
+
+group    ord abel  #coset/#rel  coset relations | non-coset relations
+Z2         2 True   9/ 9      prod, inv, square, conj, comm, aut, copy, fanout, pin | 
+Z3         3 True   9/ 9      prod, inv, square, conj, comm, aut, copy, fanout, pin | 
+Z4         4 True   9/ 9      prod, inv, square, conj, comm, aut, copy, fanout, pin | 
+V4=Z2xZ2   4 True   9/ 9      prod, inv, square, conj, comm, aut, copy, fanout, pin | 
+Z6=Z3xZ2   6 True   9/ 9      prod, inv, square, conj, comm, aut, copy, fanout, pin | 
+S3         6 False   4/ 9      aut, copy, fanout, pin | prod, inv, square, conj, comm
+A4        12 False   4/ 9      aut, copy, fanout, pin | prod, inv, square, conj, comm
+S3xZ2     12 False   4/ 9      aut, copy, fanout, pin | prod, inv, square, conj, comm
+
+Theorem-1 equivalence (coset test == brute closure under m) on 72 tested relations: True
+Expected pattern: in ABELIAN groups every graph relation is a coset (prod, inv, square,
+conj, comm, aut, copy, fanout, pin).  In NONABELIAN groups prod, inv, square, conj, comm
+are NOT cosets; only copy, fanout, pins and automorphism graphs are cosets.
+In particular R_prod={(x,y,xy)} is a coset iff the group is abelian, and it is preserved
+by the group Maltsev op iff G is abelian (Hom(G^3,G) commuting-image argument).
+
+5A. Random subgroup/coset positive controls (deterministic seeds), G^2 relations (arity 2):
+  group   passed/trials (exact coset test)  brute-closure additionally verified
+  Z2       10/10                                10
+  Z3       10/10                                10
+  Z4       10/10                                10
+  V4=Z2xZ2 10/10                                10
+  Z6=Z3xZ2 10/10                                 6
+  S3       10/10                                 8
+  A4       10/10                                 7
+  S3xZ2    10/10                                 8
+  TOTAL positive coset controls: 80/80 PASS
+
+5B. Random relation negative controls (uniform random subsets of G^2, arity 2):
+  group   trials  accidental cosets  accidental preserved-by-m
+  Z2          12                 0                           0
+  Z3          12                 0                           0
+  Z4          12                 0                           0
+  V4=Z2xZ2    12                 0                           0
+  Z6=Z3xZ2    12                 0                           0
+  S3          12                 0                           0
+  A4          12                 0                           0
+  S3xZ2       12                 0                           0
+  TOTAL random relations: 96; accidental cosets: 0; accidental preserved: 0
+  Theorem-1 equivalence (coset test == brute preservation) held on all 96 random relations.
+  Z2 note: in Z2^2 all 2-element subsets are cosets of order-2 subgroups and the
+  4-element set is the whole group; size 3 (the only nontrivial size) was sampled.
+  Any accidental positives are finite-size coset coincidences, not arithmetic structure.
+
+5C. Affine Boolean positive control (all XOR-affine relations):
+  F2^3: all 256 subsets; XOR-closed subsets = 52 (including empty); nonempty = 51
+        affine cosets of subspaces of F2^3 = 51 nonempty; +1 empty = 52
+  F2^4: affine cosets of subspaces = 307; all preserved by XOR:
+        all preserved by ternary XOR: True
+  (For t=3 exactly the 51 nonempty affine cosets + empty are XOR-closed: converse verified.)
+
+----------------------------------------------------------------------------------------------------
+SECTION 6. NONABELIAN GROUPS S3, A4: COSETS, GOURSAT, RANDOM CONTROLS
+----------------------------------------------------------------------------------------------------
+
+Group S3 (order 6, abelian=False):
+  subgroups of S3: 6 (expected 6); (H,N) normal pairs: 12
+  Goursat raw constructions: 60; distinct subgroups K <= S3^2: 60 (expected 60)
+  product subgroups H1 x H2: 36; non-product (coupled) subgroups: 24
+  coupled subgroups by (|K|, |proj1|, |proj2|, quotient type): count
+    (2, 2, 2, 'abelian quotient order 2'): 9
+    (3, 3, 3, 'abelian quotient order 3'): 2
+    (6, 2, 6, 'abelian quotient order 2'): 3
+    (6, 6, 2, 'abelian quotient order 2'): 3
+    (6, 6, 6, 'nonabelian quotient order 6'): 6
+    (18, 6, 6, 'abelian quotient order 2'): 1
+  total left cosets aK in S3^2: 584 (product-subgroup cosets 324, coupled-subgroup cosets 260)
+  enumerated cosets: 584 (equals sum of indices 584); coset sizes seen: [1, 2, 3, 4, 6, 9, 12, 18, 36]
+  brute triple-closure under x y^-1 z of ALL 584 cosets in S3^2: True
+  all 6 inner automorphisms permute the 60 subgroups of S3^2: True (coset count 584 invariant)
+
+Group A4 (order 12, abelian=False):
+  subgroups of A4: 10 (expected 10); (H,N) normal pairs: 23
+  Goursat raw constructions: 216; distinct subgroups K <= A4^2: 216 (expected 216)
+  product subgroups H1 x H2: 100; non-product (coupled) subgroups: 116
+  coupled subgroups by (|K|, |proj1|, |proj2|, quotient type): count
+    (2, 2, 2, 'abelian quotient order 2'): 9
+    (3, 3, 3, 'abelian quotient order 3'): 32
+    (4, 2, 4, 'abelian quotient order 2'): 9
+    (4, 4, 2, 'abelian quotient order 2'): 9
+    (4, 4, 4, 'abelian quotient order 4'): 6
+    (8, 4, 4, 'abelian quotient order 2'): 9
+    (12, 3, 12, 'abelian quotient order 3'): 8
+    (12, 12, 3, 'abelian quotient order 3'): 8
+    (12, 12, 12, 'nonabelian quotient order 12'): 24
+    (48, 12, 12, 'abelian quotient order 3'): 2
+  total left cosets aK in A4^2: 6196 (product-subgroup cosets 2500, coupled-subgroup cosets 3696)
+  enumerated cosets: 6196 (equals sum of indices 6196); coset sizes seen: [1, 2, 3, 4, 6, 8, 9, 12, 16, 24, 36, 48, 144]
+  brute triple-closure under x y^-1 z of deterministic sample 60/6196 cosets in A4^2: True
+  (all 216 subgroups verified as subgroups; Theorem 1 gives closure of every coset)
+  all 12 inner automorphisms permute the 216 subgroups of A4^2: True (coset count 6196 invariant)
+
+S3^2 BFS subgroup enumeration: 60 subgroups (Goursat gave 60; match=True)
+No exhaustive BFS performed for A4^2 (order 144); Goursat count 216 is exact and every K verified subgroup.
+
+Structural reading of Goursat:
+  S3 couplings: quotient order 2 (abelian, 16 subgroups), order 3 (abelian, 2),
+                order 6 nonabelian = graphs of automorphisms of S3 (6 inner); product 36.
+  A4 couplings: quotient orders 2,3,4 (all abelian: 36+50+6 = 92), plus 24 graphs of
+                automorphisms of A4 (twisted diagonal), product 100.
+  So nonabelian coset constraints over S3/A4 couple coordinates only through abelian
+  quotients (Z2/Z3/V4) or through automorphism-twisted equality; no nonlinear arithmetic
+  is expressible, and the multiplication graph itself is not a coset.
+
+----------------------------------------------------------------------------------------------------
+SECTION 7. RELABELING / GENERATOR / ENCODING INVARIANCE
+----------------------------------------------------------------------------------------------------
+7A. Domain relabeling (conjugating relations by a permutation phi).
+    Every bijection transports solutions and polymorphisms exactly; counts must be invariant.
+  {0,1}, 2 permutations: #Maltsev preserving relabeled XOR/AND = 1/0 for every permutation. PASS
+  Z3, all 6 permutations: relabeled R_add3 survivor counts = [1, 1, 1, 1, 1, 1] (all 1)
+  Z3, all 6 permutations: relabeled R_mul3 survivor counts = [0, 0, 0, 0, 0, 0] (all 0)
+  Z3 generator replacement x->2x (unit) fixes R_add3 as a set; R_mul3 is scaled to
+  {(u,v,2uv)} (not invariant as a set) and still has 0 survivors (counts above). PASS
+  size 4, all 24 permutations: R_add4 survivors in BIG(19) = {1} (all 1, transported Z4 op)
+  size 4, all 24 permutations: R_mul4 survivors in BIG(19) = {0} (all 0)
+  Z4 generator replacement x->3x fixes R_add4 as a set; R_mul4 maps to {(u,v,3uv)}
+  (output scaled by the unit 3; not invariant) and still has 0 survivors (above). PASS
+  Relabeling/encoding changes transport the unique addition survivor; they never
+  create a second survivor or make multiplication survive.
+
+----------------------------------------------------------------------------------------------------
+SECTION 8. COST ACCOUNTING, DOMAIN-SIZE OBSTRUCTION, STOPPING CHECKLIST
+----------------------------------------------------------------------------------------------------
+Model: T_total = C_encode + C_discover + P(N,D,L), with N variables, domain/alphabet
+size D, total explicit relation length L (tuples times arity).
+
+Measured toy domains and exhaustive work actually performed in this run:
+  D=2 : all 256 ternary ops (4 Maltsev); all 27 pin patterns x {XOR,AND}; bit-level
+        relations up to arity 8; 4^8=65536 per-wire sort assignments; group Z2.
+  D=3 : all 531441 Maltsev ops; 23 relation/pin tests; group Z3.
+  D=4 : 19 structured ops + 64 Z4-linear + 4096 V4-linear maps; 24 relabelings;
+        dimension-2 compatibilities 16*19*24=7296; group Z4, V4 (as sorts).
+  D=6 : group Z6, S3, S3^2: 60 subgroups, 584 cosets (all brute-verified closed).
+  D=12: group A4, S3xZ2; A4^2: 216 subgroups, 6196 cosets (60 brute-sampled).
+  A4^3 (1728 elements) was not subgroup-enumerated; only specific arity-3 relations
+  on A4 (at most 144 tuples each) were tested in the Section 5/6 relation table.
+
+Actual preservation/solver work in the toy: exact table/relation checks; no SAT oracle,
+no sampling in any reported 'all ops' count; deterministic seeds only.
+
+Minimal addition + multiplication/fanout/pin combinations (same-sort or per-wire sorts):
+  XOR + AND ({0,1}):                    0 common nontrivial ops (of 256 or of 4 Maltsev)
+  add3 + mul3 (Z3):                     0 (mul3 alone has 0 of 531441)
+  add4 + mul4 (Z4):                     0 (mul4 alone has 0 among all 4^64; add4 unique)
+  addV4 + mulF4 / bitAND (2-bit):       0 (multiplication monoid theorem; F4/Z4/AND)
+  half-adder / 2-bit add / 2-bit mul:   0 Boolean Maltsev ops; 0 per-wire assignments
+  copy/fanout/pins alone:               preserved by all Maltsev ops (no constraint)
+  pinned AND: unpinned (4 tuples) and z=0 (3-tuple zero-divisor pattern): 0 ops;
+              every other nonempty pattern (one input pinned, output=1, or two coords
+              pinned) has 1 or 2 tuples and is preserved by all 4.
+  pinned XOR: any single coordinate pinned to 0 (FF0/F0F/0FF) gives a copy (all 4);
+              pinned to 1 (FF1/F1F/1FF) gives anti-copy preserved only by ops [1,2]
+              (XOR and one non-heap op); all 2-coordinate pins give singletons (all 4).
+
+Target arithmetic scale: n ~ p = 2^b, budget T <= 2^{b/3+o(b)} (Codex Sec.3).
+  * Domain D=Theta(p) materialised as a table, list of group elements, or explicit
+    permutation degree costs at least Omega(p)=Omega(2^b) storage/time, far above 2^{b/3}.
+    The toy's exact-enumeration solver has cost polynomial in D and is therefore NOT
+    a compact solver at target size; materialising D=Theta(p) is disallowed.
+  * Permutation groups: generators of degree d, sifting/stabilizer-chain operations cost
+    polynomial in d (and in generator count); e.g. standard Schreier-Sims is polynomial
+    in d, sifting costs polynomial in d per membership query.  A prime-order subgroup
+    Z_p embedded faithfully in S_d requires an element of order p, whose orbits have
+    size 1 or p, hence d >= p.  So any faithful permutation representation containing
+    the order-p cyclic subgroup has degree Theta(p); an abstract group of small degree
+    d=O(polylog p) has exponent exp(O(sqrt(d log d))) = p^{o(1)} and cannot contain an
+    element (or cyclic quotient) of prime order p.  Either way, no compact representation
+    with affordable membership/solver cost is available for the order-p arithmetic sort.
+  * If the group is cyclic (including every tested abelian addition survivor Z2,Z3,Z4,V4),
+    the surviving constraint language is ordinary abelian/cyclic group addition in disguise.
+    If the group is nonabelian S3/A4/S3xZ2, the only coset couplings found by exhaustive
+    Goursat enumeration factor through abelian quotients (Z2, Z3, V4) or automorphism-
+    twisted equality; the multiplication graph is not even a coset.
+
+Stopping checklist:
+  [x] Every candidate operation becomes trivial or fails preservation:
+      - D=2: AND has 0 of 4 Maltsev preservers; XOR has 1; intersection 0.
+      - D=3: add3 has 1 (Z3 op), mul3 has 0; intersection 0.
+      - D=4: add4/addV4 each have 1 unique preserver; mul4/mulF4/bitand/zero relations 0.
+      - Bit-level half-adder, 2-bit adder, 2-bit multiplier: 0 Boolean Maltsev preservers
+        and 0 independent per-wire sort assignments.
+      - Multi-sorted quotient graphs preserve only abelian quotient addition.
+  [x] Extension domains / field-size tables would be required for a full arithmetic
+      multiplication relation: its graph has no Maltsev polymorphism on ANY finite
+      commutative monoid with a non-invertible element (includes Z_m, F_q, Boolean AND).
+  [x] No executable compact solver exists that avoids D=Theta(p) materialisation;
+      exact coset membership/subgroup algorithms need degree/domain Theta(p).
+  [x] Ordinary cyclic addition in disguise: all positive arithmetic survivors are
+      abelian group operations; nonabelian couplings reduce to abelian quotients or
+      automorphism-twisted copies.
+
+Verdict: STOP for the tested nonabelian coset / Maltsev representation programme.
+  No single common nontrivial Maltsev operation survives addition + multiplication/fanout
+  (multiplication fails already alone); pins either trivialise gates to copy/singleton
+  or leave the same obstruction.  No O(n^(1/3)) or ECDLP claim is made.
+
+Runtime: 15.75s (python 3.13.14, numpy 2.5.5)
+Output lines: 437
+END OF OUTPUT

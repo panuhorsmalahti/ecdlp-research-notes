@@ -1,0 +1,331 @@
+==============================================================================
+C11-28 EXTENSION-DEGREE APPLICATION LEDGER (C10-E7 composite-degree)
+==============================================================================
+Python: 3.13.14; pure stdlib; deterministic.
+Symbols: m=target binary degree (paper n, C10 n); d=aux degree;
+  s=2^e; q=s^2; N_curve=#E(k) (paper m); M_bin=2^m-1=S0*L.
+No O(n^(1/3)), sub-rho, practical ECDLP or new-exponent claim.
+
+------------------------------------------------------------------------------
+A. TARGET m (binary degree) = 48
+------------------------------------------------------------------------------
+[BASE] d=  96 e=12 s=  4096 q=  16777216=2^24 k=24 N_curve=16777344 tr=-127 T1=16777090 T0=8388545 cols=281474993487747 rows=2361165789984177766466 p=q+5=16777221 J_deg=2304 2ds+2=786434 systems_per_decode=2
+   COSTS(bits): setup=2^44.68 (irred_k=2^36.00, embed_m8=2^44.68); frob_beta=2^33.51; point_tables=2^57.17; quotient=2^37.75
+     curve_search(q^5)=2^120.00; order_cert=2^28.59; incidence_gen(q^6 m^2)=2^155.17; basic_solve=2^167.00; interp=2^107.51
+     verify_extract=2^88.75; BASIC_TOTAL=2^167.00 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^101.58; field_system=2^54.75; point_tables=2^52.58; MEM_TOTAL=2^101.58
+   ADAPTIVE/PROJECTOR: paper Thm 15.1 retains d=2m; claimed time log2 ~ 53.96 bits, projector space log2 ~ 47.39 bits
+   EXACT_L: skipped (q=16777216>65536); symbolic valuation k=24<2q=33554432 passes; all units/curve/Hasse checks pass.
+[M   ] d=   6 e= 8 s=   256 q=     65536=2^16 k=1 N_curve=65544 tr=-7 T1=65530 T0=32765 cols=4295032827 rows=140728898125766 p=q+5=65541 J_deg=96 2ds+2=3074 systems_per_decode=2
+   COSTS(bits): setup=2^44.68 (irred_k=2^24.00, embed_m8=2^44.68); frob_beta=2^19.75; point_tables=2^40.00; quotient=2^24.59
+     curve_search(q^5)=2^80.00; order_cert=2^20.00; incidence_gen(q^6 m^2)=2^107.17; basic_solve=2^111.14; interp=2^69.75
+     verify_extract=2^64.75; BASIC_TOTAL=2^111.23 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^69.59; field_system=2^34.17; point_tables=2^36.00; MEM_TOTAL=2^69.59
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=1 L==1:True L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+[SP1 ] d=   6 e= 8 s=   256 q=     65536=2^16 k=1 N_curve=65544 tr=-7 T1=65530 T0=32765 cols=4295032827 rows=140728898125766 p=q+5=65541 J_deg=96 2ds+2=3074 systems_per_decode=2
+   COSTS(bits): setup=2^44.68 (irred_k=2^24.00, embed_m8=2^44.68); frob_beta=2^19.75; point_tables=2^40.00; quotient=2^24.59
+     curve_search(q^5)=2^80.00; order_cert=2^20.00; incidence_gen(q^6 m^2)=2^107.17; basic_solve=2^111.14; interp=2^69.75
+     verify_extract=2^64.75; BASIC_TOTAL=2^111.23 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^69.59; field_system=2^34.17; point_tables=2^36.00; MEM_TOTAL=2^69.59
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=1 L==1:True L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+[SG  ] d=   8 e= 6 s=    64 q=      4096=2^12 k=1 N_curve=4112 tr=-15 T1=4082 T0=2041 cols=16781299 rows=34259023626 p=q+5=4101 J_deg=96 2ds+2=1026 systems_per_decode=400 g=48 r=7 T=9 e0=31 J2=1 N_sys=400 loose=6988 K0*d=35.556<s=64
+   COSTS(bits): setup=2^44.68 (irred_k=2^18.00, embed_m8=2^44.68); frob_beta=2^19.75; point_tables=2^31.17; quotient=2^20.17
+     curve_search(q^5)=2^60.00; order_cert=2^15.62; incidence_gen(q^6 m^2)=2^83.17; basic_solve=2^84.43; interp=2^65.40
+     verify_extract=2^52.75; BASIC_TOTAL=2^84.93 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^53.59; field_system=2^28.59; point_tables=2^27.59; MEM_TOTAL=2^53.59
+   SG_ABS: B_abs=454, J2_abs=1, N_sys_abs=400; ratio-path total interp=2^65.40, abs-path (1*w0 ratio + 2*abs targets)=2^65.98
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=1 L==1:True L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+   SUMMARY m=48: baseline q=16777216; base BASIC_TOTAL=2^167.00, base MEM=2^101.58
+     M  : q_base/q=   256; BASIC_TOTAL ratio=55.77 bits; incidence ratio=48.00; solve ratio=55.86; interp ratio=37.75; MEM ratio=32.00
+     SP1: q_base/q=   256; BASIC_TOTAL ratio=55.77 bits; incidence ratio=48.00; solve ratio=55.86; interp ratio=37.75; MEM ratio=32.00
+     SG : q_base/q=  4096; BASIC_TOTAL ratio=82.07 bits; incidence ratio=72.00; solve ratio=82.57; interp ratio=42.11; MEM ratio=48.00
+
+------------------------------------------------------------------------------
+A. TARGET m (binary degree) = 96
+------------------------------------------------------------------------------
+[BASE] d= 192 e=13 s=  8192 q=  67108864=2^26 k=26 N_curve=67109376 tr=-511 T1=67108354 T0=33554177 cols=4503599694478851 rows=151114583537489169613058 p=q+5=67108869 J_deg=4992 2ds+2=3145730 systems_per_decode=2
+   COSTS(bits): setup=2^52.68 (irred_k=2^39.00, embed_m8=2^52.68); frob_beta=2^36.86; point_tables=2^61.40; quotient=2^40.99
+     curve_search(q^5)=2^130.00; order_cert=2^30.70; incidence_gen(q^6 m^2)=2^169.17; basic_solve=2^181.00; interp=2^116.86
+     verify_extract=2^97.75; BASIC_TOTAL=2^181.00 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^110.58; field_system=2^59.87; point_tables=2^56.70; MEM_TOTAL=2^110.58
+   ADAPTIVE/PROJECTOR: paper Thm 15.1 retains d=2m; claimed time log2 ~ 63.62 bits, projector space log2 ~ 55.88 bits
+   EXACT_L: skipped (q=67108864>65536); symbolic valuation k=26<2q=134217728 passes; all units/curve/Hasse checks pass.
+[M   ] d=   8 e=12 s=  4096 q=  16777216=2^24 k=1 N_curve=16777248 tr=-31 T1=16777186 T0=8388593 cols=281474993487843 rows=2361179300784670506002 p=q+5=16777221 J_deg=192 2ds+2=65538 systems_per_decode=2
+   COSTS(bits): setup=2^52.68 (irred_k=2^36.00, embed_m8=2^52.68); frob_beta=2^22.75; point_tables=2^57.17; quotient=2^34.17
+     curve_search(q^5)=2^120.00; order_cert=2^28.58; incidence_gen(q^6 m^2)=2^157.17; basic_solve=2^167.00; interp=2^96.75
+     verify_extract=2^91.75; BASIC_TOTAL=2^167.00 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^102.58; field_system=2^47.59; point_tables=2^52.58; MEM_TOTAL=2^102.58
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L: skipped (q=16777216>65536); symbolic valuation k=1<2q=33554432 passes; all units/curve/Hasse checks pass.
+[SP1 ] d=  12 e= 8 s=   256 q=     65536=2^16 k=1 N_curve=65568 tr=-31 T1=65506 T0=32753 cols=4295032803 rows=140677356944402 p=q+5=65541 J_deg=192 2ds+2=6146 systems_per_decode=2
+   COSTS(bits): setup=2^52.68 (irred_k=2^24.00, embed_m8=2^52.68); frob_beta=2^22.75; point_tables=2^40.00; quotient=2^25.59
+     curve_search(q^5)=2^80.00; order_cert=2^20.00; incidence_gen(q^6 m^2)=2^109.17; basic_solve=2^111.51; interp=2^72.75
+     verify_extract=2^67.75; BASIC_TOTAL=2^111.77 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^70.59; field_system=2^36.17; point_tables=2^36.00; MEM_TOTAL=2^70.59
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=25 L==1:False L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+[SG  ] d=  16 e= 6 s=    64 q=      4096=2^12 k=1 N_curve=4128 tr=-31 T1=4066 T0=2033 cols=16781283 rows=34124739602 p=q+5=4101 J_deg=192 2ds+2=2050 systems_per_decode=15488 g=32 r=3 T=9 e0=23 J2=3 N_sys=15488 loose=2.071e+05 K0*d=49.778<s=64
+   COSTS(bits): setup=2^52.68 (irred_k=2^18.00, embed_m8=2^52.68); frob_beta=2^22.75; point_tables=2^31.17; quotient=2^21.18
+     curve_search(q^5)=2^60.00; order_cert=2^15.63; incidence_gen(q^6 m^2)=2^85.17; basic_solve=2^85.96; interp=2^73.67
+     verify_extract=2^55.74; BASIC_TOTAL=2^86.62 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^54.59; field_system=2^30.59; point_tables=2^27.59; MEM_TOTAL=2^54.59
+   SG_ABS: B_abs=194, J2_abs=2, N_sys_abs=8712; ratio-path total interp=2^73.67, abs-path (1*w0 ratio + 2*abs targets)=2^73.76
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=41 L==1:False L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+   SUMMARY m=96: baseline q=67108864; base BASIC_TOTAL=2^181.00, base MEM=2^110.58
+     M  : q_base/q=     4; BASIC_TOTAL ratio=14.00 bits; incidence ratio=12.00; solve ratio=14.00; interp ratio=20.10; MEM ratio=8.00
+     SP1: q_base/q=  1024; BASIC_TOTAL ratio=69.23 bits; incidence ratio=60.00; solve ratio=69.49; interp ratio=44.10; MEM ratio=40.00
+     SG : q_base/q= 16384; BASIC_TOTAL ratio=94.38 bits; incidence ratio=84.00; solve ratio=95.04; interp ratio=43.18; MEM ratio=56.00
+
+------------------------------------------------------------------------------
+A. TARGET m (binary degree) = 192
+------------------------------------------------------------------------------
+[BASE] d= 384 e=14 s= 16384 q= 268435456=2^28 k=28 N_curve=268435968 tr=-511 T1=268434946 T0=134217473 cols=72057594306362883 rows=9671388254288011264262402 p=q+5=268435461 J_deg=10752 2ds+2=12582914 systems_per_decode=2
+   COSTS(bits): setup=2^60.68 (irred_k=2^42.00, embed_m8=2^60.68); frob_beta=2^40.18; point_tables=2^65.61; quotient=2^44.20
+     curve_search(q^5)=2^140.00; order_cert=2^32.81; incidence_gen(q^6 m^2)=2^183.17; basic_solve=2^195.00; interp=2^126.18
+     verify_extract=2^106.75; BASIC_TOTAL=2^195.00 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^119.58; field_system=2^64.98; point_tables=2^60.81; MEM_TOTAL=2^119.58
+   ADAPTIVE/PROJECTOR: paper Thm 15.1 retains d=2m; claimed time log2 ~ 73.28 bits, projector space log2 ~ 64.37 bits
+   EXACT_L: skipped (q=268435456>65536); symbolic valuation k=28<2q=536870912 passes; all units/curve/Hasse checks pass.
+[M   ] d=  16 e=12 s=  4096 q=  16777216=2^24 k=1 N_curve=16777280 tr=-63 T1=16777154 T0=8388577 cols=281474993487811 rows=2361174797184506261538 p=q+5=16777221 J_deg=384 2ds+2=131074 systems_per_decode=2
+   COSTS(bits): setup=2^60.68 (irred_k=2^36.00, embed_m8=2^60.68); frob_beta=2^25.75; point_tables=2^57.17; quotient=2^35.17
+     curve_search(q^5)=2^120.00; order_cert=2^28.58; incidence_gen(q^6 m^2)=2^159.17; basic_solve=2^167.01; interp=2^99.75
+     verify_extract=2^94.75; BASIC_TOTAL=2^167.02 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^103.58; field_system=2^49.58; point_tables=2^52.58; MEM_TOTAL=2^103.58
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L: skipped (q=16777216>65536); symbolic valuation k=1<2q=33554432 passes; all units/curve/Hasse checks pass.
+[SP1 ] d=  24 e= 8 s=   256 q=     65536=2^16 k=1 N_curve=65568 tr=-31 T1=65506 T0=32753 cols=4295032803 rows=140677356944402 p=q+5=65541 J_deg=384 2ds+2=12290 systems_per_decode=2
+   COSTS(bits): setup=2^60.68 (irred_k=2^24.00, embed_m8=2^60.68); frob_beta=2^25.75; point_tables=2^40.00; quotient=2^26.59
+     curve_search(q^5)=2^80.00; order_cert=2^20.01; incidence_gen(q^6 m^2)=2^111.17; basic_solve=2^112.43; interp=2^75.75
+     verify_extract=2^70.75; BASIC_TOTAL=2^112.93 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^71.59; field_system=2^38.17; point_tables=2^36.00; MEM_TOTAL=2^71.59
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=112 L==1:False L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+[SG  ] d=  24 e= 8 s=   256 q=     65536=2^16 k=1 N_curve=65568 tr=-31 T1=65506 T0=32753 cols=4295032803 rows=140677356944402 p=q+5=65541 J_deg=384 2ds+2=12290 systems_per_decode=128 g=208 r=33 T=37 e0=139 J2=1 N_sys=128 loose=3622 K0*d=112.865<s=256
+   COSTS(bits): setup=2^60.68 (irred_k=2^24.00, embed_m8=2^60.68); frob_beta=2^25.75; point_tables=2^40.00; quotient=2^26.59
+     curve_search(q^5)=2^80.00; order_cert=2^20.01; incidence_gen(q^6 m^2)=2^111.17; basic_solve=2^112.43; interp=2^81.75
+     verify_extract=2^70.75; BASIC_TOTAL=2^112.93 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^71.59; field_system=2^38.17; point_tables=2^36.00; MEM_TOTAL=2^71.59
+   SG_ABS: B_abs=8480, J2_abs=1, N_sys_abs=128; ratio-path total interp=2^81.75, abs-path (1*w0 ratio + 2*abs targets)=2^82.34
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=112 L==1:False L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+   SUMMARY m=192: baseline q=268435456; base BASIC_TOTAL=2^195.00, base MEM=2^119.58
+     M  : q_base/q=    16; BASIC_TOTAL ratio=27.99 bits; incidence ratio=24.00; solve ratio=27.99; interp ratio=26.42; MEM ratio=16.00
+     SP1: q_base/q=  4096; BASIC_TOTAL ratio=82.07 bits; incidence ratio=72.00; solve ratio=82.57; interp ratio=50.42; MEM ratio=48.00
+     SG : q_base/q=  4096; BASIC_TOTAL ratio=82.07 bits; incidence ratio=72.00; solve ratio=82.57; interp ratio=44.42; MEM ratio=48.00
+
+------------------------------------------------------------------------------
+A. TARGET m (binary degree) = 384
+------------------------------------------------------------------------------
+[BASE] d= 768 e=15 s= 32768 q=1073741824=2^30 k=30 N_curve=1073743872 tr=-2047 T1=1073739778 T0=536869889 cols=1152921505680586755 rows=618968841356910233982600194 p=q+5=1073741829 J_deg=23040 2ds+2=50331650 systems_per_decode=2
+   COSTS(bits): setup=2^68.68 (irred_k=2^45.00, embed_m8=2^68.68); frob_beta=2^43.48; point_tables=2^69.81; quotient=2^47.40
+     curve_search(q^5)=2^150.00; order_cert=2^34.91; incidence_gen(q^6 m^2)=2^197.17; basic_solve=2^209.00; interp=2^135.48
+     verify_extract=2^115.75; BASIC_TOTAL=2^209.00 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^128.58; field_system=2^70.08; point_tables=2^64.91; MEM_TOTAL=2^128.58
+   ADAPTIVE/PROJECTOR: paper Thm 15.1 retains d=2m; claimed time log2 ~ 82.95 bits, projector space log2 ~ 72.85 bits
+   EXACT_L: skipped (q=1073741824>65536); symbolic valuation k=30<2q=2147483648 passes; all units/curve/Hasse checks pass.
+[M   ] d=  32 e=12 s=  4096 q=  16777216=2^24 k=1 N_curve=16777344 tr=-127 T1=16777090 T0=8388545 cols=281474993487747 rows=2361165789984177766466 p=q+5=16777221 J_deg=768 2ds+2=262146 systems_per_decode=2
+   COSTS(bits): setup=2^68.68 (irred_k=2^36.00, embed_m8=2^68.68); frob_beta=2^28.75; point_tables=2^57.17; quotient=2^36.17
+     curve_search(q^5)=2^120.00; order_cert=2^28.58; incidence_gen(q^6 m^2)=2^161.17; basic_solve=2^167.04; interp=2^102.75
+     verify_extract=2^97.75; BASIC_TOTAL=2^167.06 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^104.58; field_system=2^51.58; point_tables=2^52.58; MEM_TOTAL=2^104.58
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L: skipped (q=16777216>65536); symbolic valuation k=1<2q=33554432 passes; all units/curve/Hasse checks pass.
+[SP1 ] d=  32 e=12 s=  4096 q=  16777216=2^24 k=1 N_curve=16777344 tr=-127 T1=16777090 T0=8388545 cols=281474993487747 rows=2361165789984177766466 p=q+5=16777221 J_deg=768 2ds+2=262146 systems_per_decode=2
+   COSTS(bits): setup=2^68.68 (irred_k=2^36.00, embed_m8=2^68.68); frob_beta=2^28.75; point_tables=2^57.17; quotient=2^36.17
+     curve_search(q^5)=2^120.00; order_cert=2^28.58; incidence_gen(q^6 m^2)=2^161.17; basic_solve=2^167.04; interp=2^102.75
+     verify_extract=2^97.75; BASIC_TOTAL=2^167.06 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^104.58; field_system=2^51.58; point_tables=2^52.58; MEM_TOTAL=2^104.58
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L: skipped (q=16777216>65536); symbolic valuation k=1<2q=33554432 passes; all units/curve/Hasse checks pass.
+[SG  ] d=  48 e= 8 s=   256 q=     65536=2^16 k=1 N_curve=65568 tr=-31 T1=65506 T0=32753 cols=4295032803 rows=140677356944402 p=q+5=65541 J_deg=768 2ds+2=24578 systems_per_decode=1521 g=160 r=20 T=39 e0=117 J2=2 N_sys=1521 loose=2.684e+04 K0*d=171.077<s=256
+   COSTS(bits): setup=2^68.68 (irred_k=2^24.00, embed_m8=2^68.68); frob_beta=2^28.75; point_tables=2^40.00; quotient=2^27.59
+     curve_search(q^5)=2^80.00; order_cert=2^20.01; incidence_gen(q^6 m^2)=2^113.17; basic_solve=2^113.96; interp=2^88.33
+     verify_extract=2^73.75; BASIC_TOTAL=2^114.62 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^72.59; field_system=2^40.17; point_tables=2^36.00; MEM_TOTAL=2^72.59
+   SG_ABS: B_abs=5139, J2_abs=2, N_sys_abs=1521; ratio-path total interp=2^88.33, abs-path (1*w0 ratio + 2*abs targets)=2^88.91
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=294 L==1:False L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+   SUMMARY m=384: baseline q=1073741824; base BASIC_TOTAL=2^209.00, base MEM=2^128.58
+     M  : q_base/q=    64; BASIC_TOTAL ratio=41.94 bits; incidence ratio=36.00; solve ratio=41.96; interp ratio=32.72; MEM ratio=24.00
+     SP1: q_base/q=    64; BASIC_TOTAL ratio=41.94 bits; incidence ratio=36.00; solve ratio=41.96; interp ratio=32.72; MEM ratio=24.00
+     SG : q_base/q= 16384; BASIC_TOTAL ratio=94.38 bits; incidence ratio=84.00; solve ratio=95.04; interp ratio=47.15; MEM ratio=56.00
+
+------------------------------------------------------------------------------
+A. TARGET m (binary degree) = 768
+------------------------------------------------------------------------------
+[BASE] d=1536 e=16 s= 65536 q=4294967296=2^32 k=32 N_curve=4294969344 tr=-2047 T1=4294965250 T0=2147482625 cols=18446744078004516867 rows=39614062404559716684545393666 p=q+5=4294967301 J_deg=49152 2ds+2=201326594 systems_per_decode=2
+   COSTS(bits): setup=2^76.68 (irred_k=2^48.00, embed_m8=2^76.68); frob_beta=2^46.75; point_tables=2^74.00; quotient=2^50.58
+     curve_search(q^5)=2^160.00; order_cert=2^37.00; incidence_gen(q^6 m^2)=2^211.17; basic_solve=2^223.00; interp=2^144.75
+     verify_extract=2^124.75; BASIC_TOTAL=2^223.00 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^137.58; field_system=2^75.17; point_tables=2^69.00; MEM_TOTAL=2^137.58
+   ADAPTIVE/PROJECTOR: paper Thm 15.1 retains d=2m; claimed time log2 ~ 92.61 bits, projector space log2 ~ 81.34 bits
+   EXACT_L: skipped (q=4294967296>65536); symbolic valuation k=32<2q=8589934592 passes; all units/curve/Hasse checks pass.
+[M   ] d=  64 e=12 s=  4096 q=  16777216=2^24 k=1 N_curve=16777472 tr=-255 T1=16776962 T0=8388481 cols=281474993487619 rows=2361147775583520751746 p=q+5=16777221 J_deg=1536 2ds+2=524290 systems_per_decode=2
+   COSTS(bits): setup=2^76.68 (irred_k=2^36.00, embed_m8=2^76.68); frob_beta=2^31.75; point_tables=2^57.17; quotient=2^37.17
+     curve_search(q^5)=2^120.00; order_cert=2^28.58; incidence_gen(q^6 m^2)=2^163.17; basic_solve=2^167.14; interp=2^105.75
+     verify_extract=2^100.75; BASIC_TOTAL=2^167.23 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^105.58; field_system=2^53.58; point_tables=2^52.58; MEM_TOTAL=2^105.58
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L: skipped (q=16777216>65536); symbolic valuation k=1<2q=33554432 passes; all units/curve/Hasse checks pass.
+[SP1 ] d=  64 e=12 s=  4096 q=  16777216=2^24 k=1 N_curve=16777472 tr=-255 T1=16776962 T0=8388481 cols=281474993487619 rows=2361147775583520751746 p=q+5=16777221 J_deg=1536 2ds+2=524290 systems_per_decode=2
+   COSTS(bits): setup=2^76.68 (irred_k=2^36.00, embed_m8=2^76.68); frob_beta=2^31.75; point_tables=2^57.17; quotient=2^37.17
+     curve_search(q^5)=2^120.00; order_cert=2^28.58; incidence_gen(q^6 m^2)=2^163.17; basic_solve=2^167.14; interp=2^105.75
+     verify_extract=2^100.75; BASIC_TOTAL=2^167.23 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^105.58; field_system=2^53.58; point_tables=2^52.58; MEM_TOTAL=2^105.58
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L: skipped (q=16777216>65536); symbolic valuation k=1<2q=33554432 passes; all units/curve/Hasse checks pass.
+[SG  ] d=  96 e= 8 s=   256 q=     65536=2^16 k=1 N_curve=65664 tr=-127 T1=65410 T0=32705 cols=4295032707 rows=140471192207426 p=q+5=65541 J_deg=1536 2ds+2=49154 systems_per_decode=4260096 g=64 r=3 T=25 e0=55 J2=11 N_sys=4260096 loose=5.302e+07 K0*d=230.400<s=256
+   COSTS(bits): setup=2^76.68 (irred_k=2^24.00, embed_m8=2^76.68); frob_beta=2^31.75; point_tables=2^40.00; quotient=2^28.59
+     curve_search(q^5)=2^80.00; order_cert=2^20.01; incidence_gen(q^6 m^2)=2^115.17; basic_solve=2^115.81; interp=2^102.78
+     verify_extract=2^76.75; BASIC_TOTAL=2^116.53 (bottleneck=solve)
+   MEMORY(bits): B(c^2*m)=2^73.59; field_system=2^42.17; point_tables=2^36.00; MEM_TOTAL=2^73.59
+   SG_ABS: B_abs=770, J2_abs=7, N_sys_abs=1893376; ratio-path total interp=2^102.78, abs-path (1*w0 ratio + 2*abs targets)=2^102.69
+   ADAPTIVE/PROJECTOR: d<2m transfer NOT established (adaptive.tex:26 / projector.tex retain eq:params d=2m).
+   EXACT_L (q<=65536): L_bits=678 L==1:False L|s^d-1:True val_unit:True q^(d/2)=1:True units_all:True M_bin|N:True
+   SUMMARY m=768: baseline q=4294967296; base BASIC_TOTAL=2^223.00, base MEM=2^137.58
+     M  : q_base/q=   256; BASIC_TOTAL ratio=55.77 bits; incidence ratio=48.00; solve ratio=55.86; interp ratio=39.00; MEM ratio=32.00
+     SP1: q_base/q=   256; BASIC_TOTAL ratio=55.77 bits; incidence ratio=48.00; solve ratio=55.86; interp ratio=39.00; MEM ratio=32.00
+     SG : q_base/q= 65536; BASIC_TOTAL ratio=106.47 bits; incidence ratio=96.00; solve ratio=107.19; interp ratio=41.98; MEM ratio=64.00
+
+------------------------------------------------------------------------------
+A2. BEST FULL-COMPUTATION REGIME PER TARGET (basic deterministic path)
+------------------------------------------------------------------------------
+m=48: best=SG (d=8, e=6, q=2^12) BASIC_TOTAL saving=82.07 bits (factor ~2^82.1); MEM saving=48.00 bits
+   bottleneck=solve; SG_vs_SP1 basic_total SG=2^84.93 SP1=2^111.23 M=2^111.23
+m=96: best=SG (d=16, e=6, q=2^12) BASIC_TOTAL saving=94.38 bits (factor ~2^94.4); MEM saving=56.00 bits
+   bottleneck=solve; SG_vs_SP1 basic_total SG=2^86.62 SP1=2^111.77 M=2^167.00
+m=192: best=SP1 (d=24, e=8, q=2^16) BASIC_TOTAL saving=82.07 bits (factor ~2^82.1); MEM saving=48.00 bits
+   bottleneck=solve; SG_vs_SP1 basic_total SG=2^112.93 SP1=2^112.93 M=2^167.02
+m=384: best=SG (d=48, e=8, q=2^16) BASIC_TOTAL saving=94.38 bits (factor ~2^94.4); MEM saving=56.00 bits
+   bottleneck=solve; SG_vs_SP1 basic_total SG=2^114.62 SP1=2^167.06 M=2^167.06
+m=768: best=SG (d=96, e=8, q=2^16) BASIC_TOTAL saving=106.47 bits (factor ~2^106.5); MEM saving=64.00 bits
+   bottleneck=solve; SG_vs_SP1 basic_total SG=2^116.53 SP1=2^167.23 M=2^167.23
+
+------------------------------------------------------------------------------
+B. SG OMITTED REQUIREMENTS AUDIT + CORRECTED MULTIPLIER
+------------------------------------------------------------------------------
+m=48: d=8 e=6 s=64 q=4096 g=48 r=7 T=9 e0=31 B=390 J2=1
+   K0*d=35.556<s=64:True; 2gT check:True; gT>(3r+1)d:True; T>0:True; e0_ok:True; omega:True
+   N_sys_ratio=400 (loose (s/r)^4=6987.6); N_sys_abs=400 B_abs=454 J2_abs=1; all_required_ok=True q>8m=True
+   absolute-table prerequisites: d even=True; q^(d/2)=1 mod L=True; extra w0 decode needed for L>1; L==1:True
+m=96: d=16 e=6 s=64 q=4096 g=32 r=3 T=9 e0=23 B=130 J2=3
+   K0*d=49.778<s=64:True; 2gT check:True; gT>(3r+1)d:True; T>0:True; e0_ok:True; omega:True
+   N_sys_ratio=15488 (loose (s/r)^4=207126); N_sys_abs=8712 B_abs=194 J2_abs=2; all_required_ok=True q>8m=True
+   absolute-table prerequisites: d even=True; q^(d/2)=1 mod L=True; extra w0 decode needed for L>1; L==1:False
+m=192: d=24 e=8 s=256 q=65536 g=208 r=33 T=37 e0=139 B=8224 J2=1
+   K0*d=112.865<s=256:True; 2gT check:True; gT>(3r+1)d:True; T>0:True; e0_ok:True; omega:True
+   N_sys_ratio=128 (loose (s/r)^4=3621.63); N_sys_abs=128 B_abs=8480 J2_abs=1; all_required_ok=True q>8m=True
+   absolute-table prerequisites: d even=True; q^(d/2)=1 mod L=True; extra w0 decode needed for L>1; L==1:False
+m=384: d=48 e=8 s=256 q=65536 g=160 r=20 T=39 e0=117 B=4883 J2=2
+   K0*d=171.077<s=256:True; 2gT check:True; gT>(3r+1)d:True; T>0:True; e0_ok:True; omega:True
+   N_sys_ratio=1521 (loose (s/r)^4=26843.5); N_sys_abs=1521 B_abs=5139 J2_abs=2; all_required_ok=True q>8m=True
+   absolute-table prerequisites: d even=True; q^(d/2)=1 mod L=True; extra w0 decode needed for L>1; L==1:False
+m=768: d=96 e=8 s=256 q=65536 g=64 r=3 T=25 e0=55 B=514 J2=11
+   K0*d=230.400<s=256:True; 2gT check:True; gT>(3r+1)d:True; T>0:True; e0_ok:True; omega:True
+   N_sys_ratio=4260096 (loose (s/r)^4=5.30243e+07); N_sys_abs=1893376 B_abs=770 J2_abs=7; all_required_ok=True q>8m=True
+   absolute-table prerequisites: d even=True; q^(d/2)=1 mod L=True; extra w0 decode needed for L>1; L==1:False
+Additional retained-d=2m sections: shortparams.tex:270-272 (fold),
+shortgraph.tex:363-366 (fold), online.tex:294-296, adaptive.tex:26,
+projector.tex (builds on Thm 15.1), dual.tex:63 (d=2n>=8).
+
+==============================================================================
+C. TOY FEASIBLE INSTANCE (reduced parameters, below theorem margins)
+==============================================================================
+Target m=16 (composite), reduced even d=8 < 2m=32, e=2, s=4, q=16.
+J = F_{q^d} = F_{2^32}; F = F_{2^16} subset J; k = F_16 subset F.
+This violates the theorem margins (SP1 needs s>=72; main s>=256;
+SG needs s>2d etc.) but exercises actual fields/embeddings/maps/recovery.
+
+Parameters: m=16 d=8 e=2 s=4 q=16 k=ed/m=1 J_deg=2ed=32
+M_bin=2^16-1=65535=S0*L, S0=255, L=257 (q-units: gcd(q,L)=1, gcd(q-1,L)=1, gcd(q+1,L)=1, gcd(2d,L)=1)
+Valuation: s^d=65536, (s^d-1)/L=255, gcd((s^d-1)/L,L)=1 (unit=True); q^(d/2) mod L = 1 (==1: True); N/L=16711935
+Field checks: k=F_16 embedded in F=F_2^16 embedded in J=F_2^32;
+  q=16 Frobenius on J has order 8 on alpha, 8 distinct conjugates;
+  alpha^q=(1565, 1); alpha^(2^16)=alpha+1=(1, 1) (norm conjugate);
+  alpha^(q^4)!=alpha, alpha^(q^8)=alpha.
+Trace subset: c=1, eta=0, |Omega_c|=8 of 15 nonzero k elements (zz: [8, 7])
+Frobenius/power identity (1+beta*z)^q = 1 + beta^q*z verified on Omega_c.
+Norm/ratio table: z0=26, b_z=log_gamma(N_J/F(rho_z)) mod L=257; b[z0]=0, b values=[0, 45, 0, 105, 45, 131, 117, 11]
+Power-table identity w^(S0*b_z) = rho_z^((N/L)*x_w) verified for all z in Omega for w=h=g^12345 (x_w=9) and w=g (x_w=1).
+Direct BSGS log: x=12345; Sylow projections (p, x mod p)=[(3, 0), (5, 0), (17, 3), (257, 9)]; CRT x=12345 mod 65535; g^x=h: True
+Subgroup projector F^* -> Sylow order-15 = k^*: image in k^*, exponent M/15=4369; relative trace F->k lands in k: True
+TOY RESULT: all executed checks PASS (diagnostic below theorem margins).
+
+==============================================================================
+D. ODD-PRIME NEGATIVE CONTROL m=11 (d=2m forced)
+==============================================================================
+Baseline e0=ceil log2(64*m)=10, d=2m=22, q=2^20.
+Exhaustive e=1..10, even d in [6,22] with m|e*d: no d<2m for e<m (hits=[]).
+  M  : best (e=10, d=22, q=2^20) d==2m: True checks_fail=[]
+  SP1: best (e=8, d=22, q=2^16) d==2m: True checks_fail=[]
+  SG : best (e=7, d=22, q=2^14) d==2m: True checks_fail=[]
+  BASE: (e=10, d=22, q=2^20)
+Conclusion: odd prime degree forces d=2m=22 in every regime; the
+only tiny exception m=5 lies outside this control and is not used.
+
+==============================================================================
+E. PAIRING APPLICATION: ENTIRE SETUP AND STOP RULES
+==============================================================================
+Binary-field small-embedding-degree family:
+  E/F_{2^b}, prime subgroup order l, embedding degree k (k=2 or 4
+  for supersingular binary curves), target field F_{2^{bk}}.
+  Pairing/MOV/Tate DLP reduces to F_{2^m}^* with m=bk.
+  All five ledger targets m=48..768 arise naturally as m=b*2 with
+  b=m/2 (or m=b*4 where 4|m); m is even/composite so C10-E7 applies.
+
+  m   b=m/2  pair_given(log2)  naive_irred(log2=1.5m)  SG_total(log2)  BASE_total(log2)  saving_survives(given)  naive_dominates
+   48    24           19.75                  72.0           84.93           167.00  True                False
+   96    48           23.21                 144.0           86.62           181.00  True                True
+  192    96           26.84                 288.0          112.93           195.00  True                True
+  384   192           30.61                 576.0          114.62           209.00  True                True
+  768   384           34.48                1152.0          116.53           223.00  True                True
+Charges: target-field embedding F_{2^b} subset F_{2^m}: m^3 bits;
+curve/point find for supersingular explicit family: b^4 bits;
+Miller loop + final exponentiation: (2b+3m)m^2 bits (conservative).
+If target-field irreducible polynomial must be found by paper's
+exhaustive test, cost = (2^m)^{3/2} = 2^{1.5m} bits, which dominates
+the DLP ledger for m>=96 (and the actual small-prime path at m=48;
+at m=48 it is below only the formally unused L>1 ledger) -> stop.
+If target field is input/supplied or constructed by a poly-time
+method, pairing setup is far below the binary-DLP cost and the
+finite q saving survives conditionally.
+
+Ordinary prime-field E/F_p transfer: STOP IMMEDIATELY.
+  Pairing target is F_{p^k}^*, k=ord_l(p), characteristic p != 2;
+  C10-E7/paper machinery requires q=2^{2e}, characteristic-2 trace
+  subset and F=F_{2^m}; no isomorphism to F_{2^m}, no prime-field
+  degree reduction. Generic k~l makes target field galactic
+  (PAIRING_EXTENSION_OPTION). No O(n^(1/3))/ECDLP claim.
+
+==============================================================================
+F. STOPPING-RULE VERDICT SUMMARY
+==============================================================================
+1. Conditional correctness on paper only; SP1/SG and sharp costs are
+   hand proofs, not the Lean-checked polynomial-time core.
+2. Actual finite saving in basic deterministic binary-field DLP:
+   q drops by 2^8..2^16; full basic bit-time and memory dominated by
+   q^7/q^6m^2 and c^2m drop by corresponding large factors for
+   m=96,192,384,768 (L>1, hard path genuinely invoked).
+3. m=48 has L=1 for all regimes (all factors of 2^48-1 <=673<2q);
+   paper skips hard path -> formal ledger only; actual computation
+   is small-prime PH and identical across regimes.
+4. SG corrected multiplier changes m=192 outcome: SP1 has same
+   (d,e,s,q) and curve dimensions with 2 systems vs SG 128, so SG
+   advantage erased there; at other targets SG remains best basic.
+5. Adaptive n^9.6618 time / projector n^8.486 space retain d=2m in
+   the paper; reduced-d transfer is unproved. Fold/online/dual also
+   retain d=2m or require d>=8.
+6. All practical hard-path sizes are infeasible: even m=96 SG has
+   cols=16.78M, rows=34.1B, memory ~2^54.6 bits (~3 PB); m=768 SG
+   has cols=4.30B, rows=1.40e14, memory ~2^73.6 bits. Stop as practical.
+7. No exponent change: q=n^{2+o(1)} still, same asymptotic exponents
+   conditionally; no O(n^(1/3)), sub-rho, practical ECDLP claim.
+8. Pairing: finite saving conditional only if target field supplied/
+   poly-time constructed; naive target-field setup dominates;
+   ordinary prime-field transfer stops immediately.
+
+Script runtime: 0.090 s

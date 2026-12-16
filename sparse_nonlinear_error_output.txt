@@ -1,0 +1,414 @@
+SPARSE NONLINEAR-ERROR DECODING FOR INVERSE SCALAR CIRCUITS -- EXACT FINITE TOY
+CODEX_NEXT_IDEAS_6.md Priority 4.  Command: python sparse_nonlinear_error_toy.py
+All timings/runtimes are for this deterministic run.  b<=7 finite toys only;
+no O(n^(1/3)) or ECDLP claim is made.
+
+VERDICT PREVIEW: see final summary.  Exactness labels are stated in each section.
+
+====================================================================================================
+1. FORMAL MODEL (encoded in this script)
+====================================================================================================
+
+A complete Boolean scalar circuit over GF2 has input wires x=(x_0..x_{b-1}) and gates
+that are linear (XOR, NOT, fanout) or nonlinear (2-input AND).  Let gate j's AND output
+be y_j = a_j(x,y_<j) * b_j(x,y_<j), j=1..N.  A baseline predictor p_j is a fixed affine
+function of preceding wires (possibly p_j=0).  Put e_j = y_j XOR p_j ; then
+    y_j = p_j(x,y_<j) XOR e_j.
+Substituting this in every gate makes ALL gates linear in the formal variables (x,e).
+Pinning the public 2b output bits to target bits Q gives
+    A_x x + A_e e = d(Q)  over GF2.
+Row elimination on the x columns gives the parity-check form
+    H e = s(Q),      rank(H)=r <= nout - rank(A_x),
+with H fixed by the circuit+baseline and s(Q) affine in the public target bits.
+For a candidate syndrome solution e, the top rows give all x solutions x=x0(e)+null(A_x)
+(exact enumeration over the <=2^{b-r_x} free scalar bits).  The candidate survives only
+if the nonlinear gate equations e_j = a_j*b_j XOR p_j hold at every AND gate j and the
+reconstructed scalar k is in [0,n).  Otherwise it is a FALSE SYNDROME SOLUTION and is
+charged (x tries + gate checks + decoder subsets).
+
+Erasure recovery (Sec.171) guessed unknown intermediate VALUES at fixed locations and peeled
+deterministic rules.  Here the LOCATIONS of the N nonlinear corrections are unknown; a
+syndrome solution may have any support.  Decoding searches low-weight e, reconstructs x,
+and verifies every nonlinear gate.  A hidden full-label scan is not allowed: any
+truth-table-fitted baseline below is explicitly charged 2^b circuit simulations in
+C_recode, and all decoder work is counted per target.
+
+
+====================================================================================================
+2. PRIMARY COMPLETE CIRCUITS (GF(2^m)^* of prime order n=2^m-1; output (Q,Q^3))
+====================================================================================================
+Circuit: square-and-multiply exponentiation for Q1=g^k and Q2=(g^3)^k; MSB-first
+binary scalar bits; each conditional multiply uses b AND gates per state bit;
+constant-input AND gates (identically 0/1 over all 2^b inputs) are simplified away.
+  F3: outputs verified for all 8 scalar bit strings; order n=7 prime; g^3=3; b/3=1.0000; simplification removed 1 trivial AND gates.
+  F5: outputs verified for all 32 scalar bit strings; order n=31 prime; g^3=8; b/3=1.6667; simplification removed 4 trivial AND gates.
+  F7: outputs verified for all 128 scalar bit strings; order n=127 prime; g^3=8; b/3=2.3333; simplification removed 6 trivial AND gates.
+fix  m  b    n  log2n  poly  g  g2  nout  N_AND  XOR/NOT  wires  removed  func_ok
+---  -  -  ---  -----  ----  -  --  ----  -----  -------  -----  -------  -------
+F3   3  3    7      2    11  2   3     6      9       29     41        1      8/8
+F5   5  5   31      4    37  2   8    10     36      100    141        4    32/32
+F7   7  7  127      6   131  2   8    14     76      232    315        6  128/128
+
+====================================================================================================
+3. BASELINE DEFINITIONS AND WEIGHT / RANK TABLE (all n targets; k=0 trivial separated)
+====================================================================================================
+Baseline family:
+  zero           : p_j=0 (no scan)
+  const          : best per-gate constant (scan 2^b)
+  localAND       : p_j=a_j XOR b_j XOR 1 (no scan)
+  local_affine   : best affine of gate own 2 inputs (scan 2^b)
+  sparse_affine2 : best affine of <=2 preceding wires (scan 2^b; in-sample oracle)
+  shared1        : 1 shared affine predictor of x bits + zero (scan 2^b)
+  shared2        : 2 shared affine predictors of x bits + zero (scan 2^b)
+  shared4        : 4 shared affine predictors of x bits + zero (scan 2^b)
+
+w = wt(true correction e), averaged over nontrivial targets k=1..n-1;
+N*H2(w/N) is the exhaustive enumeration entropy in bits (per target); budget = b/3 bits.
+rank H / rank A_x / nullity are exact GF2 ranks; elim_ops = row XORs in elimination.
+fix        baseline   N  rH  rAx  null  elim  mean_w  w_range    w/N  mean_ent  mean_log2_enum    b/3  ratio
+---  --------------  --  --  ---  ----  ----  ------  -------  -----  --------  --------------  -----  -----
+F3             zero   9   4    2     1    11    2.33     0..5  0.259      6.14            5.24  1.000    5.2
+F3            const   9   4    2     1    11    2.33     0..5  0.259      6.14            5.24  1.000    5.2
+F3         localAND   9   3    3     0    11    1.83     0..4  0.204      5.68            4.65  1.000    4.6
+F3     local_affine   9   3    3     0    13    1.67     0..3  0.185      5.41            4.37  1.000    4.4
+F3   sparse_affine2   9   3    3     0    12    0.67     0..1  0.074      3.02            2.21  1.000    2.2
+F3          shared1   9   3    3     0    13    1.67     0..3  0.185      5.41            4.37  1.000    4.4
+F3          shared2   9   3    3     0    13    1.67     0..3  0.185      5.41            4.37  1.000    4.4
+F3          shared4   9   3    3     0    13    1.67     0..3  0.185      5.41            4.37  1.000    4.4
+F5             zero  36   9    1     4    18    9.33    0..19  0.259     27.22           25.35  1.667   15.2
+F5            const  36   9    1     4    18    9.33    0..19  0.259     27.22           25.35  1.667   15.2
+F5         localAND  36   5    5     0    37    8.47    0..15  0.235     25.88           23.95  1.667   14.4
+F5     local_affine  36   6    4     1    31    7.17    0..14  0.199     24.39           22.35  1.667   13.4
+F5   sparse_affine2  36   5    5     0    27    3.70     0..8  0.103     15.92           14.09  1.667    8.5
+F5          shared1  36   8    2     3    22    8.63    0..18  0.240     26.34           24.40  1.667   14.6
+F5          shared2  36   7    3     2    29    7.83    0..16  0.218     25.22           23.23  1.667   13.9
+F5          shared4  36   6    4     1    31    7.17    0..14  0.199     24.39           22.35  1.667   13.4
+F7             zero  76  11    3     4    40   17.54    0..42  0.231     55.36           52.87  2.333   22.7
+F7            const  76  11    3     4    40   17.54    0..42  0.231     55.36           52.87  2.333   22.7
+F7         localAND  76   7    7     0    55   20.30    0..44  0.267     59.26           56.91  2.333   24.4
+F7     local_affine  76   7    7     0    47   15.29    0..34  0.201     52.06           49.49  2.333   21.2
+F7   sparse_affine2  76   7    7     0    55    9.14    0..25  0.120     38.23           35.74  2.333   15.3
+F7          shared1  76  10    4     3    51   16.91    0..39  0.223     54.44           51.92  2.333   22.3
+F7          shared2  76   9    5     2    61   16.44    0..37  0.216     53.85           51.31  2.333   22.0
+F7          shared4  76   7    7     0    48   15.54    0..35  0.204     52.40           49.84  2.333   21.4
+
+====================================================================================================
+4. SPLIT-FIT / OVERFIT CHECK FOR THE OPTIMISTIC PREDECESSOR-AFFINE BASELINE
+====================================================================================================
+Truth-table in-sample fitting of <=2 preceding wires selects among O(N^2) predictors
+and overfits when 2^b is small.  Honest public split fit: choose predictors only
+from scalar inputs k<2^(b-1) (cost 2^(b-1) train evaluations) and measure on held-
+out scalar inputs k in [2^(b-1), n-1].  Weight fraction returns to random scale.
+fix   N  in_sample_oracle w/N  split_train w/N  split_test w/N  split_train mean_w  split_test mean_w  train_inputs  cand_checks
+---  --  --------------------  ---------------  --------------  ------------------  -----------------  ------------  -----------
+F3    9                 0.074            0.028           0.259                0.25               2.33             4          582
+F5   36                 0.103            0.057           0.296                2.06              10.67            16        22992
+F7   76                 0.120            0.083           0.251                6.33              19.08            64       190608
+
+====================================================================================================
+5. MINIMUM-WEIGHT SYNDROME SOLUTIONS: EXACT COUNTS, NONLINEAR FRACTION, WORK
+====================================================================================================
+For EVERY target (including k=0), we enumerated ALL minimum-weight solutions of
+H e=s(Q) and tested them against all nonlinear gates and scalar reconstruction.
+t* = minimum syndrome weight; cand = #min-weight syndrome solutions tested;
+valid = #candidates passing every nonlinear gate (all x solutions tried);
+false = cand-valid.  Fraction = valid/cand (exact).  Gates/x tries are measured.
+min-work is exact exhaustive subset work sum_{j<=t*} C(N,j); MITM gives split work.
+fix        baseline  rH  mean_t*  t*_range  mean_cnt  cand  valid  false  valid/cand  validTgt  x_tries  gate_checks  log2_exh  log2_mitm   b/3
+---  --------------  --  -------  --------  --------  ----  -----  -----  ----------  --------  -------  -----------  --------  ---------  ----
+F3             zero   4     1.43      0..3       3.3    23      5     18      0.2174         5       42          120      3.84       4.39  1.00
+F3         localAND   3     1.00      0..2       3.0    21      4     17      0.1905         4       21           79      3.00       3.85  1.00
+F3     local_affine   3     1.00      0..2       3.1    22      4     18      0.1818         4       22           75      3.00       3.85  1.00
+F3   sparse_affine2   3     0.43      0..1       1.0     7      6      1      0.8571         6        7           57      1.42       2.69  1.00
+F3          shared4   3     1.00      0..2       3.1    22      4     18      0.1818         4       22           75      3.00       3.85  1.00
+F5             zero   9     2.84      0..4      25.4   786      5    781      0.0064         5    12508        48084     12.11      10.95  1.67
+F5         localAND   5     1.48      0..2      10.4   321      2    319      0.0062         2      321         1364      7.16       7.34  1.67
+F5     local_affine   6     1.61      0..2       7.6   237      3    234      0.0127         3      471         2150      7.67       7.72  1.67
+F5   sparse_affine2   5     1.23      0..2       5.7   178      9    169      0.0506         9      178         1339      6.05       6.48  1.67
+F5          shared4   6     1.61      0..2       7.6   237      3    234      0.0127         3      471         2150      7.67       7.72  1.67
+F7             zero  11     3.06      0..4      65.8  8351      2   8349      0.0002         2   133586       680332     16.27      14.83  2.33
+F7         localAND   7     1.62      0..2       8.8  1116      1   1115      0.0009         1     1116         6919      9.51       9.51  2.33
+F7     local_affine   7     1.80      0..3      22.6  2872      2   2870      0.0007         2     2872        16832     10.43      10.25  2.33
+F7   sparse_affine2   7     1.58      0..2      11.9  1514      9   1505      0.0059         9     1514        13019      9.27       9.31  2.33
+F7          shared4   7     1.80      0..3      22.6  2872      2   2870      0.0007         2     2872        16955     10.43      10.25  2.33
+
+====================================================================================================
+6. BUDGET DECODER RESTRICTED TO WEIGHT <= floor(b/3) (EXACT)
+====================================================================================================
+Budget t_b=floor(b/3); enumerates ALL syndrome solutions of weight <=t_b for every
+target, validates every one (all x solutions), and charges false solutions.  This
+is the actual decoder allowed by the b/3 budget (no larger weight is searched).
+success = targets for which a valid e of weight<=t_b was found (includes k=0 trivial).
+exh_log = log2(sum_{j<=t_b}C(N,j)); mitm_log = log2(exact split-MITM op count).
+fix        baseline  t_b  true_w<=t_b   sol  false  valid  success  true_w<=t_b(nontriv)  exh_log  mitm_log   b/3  gate_checks  x_tries
+---  --------------  ---  -----------  ----  -----  -----  -------  --------------------  -------  --------  ----  -----------  -------
+F3             zero    1          3/7     4      1      3      3/7                     2     3.32      4.17  1.00           35        5
+F3         localAND    1          2/7     7      5      2      2/7                     2     3.32      4.17  1.00           32        7
+F3     local_affine    1          4/7     7      3      4      4/7                     3     3.32      4.17  1.00           51        7
+F3   sparse_affine2    1          7/7    15      8      7      7/7                     6     3.32      4.17  1.00           77       15
+F3          shared4    1          4/7     7      3      4      4/7                     3     3.32      4.17  1.00           51        7
+F5             zero    1         2/31     2      0      2     2/31                     1     5.21      5.86  1.67           72        2
+F5         localAND    1         2/31    36     34      2     2/31                     2     5.21      5.86  1.67          238       36
+F5     local_affine    1         2/31    18     16      2     2/31                     1     5.21      5.86  1.67          202       34
+F5   sparse_affine2    1         8/31    41     33      8     8/31                     7     5.21      5.86  1.67          470       41
+F5          shared4    1         2/31    18     16      2     2/31                     1     5.21      5.86  1.67          202       34
+F7             zero    2        2/127   304    302      2    2/127                     1    11.52     11.15  2.33        40693     4834
+F7         localAND    2        1/127  3255   3254      1    1/127                     1    11.52     11.15  2.33        20323     3255
+F7     local_affine    2        2/127  3025   3023      2    2/127                     1    11.52     11.15  2.33        20706     3025
+F7   sparse_affine2    2       11/127  3047   3036     11   11/127                    10    11.52     11.15  2.33        27673     3047
+F7          shared4    2        2/127  3025   3023      2    2/127                     1    11.52     11.15  2.33        20852     3025
+
+====================================================================================================
+7. FULL TRUE-WEIGHT SEARCH COST, ENTROPY, FALSE SOLUTIONS, AND MEASURED EXPONENTS
+====================================================================================================
+For each target we would have to enumerate up to its true weight w to guarantee
+finding e (unless a smaller false solution is accepted, which fails nonlinear checks).
+Mean/max are over nontrivial targets.  log2_exh(w)=log2(sum_{j<=w}C(N,j));
+log2_mitm(w)=log2(exact split MITM subset+lookup ops).  entropy=N*H2(w/N).
+false_small = exact syndrome solutions of weights 1..min(5,w) (DP); false_w =
+exact count at weight w for N<=36, otherwise expected C(N,w)/2^r (diagnostic).
+fix        baseline  rH  mean_w  max_w  ent_mean  ent_max  log2_exh_mean  log2_exh_max  log2_mitm_mean  log2_mitm_max    b/3  false_wt<=min(5,w)  false_at_w  log2(enum/2^r)
+---  --------------  --  ------  -----  --------  -------  -------------  ------------  --------------  -------------  -----  ------------------  ----------  --------------
+F3             zero   4    2.33      5      6.14     8.92           5.24          8.58            5.28           7.31  1.000                 8.2         4.5            2.02
+F3         localAND   3    1.83      4      5.68     8.92           4.65          8.00            4.95           6.99  1.000                 9.5         7.0            2.15
+F3     local_affine   3    1.67      3      5.41     8.26           4.37          7.02            4.76           6.49  1.000                 6.8         4.3            1.87
+F3   sparse_affine2   3    0.67      1      3.02     4.53           2.21          3.32            3.31           4.17  1.000                 0.8         1.2            0.21
+F3          shared4   3    1.67      3      5.41     8.26           4.37          7.02            4.76           6.49  1.000                 6.8         4.3            1.87
+F5             zero   9    9.33     19     27.22    36.00          25.35         35.47           17.91          21.70  1.667               628.9   3321774.1           16.65
+F5         localAND   5    8.47     15     25.88    35.28          23.95         33.70           17.15          21.17  1.667             10736.0  35347436.9           19.12
+F5     local_affine   6    7.17     14     24.39    34.71          22.35         32.96           16.73          21.00  1.667              5399.0   5022720.2           16.55
+F5   sparse_affine2   5    3.70      8     15.92    27.51          14.09         25.29           12.02          18.72  1.667              5072.8     88160.0            9.43
+F5          shared4   6    7.17     14     24.39    34.71          22.35         32.96           16.73          21.00  1.667              5399.0   5022720.2           16.55
+F7             zero  11   17.54     42     55.36    76.00          52.87         75.76           35.74          42.70  2.333              7880.0   ~1.57e+17           41.96
+F7         localAND   7   20.30     44     59.26    75.96          56.91         75.90           37.22          42.81  2.333            153711.0   ~4.72e+18           49.96
+F7     local_affine   7   15.29     34     52.06    75.39          49.49         73.76           34.62          42.17  2.333            144429.3   ~1.03e+18           42.54
+F7   sparse_affine2   7    9.14     25     38.23    69.45          35.74         66.97           27.70          41.17  2.333            129632.0   ~4.96e+15           28.87
+F7          shared4   7   15.54     35     52.40    75.66          49.84         74.18           34.73          42.25  2.333            145100.1   ~1.34e+18           42.90
+
+====================================================================================================
+8. TOTAL COST ACCOUNTING C_recode + C_eliminate + C_decode + C_nonlinear (EXACT / CHARGED)
+====================================================================================================
+Measured primitive operation counts for primary zero and sparse_affine2 baselines.
+C_recode = circuit synthesis (wire XOR/NOT + AND gates); truth-table baselines add
+  2^b scalar circuit evaluations (charged scan, dominates).
+C_eliminate = row XORs in x-elimination + H row-reduction.
+C_decode = exhaustive subset enumeration sum_{j<=t_b}C(N,j) for budget-decoder
+  (and for reference min-weight t* work); MITM counts in Sec.6/7.
+C_nonlinear = x_tries + gate_checks measured during validation of all candidates.
+All totals are per single target worst-case/budget; no hidden label scan.
+fix        baseline   N  b  t_b  C_recode  scan_evals  scan_gate_ops  C_elim  C_decode  C_nl_max_tgt  log2(total_no_scan)  log2(total_with_scan)    b/3
+---  --------------  --  -  ---  --------  ----------  -------------  ------  --------  ------------  -------------------  ---------------------  -----
+F3             zero   9  3    1        79           0              0      11        10            20                 6.91                   6.91  1.000
+F3   sparse_affine2   9  3    1        79           8            304      12        10            17                 6.88                   8.75  1.000
+F5             zero  36  5    1       277           0              0      18        37            37                 8.53                   8.53  1.667
+F5   sparse_affine2  36  5    1       277          32           4352      27        37            53                 8.62                  12.22  1.667
+F7             zero  76  7    2       623           0              0      40      2927         17476                14.36                  14.36  2.333
+F7   sparse_affine2  76  7    2       623         128          39424      55      2927          1159                12.22                  15.44  2.333
+
+====================================================================================================
+9. TARGET-WISE DETAIL (zero baseline; all targets listed compactly for small, histograms for large)
+====================================================================================================
+
+F3 (b=3, n=7, N=9, rH=4):
+k   Qbits  w  t*  #min_sol  #min_cand  min_valid  syndrome
+-  ------  -  --  --------  ---------  ---------  --------
+0  001001  0   0         1          1          1         0
+1  011010  3   2         5          5          0        10
+2  101100  1   1         2          2          1         8
+3  100011  5   2         2          2          0        15
+4  111110  0   0         1          1          1         0
+5  010111  3   3        10         10          1        14
+6  110101  2   2         2          2          1         5
+
+F5 (b=5, n=31, N=36, rH=9):
+k        Qbits   w  t*  #min_sol  #min_cand  min_valid  syndrome
+--  ----------  --  --  --------  ---------  ---------  --------
+0   0000100001   0   0         1          1          1         0
+1   0100000010   4   3         2          2          0       287
+2   0101000100   4   4       107        107          1       393
+3   1101001000   7   3        10         10          0       271
+4   0111010000   4   4       114        114          1       244
+5   1111100101   9   2         2          2          0        77
+6   0001101010   7   3        62         62          0       148
+7   1100010100  15   4        53         53          0       412
+8   1111001101   4   3         7          7          0        99
+9   0101111010  11   2         2          2          0       417
+10  1001010001   9   2         4          4          0        53
+11  0010000111  15   4        30         30          0       342
+12  0010101110   7   3        14         14          0       377
+13  0110111100  10   3         3          3          0        87
+14  0011111101  15   4        26         26          0       499
+15  1110111111  19   2         2          2          0       200
+16  1001111011   0   0         1          1          1         0
+17  0110010011   6   3         9          9          0       110
+18  0111100011   7   2         1          1          0       222
+19  1011100110  11   3        18         18          0       370
+20  0100101100   5   2         3          3          0       295
+21  0001011000  10   4       109        109          0       191
+22  1000010101  11   3         9          9          0       184
+23  1010001111  15   3         1          1          0       477
+24  1000111110   3   3        50         50          1       140
+25  1110011001   9   3         6          6          0       254
+26  1101110111   6   3        15         15          0       294
+27  0011001011  13   3         4          4          0       469
+28  1010110110  11   3        15         15          0       482
+29  1100101001  18   3         6          6          0       430
+30  1011010010  15   4       100        100          0       335
+
+F7 (b=7, n=127, N=76, rH=11):
+  weight histogram over all targets k=0..n-1: {0: 2, 3: 2, 4: 5, 5: 3, 7: 2, 8: 4, 9: 7, 10: 4, 11: 5, 12: 2, 13: 6, 14: 6, 15: 5, 16: 5, 17: 8, 18: 7, 19: 4, 20: 9, 21: 3, 22: 4, 23: 2, 24: 6, 25: 5, 26: 2, 27: 4, 28: 3, 29: 2, 31: 3, 32: 1, 33: 3, 34: 1, 38: 1, 42: 1}
+  t* histogram: {0: 2, 2: 30, 3: 51, 4: 44}
+k     w  t*  #min_sol  #min_cand  min_valid  syndrome
+---  --  --  --------  ---------  ---------  --------
+0     0   0         1          1          1         0
+1     4   2         6          6          0       278
+2     4   2         9          9          0      1794
+3     9   3         8          8          0      1128
+5    10   3        21         21          0      1866
+10   10   3        35         35          0       638
+20    9   3         9          9          0      1507
+42   17   3        18         18          0      2019
+63   42   3        25         25          0       745
+64    0   0         1          1          1         0
+100   9   4        96         96          0      1446
+126  38   2         4          4          0      1398
+
+====================================================================================================
+10. ALTERNATIVE GENERATOR / BASIS / SCALAR-BIT ORDER / GATE ORDER / POLY / TARGETS
+====================================================================================================
+Each variant re-runs exact functionality check over all 2^b inputs, then exact
+baseline weights and (for selected baselines) exact min-weight decoder stats over
+all n targets.  'all targets' means every k in [0,n-1], not one selected target.
+fix    variant   N  lin  rH0  rHsp  w/N_0  w/N_locAND  w/N_locAff  w/N_sp_oracle  sp_split_test   ent0  log2exh0   b/3   minCand0  minValid0  max_log2exh0  minval
+---  ---------  --  ---  ---  ----  -----  ----------  ----------  -------------  -------------  -----  --------  ----  ---------  ---------  ------------  ------
+F3        gen3  10   23    4     3  0.250       0.217       0.183          0.067          0.233   7.01      5.98  1.00         28          4          9.32    enum
+F3   lsb_order   9   35    4     3  0.278       0.241       0.204          0.093          0.444   6.25      5.41  1.00         24          5          8.58    enum
+F3   rev_gates   9   29    4     3  0.259       0.204       0.185          0.074          0.259   6.14      5.24  1.00         23          5          8.58    enum
+F3    alt_poly   9   33    4     3  0.222       0.259       0.204          0.093          0.259   5.91      4.90  1.00         11          5          8.00    enum
+F3   alt_basis   9   37    4     3  0.259       0.259       0.204          0.093          0.259   6.25      5.31  1.00          9          4          8.00    enum
+F3    c5_coord  10   35    4     3  0.283       0.233       0.217          0.067          0.233   7.11      6.23  1.00         16          4          9.73    enum
+F5        gen3  31  126    7     5  0.256       0.234       0.199          0.117          0.286  22.49     20.82  1.67        394          5         30.78    enum
+F5   lsb_order  37  127    8     5  0.275       0.228       0.213          0.098          0.198  28.84     26.98  1.67      58554          4         36.57    skip
+F5   rev_gates  36  100    9     5  0.259       0.235       0.199          0.102          0.296  27.22     25.35  1.67        786          5         35.47    enum
+F5    alt_poly  35  128    7     5  0.258       0.236       0.209          0.101          0.293  25.88     24.10  1.67       1480          4         34.59    enum
+F5   alt_basis  34  179    8     5  0.277       0.218       0.197          0.110          0.302  25.86     24.20  1.67        242          5         33.96    enum
+F5    c5_coord  36   99    8     5  0.239       0.255       0.198          0.102          0.313  26.32     24.37  1.67        385          7         34.31    enum
+F7        gen3  69  212   11     7  0.226       0.271       0.206          0.133          0.287  49.42     47.01  2.33      23416          4         68.61    skip
+F7   lsb_order  75  302   13     8  0.233       0.268       0.201          0.119          0.181  55.81     53.27  2.33  427009877          9         72.97    skip
+F7   rev_gates  76  232   11     7  0.231       0.267       0.201          0.120          0.264  55.36     52.87  2.33       8351          2         75.76    enum
+F7    alt_poly  78  244   13     7  0.237       0.261       0.212          0.121          0.293  57.95     55.43  2.33      15604          2         76.19    skip
+F7   alt_basis  73  519   12     7  0.246       0.253       0.201          0.119          0.258  55.17     52.72  2.33      41276          4         72.72    skip
+F7    c5_coord  77  244   13     7  0.235       0.263       0.196          0.113          0.255  56.75     54.25  2.33      15451          2         76.43    skip
+
+Note: minval='enum' means every minimum-weight solution was explicitly
+enumerated and nonlinear-validated.  minval='skip' means max t*>4 (some
+alternative-order/basis circuits): min-weight solution counts are still exact
+from DP, and minValid0 is exact by scalar uniqueness (only k=0..n-1 canonical;
+verified by explicit enumeration in every 'enum' row).
+Variant circuits all passed exact functionality over all 2^b inputs; e.g. F5 alt_poly N=35, F7 alt_basis N=73.
+
+====================================================================================================
+11. CONTROLS
+====================================================================================================
+11.1 PLANTED LINEAR-CODE POSITIVE CONTROL (same exact syndrome decoder):
+  planted weight t=1: recovered=True nsol(weight<=t)=1 exhaustive_work=37 mitm_work=58 log2_mitm=5.86
+  planted weight t=2: recovered=True nsol(weight<=t)=1 exhaustive_work=667 mitm_work=536 log2_mitm=9.07
+  planted weight t=3: recovered=True nsol(weight<=t)=1 exhaustive_work=7807 mitm_work=3156 log2_mitm=11.62
+
+11.2 PLANTED SPARSE-ERROR BOOLEAN-CIRCUIT POSITIVE CONTROL (b=5, N=12, nout=16):
+  planted t=1 (seed=1): N=12 rH=11 minw=1 sols=1 candidates=1 valid=1 k_recovered=13 (planted k=13) log2_exh_work=3.70 log2_mitm=4.46
+  planted t=2 (seed=1): N=12 rH=11 minw=2 sols=1 candidates=1 valid=1 k_recovered=13 (planted k=13) log2_exh_work=6.30 log2_mitm=6.21
+  planted t=3 (seed=1): N=12 rH=11 minw=3 sols=1 candidates=1 valid=1 k_recovered=13 (planted k=13) log2_exh_work=8.22 log2_mitm=7.29
+  (Budget-compatible planted controls: for b=5 t_b=1, t=1 succeeds; for b=7 t_b=2,
+   t=1,2 would succeed at work sum_{j<=t} C(N,j).  The exact decoder finds planted
+   sparse errors as designed, so failure on real circuits is not a decoder bug.)
+
+11.3 RANDOM CORRECTION / RANDOM CIRCUIT NEGATIVE CONTROLS:
+  F3: expected random AND weight N/4 = 2.25 (w/N=0.250); observed zero-baseline mean w=2.33 (w/N=0.259).
+    random corrections target k=1 weight=3: trials=3000 syndrome_hits=152 nonlinear_valid_hits=35 (of which true_e_sampled=35, other_valid=0; expected syndrome hits ~ 187.50)
+    random corrections target k=2 weight=1: trials=3000 syndrome_hits=694 nonlinear_valid_hits=322 (of which true_e_sampled=322, other_valid=0; expected syndrome hits ~ 187.50)
+    random corrections target k=3 weight=5: trials=3000 syndrome_hits=198 nonlinear_valid_hits=29 (of which true_e_sampled=29, other_valid=0; expected syndrome hits ~ 187.50)
+    random Boolean circuits (12 trials, same b,N): mean w/N zero=0.255, mean w/N localAND=0.255 (random expectation 0.250).
+  F5: expected random AND weight N/4 = 9.00 (w/N=0.250); observed zero-baseline mean w=9.33 (w/N=0.259).
+    random corrections target k=1 weight=4: trials=3000 syndrome_hits=4 nonlinear_valid_hits=0 (of which true_e_sampled=0, other_valid=0; expected syndrome hits ~ 5.86)
+    random corrections target k=2 weight=4: trials=3000 syndrome_hits=2 nonlinear_valid_hits=0 (of which true_e_sampled=0, other_valid=0; expected syndrome hits ~ 5.86)
+    random corrections target k=15 weight=19: trials=3000 syndrome_hits=3 nonlinear_valid_hits=0 (of which true_e_sampled=0, other_valid=0; expected syndrome hits ~ 5.86)
+    random Boolean circuits (12 trials, same b,N): mean w/N zero=0.248, mean w/N localAND=0.248 (random expectation 0.250).
+  F7: expected random AND weight N/4 = 19.00 (w/N=0.250); observed zero-baseline mean w=17.54 (w/N=0.231).
+    random corrections target k=1 weight=4: trials=1500 syndrome_hits=3 nonlinear_valid_hits=0 (of which true_e_sampled=0, other_valid=0; expected syndrome hits ~ 0.73)
+    random corrections target k=2 weight=4: trials=1500 syndrome_hits=2 nonlinear_valid_hits=0 (of which true_e_sampled=0, other_valid=0; expected syndrome hits ~ 0.73)
+    random corrections target k=63 weight=42: trials=1500 syndrome_hits=1 nonlinear_valid_hits=0 (of which true_e_sampled=0, other_valid=0; expected syndrome hits ~ 0.73)
+    random Boolean circuits (12 trials, same b,N): mean w/N zero=0.251, mean w/N localAND=0.251 (random expectation 0.250).
+
+11.4 EXPECTATION/ENTROPY SUMMARY VS b/3:
+fix        baseline    w/N   N/4  mean_NH2  max_NH2    b/3  entropy/(b/3)  mean_log2enum  max_log2enum                              stopping
+---  --------------  -----  ----  --------  -------  -----  -------------  -------------  ------------  ------------------------------------
+F3             zero  0.259   2.2      6.14     8.92  1.000            6.1           5.24          8.58  FAIL (entropy >> budget; exp >> b/3)
+F3         localAND  0.204   2.2      5.68     8.92  1.000            5.7           4.65          8.00  FAIL (entropy >> budget; exp >> b/3)
+F3   sparse_affine2  0.074   2.2      3.02     4.53  1.000            3.0           2.21          3.32  FAIL (entropy >> budget; exp >> b/3)
+F3          shared4  0.185   2.2      5.41     8.26  1.000            5.4           4.37          7.02  FAIL (entropy >> budget; exp >> b/3)
+F5             zero  0.259   9.0     27.22    36.00  1.667           16.3          25.35         35.47  FAIL (entropy >> budget; exp >> b/3)
+F5         localAND  0.235   9.0     25.88    35.28  1.667           15.5          23.95         33.70  FAIL (entropy >> budget; exp >> b/3)
+F5   sparse_affine2  0.103   9.0     15.92    27.51  1.667            9.6          14.09         25.29  FAIL (entropy >> budget; exp >> b/3)
+F5          shared4  0.199   9.0     24.39    34.71  1.667           14.6          22.35         32.96  FAIL (entropy >> budget; exp >> b/3)
+F7             zero  0.231  19.0     55.36    76.00  2.333           23.7          52.87         75.76  FAIL (entropy >> budget; exp >> b/3)
+F7         localAND  0.267  19.0     59.26    75.96  2.333           25.4          56.91         75.90  FAIL (entropy >> budget; exp >> b/3)
+F7   sparse_affine2  0.120  19.0     38.23    69.45  2.333           16.4          35.74         66.97  FAIL (entropy >> budget; exp >> b/3)
+F7          shared4  0.204  19.0     52.40    75.66  2.333           22.5          49.84         74.18  FAIL (entropy >> budget; exp >> b/3)
+
+====================================================================================================
+12. FINAL SUMMARY AND STOPPING DECISION
+====================================================================================================
+
+EXACT (finite toys, enumerated over all targets and all 2^b scalar inputs):
+  * Complete GF(2^m)^* two-coordinate scalar circuits of prime orders n=7,31,127
+    (b=3,5,7; N=9,36,76 AND gates) and all variants compute Q=(g^k,(g^3)^k) correctly.
+  * Linearization A_x x + A_e e = d(Q) -> H e=s(Q) verified on every genuine witness
+    for every baseline/fixture; ranks and eliminations are exact.
+  * Under zero baseline, true correction weight fraction w/N is ~0.23-0.26, close to
+    the random-AND expectation 1/4; it does not decrease with circuit size (0.259,
+    0.259, 0.231 for b=3,5,7; N grows 9->36->76).  Public no-scan localAND gives
+    0.204,0.235,0.267.  Truth-table fitted local affine gives 0.185,0.199,0.201.
+  * In-sample sparse-affine predictor selection overfits small truth tables
+    (w/N=0.074,0.103,0.120 in sample; split-fit held-out test w/N=0.259,0.296,0.251,
+    returning to random scale; the b=3 in-sample w<=1 is an overfit artifact, not
+    public sparsity).  Shared affine predictors K=1,2,4 stay at w/N~0.20-0.24.
+  * Entropy N*H2(w/N) is quadratic-scale in b (grows with N): zero-baseline mean
+    N*H2 = 6.14, 27.22, 55.36 bits (max 8.92, 36.00, 76.00) for b=3,5,7; even the
+    optimistic in-sample sparse_affine2 mean = 3.02, 15.92, 38.23 bits (max 4.53,
+    27.51, 69.45).  All are far above b/3 = 1.00, 1.67, 2.33.
+  * Exact minimum-weight syndrome decoding finds t* ~1-4 (far below true w), mostly
+    FALSE syndrome solutions: e.g. F7 zero baseline tested 8351 min-weight candidates,
+    only 2 valid (fraction 0.0002); F5 zero 786 candidates, 5 valid (0.0064); every
+    false candidate is charged x tries and gate checks (F7 zero: 133586 x tries,
+    680332 gate checks).  Min-weight decoder work log2 (exhaustive) is already 3.84,
+    12.11, 16.27 vs b/3 = 1.00, 1.67, 2.33 (MITM log2 4.39, 10.95, 14.83).
+  * Budget decoder weight <=floor(b/3) (t_b=1,1,2): zero baseline succeeds only on
+    the two zero-correction/linear targets k=0 and k=2^{b-1} (e=0; w=0) for b=5,7,
+    and additionally one genuine w=1 target in b=3; there is no nontrivial positive-
+    weight budget success for b=5,7.  Exact budget work sum_{j<=t_b}C(N,j) log2 is
+    3.32, 5.21, 11.52 vs b/3 = 1.00, 1.67, 2.33; MITM log2 = 4.17, 5.86, 11.15.
+    F3 in-sample sparse_affine2 budget "success 7/7" is the 8-sample overfit artifact
+    exposed by Sec.4 (split test 0.259); it is not public sparsity.
+  * Exact full-weight search work log2 sum_{j<=w}C(N,j) and MITM work both exceed
+    b/3 by factors growing with b (Sec.7: F5 zero mean log2 25.35 exhaustive / 17.91
+    MITM vs 1.67; F7 zero mean 52.87 / 35.74 vs 2.33).  False syndrome solutions at
+    weights < w are charged (F5 zero exact false_at_w mean ~3.3e6; F7 zero exact
+    small-weight count mean ~7880 plus expected ~1.6e17 at weight w).
+  * Planted sparse linear-code and planted sparse Boolean-circuit positive controls
+    are recovered exactly by the same decoder; random corrections give ~0 valid hits;
+    random circuits give w/N~0.25.
+
+DIAGNOSTIC / CAVEATS:
+  * Truth-table fitted baselines require 2^b scalar circuit evaluations (charged in
+    C_recode); they are not affordable at large b.  Zero and localAND need no scan.
+  * N<=76, b<=7, prime-order multiplicative GF(2^m)^* toys with two coordinates;
+    these are structural toys, not elliptic-curve scalar multiplication circuits.
+  * Full-weight false-solution count at k>5 for N=76 is expected-scale
+    (C(N,w)/2^r), not exact, because int64 DP overflows above weight 18; exact
+    counts are reported for min-weight, budget weights, and all weights for N<=36.
+  * No claim is made about O(n^(1/3)) algorithms or ECDLP.  The stopping rule in
+    CODEX_NEXT_IDEAS_6.md Priority 4 is triggered: correction weights remain random-
+    scale and measured decoder exponents exceed b/3 after false-solution charging.
+
+Deterministic runtime: 11.22 s

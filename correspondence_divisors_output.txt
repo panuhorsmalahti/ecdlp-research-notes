@@ -1,0 +1,466 @@
+correspondence_divisors_toy.py
+Idea 9: divisors/correspondences in E x E and low-degree data through (G,Q)
+Deterministic; seed=20261216; no O(n^(1/3))/ECDLP claim.
+Convention: class aF1+bF2 is realized by pr1^*O(aO) tensor pr2^*O(bO),
+  h^0 = a*b for a,b>=1; F1={O}xE, F2=Ex{O}, Delta=diagonal.
+All exhaustive orbit/graph tables are diagnostics only.
+
+==============================================================================
+0. Fixtures and exact verification
+==============================================================================
+name         p     a     b     n            G k_tgt        Q_tgt  t=p+1-n ordinary?
+E11_13      11     1     6    13       (2, 4)     4      (10, 9)       -1      True
+         verified #E(F_p)=13 prime, ord(G)=n, [k]G=Q; t odd nonzero => ordinary
+         (already CM over Fbar_p): NS(E x E) rank 4 over Fbar_p and F_p; W rank 3 [theoretical/Tate]
+E17_11      17     2     6    11       (1, 3)     4     (11, 13)        7      True
+         verified #E(F_p)=11 prime, ord(G)=n, [k]G=Q; t odd nonzero => ordinary
+         (already CM over Fbar_p): NS(E x E) rank 4 over Fbar_p and F_p; W rank 3 [theoretical/Tate]
+E23_31      23     5     1    31       (0, 1)     4      (22, 8)       -7      True
+         verified #E(F_p)=31 prime, ord(G)=n, [k]G=Q; t odd nonzero => ordinary
+         (already CM over Fbar_p): NS(E x E) rank 4 over Fbar_p and F_p; W rank 3 [theoretical/Tate]
+T101       101    59     6   107      (78, 4)    37     (28, 28)       -5      True
+         verified #E(F_p)=107 prime, ord(G)=n, [k]G=Q; t odd nonzero => ordinary
+         (already CM over Fbar_p): NS(E x E) rank 4 over Fbar_p and F_p; W rank 3 [theoretical/Tate]
+T211       211   166   158   227   (155, 121)    73     (79, 79)      -15      True
+         verified #E(F_p)=227 prime, ord(G)=n, [k]G=Q; t odd nonzero => ordinary
+         (already CM over Fbar_p): NS(E x E) rank 4 over Fbar_p and F_p; W rank 3 [theoretical/Tate]
+
+==============================================================================
+1. Graph Gamma_m of [m]: class in W=<F1,F2,Delta> and intersections
+==============================================================================
+Formula [Gamma_m] = m(m-1) F1 + (1-m) F2 + m Delta  [theoretical, derived
+from Gamma_m.F1=1, Gamma_m.F2=m^2, Gamma_m.Delta=(m-1)^2 and the Gram matrix;
+a=m(m-1) is quadratic in m while b=1-m and c=m are linear].
+Gram matrix of (F1,F2,Delta): [[0,1,1],[1,0,1],[1,1,0]], det=2,
+signature (1,2) [theoretical]; K_S=0 so Gamma_m^2=0 => arithmetic genus 1.
+Exact interval check m,l in [-8,8]: class/intersection identities PASS=True
+h^0(O(aO) x O(bO)) = a*b for a,b>=1 [theoretical RR/Kunneth]; checked basis sizes:
+  h0(1,1)=1, h0(1,2)=2, h0(2,2)=4, h0(2,3)=6, h0(3,3)=9, h0(3,4)=12, h0(4,4)=16, h0(8,2)=16, h0(18,2)=36
+
+Sample graph classes/degrees (m as integer endomorphism; product polarization
+L=O(3O) x O(3O)=3F1+3F2 gives degree L.Gamma_m = 3(1+m^2); division
+polynomial psi_m has pole degree m^2-1 [theoretical]):
+   m    class (a,b,c)  G.F1 G.F2=m^2 G.Delta    deg_L psi_pole  G^2
+   0          (0,1,0)     1        0       1        3        0    0
+   1          (0,0,1)     1        1       0        6        0    0
+   2         (2,-1,2)     1        4       1       15        3    0
+   3         (6,-2,3)     1        9       4       30        8    0
+   5        (20,-4,5)     1       25      16       78       24    0
+  10       (90,-9,10)     1      100      81      303       99    0
+As an equation/rational map, x o [m] : E -> P^1 has degree 2m^2 (deg[m]*deg x);
+the induced Lattes map on the x-line P^1 -> P^1 has degree m^2. Division-
+polynomial/Lattes data has Theta(m^2) coefficients; naive graph data is huge.
+
+Balanced lift of target scalar: for k in Z/n, lift m_bal in [-n/2,n/2] gives
+the lowest-degree curve Gamma_m with the SAME E(F_p) graph points. All lifts
+m+tn share the E(F_p) graph point set but differ as algebraic curves over Fbar.
+name         n k_tgt  m_bal |m_bal|       class(m_bal)  deg_L=3(1+m^2)  max_k deg_L
+E11_13      13     4      4       4          (12,-3,4)              51          111
+E17_11      11     4      4       4          (12,-3,4)              51           78
+E23_31      31     4      4       4          (12,-3,4)              51          678
+T101       107    37     37      37      (1332,-36,37)            4110         8430
+T211       227    73     73      73      (5256,-72,73)           15990        38310
+Target scalar classes can also use positive representative k_tgt:
+  E11_13  : k_tgt=  4, class=(12,-3,4), m^2=16, deg_L=51
+  E17_11  : k_tgt=  4, class=(12,-3,4), m^2=16, deg_L=51
+  E23_31  : k_tgt=  4, class=(12,-3,4), m^2=16, deg_L=51
+  T101    : k_tgt= 37, class=(1332,-36,37), m^2=1369, deg_L=4110
+  T211    : k_tgt= 73, class=(5256,-72,73), m^2=5329, deg_L=15990
+
+Frobenius graph and rank-4 NS lattice [theoretical]:
+Ordinary E/F_p is already CM over Fbar_p (End_Fbar_p(E) rank 2), so
+NS(E x E)_Fbar_p has rank 4 too; W=<F1,F2,Delta> is a rank-3 sublattice of
+NS (rank 4 over both Fbar_p and F_p by Deuring/Tate). Gamma_pi has deg pi=p,
+deg(pi-id)=n, Gamma_pi^2=0, and is k-independent.
+Its W-projection solves b+c=1, a+c=p, a+b=n, giving half-integral (a,b,c)
+since t=p+1-n is odd; the extra NS component beyond W is fixed by E, not k.
+  E11_13  : t=  -1, W-projection of Gamma_pi = ((2p-t)/2, 1-t/2, t/2) = (11.5, 1.5, -0.5)
+  E17_11  : t=   7, W-projection of Gamma_pi = ((2p-t)/2, 1-t/2, t/2) = (13.5, -2.5, 3.5)
+  E23_31  : t=  -7, W-projection of Gamma_pi = ((2p-t)/2, 1-t/2, t/2) = (26.5, 4.5, -3.5)
+  T101    : t=  -5, W-projection of Gamma_pi = ((2p-t)/2, 1-t/2, t/2) = (103.5, 3.5, -2.5)
+  T211    : t= -15, W-projection of Gamma_pi = ((2p-t)/2, 1-t/2, t/2) = (218.5, 8.5, -7.5)
+
+==============================================================================
+2. Rational intersections and zeta point counts: k-blind data
+==============================================================================
+Represent E(F_p) as indices i in Z/n with P_i=[i]G. Then the E(F_p) graph is
+Gamma_k(F_p) = {(i, k i mod n) : i in Z/n}, size n for every k in Z/n.
+Rational intersection sizes:
+ |Gamma_k cap F1| = 1; |Gamma_k cap F2| = 1 if k!=0 else n;
+ |Gamma_k cap Delta| = n if k==1 else 1;
+ |Gamma_k cap Gamma_l| = n if k==l (same F_p point set) else 1.
+For distinct k,l in Z/n, ALL rational intersections are exactly {(O,O)}:
+n(n-1) pairs checked per fixture below (exact formula, verified explicitly on
+small fixtures and via set intersections).  Geometric intersections use the
+chosen integer lifts m(k), m(l) and equal 1, m^2, (m-1)^2, (m-l)^2.
+
+E11_13  : graph sets size=13; F1/F2/Delta rational counts OK; all 78 distinct-pair set intersections verified; violations=0
+E17_11  : graph sets size=11; F1/F2/Delta rational counts OK; all 55 distinct-pair set intersections verified; violations=0
+E23_31  : graph sets size=31; F1/F2/Delta rational counts OK; all 465 distinct-pair set intersections verified; violations=0
+T101    : graph sets size=107; F1/F2/Delta rational counts OK; 2000 sampled distinct unordered k!=l pair set intersections verified (without replacement); formula exact; violations=0
+T211    : graph sets size=227; F1/F2/Delta rational counts OK; 2000 sampled distinct unordered k!=l pair set intersections verified (without replacement); formula exact; violations=0
+
+Example table E11_13 (n=13): k, balanced lift m, class(m), algebraic vs rational
+intersections with F2/Delta (balanced lift used for algebraic columns):
+ k m_bal     class(m_bal) alg.F2 rat.F2 alg.Del rat.Del #graph
+ 0     0          (0,1,0)      0     13       1       1     13
+ 1     1          (0,0,1)      1      1       0      13     13
+ 2     2         (2,-1,2)      4      1       1       1     13
+ 3     3         (6,-2,3)      9      1       4       1     13
+ 4     4        (12,-3,4)     16      1       9       1     13
+ 5     5        (20,-4,5)     25      1      16       1     13
+ 6     6        (30,-5,6)     36      1      25       1     13
+ 7    -6        (42,7,-6)     36      1      49       1     13
+ 8    -5        (30,6,-5)     25      1      36       1     13
+ 9    -4        (20,5,-4)     16      1      25       1     13
+10    -3        (12,4,-3)      9      1      16       1     13
+11    -2         (6,3,-2)      4      1       9       1     13
+12    -1         (2,2,-1)      1      1       4       1     13
+Note e.g. k=12 has balanced lift m=-1: Gamma_{-1} has algebraic
+intersections F2:1, Delta:4, but rational intersections F2:1, Delta:1; positive
+lift m=12 is a different algebraic curve with the same 13 rational graph points.
+
+Zeta/point counts: Gamma_m is isomorphic to E over F_p via pr1, so
+#Gamma_m(F_{p^r}) = #E(F_{p^r}) for every m and r [theoretical]. Exact F_p and
+F_{p^2} counts below verify the Frobenius formula for tiny fixtures:
+name        t  #E(Fp)=n  #E(Fp2) formula   #E(Fp2) direct  #E(Fp3) formula
+E11_13     -1        13              143              143             1300
+E17_11      7        11              275              275             4928
+E23_31     -7        31              527              527            12028
+T101       -5       107            10379 skipped(direct p>23)          1028912
+T211      -15       227            44719 skipped(direct p>23)          9387812
+All graphs of all lifts have identical rational point counts over every F_{p^r};
+point counts cannot see m. Only the embedding/class (quadratic in m) can.
+
+==============================================================================
+3. Low-degree divisors in |aF1+bF2| through (G,Q): all targets fit
+==============================================================================
+Linear system L(aO) x L(bO) has dim h^0=a*b. For Q_k=[k]G, k=1..n-1 (Q!=O),
+eval row at (G,Q_k) has entries f_i(G)g_j(Q_k); exact rank over F_p:
+rank=1 for every k, so solution space dim h^0-1 and projective dimension h^0-2.
+For (1,1), h^0=1: the unique divisor is F1+F2, which contains (G,Q) iff Q=O
+(k=0); thus 1 target fits. For every a,b>=1 with a*b>=2, curves through (G,Q_k)
+exist for ALL k=1..n-1, plus k=0 (divisor aF1+bF2 contains (G,O)), so all n fit.
+Plane-cubic bidegree (1,1) over |3O| is our (a,b)=(3,3): h^0=9, proj dim 7.
+
+--- E11_13: p=11, n=13 ---
+  (a,b)   h0  rank set(k!=0) sol_dim proj_dim        #curves thru pt #k!=0 fit #all k fit
+ (1, 1)    1             [1]       0       -1                      0         0          1
+ (1, 2)    2             [1]       1        0                      1        12         13
+ (2, 1)    2             [1]       1        0                      1        12         13
+ (2, 2)    4             [1]       3        2                    133        12         13
+ (2, 3)    6             [1]       5        4                  16105        12         13
+ (3, 2)    6             [1]       5        4                  16105        12         13
+ (3, 3)    9             [1]       8        7               21435888        12         13
+ (4, 4)   16             [1]      15       14        417724816941565        12         13
+
+--- E17_11: p=17, n=11 ---
+  (a,b)   h0  rank set(k!=0) sol_dim proj_dim        #curves thru pt #k!=0 fit #all k fit
+ (1, 1)    1             [1]       0       -1                      0         0          1
+ (1, 2)    2             [1]       1        0                      1        10         11
+ (2, 1)    2             [1]       1        0                      1        10         11
+ (2, 2)    4             [1]       3        2                    307        10         11
+ (2, 3)    6             [1]       5        4                  88741        10         11
+ (3, 2)    6             [1]       5        4                  88741        10         11
+ (3, 3)    9             [1]       8        7              435984840        10         11
+ (4, 4)   16             [1]      15       14     178901440719363487        10         11
+
+--- E23_31: p=23, n=31 ---
+  (a,b)   h0  rank set(k!=0) sol_dim proj_dim        #curves thru pt #k!=0 fit #all k fit
+ (1, 1)    1             [1]       0       -1                      0         0          1
+ (1, 2)    2             [1]       1        0                      1        30         31
+ (2, 1)    2             [1]       1        0                      1        30         31
+ (2, 2)    4             [1]       3        2                    553        30         31
+ (2, 3)    6             [1]       5        4                 292561        30         31
+ (3, 2)    6             [1]       5        4                 292561        30         31
+ (3, 3)    9             [1]       8        7             3559590240        30         31
+ (4, 4)   16             [1]      15       14   12119783430199602073        30         31
+
+--- T101: p=101, n=107 ---
+  (a,b)   h0  rank set(k!=0) sol_dim proj_dim        #curves thru pt #k!=0 fit #all k fit
+ (1, 1)    1             [1]       0       -1                      0         0          1
+ (1, 2)    2             [1]       1        0                      1       106        107
+ (2, 1)    2             [1]       1        0                      1       106        107
+ (2, 2)    4             [1]       3        2                  10303       106        107
+ (2, 3)    6             [1]       5        4              105101005       106        107
+ (3, 2)    6             [1]       5        4              105101005       106        107
+ (3, 3)    9             [1]       8        7        108285670562808       106        107
+ (4, 4)   16             [1]      15       14 11609689553699985351669560515       106        107
+
+--- T211: p=211, n=227 ---
+  (a,b)   h0  rank set(k!=0) sol_dim proj_dim        #curves thru pt #k!=0 fit #all k fit
+ (1, 1)    1             [1]       0       -1                      0         0          1
+ (1, 2)    2             [1]       1        0                      1       226        227
+ (2, 1)    2             [1]       1        0                      1       226        227
+ (2, 2)    4             [1]       3        2                  44733       226        227
+ (2, 3)    6             [1]       5        4             1991558105       226        227
+ (3, 2)    6             [1]       5        4             1991558105       226        227
+ (3, 3)    9             [1]       8        7      18708559420905488       226        227
+ (4, 4)   16             [1]      15       14 348351379512634183049620961282565       226        227
+
+Fiber rule [theoretical]: for C in |aF1+bF2| (class aF1+bF2), the intersection
+C cap ({G}xE) is a degree-b divisor in |bO| on E. If Q in it, b=1 forces
+Q=O or vertical-fiber containment; b=2 forces Q+(-Q) (only targets Q,-Q =>
+scalar candidates k and n-k); b>=3 leaves a variable residual divisor.
+Explicit horizontal sections through (G,Q) and their rational fibers over P=G:
+(label-aware k lists use the exhaustive orbit table; the curve yields target
+ POINTS, and converting a target point to its scalar is ECDLP -- true k appears
+ in the list only because the diagnostic already has scalar labels.)
+name       class        section deg b #F_p fiber         candidate k labels (incl true k)
+E11_13    (1, 2)          x2-xQ     2          2                                   [4, 9]
+E11_13    (2, 2)          x2-xQ     2          2                                   [4, 9]
+E11_13    (2, 3)          y2-yQ     3          3                                [2, 4, 7]
+E11_13    (3, 3)          y2-yQ     3          3                                [2, 4, 7]
+E17_11    (1, 2)          x2-xQ     2          2                                   [4, 7]
+E17_11    (2, 2)          x2-xQ     2          2                                   [4, 7]
+E17_11    (2, 3)          y2-yQ     3          1                                      [4]
+E17_11    (3, 3)          y2-yQ     3          1                                      [4]
+E23_31    (1, 2)          x2-xQ     2          2                                  [4, 27]
+E23_31    (2, 2)          x2-xQ     2          2                                  [4, 27]
+E23_31    (2, 3)          y2-yQ     3          2                                  [4, 29]
+E23_31    (3, 3)          y2-yQ     3          2                                  [4, 29]
+T101      (1, 2)          x2-xQ     2          2                                 [37, 70]
+T101      (2, 2)          x2-xQ     2          2                                 [37, 70]
+T101      (2, 3)          y2-yQ     3          1                                     [37]
+T101      (3, 3)          y2-yQ     3          1                                     [37]
+T211      (1, 2)          x2-xQ     2          2                                [73, 154]
+T211      (2, 2)          x2-xQ     2          2                                [73, 154]
+T211      (2, 3)          y2-yQ     3          3                           [73, 163, 218]
+T211      (3, 3)          y2-yQ     3          3                           [73, 163, 218]
+For b=2 the fiber labels are exactly {k_tgt, n-k_tgt} (both listed above).
+For b=3 the rational fiber is the set of F_p points with y=y_Q: 1 or 3 points;
+when it is 1, the only point is Q itself, so label-aware k-count is 1, but the
+curve has revealed only the already-known point Q, not its discrete log.
+
+==============================================================================
+4. A low-degree curve C through (G,Q) intersects Gamma_k: rational vs algebraic
+==============================================================================
+C = section 1(x)(x2-xQ) in H^0(O(2O) x O(2O)), class 2F1+2F2, whose zero
+divisor is 2F1 + E x {Q} + E x {-Q} (support F1 union two horizontal fibers).
+Its fiber over G is Q+(-Q) as a degree-2 divisor. Rational support intersection
+with Gamma_k: always (O,O) from F1, plus for k!=0 the two points
+  P = +-[k^{-1} k_tgt]G (since [k] is a bijection on E(F_p)).
+So rational support count is 3 for every k!=0 and 1 for k=0 (only (O,O)).
+Algebraic intersection with Gamma_m is C.Gamma_m = 2*1+2*m^2 = 2+2m^2.
+name         n k_tgt   rat support k=1..n-1  rat k=0  alg C.Gamma_k_tgt
+E11_13      13     4                    [3]        1                 34
+E17_11      11     4                    [3]        1                 34
+E23_31      31     4                    [3]        1                 34
+T101       107    37                    [3]        1               2740
+T211       227    73                    [3]        1              10660
+Every distinct nonzero target has the same rational support intersection count 3
+with this fixed C; the algebraic intersection 2+2m^2 is quadratic in m and
+invisible from rational points without enumerating the graph/non-rational torsion.
+
+==============================================================================
+5. Curves containing Gamma_m and low-degree graph detection controls
+==============================================================================
+Corrected containment criterion [theoretical; repaired after audit]:
+If D effective of class aF1+bF2 contains Gamma_m (m>=1), write
+  x = a-m^2 = R.F2,  y = b-1 = R.F1,  R = D-Gamma_m = (x+m, y+m, -m).
+Then R^2 = 2(xy-m^2) and R.Gamma_l = x + y l^2 + 2 m l.
+R effective => nef => x>=0, y>=0, R^2>=0 => x,y>=1 and xy>=m^2; i.e.
+  a >= m^2+1,  b >= 2,  (a-m^2)(b-1) >= m^2.
+Conversely xy>m^2 => R^2>0, R.(F1+F2)=x+y>0 => R ample, h^0(R)=xy-m^2>0,
+so D=Gamma_m+R is effective. Boundary xy=m^2: some classes effective
+(e.g. (x,y)=(m^2,1) gives R=Gamma_{-m}; (m,m) gives R=m Gamma_{-1}).
+Minimum h^0 survives: ab=(m^2+x)(y+1)>=4m^2 with equality iff (x,y)=(m^2,1),
+uniquely (a,b)=(2m^2,2), D=Gamma_m union Gamma_{-m}, h^0=4m^2, x(Q)=x([m]P).
+But (2m^2,2) is NOT the unique minimum class: m=2 counterexamples
+(5,5),(5,6),(6,3),(7,3) contain Gamma_2 despite a<8; m=3 (10,10),(10,11),
+(12,4) contain Gamma_3 despite a<18; min a is m^2+1 at (m^2+1,m^2+2),
+min a+b is (m+1)^2 at (m^2+m,m+1). Containment requires m<=sqrt(a-1) and
+b>=1+m^2/(a-m^2), not m<=sqrt(a/2). Overall barrier: a>=m^2+1, h^0>=4m^2.
+
+Exact evaluation ranks of |aF1+bF2| on graph point sets S (P!=O rows, n-1 rows).
+Rank < h0 means a nonzero curve in |aF1+bF2| vanishes on S.
+Controls: actual graphs of small k (planted low-degree graphs), generic k, and
+5 deterministic random permutation graphs (seed fixed, fixtures with n>=31).
+
+Exact containment rank tests on counterexample classes and negative controls:
+Rows are the n-1 rational points of Gamma_k at k=m (P!=O). If rank<h0 and
+D.Gamma_m=a+b*m^2 < n-1 rows, Bezout forces every kernel curve to contain
+Gamma_m; the drop h0-rank equals h0(O(D-Gamma_m)) (xy-m^2 for ample R).
+--- E11_13: p=11, n=13, rows=12 ---
+ m   (a,b)   (x,y)   h0 D.Gm rank drop  R=(x+m,y+m,-m)  R^2 xy-m^2                note
+ 2  (5, 5)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 2  (5, 6)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 2  (6, 3)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 2  (7, 3)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 2  (5, 4)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (10, 10)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (10, 11)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (12, 4)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (10, 9)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+--- E17_11: p=17, n=11, rows=10 ---
+ m   (a,b)   (x,y)   h0 D.Gm rank drop  R=(x+m,y+m,-m)  R^2 xy-m^2                note
+ 2  (5, 5)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 2  (5, 6)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 2  (6, 3)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 2  (7, 3)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 2  (5, 4)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (10, 10)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (10, 11)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (12, 4)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (10, 9)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+--- E23_31: p=23, n=31, rows=30 ---
+ m   (a,b)   (x,y)   h0 D.Gm rank drop  R=(x+m,y+m,-m)  R^2 xy-m^2                note
+ 2  (5, 5)  (1, 4)   25   25   24    1        (3,6,-2)    0      0     boundary xy=m^2
+ 2  (5, 6)  (1, 5)   30   29   29    1        (3,7,-2)    2      1     ample R; xy>m^2
+ 2  (6, 3)  (2, 2)   18   18   16    2        (4,4,-2)    0      0     boundary xy=m^2
+ 2  (7, 3)  (3, 2)   21   19   19    2        (5,4,-2)    4      2     ample R; xy>m^2
+ 2  (5, 4)  (1, 3)   20   21   20    0        (3,5,-2)   -2     -1  xy<m^2: no contain
+ 3 (10, 10)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (10, 11)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (12, 4)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (10, 9)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+--- T101: p=101, n=107, rows=106 ---
+ m   (a,b)   (x,y)   h0 D.Gm rank drop  R=(x+m,y+m,-m)  R^2 xy-m^2                note
+ 2  (5, 5)  (1, 4)   25   25   24    1        (3,6,-2)    0      0     boundary xy=m^2
+ 2  (5, 6)  (1, 5)   30   29   29    1        (3,7,-2)    2      1     ample R; xy>m^2
+ 2  (6, 3)  (2, 2)   18   18   16    2        (4,4,-2)    0      0     boundary xy=m^2
+ 2  (7, 3)  (3, 2)   21   19   19    2        (5,4,-2)    4      2     ample R; xy>m^2
+ 2  (5, 4)  (1, 3)   20   21   20    0        (3,5,-2)   -2     -1  xy<m^2: no contain
+ 3 (10, 10)  (1, 9)  100  100   99    1       (4,12,-3)    0      0     boundary xy=m^2
+ 3 (10, 11)  skipped (h0>rows, D.Gamma_m>=rows; uninformative for Bezout)
+ 3 (12, 4)  (3, 3)   48   48   45    3        (6,6,-3)    0      0     boundary xy=m^2
+ 3 (10, 9)  (1, 8)   90   91   90    0       (4,11,-3)   -2     -1  xy<m^2: no contain
+--- T211: p=211, n=227, rows=226 ---
+ m   (a,b)   (x,y)   h0 D.Gm rank drop  R=(x+m,y+m,-m)  R^2 xy-m^2                note
+ 2  (5, 5)  (1, 4)   25   25   24    1        (3,6,-2)    0      0     boundary xy=m^2
+ 2  (5, 6)  (1, 5)   30   29   29    1        (3,7,-2)    2      1     ample R; xy>m^2
+ 2  (6, 3)  (2, 2)   18   18   16    2        (4,4,-2)    0      0     boundary xy=m^2
+ 2  (7, 3)  (3, 2)   21   19   19    2        (5,4,-2)    4      2     ample R; xy>m^2
+ 2  (5, 4)  (1, 3)   20   21   20    0        (3,5,-2)   -2     -1  xy<m^2: no contain
+ 3 (10, 10)  (1, 9)  100  100   99    1       (4,12,-3)    0      0     boundary xy=m^2
+ 3 (10, 11) (1, 10)  110  109  109    1       (4,13,-3)    2      1     ample R; xy>m^2
+ 3 (12, 4)  (3, 3)   48   48   45    3        (6,6,-3)    0      0     boundary xy=m^2
+ 3 (10, 9)  (1, 8)   90   91   90    0       (4,11,-3)   -2     -1  xy<m^2: no contain
+Boxed evidence: (5,5) at k=2 has h0=25, rank=24, drop=1, residual R=(3,6,-2)
+with R^2=0 on E23_31/T101/T211; boundary (6,3) drop 2 = h0(O(2Gamma_{-1}))
+and (12,4) drop 3 = h0(O(3Gamma_{-1})); controls (5,4),(10,9) (xy<m^2) full.
+--- E11_13: n=13 < 31, rank-control section skipped (rows=12 too few for multi-class comparison; not part of the 5/5 random-permutation claim) ---
+--- E17_11: n=11 < 31, rank-control section skipped (rows=10 too few for multi-class comparison; not part of the 5/5 random-permutation claim) ---
+--- E23_31: p=23, n=31, rows=30 ---
+  skipped classes (h0 > rows, rank<=rows always uninformative): [(18, 2)]
+  (a,b)  h0 rows |                        k values with rank<h0 (detected) | full-rank k count
+ (2, 2)   4   30 |                                       [(1, 3), (30, 3)] |                28
+ (2, 3)   6   30 |                                       [(1, 5), (30, 5)] |                28
+ (3, 3)   9   30 |                                       [(1, 6), (30, 6)] |                28
+ (2, 4)   8   30 |                                       [(1, 6), (30, 6)] |                28
+ (8, 2)  16   30 |                  [(1, 10), (2, 15), (29, 15), (30, 10)] |                26
+Random permutation graph controls (5 permutations, seed fixed):
+   (2, 2): h0=  4, ranks=[4, 4, 4, 4, 4], full_rank=5/5
+   (2, 3): h0=  6, ranks=[6, 6, 6, 6, 6], full_rank=5/5
+   (3, 3): h0=  9, ranks=[9, 9, 9, 9, 9], full_rank=5/5
+   (2, 4): h0=  8, ranks=[8, 8, 8, 8, 8], full_rank=5/5
+   (8, 2): h0= 16, ranks=[16, 16, 16, 16, 16], full_rank=5/5
+  Interpretation: planted low-degree graphs drop rank: Gamma_{+-1} in (2,2) (x1=x2); Gamma_{+-2} in (8,2) (x(Q)=x([2]P)).
+  These controls confirm containment of the planted graphs but do NOT prove
+  minimality of (8,2) or (18,2): see smaller-a counterexamples above.
+  Smaller |k| can also drop in larger classes (e.g. +-1 in (2,3)/(3,3)/(2,4)/
+  (8,2)); generic graphs and all random permutation graphs have full rank
+  (rank=h0) in every informative class. Random permutations: 5/5 only on
+  E23_31/T101/T211; E11_13/E17_11 skipped (n<31).
+
+--- T101: p=101, n=107, rows=106 ---
+  (a,b)  h0 rows |                        k values with rank<h0 (detected) | full-rank k count
+ (2, 2)   4  106 |                                      [(1, 3), (106, 3)] |                 7
+ (2, 3)   6  106 |                                      [(1, 5), (106, 5)] |                 7
+ (3, 3)   9  106 |                                      [(1, 6), (106, 6)] |                 7
+ (2, 4)   8  106 |                                      [(1, 6), (106, 6)] |                 7
+ (8, 2)  16  106 |                [(1, 10), (2, 15), (105, 15), (106, 10)] |                 5
+(18, 2)  36  106 | [(1, 20), (2, 26), (3, 35), (104, 35), (105, 26), (106, 20)] |                 3
+Random permutation graph controls (5 permutations, seed fixed):
+   (2, 2): h0=  4, ranks=[4, 4, 4, 4, 4], full_rank=5/5
+   (2, 3): h0=  6, ranks=[6, 6, 6, 6, 6], full_rank=5/5
+   (3, 3): h0=  9, ranks=[9, 9, 9, 9, 9], full_rank=5/5
+   (2, 4): h0=  8, ranks=[8, 8, 8, 8, 8], full_rank=5/5
+   (8, 2): h0= 16, ranks=[16, 16, 16, 16, 16], full_rank=5/5
+  (18, 2): h0= 36, ranks=[36, 36, 36, 36, 36], full_rank=5/5
+  Interpretation: planted low-degree graphs drop rank: Gamma_{+-1} in (2,2) (x1=x2); Gamma_{+-2} in (8,2) (x(Q)=x([2]P)); Gamma_{+-3} in (18,2).
+  These controls confirm containment of the planted graphs but do NOT prove
+  minimality of (8,2) or (18,2): see smaller-a counterexamples above.
+  Smaller |k| can also drop in larger classes (e.g. +-1 in (2,3)/(3,3)/(2,4)/
+  (8,2)); generic graphs and all random permutation graphs have full rank
+  (rank=h0) in every informative class. Random permutations: 5/5 only on
+  E23_31/T101/T211; E11_13/E17_11 skipped (n<31).
+
+--- T211: p=211, n=227, rows=226 ---
+  (a,b)  h0 rows |                        k values with rank<h0 (detected) | full-rank k count
+ (2, 2)   4  226 |                                      [(1, 3), (226, 3)] |                 7
+ (2, 3)   6  226 |                                      [(1, 5), (226, 5)] |                 7
+ (3, 3)   9  226 |                                      [(1, 6), (226, 6)] |                 7
+ (2, 4)   8  226 |                                      [(1, 6), (226, 6)] |                 7
+ (8, 2)  16  226 |                [(1, 10), (2, 15), (225, 15), (226, 10)] |                 5
+(18, 2)  36  226 | [(1, 20), (2, 26), (3, 35), (224, 35), (225, 26), (226, 20)] |                 3
+Random permutation graph controls (5 permutations, seed fixed):
+   (2, 2): h0=  4, ranks=[4, 4, 4, 4, 4], full_rank=5/5
+   (2, 3): h0=  6, ranks=[6, 6, 6, 6, 6], full_rank=5/5
+   (3, 3): h0=  9, ranks=[9, 9, 9, 9, 9], full_rank=5/5
+   (2, 4): h0=  8, ranks=[8, 8, 8, 8, 8], full_rank=5/5
+   (8, 2): h0= 16, ranks=[16, 16, 16, 16, 16], full_rank=5/5
+  (18, 2): h0= 36, ranks=[36, 36, 36, 36, 36], full_rank=5/5
+  Interpretation: planted low-degree graphs drop rank: Gamma_{+-1} in (2,2) (x1=x2); Gamma_{+-2} in (8,2) (x(Q)=x([2]P)); Gamma_{+-3} in (18,2).
+  These controls confirm containment of the planted graphs but do NOT prove
+  minimality of (8,2) or (18,2): see smaller-a counterexamples above.
+  Smaller |k| can also drop in larger classes (e.g. +-1 in (2,3)/(3,3)/(2,4)/
+  (8,2)); generic graphs and all random permutation graphs have full rank
+  (rank=h0) in every informative class. Random permutations: 5/5 only on
+  E23_31/T101/T211; E11_13/E17_11 skipped (n<31).
+
+
+==============================================================================
+6. Hecke correspondences: degree/class data unrelated to secret scalar k
+==============================================================================
+The standard modular Hecke correspondence T_l lives on a modular curve /
+universal elliptic curve, NOT inside E x E, and cannot be assigned a class in W
+(on a modular curve C x C of genus g>1, Delta^2=2-2g != 0). For prime l its
+bidegree is (l+1,l+1); l=1 is the identity (bidegree (1,1)); composite l have
+degree sigma_1(l)=sum_{d|l} d (not l+1). Separately, a product-type divisor in
+E x E of bidegree (d,d) has class d(F1+F2), h^0=d^2; it is k-blind and
+unrelated to T_l. Fixed isogeny graphs Gamma_phi of degree l (phi in End(E),
+e.g. Frobenius pi of degree p) have k-independent classes; ordinary E/F_p is
+already CM over Fbar_p, with NS(E x E) rank 4 (W rank 3). Matching Gamma_m
+projection degree m^2 needs d~m^2 or deg(phi)~m^2, hence Theta(m^2) data.
+   l sigma1(l)  T_l bidegree  prod-type E x E class   h0=d^2             status
+   1         1        (1, 1)              (1, 1, 0)        1     identity (1,1)
+   2         3        (3, 3)              (3, 3, 0)        9         prime: l+1
+   3         4        (4, 4)              (4, 4, 0)       16         prime: l+1
+   5         6        (6, 6)              (6, 6, 0)       36         prime: l+1
+  10        18      (18, 18)            (18, 18, 0)      324  composite: sigma1
+ 100       217    (217, 217)          (217, 217, 0)    47089  composite: sigma1
+For comparison, Gamma_m has projection degrees (1,m^2) and class
+(m(m-1),1-m,m); matching its second projection degree in a product-type class
+needs d~m^2 (for prime l, l+1~m^2). At T101 k=37: m^2=1369, d~1370 has
+product-type h0~1.88e6. At T211 k=73: m^2=5329, d~5330 has h0~2.84e7.
+
+==============================================================================
+7. Cost accounting and stopping summary [theoretical/formulas]
+==============================================================================
+- Fixed low-degree curve through (G,Q): evaluation linear algebra O(a*b) field
+  ops; solving for one kernel vector O(a*b); factoring the degree-b fiber
+  polynomial over F_p costs poly(b,log p) (or O(b) point tests if points known).
+  It returns <=b target POINTS, not scalar k; converting them to k requires ECDLP.
+- (1,1): no curve through (G,Q) unless Q=O.  (a,b) with ab>=2: all n target
+  scalars fit; family size (p^{ab-1}-1)/(p-1) grows with p (huge for ab>=4).
+- Graph class/divisor data: [Gamma_m] has coefficients (m(m-1),1-m,m), degree
+  L.Gamma_m=3(1+m^2), x o [m]:E->P^1 degree 2m^2 (Lattes x-line degree m^2);
+  division polynomial/Lattes equation size Theta(m^2). Balanced worst m~n/2
+  gives Theta(n^2) coefficients.
+- Product-type D~aF1+bF2 containing Gamma_m requires (a-m^2)(b-1)>=m^2,
+  a>=m^2+1, b>=2; minimum h0=4m^2 uniquely at (2m^2,2) (Gamma_m union Gamma_-m),
+  but smaller-a classes exist, e.g. (m^2+1,m^2+2). Data/degree Theta(m^2);
+  fixed low-degree a=O(1) detects only m<=sqrt(a-1)=O(1) (BSGS regime).
+- Full graph enumeration: n point additions + O(n) memory, equivalent to the
+  full orbit table/preprocessing; excluded (Omega(n), no n^{1/3} or better).
+- Modular Hecke T_l (not in E x E) costs poly(l) but is k-independent; product-
+  type class d(F1+F2) matching m^2 costs d~m^2, h0~m^4. Intersection number
+  D.Gamma_m=quadratic(m) is not observable from rational points (distinct graphs
+  meet rationally only at O).
+STOPPING RULE TRIGGERED: low-degree data through (G,Q) gives only generic linear
+conditions (all targets fit) and fiber candidate points (<=b; scalar conversion
+is ECDLP); actual k-dependence requires full graph/high-degree ~m^2 data.
+No O(n^(1/3)), sub-rho, or practical ECDLP claim is made.
+
+Internal runtime: 0.974 s (deterministic output; Python 3.13.14)

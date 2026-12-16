@@ -1,0 +1,277 @@
+determinantal_summation_toy.py
+Exact finite-field study of D_Q(s)=det(A_Q+sum_i s_i u_i v_i^T), Priority 6
+Command: python determinantal_summation_toy.py
+Python: 3.13.14
+No existing workspace files modified; deterministic (timing line excepted).
+
+Fixtures (all targets k=0..n-1, b=ceil(log2 n)<=5, m=public feature bits):
+name     kind   n   b   m    2^m   parameters                  
+E11_11   curve  11  4   5    32    p=11 a=1 b=5 G=(0,4)        
+E11_13   curve  13  4   5    32    p=11 a=1 b=6 G=(2,4)        
+E11_17   curve  17  5   5    32    p=11 a=2 b=4 G=(0,2)        
+E13_19   curve  19  5   5    32    p=13 a=4 b=1 G=(0,1)        
+E17_23   curve  23  5   6    64    p=17 a=3 b=5 G=(1,3)        
+E23_29   curve  29  5   6    64    p=23 a=1 b=4 G=(0,2)        
+E23_31   curve  31  5   6    64    p=23 a=5 b=1 G=(0,1)        
+T11      table  11  4   4    16    explicit Z/11, fixed shuffled public labels
+T13      table  13  4   4    16    explicit Z/13, fixed shuffled public labels
+T17      table  17  5   5    32    explicit Z/17, fixed shuffled public labels
+T19      table  19  5   5    32    explicit Z/19, fixed shuffled public labels
+T23      table  23  5   5    32    explicit Z/23, fixed shuffled public labels
+T29      table  29  5   5    32    explicit Z/29, fixed shuffled public labels
+T31      table  31  5   5    32    explicit Z/31, fixed shuffled public labels
+Curve public features: x bits (width ceil(log2 p), O encoded as x=p) plus y parity;
+injective on every fixture (checked).  Table features: bits of public relabeling.
+
+==============================================================================
+SECTION 1: universal identities, prefix recovery, degree lower bound
+==============================================================================
+Boolean cube size per target = 2^b; targets = all n elements of each group.
+delta_k(s)=1 iff s=k (bits little-endian); invalid scalars s>=n are zeros.
+
+fixture  n   kind   b    m    2^b    sum=1    prefix   rankY   
+E11_11   11  curve  4    5    16     yes      yes      11      
+E11_13   13  curve  4    5    16     yes      yes      13      
+E11_17   17  curve  5    5    32     yes      yes      17      
+E13_19   19  curve  5    5    32     yes      yes      19      
+E17_23   23  curve  5    6    32     yes      yes      23      
+E23_29   29  curve  5    6    32     yes      yes      29      
+E23_31   31  curve  5    6    32     yes      yes      31      
+T11      11  table  4    4    16     yes      yes      11      
+T13      13  table  4    4    16     yes      yes      13      
+T17      17  table  5    5    32     yes      yes      17      
+T19      19  table  5    5    32     yes      yes      19      
+T23      23  table  5    5    32     yes      yes      23      
+T29      29  table  5    5    32     yes      yes      29      
+T31      31  table  5    5    32     yes      yes      31      
+
+Totals: 286 fixture-target indicator checks; 286/286 exact prefix recoveries;
+all Mobius coefficient tables equal c_S=1[ones(k) subset S];
+data matrix rank = n and coefficient matrix rank = n on every fixture.
+
+------------------------------------------------------------------------------
+Degree / dimension lower bound D>=b for a single unique preimage
+------------------------------------------------------------------------------
+exhaustive pencils b=2,D=1 over F2: 32 pencils, nonzero top coefficient: 0
+exhaustive pencils b=3,D=2 over F2: 65536 pencils, nonzero top coefficient: 0
+random pencils with D=b-1, b=3..5, q=2,3: 180 trials, nonzero top coefficient: 0
+Consequence: deg_s det(...) <= min(b,D); delta_k has degree b and top coeff 1,
+so D>=b is necessary for exact singleton recovery.  Note b=O(log n)=n^{o(1)},
+hence D>=b is fully compatible with D<=n^{1/9+o(1)}; dimension alone is not
+the obstruction.  Trivial diagonal D=b attains it target-specifically.
+
+==============================================================================
+SECTION 2: determinant lemma, singular bases, principal-minor identities
+==============================================================================
+q=2 singular rank-1-lifted example: A=[[1,1],[1,1]], det(A)=0, rank(A)=1,
+   u=v=(1,0)^T -> det(A+uv^T)=1, v^T adj(A) u=1; det(A)det(...) form: undefined (A singular); product form would give 0
+q=3 singular rank-1-lifted example: A=[[1,1],[1,1]], det(A)=0, rank(A)=1,
+   u=v=(1,0)^T -> det(A+uv^T)=1, v^T adj(A) u=1; det(A)det(...) form: undefined (A singular); product form would give 0
+singular no-lift (q=2): det(A+uv^T)=0 with u=v=(1,1)^T; rank before/after=1/0
+singular rank-3 base diag(1,0,0), q=2: det after 1 update=0, after 2=1, ranks=1,2,3
+invertible-base lemma det(A+USV^T)=det(A)det(I+S V^T A^-1 U):
+   1344 evaluations over q=2,3, b=2..4, D=3..5; mismatches=0
+top-coefficient formula det(A)det(V^T A^-1 U): 144 checks; mismatches=0
+cases with top coefficient 0 but D(s) nonzero at some Boolean s: 94
+singular-base coefficient identity via inclusion-exclusion: 144 random checks; mismatches=0
+strictly singular random base pencils tested: 144; all coefficients handled by direct determinants
+principal-minor coefficient check q=3,b=3: c_S=det(A)det(M[S,S]); 8 checks, mismatches=0
+diagonal D=b pencil over all k in F2^4, all prefixes p of length t=0..4:
+   nonzero targets with singular root A_Q: 15/15
+   prefix nodes with invertible conditioned base A_Q(p): 31/496
+   along true-prefix branches of each k, invertible nodes: 31/80 (only after all 1-bits fixed)
+
+==============================================================================
+SECTION 3: positive controls and disallowed known-k diagnostic
+==============================================================================
+DIAGNOSTIC (explicitly disallowed as evidence): trivial diagonal D=b pencil
+  A=diag(1-k_i), u_i=v_i=e_i; verified 286 target pencils, 8384 (target,s) values, mismatches=0
+  Its coefficients are functions of the hidden k; it is not a public family.
+PLANTED single matrix pencil over F2 (b=4,D=4,k*=11): non-diagonal A=True, non-identity U/V=True,
+  direct determinant equals delta_k* on all 16 s: True; prefix recovers 11
+  A singular (k* nonzero): True; rank(A)=1; top coeff=1
+PLANTED single matrix pencil over F3 (b=4,D=4,k*=7): direct det=delta on all 16 s: True; prefix recovers 7
+  det(A)=0, rank(A)=1, top coefficient=2 (expected (-1)^(b-popcount(k))=2 mod 3)
+PLANTED public family, synthetic n=13, b=4, D=4, fixed non-diagonal updates:
+  target labels z_t deliberately equal planted k_t bits (NOT an elliptic construction).
+  all 208 (target,s) determinant values match delta_k: mismatches=0; prefix recovery 13/13
+PLANTED shared-low-rank target-update control: r=b=4, n=13, A_Q=I+sum_j z_j e_j e_j^T,
+  fixed rank-one variable updates e_i e_i^T: 208 values mismatches=0; recovery 13/13
+
+==============================================================================
+SECTION 4: random matrix family negative control
+==============================================================================
+F2 random global affine-entry family on E11_13 (n=13,b=4,m=5,D=4):
+  seeds=30, each fixed random invertible U,V; A(z) affine with global random coefficients
+  exact target matches (all 16 s): 3/390; per-(target,s) match rate=0.6554
+  (target where prefix count recovers k) max per seed=3/13; seeds recovering all targets=0/30
+F3 random global affine-entry family on E11_13: seeds=8, exact target matches=0/104,
+  per-(target,s) match rate=0.4014; max prefix successes per seed=2/13; full seeds=0/8
+
+==============================================================================
+SECTION 5: candidate public families -- exact simultaneous tests
+==============================================================================
+All tests use all n targets of each fixture simultaneously with global
+coefficients; no target-specific coefficients are allowed.
+
+------------------------------------------------------------------------------
+5A. Affine / bounded-degree target dependence (D=b normal form / diagonal)
+------------------------------------------------------------------------------
+- For D=b with fixed invertible U,V, writing C_Q=V^{-1}A_Q U^{-T} gives
+  D_Q(s)=det(diag(s)+C_Q); coefficient of s_[b]\{i} is C_Q[i,i]=1-k_i.
+  Thus each k_i must lie in the public entry class of C_Q.  Same for diagonal A_Q.
+- In the table, 'affine bits' counts scalar bits exactly affine in z; 'minErr' is
+  exact minimum total bit mismatches over all 2^(m+1) affine coefficient choices.
+
+fixture  b     m     F1/rank affBits  minErr     minDegAll    vacuous@d 
+E11_11   4     5     6/6     2/4      4          2*           no(rank=10)
+E11_13   4     5     6/6     0/4      8          3*           yes(rank=13)
+E11_17   5     5     6/6     0/5      12         3*           yes(rank=17)
+E13_19   5     5     6/6     1/5      15         3*           yes(rank=19)
+E17_23   5     6     7/7     0/5      19         3*           yes(rank=23)
+E23_29   5     6     7/7     0/5      31         3*           yes(rank=29)
+E23_31   5     6     7/7     0/5      32         3*           no(rank=30)
+T11      4     4     5/5     0/4      8          3*           yes(rank=11)
+T13      4     4     5/5     0/4      13         3*           yes(rank=13)
+T17      5     5     6/6     0/5      18         4*           yes(rank=17)
+T19      5     5     6/6     0/5      22         4*           yes(rank=19)
+T23      5     5     6/6     0/5      30         4*           yes(rank=23)
+T29      5     5     6/6     0/5      44         4*           yes(rank=29)
+T31      5     5     6/6     0/5      49         4            yes(rank=31)
+  minDegAll* means at least one bit needs less than dall; all values exact.
+  Rank of the degree-d feature matrix on the n target points reaching n makes
+  the corresponding degree test interpolation-vacuous (it has rank n).
+
+Best affine diagonal family: direct determinant verification on all fixtures
+fixture  minErr   exactTargets     recovery       valueMatches
+E11_11   4        8/11             8/11           170         
+E11_13   8        6/13             6/13           194         
+E11_17   12       8/17             8/17           526         
+E13_19   15       7/19             7/19           584         
+E17_23   19       9/23             9/23           708         
+E23_29   31       9/29             9/29           888         
+E23_31   32       10/31            10/31          950         
+T11      8        5/11             5/11           164         
+T13      13       3/13             3/13           188         
+T17      18       7/17             7/17           524         
+T19      22       4/19             4/19           578         
+T23      30       5/23             5/23           700         
+T29      44       4/29             4/29           878         
+T31      49       4/31             4/31           938         
+
+Direct determinant verification of simultaneous diagonal fits at minimal degree:
+  E11_11   d=2 F_d=16 rank=10/11 vacuous=no: direct det mismatches=0, recovery=11/11
+  E11_13   d=3 F_d=26 rank=13/13 vacuous=YES: direct det mismatches=0, recovery=13/13
+  E11_17   d=3 F_d=26 rank=17/17 vacuous=YES: direct det mismatches=0, recovery=17/17
+  E13_19   d=3 F_d=26 rank=19/19 vacuous=YES: direct det mismatches=0, recovery=19/19
+  E17_23   d=3 F_d=42 rank=23/23 vacuous=YES: direct det mismatches=0, recovery=23/23
+  E23_29   d=3 F_d=42 rank=29/29 vacuous=YES: direct det mismatches=0, recovery=29/29
+  E23_31   d=3 F_d=42 rank=30/31 vacuous=no: direct det mismatches=0, recovery=31/31
+  T11      d=3 F_d=15 rank=11/11 vacuous=YES: direct det mismatches=0, recovery=11/11
+  T13      d=3 F_d=15 rank=13/13 vacuous=YES: direct det mismatches=0, recovery=13/13
+  T17      d=4 F_d=31 rank=17/17 vacuous=YES: direct det mismatches=0, recovery=17/17
+  T19      d=4 F_d=31 rank=19/19 vacuous=YES: direct det mismatches=0, recovery=19/19
+  T23      d=4 F_d=31 rank=23/23 vacuous=YES: direct det mismatches=0, recovery=23/23
+  T29      d=4 F_d=31 rank=29/29 vacuous=YES: direct det mismatches=0, recovery=29/29
+  T31      d=4 F_d=31 rank=31/31 vacuous=YES: direct det mismatches=0, recovery=31/31
+  (Every displayed fit solves linear equations built from ALL scalar labels k_t.
+   Most are interpolation-vacuous (rank=n); even rank<n cases use O(n) known
+   labels/features F_d>n at tiny b.  NOT a public or sublinear construction.)
+
+------------------------------------------------------------------------------
+5B. Shared low-rank target updates
+------------------------------------------------------------------------------
+Model: A_Q=A_0+sum_{j=1}^r g_j(Q) a_j b_j^T, fixed global a_j,b_j and public g_j.
+For fixed s, det(B_s+sum_j g_j a_j b_j^T) is multilinear in the r scalars g_j,
+so {D_Q(s)}_s spans at most 2^r functions of Q.  Data rank is n, hence 2^r>=n.
+
+fixture  b    n      dataRank   min_r_bound  maxRank_pubbits  min_r_pubbits 
+E11_11   4    11     11         4            r1:2,r2:4,r3:8,r4:11,r5:11 4             
+E11_13   4    13     13         4            r1:2,r2:4,r3:8,r4:11,r5:13 5             
+E11_17   5    17     17         5            r1:2,r2:4,r3:8,r4:13,r5:17 5             
+E13_19   5    19     19         5            r1:2,r2:4,r3:8,r4:15,r5:19 5             
+E17_23   5    23     23         5            r1:2,r2:4,r3:8,r4:16,r5:22,r6:23 6             
+E23_29   5    29     29         5            r1:2,r2:4,r3:8,r4:16,r5:26,r6:29 6             
+E23_31   5    31     31         5            r1:2,r2:4,r3:8,r4:16,r5:29,r6:31 6             
+T11      4    11     11         4            r1:2,r2:4,r3:8,r4:11 4             
+T13      4    13     13         4            r1:2,r2:4,r3:8,r4:13 4             
+T17      5    17     17         5            r1:2,r2:4,r3:8,r4:16,r5:17 5             
+T19      5    19     19         5            r1:2,r2:4,r3:8,r4:16,r5:19 5             
+T23      5    23     23         5            r1:2,r2:4,r3:8,r4:16,r5:23 5             
+T29      5    29     29         5            r1:2,r2:4,r3:8,r4:16,r5:29 5             
+T31      5    31     31         5            r1:2,r2:4,r3:8,r4:16,r5:31 5             
+  min_r_bound=ceil(log2 n)=b for every fixture (2^(b-1)<n<=2^b).
+  maxRank_pubbits: max distinct r-bit coordinate patterns over all subsets of r bits.
+  At r=min_r_pubbits the universal dimension bound is met; actual matrix/update
+  realization is nonlinear and NOT claimed to exist.  For r<b impossible.
+
+------------------------------------------------------------------------------
+5C. Small arithmetic-circuit entries (AND/XOR straight-line circuits)
+------------------------------------------------------------------------------
+Forced diagonal entries in D=b normal form are 1-k_i as Boolean functions of z.
+We enumerate exactly all functions computable by straight-line circuits with
+<=3 gates over {AND,XOR} from input bits and constants, for m=4,5,6.
+
+  m=4: |F0|=6 |F1|=22 |F2|=78 |F3|=294 (sets of functions computable by <=s gates)
+  m=5: |F0|=7 |F1|=32 |F2|=152 |F3|=802 (sets of functions computable by <=s gates)
+  m=6: |F0|=8 |F1|=44 |F2|=264 |F3|=1804 (sets of functions computable by <=s gates)
+
+fixture  m     minCircuit_per_bit     maxMin       matches@max  2^n       
+E11_11   5     2,>3,1,>3              >3           1            2048      
+E11_13   5     3,3,>3,>3              >3           2            8192      
+E11_17   5     >3,>3,>3,>3,>3         >3           0            131072    
+E13_19   5     >3,3,>3,>3,>3          >3           1            524288    
+E17_23   6     >3,>3,>3,>3,>3         >3           0            8388608   
+E23_29   6     >3,>3,>3,>3,>3         >3           0            536870912 
+E23_31   6     >3,>3,>3,>3,>3         >3           0            2147483648
+T11      4     >3,>3,>3,3             >3           1            2048      
+T13      4     >3,>3,>3,>3            >3           0            8192      
+T17      5     >3,>3,>3,>3,>3         >3           0            131072    
+T19      5     >3,>3,>3,>3,>3         >3           0            524288    
+T23      5     >3,>3,>3,>3,>3         >3           0            8388608   
+T29      5     >3,>3,>3,>3,>3         >3           0            536870912 
+T31      5     >3,>3,>3,>3,>3         >3           0            2147483648
+  matches@max = max number of distinct <=S-gate functions matching a scalar bit;
+  large counts or S=3 on n=11/13 indicate finite-target overfitting, not structure.
+
+==============================================================================
+SECTION 6: principal-minor constraints across targets
+==============================================================================
+For invertible A_Q and M_Q=V^T A_Q^{-1} U:
+  c_S(Q)=[prod_{i in S}s_i]D_Q(s)=det(A_Q) det(M_Q[S,S]).
+For delta_k: c_S=1[ones(k) subset S]; c_empty=det(A_Q)=1 iff k=0.
+Hence every nonzero target has singular root A_Q.  For D=b with fixed invertible
+U,V, C_Q=V^{-1}A_Q U^{-T} has all principal minors prescribed: det C_Q[T,T]=1[T&k=0].
+In particular C_Q[i,i]=1-k_i (the cross-target diagonal constraint).
+
+b=3 exhaustive 512 matrices over F2: distinct principal-minor patterns=120
+  target patterns realizable: 8/8 (unrealizable=0)
+b=4 exhaustive 65536 matrices over F2: distinct principal-minor patterns=11904
+  target patterns realizable: 16/16 (unrealizable=0)
+  b=4 solution counts C for each k=0..15: 0:543 1:543 2:543 3:543 4:543 5:543 6:543 7:543 8:543 9:543 10:543 11:543 12:543 13:543 14:543 15:543
+  diagonal entries forced C_ii=1-k_i for all k: True
+
+Cross-target conclusion: every individual target k has a nonempty set of C_Q
+(e.g. diagonal C_Q=diag(1-k_i) always works), but the diagonal principal-minor
+entries C_Q[i,i]=1-k_i vary across targets and are exactly the scalar bits.
+A single public family must compute these diagonal principal minors from public
+target data; Section 5A/5C tests whether affine, low-degree or <=3-gate formulas
+can do so, and Section 5B bounds shared target-update dimension.
+
+==============================================================================
+SECTION 7: cost / stopping summary (analytic, from Codex Sec.3 and Priority 6)
+==============================================================================
+Cost T = C_family + C_instantiate + O(b D^3), memory O(D^2) dense.
+Affordable dense dimension: D <= n^(1/9+o(1)); if rank-one fails on r bits
+enumerated externally, T = C + O(2^r b D^3), requiring r <= b/3+o(b).
+Minimal dimension D>=b is only O(log n)=n^(o(1)), so D>=b is affordable;
+the obstruction is public simultaneous construction, not D>=b itself.
+Stopping triggers exercised here:
+  - solution-specific coefficients (disallowed diagonal diagnostic),
+  - family fails simultaneous target tests (affine / circuit / random),
+  - target-dependent rank or feature dimension growing with n (shared rank r>=b),
+  - exponential interpolation / finite-target vacuity (degree>=2 in tiny toys),
+  - hidden construction k-dependent or fitted from O(n) scalar labels.
+No O(n^(1/3)) or ECDLP algorithm is claimed.
+
+Runtime (internal timer): 3.843 s

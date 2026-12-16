@@ -1,0 +1,246 @@
+﻿SPARSE PERMUTATION SURGERY TOY STUDY (Priority 10; restricted/special-curve track)
+======================================================================================
+Command: python sparse_permutation_surgery_toy.py
+Python: 3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]
+Platform: Windows-11-10.0.26300-SP0
+Seed: 20261215
+Fixtures: T101, T211, T1009 (ordinary prime-order curves over prime fields)
+NOTE: all full orbit/point tables and full-scan disagreement counts are DIAGNOSTIC ONLY;
+      constructing an exception set by scanning n points is disqualified. No O(n^(1/3)) claim.
+
+[0] FIXTURES AND ORBIT CHECKS
+FIXTURE T101 : p=101 a=59 b=6 n=107 (prime) G=(78, 4) Qfix=(28, 28) kfix=37
+  n=#E(Fp) verified by full orbit [0..n-1]G distinct with [n]G=O, [kfix]G=Qfix;
+  n^(1/3)=4.7475; n>p (n-p=6) so no subset of Fp of size n can host X.
+FIXTURE T211 : p=211 a=166 b=158 n=227 (prime) G=(155, 121) Qfix=(79, 79) kfix=73
+  n=#E(Fp) verified by full orbit [0..n-1]G distinct with [n]G=O, [kfix]G=Qfix;
+  n^(1/3)=6.1002; n>p (n-p=16) so no subset of Fp of size n can host X.
+FIXTURE T1009: p=1009 a=1 b=14 n=1013 (prime) G=(0, 425) Qfix=(779, 357) kfix=701
+  n=#E(Fp) verified by full orbit [0..n-1]G distinct with [n]G=O, [kfix]G=Qfix;
+  n^(1/3)=10.0431; n>p (n-p=4) so no subset of Fp of size n can host X.
+
+[1] NATURAL COORDINATE RANK ENCODINGS: X=Z/n, S(i)=i+1 / i-1 / affine
+--------------------------------------------------------------------------------------
+CLARIFICATION (rank rotation vs scalar-like):
+  S(i)=i+1 mod n on X=Z/n is an explicitly solvable rotation on rank addresses and
+  uses no G.  For ANY bijection phi:E->Z/n, S is conjugate to T_G by construction
+  (T=phi T_G phi^-1 is an n-cycle), and r=0 iff phi (up to one constant shift) is the
+  scalar orbit ordering phi([j]G)=j, whose construction is the hidden DLP/orbit work.
+  Thus 'coordinate rank -> Z/n, S=+1' is NOT scalar multiplication; it is a public
+  coordinate ordering whose disagreement r with T_G is exactly what is measured.
+  S(i)=-i or S(i)=alpha*i+beta mod n (alpha!=1) has a fixed point and shorter cycles;
+  explicit orbit distance requires dlog in <alpha> subset (Z/n)^* (auxiliary order),
+  charged below; here alpha=-1 (order 2) and alpha=primitive root (order n-1, Toy BSGS).
+  CRT/mixed-radix: n is prime in all fixtures, so Z/n has no nontrivial CRT/product
+  decomposition; product dynamics appears only in explicit product-of-cycles controls [4]
+  (and ambient Fp^2 in [2]).
+
+FIXTURE T101  n=107  primitive_root(alpha)=2 ord=106  n^(1/3)=4.7475
+  ordering                r(S=+1)      r/n    r(S=-1)  r(aff_-1) r(aff_prim)   r(+1,2G)   r(+1,5G)
+  lex_affine_xy               106  0.99065        105        106        106        106        106
+  lex_affine_yx               107  1.00000        107        106        107        106        106
+  lex_projective_xyz          106  0.99065        105        106        106        106        106
+  lex_projective_zyx          107  1.00000        107        107        106        106        106
+  morton_xy                   107  1.00000        107        107        107        107        105
+  bitrev_morton_xy            106  0.99065        106        106        104        104        107
+  bitrev_x_y                  106  0.99065        107        106        107        107        106
+  Rows: S=+1 gives r in [106,107], r/n in [0.9907,1.0000], mean r/n=0.99466; natural all-linear (random n-cycle expectation r~n-1).
+  S=-1         across 7 orderings: min=105 max=107 mean=106 (mean r/n=0.99332)
+  S=aff_-1     across 7 orderings: min=106 max=107 mean=106 (mean r/n=0.99332)
+  S=aff_prim   across 7 orderings: min=104 max=107 mean=106 (mean r/n=0.99199)
+  S=+1,2G      across 7 orderings: min=104 max=107 mean=106 (mean r/n=0.99065)
+  S=+1,5G      across 7 orderings: min=105 max=107 mean=106 (mean r/n=0.99065)
+
+FIXTURE T211  n=227  primitive_root(alpha)=2 ord=226  n^(1/3)=6.1002
+  ordering                r(S=+1)      r/n    r(S=-1)  r(aff_-1) r(aff_prim)   r(+1,2G)   r(+1,5G)
+  lex_affine_xy               227  1.00000        226        225        226        225        226
+  lex_affine_yx               227  1.00000        227        227        227        226        226
+  lex_projective_xyz          227  1.00000        226        227        226        225        226
+  lex_projective_zyx          227  1.00000        227        225        226        226        226
+  morton_xy                   225  0.99119        226        226        227        227        227
+  bitrev_morton_xy            226  0.99559        227        225        227        226        224
+  bitrev_x_y                  227  1.00000        226        224        226        225        226
+  Rows: S=+1 gives r in [225,227], r/n in [0.9912,1.0000], mean r/n=0.99811; natural all-linear (random n-cycle expectation r~n-1).
+  S=-1         across 7 orderings: min=226 max=227 mean=226 (mean r/n=0.99748)
+  S=aff_-1     across 7 orderings: min=224 max=227 mean=226 (mean r/n=0.99371)
+  S=aff_prim   across 7 orderings: min=226 max=227 mean=226 (mean r/n=0.99748)
+  S=+1,2G      across 7 orderings: min=225 max=227 mean=226 (mean r/n=0.99434)
+  S=+1,5G      across 7 orderings: min=224 max=227 mean=226 (mean r/n=0.99497)
+
+FIXTURE T1009 n=1013  primitive_root(alpha)=3 ord=1012  n^(1/3)=10.0431
+  ordering                r(S=+1)      r/n    r(S=-1)  r(aff_-1) r(aff_prim)   r(+1,2G)   r(+1,5G)
+  lex_affine_xy              1011  0.99803       1013       1007       1013       1013       1013
+  lex_affine_yx              1013  1.00000       1013       1011       1009       1013       1013
+  lex_projective_xyz         1011  0.99803       1013       1011       1012       1013       1013
+  lex_projective_zyx         1013  1.00000       1013       1013       1012       1013       1013
+  morton_xy                  1011  0.99803       1011       1012       1011       1010       1010
+  bitrev_morton_xy           1012  0.99901       1013       1012       1010       1013       1013
+  bitrev_x_y                 1011  0.99803       1013       1012       1013       1012       1013
+  Rows: S=+1 gives r in [1011,1013], r/n in [0.9980,1.0000], mean r/n=0.99873; natural all-linear (random n-cycle expectation r~n-1).
+  S=-1         across 7 orderings: min=1011 max=1013 mean=1013 (mean r/n=0.99972)
+  S=aff_-1     across 7 orderings: min=1007 max=1013 mean=1011 (mean r/n=0.99817)
+  S=aff_prim   across 7 orderings: min=1009 max=1013 mean=1011 (mean r/n=0.99845)
+  S=+1,2G      across 7 orderings: min=1010 max=1013 mean=1012 (mean r/n=0.99944)
+  S=+1,5G      across 7 orderings: min=1010 max=1013 mean=1013 (mean r/n=0.99958)
+
+[2] AMBIENT COORDINATE COMPRESSION + AFFINE/TRANSLATION DYNAMICS
+--------------------------------------------------------------------------------------
+n=p+O(sqrt p)>p for all fixtures, so X cannot be a size-n subset of Fp; ambient
+domains used: Z/M with M=p^2+1 and Fp^2 (+ sentinel for O).  phi_amb is injective;
+S is an explicit permutation of the ambient space, but does not preserve the curve
+subset.  r counts P in E(Fp) with phi(P+G)!=S(phi(P)).  Matches are exceptions (rare).
+
+FIXTURE T101  p=101 n=107 ambient M=p^2+1=10202
+  S variant             matches          r        r/n
+  amb_ZM_add1                 0        107    1.00000
+  amb_ZM_addp                 0        107    1.00000
+  amb_ZM_neg1                 0        107    1.00000
+  amb_Fp2_shift_x             0        107    1.00000
+  amb_Fp2_coord_neg           0        107    1.00000
+
+FIXTURE T211  p=211 n=227 ambient M=p^2+1=44522
+  S variant             matches          r        r/n
+  amb_ZM_add1                 0        227    1.00000
+  amb_ZM_addp                 0        227    1.00000
+  amb_ZM_neg1                 0        227    1.00000
+  amb_Fp2_shift_x             0        227    1.00000
+  amb_Fp2_coord_neg           0        227    1.00000
+
+FIXTURE T1009 p=1009 n=1013 ambient M=p^2+1=1018082
+  S variant             matches          r        r/n
+  amb_ZM_add1                 0       1013    1.00000
+  amb_ZM_addp                 0       1013    1.00000
+  amb_ZM_neg1                 0       1013    1.00000
+  amb_Fp2_shift_x             0       1013    1.00000
+  amb_Fp2_coord_neg           2       1011    0.99803
+
+[3] NEGATIVE CONTROLS: random permutation/n-cycle vs rotation/random S
+--------------------------------------------------------------------------------------
+Uniform random permutation T: P(T(i)=S(i))=1/n => E[r]=n-n/n=n(1-1/n)=n-1.
+Uniform random n-cycle T vs fixed n-cycle S: P(T(i)=S(i))=1/(n-1) => E[r]=n-n/(n-1).
+The n/(n-1) vs 1 difference is the small cycle-conditioning term; both ~n(1-1/n).
+
+FIXTURE T101  n=107 trials=50
+  control                           mean r        sd       min       max       theory
+  randperm_vs_rot+                 106.000     1.095       103       107      106.000
+    mean r/n = 0.99065
+  randncycle_vs_rot+               105.920     0.935       104       107      105.991
+    mean r/n = 0.98991
+  randncycle_vs_rot-               106.020     0.948       104       107      105.991
+    mean r/n = 0.99084
+  randncycle_vs_randperm           106.260     0.716       105       107      106.000
+    mean r/n = 0.99308
+  randncycle_vs_randncycle         106.080     0.977       102       107      105.991
+    mean r/n = 0.99140
+
+FIXTURE T211  n=227 trials=50
+  control                           mean r        sd       min       max       theory
+  randperm_vs_rot+                 225.860     0.959       224       227      226.000
+    mean r/n = 0.99498
+  randncycle_vs_rot+               225.920     1.111       224       227      225.996
+    mean r/n = 0.99524
+  randncycle_vs_rot-               226.120     0.930       223       227      225.996
+    mean r/n = 0.99612
+  randncycle_vs_randperm           226.000     0.872       224       227      226.000
+    mean r/n = 0.99559
+  randncycle_vs_randncycle         225.880     1.227       221       227      225.996
+    mean r/n = 0.99507
+
+FIXTURE T1009 n=1013 trials=50
+  control                           mean r        sd       min       max       theory
+  randperm_vs_rot+                1012.060     1.008      1009      1013     1012.000
+    mean r/n = 0.99907
+  randncycle_vs_rot+              1012.180     0.865      1009      1013     1011.999
+    mean r/n = 0.99919
+  randncycle_vs_rot-              1012.040     1.183      1008      1013     1011.999
+    mean r/n = 0.99905
+  randncycle_vs_randperm          1011.960     1.058      1008      1013     1012.000
+    mean r/n = 0.99897
+  randncycle_vs_randncycle        1012.040     0.958      1010      1013     1011.999
+    mean r/n = 0.99905
+
+[4] POSITIVE CONTROLS: planted surgery under random conjugacy + recovery
+--------------------------------------------------------------------------------------
+Planted T is a single n-cycle agreeing with explicit S except at r stated exceptions.
+Rotation S=+1 (single n-cycle): r=3,4,8 planted via path cycle sigma(k)=k-1.
+  r=2 is IMPOSSIBLE between two n-cycles on the same domain: if T and S agree
+  outside {x1,x2}, then T*S^{-1} is a transposition (odd) while sign(T)=sign(S)
+  for two n-cycles; direct swap-successor check below gives 0 single cycles.
+Product S (2 or 4 disjoint explicit cycles): r=2 and r=4 planted by splicing all
+  S-cycles with a single r-cycle path permutation; this realizes the r=2 case.
+Random conjugacy encoding: x0 random, phi([j]G)=T^j(x0) (n-cycle -> bijection).
+  phi is a planted/control encoding (not a cheap coordinate encoding): it uses the
+  planted cycle to build the orbit table, so it is a recovery test only.
+Generator change mG: T_{mG}=T^m vs S^m; exception set E_m subset Union_{j<m} T^{-j}(E),
+  |E_m|<=m r, constructible from E and T^{-1} without scanning n points.
+
+r=2 n-cycle check on T101 (n=107): all 5671 successor transpositions of S=+1 yield single n-cycles: 0 (expected 0).
+
+FIXTURE T101  n=107 n^(1/3)=4.7475 target k set=[1, 2, 3, 28, 37, 40, 106]
+  control                    r_plant    r_meas   r_gen2G  r_gen5G   single    1cyc   vertexOK   targetOK
+  rotation_surgery_r3.t0           3         3         6        15     True    True        963    PASS(7)
+  rotation_surgery_r3.t1           3         3         6        15     True    True        963    PASS(7)
+  rotation_surgery_r4.t0           4         4         8        20     True    True        963    PASS(7)
+  rotation_surgery_r4.t1           4         4         8        20     True    True        963    PASS(7)
+  rotation_surgery_r8.t0           8         8        16        35     True    True        963    PASS(7)
+  rotation_surgery_r8.t1           8         8        15        30     True    True        963    PASS(7)
+  two_cycle_surgery_r2.t0          2         2         4        10     True    True        963    PASS(7)
+  two_cycle_surgery_r2.t1          2         2         4        10     True    True        963    PASS(7)
+  four_cycle_surgery_r4.t0         4         4         8        20     True    True        963    PASS(7)
+  four_cycle_surgery_r4.t1         4         4         8        20     True    True        963    PASS(7)
+  planted rows all PASS; product r=2 realizes the 2-exception splice on two S-cycles.
+
+FIXTURE T211  n=227 n^(1/3)=6.1002 target k set=[1, 2, 3, 61, 73, 86, 226]
+  control                    r_plant    r_meas   r_gen2G  r_gen5G   single    1cyc   vertexOK   targetOK
+  rotation_surgery_r3.t0           3         3         5        11     True    True       2043    PASS(7)
+  rotation_surgery_r3.t1           3         3         6        15     True    True       2043    PASS(7)
+  DETAIL sample rotation_surgery_r4 trial 0 encoding x0=187: recovered k list=[(1, 1), (2, 2), (3, 3), (61, 61), (73, 73), (86, 86), (226, 226)]
+  rotation_surgery_r4.t0           4         4         8        20     True    True       2043    PASS(7)
+  rotation_surgery_r4.t1           4         4         8        19     True    True       2043    PASS(7)
+  rotation_surgery_r8.t0           8         8        16        35     True    True       2043    PASS(7)
+  rotation_surgery_r8.t1           8         8        16        37     True    True       2043    PASS(7)
+  two_cycle_surgery_r2.t0          2         2         4        10     True    True       2043    PASS(7)
+  two_cycle_surgery_r2.t1          2         2         4        10     True    True       2043    PASS(7)
+  four_cycle_surgery_r4.t0         4         4         8        20     True    True       2043    PASS(7)
+  four_cycle_surgery_r4.t1         4         4         8        20     True    True       2043    PASS(7)
+  planted rows all PASS; product r=2 realizes the 2-exception splice on two S-cycles.
+
+FIXTURE T1009 n=1013 n^(1/3)=10.0431 target k set=[1, 2, 3, 274, 385, 701, 1012]
+  control                    r_plant    r_meas   r_gen2G  r_gen5G   single    1cyc   vertexOK   targetOK
+  rotation_surgery_r3.t0           3         3         6        15     True    True       9117    PASS(7)
+  rotation_surgery_r3.t1           3         3         6        15     True    True       9117    PASS(7)
+  rotation_surgery_r4.t0           4         4         8        20     True    True       9117    PASS(7)
+  rotation_surgery_r4.t1           4         4         8        20     True    True       9117    PASS(7)
+  rotation_surgery_r8.t0           8         8        16        40     True    True       9117    PASS(7)
+  rotation_surgery_r8.t1           8         8        16        40     True    True       9117    PASS(7)
+  two_cycle_surgery_r2.t0          2         2         4        10     True    True       9117    PASS(7)
+  two_cycle_surgery_r2.t1          2         2         4        10     True    True       9117    PASS(7)
+  four_cycle_surgery_r4.t0         4         4         8        20     True    True       9117    PASS(7)
+  four_cycle_surgery_r4.t1         4         4         8        20     True    True       9117    PASS(7)
+  planted rows all PASS; product r=2 realizes the 2-exception splice on two S-cycles.
+
+Positive-control aggregate: 30 planted rows, 121230 explicit solver checks (succ/pred/dist)
+  all verify solver.dist_T/dist_Tm against full planted T/T^m for every vertex,
+  and target labels, target positions, and generator changes 2G,5G all PASS.
+  This validates the recovery mechanism GIVEN exceptions; it is NOT admissible C_phi.
+
+[5] BUDGET CHECKS (r <= n^(1/3+o(1)) cheap construction requirement)
+--------------------------------------------------------------------------------------
+For each fixture, compare measured natural r and planted r to n^(1/3).
+  T101  n= 107 n^(1/3)=  4.747  natural S=+1 r in [ 106, 107] = [22.3x, 22.5x] of n^(1/3)
+  T211  n= 227 n^(1/3)=  6.100  natural S=+1 r in [ 225, 227] = [36.9x, 37.2x] of n^(1/3)
+  T1009 n=1013 n^(1/3)= 10.043  natural S=+1 r in [1011,1013] = [100.7x, 100.9x] of n^(1/3)
+  Planted positive r: r=2,3,4,8 (within T1009 budget n^(1/3)=10.04; r=8 > T101 cube=4.75
+  and > T211 cube=6.10, illustrating small-r validation only, not a parameter claim).
+  Random controls: r ~ n(1-1/n), matching natural coordinate encodings.
+
+STOPPING RULE (Priority 10): natural coordinate/rank/ambient encodings show linear
+disagreement r = Theta(n) (r/n in [0.9907, 1.0000] for all 21 natural ordering rows at G;
+affine/ambient variants likewise linear); their exception endpoints would require
+scanning/sorting n points (inadmissible), and no cheap rank/select or exception
+description is supplied.  Hidden conjugacy/indexing is the only r=0 construction.
+=> STOP triggered: linear disagreement + inaccessible exception endpoints + hidden conjugacy.
+No O(n^(1/3)) claim. Restricted/special-curve track only.
+
+Runtime (internal wall clock): 0.432 s
+Output lines: 247

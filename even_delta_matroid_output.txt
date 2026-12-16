@@ -1,0 +1,243 @@
+==============================================================================
+EVEN DELTA-MATROID REALIZATION TOY STUDY (Priority 6)
+Command: python even_delta_matroid_toy.py
+Python: 3.13.14 | deterministic RNG seed: 20261215
+==============================================================================
+
+[1] DEFINITIONS / CHECKS
+Even delta-matroid: nonempty F subset 2^V, all sets same parity, and
+for all X,Y in F, u in X xor Y: exists v in (X xor Y)\{u} with
+X xor {u,v} in F. WSE = necessary projection condition (Theorem 1).
+
+Positive controls:
+  even-subsets(4) all-even family: |F|=8 parity_ok=True exchange_ok=True
+  matching delta-matroid of path P4 (covered vertex sets): F={{}, {v1,v2}, {v2,v3}, {v3,v4}, {v1,v2,v3,v4}}
+    |F|=5 parity_ok=True exchange_ok=True
+  NOTE: both families pass the exact same-parity + symmetric-exchange check.
+
+Random-relation negative control (seed 20261215, 32 relations on w=4,
+each tuple drawn iid Bernoulli(1/2)):
+  pass counts: same-parity 0/32, WSE 2/32, full DM 0/32
+Search positive control: unary relation {0,1} (w=1), k=1 -> realizable=True, checked=1
+  found F' = {{}, {x,aux}} (even delta-matroid; projects to {0,1})
+
+==============================================================================
+[2] GADGETS ON <=8 WIRES: exact family checks on original scope
+Table size for explicit relation = 2^w (all 0/1 tuples); |R| feasible.
+==============================================================================
+
+gadget     w  2^w   |R| weight parities              DM     WSE   
+XOR2       3    8     4 {0}                          PASS   PASS  
+XOR3       4   16     8 {0}                          PASS   PASS  
+EQ2        2    4     2 {0}                          PASS   PASS  
+EQ3        3    8     2 {0,1}                        FAIL   FAIL  
+EQ4        4   16     2 {0}                          FAIL   FAIL  
+AND2       3    8     4 {0,1}                        FAIL   FAIL  
+OR2        3    8     4 {0,1}                        FAIL   FAIL  
+NAND2      3    8     4 {0,1}                        FAIL   FAIL  
+MAJ3       4   16     8 {0,1}                        FAIL   FAIL  
+HALF_ADD   4   16     4 {0,1}                        FAIL   FAIL  
+FULL_ADD   5   32     8 {0,1}                        FAIL   FAIL  
+MUX        4   16     8 {0,1}                        FAIL   FAIL  
+CNOT_COPY  4   16     4 {0,1}                        FAIL   FAIL  
+CSWAP      5   32     8 {0,1}                        FAIL   FAIL  
+MUL2       8  256    16 {0,1}                        FAIL   FAIL  
+
+Failure witnesses on original scope:
+  EQ3       parity fail: weights=[0, 3]
+    WSE witness: X={} Y={x,y,z} u=x (no v; X xor {u} absent)
+  EQ4       exchange fail: X={} Y={x,y,z,t} u=x
+    WSE witness: X={} Y={x,y,z,t} u=x (no v; X xor {u} absent)
+  AND2      parity fail: weights=[0, 1, 3]
+    WSE witness: X={} Y={x,y,z} u=z (no v; X xor {u} absent)
+  OR2       parity fail: weights=[0, 2, 3]
+    WSE witness: X={x,y,z} Y={} u=z (no v; X xor {u} absent)
+  NAND2     parity fail: weights=[1, 2]
+    WSE witness: X={z} Y={x,y} u=z (no v; X xor {u} absent)
+  MAJ3      parity fail: weights=[0, 1, 3, 4]
+    WSE witness: X={} Y={x,y,m} u=m (no v; X xor {u} absent)
+  HALF_ADD  parity fail: weights=[0, 2, 3]
+    WSE witness: X={} Y={a,b,c} u=a (no v; X xor {u} absent)
+  FULL_ADD  parity fail: weights=[0, 2, 3, 5]
+    WSE witness: X={} Y={a,b,cout} u=a (no v; X xor {u} absent)
+  MUX       parity fail: weights=[0, 1, 2, 3, 4]
+    WSE witness: X={} Y={s,b,o} u=o (no v; X xor {u} absent)
+  CNOT_COPY parity fail: weights=[0, 2, 3]
+    WSE witness: X={} Y={c,x,c2} u=c (no v; X xor {u} absent)
+  CSWAP     parity fail: weights=[0, 1, 2, 3, 4, 5]
+    WSE witness: X={} Y={c,b,a2} u=b (no v; X xor {u} absent)
+  MUL2      parity fail: weights=[0, 1, 2, 3, 5, 6]
+    WSE witness: X={} Y={a1,b1,p2} u=p2 (no v; X xor {u} absent)
+
+------------------------------------------------------------------------------
+[2b] AUXILIARY EXTENSION SEARCH (existential aux, single relation)
+For each failing gadget, exhaustive over stated k:
+  k=1: 2 global parities x 1^|R| = 2 candidate families
+  k=2 (|R|<=8): 2 * 3^|R| candidates
+  k=3 (|R|<=4): 2 * 15^|R| candidates
+  k=4 (|R|<=2): 2 * 255^|R| candidates
+  k=2 for |R|=16 (MUL2) would be 2*3^16 = 86,093,442; not run.
+Each candidate has exact projection R and all sets of global parity p.
+------------------------------------------------------------------------------
+  XOR2      k=0 PASS -> realizable with 0 auxiliaries (hence all k).
+  XOR3      k=0 PASS -> realizable with 0 auxiliaries (hence all k).
+  EQ2       k=0 PASS -> realizable with 0 auxiliaries (hence all k).
+  EQ3       WSE=FAIL(unbounded obstruction); bounded search k<=4: k=1:INFEAS(2) k=2:INFEAS(18) k=3:INFEAS(450) k=4:INFEAS(130050) -> INFEASIBLE on tested domain
+  EQ4       WSE=FAIL(unbounded obstruction); bounded search k<=4: k=1:INFEAS(2) k=2:INFEAS(18) k=3:INFEAS(450) k=4:INFEAS(130050) -> INFEASIBLE on tested domain
+  AND2      WSE=FAIL(unbounded obstruction); bounded search k<=3: k=1:INFEAS(2) k=2:INFEAS(162) k=3:INFEAS(101250) -> INFEASIBLE on tested domain
+  OR2       WSE=FAIL(unbounded obstruction); bounded search k<=3: k=1:INFEAS(2) k=2:INFEAS(162) k=3:INFEAS(101250) -> INFEASIBLE on tested domain
+  NAND2     WSE=FAIL(unbounded obstruction); bounded search k<=3: k=1:INFEAS(2) k=2:INFEAS(162) k=3:INFEAS(101250) -> INFEASIBLE on tested domain
+  MAJ3      WSE=FAIL(unbounded obstruction); bounded search k<=2: k=1:INFEAS(2) k=2:INFEAS(13122) -> INFEASIBLE on tested domain
+  HALF_ADD  WSE=FAIL(unbounded obstruction); bounded search k<=3: k=1:INFEAS(2) k=2:INFEAS(162) k=3:INFEAS(101250) -> INFEASIBLE on tested domain
+  FULL_ADD  WSE=FAIL(unbounded obstruction); bounded search k<=2: k=1:INFEAS(2) k=2:INFEAS(13122) -> INFEASIBLE on tested domain
+  MUX       WSE=FAIL(unbounded obstruction); bounded search k<=2: k=1:INFEAS(2) k=2:INFEAS(13122) -> INFEASIBLE on tested domain
+  CNOT_COPY WSE=FAIL(unbounded obstruction); bounded search k<=3: k=1:INFEAS(2) k=2:INFEAS(162) k=3:INFEAS(101250) -> INFEASIBLE on tested domain
+  CSWAP     WSE=FAIL(unbounded obstruction); bounded search k<=2: k=1:INFEAS(2) k=2:INFEAS(13122) -> INFEASIBLE on tested domain
+  MUL2      WSE=FAIL(unbounded obstruction); bounded search k<=1: k=1:INFEAS(2) -> INFEASIBLE on tested domain
+
+==============================================================================
+[3] COMPOSITION / GLUING AND FAN-OUT TESTS
+==============================================================================
+
+Natural join (conjunction, shared variable identified) of two eligible relations:
+  EQ2(x,y) JOIN EQ2(y,z)         derived scope w=3, |tuples|=2, weights=[0, 3] -> DM FAIL
+      parity failure witness weights=[0, 3]
+  XOR2(x,y,z) JOIN XOR2(z,u,v)   derived scope w=5, |tuples|=8, weights=[0, 2, 3, 4] -> DM FAIL
+      parity failure witness weights=[0, 2, 3, 4]
+  XOR2(x,y,z) JOIN EQ2(z,u)      derived scope w=4, |tuples|=4, weights=[0, 2, 3] -> DM FAIL
+      parity failure witness weights=[0, 2, 3]
+  NOTE: the separate local constraints are each eligible; only the
+  conjoined/derived single relation fails. Keep constraints separate.
+  Fan-out EQ2 JOIN EQ2 on y = EQ3: y occurs twice internally;
+  a composable 2-way fan-out would need 3 interface ports (EQ3),
+  whose tuples 000 (even) and 111 (odd) violate the parity law below.
+
+Parity-law / boundary-parity theorem checks:
+  Theorem 2 (exact-two same-parity CSP): if a sub-CSP has every
+  internal variable in exactly 2 constraints, every interface variable
+  in exactly 1 constraint, and each constraint relation R_j is
+  same-parity with constant p_j, then every solution satisfies
+  sum_{b in interface} x_b = sum_j p_j (mod 2).
+  Consequences: EQ3 2-way fan-out (3 ports, weights 0 and 3) impossible;
+  mixed-parity gate relations (AND/OR/NAND/MAJ/HA/FA/MUX/CNOT_COPY/
+  CSWAP/MUL2) cannot be composable exact-two same-parity sub-CSPs.
+
+==============================================================================
+[4] BOUNDED MULTI-CONSTRAINT DECOMPOSITION SEARCH (weaker at-most-2)
+==============================================================================
+Domain: auxiliary count k <= 3; <=3 constraints; scopes of size 1,2,3;
+every nonempty EDM relation on the scope (2 unary, 6 binary, 30 ternary);
+each variable occurs in <=2 constraints; projection onto gadget wires
+must equal the gadget relation. Exhaustive over this stated domain.
+Cached EDM relation counts by scope size: {1: 2, 2: 6, 3: 30}
+
+gadget     w min_k  found constraints (scope: F)           nodes
+XOR2       3 0      ('x', 'y', 'z'): {{}, {x,y}, {x,z}, {y,z}} 1 (0.00s)
+    exact_projection=True solutions=4 occ={'x': 1, 'y': 1, 'z': 1} max_occ_ok=True
+    parity-law: odd_boundary=['x', 'y', 'z'] P=0 check=True
+EQ3        3 0      ('x', 'y'): {{}, {x,y}}; ('x', 'z'): {{}, {x,z}} 2 (0.00s)
+    exact_projection=True solutions=2 occ={'x': 2, 'y': 1, 'z': 1} max_occ_ok=True
+    parity-law: odd_boundary=['y', 'z'] P=0 check=True
+AND2       3 3      ('x', 'z', 'aux0'): {{}, {x,z}, {x,aux0}}; ('x', 'aux1', 'aux2'): {{}, {x,aux1}, {aux1,aux2}}; ('y', 'z', 'aux1'): {{y}, {aux1}, {y,z,aux1}} 67530 (1.47s)
+    exact_projection=True solutions=4 occ={'x': 2, 'y': 1, 'z': 2, 'aux0': 1, 'aux1': 2, 'aux2': 1} max_occ_ok=True
+    parity-law: odd_boundary=['y', 'aux0', 'aux2'] P=1 check=True
+    NOTE: degree-1 variables here include ['y', 'aux0', 'aux2'];
+    external ports occurring twice inside cannot be shared outside.
+OR2        3 3      ('x', 'z', 'aux0'): {{}, {x,z}, {z,aux0}}; ('x', 'aux1', 'aux2'): {{}, {x,aux1}, {x,aux2}}; ('y', 'z', 'aux1'): {{}, {y,z}, {z,aux1}} 67522 (1.47s)
+    exact_projection=True solutions=4 occ={'x': 2, 'y': 1, 'z': 2, 'aux0': 1, 'aux1': 2, 'aux2': 1} max_occ_ok=True
+    parity-law: odd_boundary=['y', 'aux0', 'aux2'] P=0 check=True
+    NOTE: degree-1 variables here include ['y', 'aux0', 'aux2'];
+    external ports occurring twice inside cannot be shared outside.
+NAND2      3 3      ('x', 'z', 'aux0'): {{x,z}, {x,aux0}, {z,aux0}}; ('x', 'aux1', 'aux2'): {{}, {x,aux1}, {aux1,aux2}}; ('y', 'z', 'aux1'): {{y,z}, {y,aux1}, {z,aux1}} 67530 (1.57s)
+    exact_projection=True solutions=4 occ={'x': 2, 'y': 1, 'z': 2, 'aux0': 1, 'aux1': 2, 'aux2': 1} max_occ_ok=True
+    parity-law: odd_boundary=['y', 'aux0', 'aux2'] P=0 check=True
+    NOTE: degree-1 variables here include ['y', 'aux0', 'aux2'];
+    external ports occurring twice inside cannot be shared outside.
+HALF_ADD   4 2      ('a', 'c', 'aux0'): {{}, {a,c}, {a,aux0}}; ('b', 'c', 'aux1'): {{}, {b,c}, {b,aux1}}; ('s', 'aux0', 'aux1'): {{}, {s,aux0}, {s,aux1}} 4009 (0.41s)
+    exact_projection=True solutions=4 occ={'a': 1, 'b': 1, 's': 1, 'c': 2, 'aux0': 2, 'aux1': 2} max_occ_ok=True
+    parity-law: odd_boundary=['a', 'b', 's'] P=0 check=True
+    NOTE: this 3-constraint HALF_ADD realization has
+    c in 2 constraints (internal), a,b,s in 1; the boundary
+    relation on {a,b,s} is XOR parity; c cannot be a 4th
+    interface port without a 3rd occurrence (Theorem 2).
+CNOT_COPY  4 0      ('c', 'c2'): {{}, {c,c2}}; ('c', 'x', 'y'): {{}, {c,x}, {c,y}, {x,y}} 2 (0.00s)
+    exact_projection=True solutions=4 occ={'c': 2, 'x': 1, 'c2': 1, 'y': 1} max_occ_ok=True
+    parity-law: odd_boundary=['x', 'c2', 'y'] P=0 check=True
+MAJ3       4 -      -                                      121374 (7.95s) NONE k<=3
+MUX        4 -      -                                      123310 (7.87s) NONE k<=3
+FULL_ADD   5 -      -                                      248662 (20.61s) NONE k<=3
+CSWAP      5 -      -                                      253686 (14.04s) NONE k<=3
+
+MUL2 (w=8): bounded decomposition search not run (candidate set too large).
+
+Bounded check: composable 4-way fan-out EQ4 (w=4 terminals,
+each terminal <=1 constraint, aux <=2 constraints), k<=2,
+<=3 constraints, scopes size 1-3, all EDM relations:
+  k=1 candidates=370 leaves=373 -> none
+  k=2 candidates=702 leaves=12709 -> none
+  (EQ4 single-relation WSE already fails; parity law allows weights 0,4;
+   bounded search finds no composable edge-CSP realization at k<=2.)
+
+==============================================================================
+[5] FULL COST ACCOUNTING AND STOPPING RULE
+==============================================================================
+T_total = C_realization + 2^r * poly(S)
+S = sum_j |R_j| (explicit table tuples); for scope w_j, |R_j|<=2^w_j,
+and explicit tabulation costs Theta(2^w_j) per scope (charged).
+Memory: O(S + poly(b)) sequential branches (each branch solver reuses S);
+preprocessing: O(S) tabulation + C_realization; verification: O(S).
+Necessary exponent budget: max(r, w_max) <= b/3 + o(b) (since
+poly(S) = 2^{O(w_max + log #constraints)} and 2^r branches).
+
+Primitive-gate exception counts (each mixed-parity gate = 1 exception):
+  single schoolbook b-bit multiplication: G=b^2 AND gates (unique
+    partial-product outputs), plus adder carries: r >= b^2.
+  x-only Montgomery ladder bit round (10 field mults, 10 add/sub,
+    4 word-mux per bit, as in Sec.136): r >= 10*b^2 (AND) + 10*b
+    (full-adder cells) + 4*b (bit muxes) = 10*b^2 + 14*b.
+
+b          b/3        b^2    10b^2+14b  ratio_mul    ratio_round
+6         2.00         36          444      18.00         222.00
+7         2.33         49          588      21.00         252.00
+8         2.67         64          752      24.00         282.00
+9         3.00         81          936      27.00         312.00
+10        3.33        100         1140      30.00         342.00
+11        3.67        121         1364      33.00         372.00
+256      85.33      65536       658944     768.00        7722.00
+
+Bundled-exception tradeoff (table size charged): if exceptions have
+max arity W and r exceptions cover G independent AND gates with distinct
+outputs, gate-cover accounting gives r >= G/W while poly(S)>=2^W, so
+log2(T) >= min_W (G/W + W) = 2*sqrt(G).
+  b=  6: single mult min exponent = 12.00 = 2.00*b (threshold 2.00, ratio 6.00);
+         full round min exponent = 37.95 = 6.32*b (threshold 2.00, ratio 18.97)
+  b= 11: single mult min exponent = 22.00 = 2.00*b (threshold 3.67, ratio 6.00);
+         full round min exponent = 69.57 = 6.32*b (threshold 3.67, ratio 18.97)
+  b=256: single mult min exponent = 512.00 = 2.00*b (threshold 85.33, ratio 6.00);
+         full round min exponent = 1619.09 = 6.32*b (threshold 85.33, ratio 18.97)
+
+Stopping-rule verdict: for every b>=1, b^2 > b/3 (ratio 3b) and
+10b^2+14b > b/3 (ratio 30b+42); even optimal bundling gives 2b
+(single mult) or 2*sqrt(10)*b ~ 6.32b (round), both > b/3.
+STOPPING RULE TRIGGERED at primitive/composable-gate accounting.
+
+==============================================================================
+[6] VERDICT / SCOPE OF CLAIMS
+==============================================================================
+1. Single-relation existential realization: XOR/equality-parity gadgets
+   pass; AND/OR/NAND/MAJ/HA/FA/MUX/CNOT_COPY/CSWAP/MUL2/EQ3/EQ4 fail
+   same-parity or WSE; WSE proves failure for ALL auxiliary counts k
+   as a single even delta-matroid relation with projection R.
+2. Weaker at-most-2 multi-constraint CSPs can express AND/OR/NAND and
+   HALF_ADD (and CNOT/EQ3) with small ternary EDM decompositions using
+   degree-1 auxiliaries / degree-2 ports; they are not exact-two
+   composable gadgets.
+3. Under CODEX exact-two edge-CSP, Theorem 2 unconditionally forbids
+   any composable mixed-parity gadget (AND, adders with carry, mux,
+   majority, CSWAP, 2-bit multiplier) and any 3-port fan-out (EQ3),
+   regardless of auxiliary count or arity.
+4. Complete arithmetic round has Theta(b^2) unavoidable gate-level
+   exceptions; exceeds b/3; stopping rule triggered. No O(n^(1/3))
+   claim is made; overall verdict negative/stopped for this route.
+==============================================================================
+TOTAL RUNTIME: 60.09 s

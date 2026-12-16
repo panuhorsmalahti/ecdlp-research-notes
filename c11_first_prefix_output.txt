@@ -1,0 +1,245 @@
+﻿c11_first_prefix_toy.py -- C11-03 first decisive base-B digit prefix
+Deterministic; exact integer arithmetic; no ECDLP/O(n^(1/3)) claim.
+Runtime begins.
+==============================================================================
+PART 1. Signed base-B prefix recursion: sign fixation and decomposition
+==============================================================================
+  Exhaustive grids over all digit sequences |e_i|<=E:
+    B   E   m_max   sequences   decisive   terminal(T+/T-/T0)   boundary-eq-prefixes
+     3   2    5        3905       3870        35(15/15/5)         2430
+     5   2    5        3905       3900         5(0/0/5)            0
+     5   4    4        7380       7356        24(10/10/4)         2072
+    17   2    3         155        152         3(0/0/3)            0
+    17   4    3         819        816         3(0/0/3)            0
+    17   8    2         306        304         2(0/0/2)            0
+     5   8    3        5219       5144        75(31/31/13)          784
+    17  16    2        1122       1114         8(3/3/2)           72
+  TOTAL sequences verified = 22811; decisive = 22656; terminal = 155 (T+=59, T-=59, T0=37)
+  tau histogram across grids: {1: 15450, 2: 5624, 3: 1310, 4: 234, 5: 38}
+  failures: sign-fixation=0, direct-inequality=0, pre-bound=0
+  endpoint-equality prefixes |P_j|*(B-1)==E: 5358 (sequences 4604); later sign flips from equality points=0
+  Equality-boundary example (strict '>' puts it in terminal boundary, yet sign is already fixed):
+    B=5,E=4 case: ((-1, 4, 4, 4), [-1, -1, -1, -1], -1)
+  Terminal example with a sign change inside the bounded region:
+    B=5,E=8: digits=(-1, 6), prefixes=[-1, 1], final=1
+  Decisive example:
+    B=3,E=2: digits=(-1, -2), prefixes=[-1, -5], final=-5, tau=2
+  Boundary-region cardinality (integer values in |P|<=E/(B-1)):
+    B= 3, E= 2: E/(B-1)=1.0000, max integer boundary values = 3
+    B= 5, E= 2: E/(B-1)=0.5000, max integer boundary values = 1
+    B= 5, E= 4: E/(B-1)=1.0000, max integer boundary values = 3
+    B=17, E= 2: E/(B-1)=0.1250, max integer boundary values = 1
+    B=17, E= 4: E/(B-1)=0.2500, max integer boundary values = 1
+    B=17, E= 8: E/(B-1)=0.5000, max integer boundary values = 1
+    B= 5, E= 8: E/(B-1)=2.0000, max integer boundary values = 5
+    B=17, E=16: E/(B-1)=1.0000, max integer boundary values = 3
+
+  Redundant representations (B=5,E=4,m=3: 729 digit strings):
+    digit strings=729, distinct integers=249, integers with >1 representation=224, max multiplicity=4
+    integers whose representations have different first-decisive state=56; different direct indicator=0
+    example X=-49: rep1=((-2, 0, 1), 1, False, 0, ('decisive', 1, '-')), rep2=((-1, -4, -4), 2, False, 0, ('decisive', 2, '-'))
+    all redundant representations give the same direct indicator: True
+
+  Negative controls: underestimated digit bound and violated bound
+    B=5, declared E=4, digits [2,-12]: prefixes=[2, -2]; declared-threshold tau=1 predicts positive; final=-2 (sign flips); max|e|=12>4
+    control B=5, true E=12, declared E=4, m=3: sequences tested=15000, wrong sign predictions=142, failures with all digits within declared bound=0
+
+  Parity substitution and reflection checks
+    B= 5: parity-substitution tuples tested=135, bijection on domain=True, odd identity preserved=True
+    B=17: parity-substitution tuples tested=81, bijection on domain=True, odd identity preserved=True
+    digit-negation reflection instances verified (B=5,m=3): 125
+  Part1 checks: exhaustive sequences=22811, redundant strings=729, parity tuples=216, reflection=125, under-bound control sequences=15000
+Part 1 time: 0.14s
+
+==============================================================================
+PART 2. Actual middle-slope form 8K*nu - B^{2j}(2k+1)
+==============================================================================
+  Source: shells.tex Lemma finite (slope test) and windows.tex.
+  Shell digits: y=sum_{a<m_y} B^a (v_a+A_rad w_a)+B^{m_y} z_y,
+  level counts middle difference j: l:g, nu:j, k:2g-j.
+  Digit bound from Lemma 6.1: R=v^2+w^2<=H_h, H_h=floor(h(4B)^2/12),
+  so |v+A_rad w|<=D_h=max_{v^2+w^2<=H_h}|v+A_rad w|.
+
+  Shell digit maxima for h=3 (three active coordinates l,nu,k):
+    B= 5 (A_rad=2), H_3=100, exact D_3=22 attained at (v,w)=(-6, -8)
+    B=17 (A_rad=4), H_3=1156, exact D_3=140 attained at (v,w)=(-8, -33)
+
+  Exhaustive verification in the full shell-bounded box for K_toy=B:
+    (all nu with |nu|<=floor(B^(j+1)/2), all k with |k|<=1+floor(2K/B^j);
+     raw existing-coordinate expansion uses balanced low digits plus top z)
+    B   g  j   K    nu_max k_max    inputs   decisive  terminal(T+/T-/T0) raw tau hist      canonical-bal tau hist   max|e|  E_bound
+     5   1  0    5       2    11      115         0     115(57/58/0)   {}                {1: 42, 2: 61, 3: 10, 4: 2}       85      925
+     5   2  0    5       2    11      115         0     115(57/58/0)   {}                {1: 42, 2: 61, 3: 10, 4: 2}       85      925
+     5   2  1    5      12     3      175        95      80(40/40/0)   {6: 95}           {1: 67, 2: 87, 3: 17, 4: 4}       80      925
+     5   3  0    5       2    11      115         0     115(57/58/0)   {}                {1: 42, 2: 61, 3: 10, 4: 2}       85      925
+     5   3  1    5      12     3      175        95      80(40/40/0)   {8: 95}           {1: 67, 2: 87, 3: 17, 4: 4}       80      925
+     5   3  2    5      62     1      375       340      35(18/17/0)   {8: 220, 9: 120}  {1: 164, 2: 164, 3: 38, 4: 8, 5: 1}       80      925
+    17   1  0   17       8    35     1207         0    1207(603/604/0)   {}                {1: 1057, 2: 142, 3: 8}     1105    19321
+    17   2  0   17       8    35     1207         0    1207(603/604/0)   {}                {1: 1057, 2: 142, 3: 8}     1105    19321
+    17   2  1   17     144     3     2023      1897     126(63/63/0)   {6: 1897}         {1: 1771, 2: 238, 3: 14}     1088    19321
+    17   3  0   17       8    35     1207         0    1207(603/604/0)   {}                {1: 1057, 2: 142, 3: 8}     1105    19321
+    17   3  1   17     144     3     2023      1897     126(63/63/0)   {8: 1897}         {1: 1771, 2: 238, 3: 14}     1088    19321
+    17   3  2   17    2456     1    14739     14685      54(27/27/0)   {7: 2890, 8: 10931, 9: 864} {1: 12897, 2: 1734, 3: 102, 4: 6}     1088    19321
+  K_toy=B totals: inputs=23476, raw decisive=19009, raw terminal=4467 (19.03%), redundant-rep tests=23476, failures=0
+  Note: raw-expansion prefix decomposition is exact but often terminal (no decisive prefix) because E_bound includes the 8K factor.
+  Canonical balanced digits of F itself have threshold 1/2 and zero-only terminal boundary; they decide at the first nonzero digit (mostly tau=1).
+
+  Paper-scale K_paper=4*B^(2g) diagnostics (exhaustive if box<=130000, else deterministic sample):
+    B   g  j    K_paper        E_paper      M=floor(E/(B-1))  log_B(M)  mode inputs  raw_terminal%  bal_tau
+     5   1  0         100         17645           4411     5.214  full      2015      100.00      {1: 441, 2: 1262, 3: 250, 4: 50, 5: 10, 6: 2}
+     5   2  0        2500        440045         110011     7.213  full     50015      100.00      {1: 10941, 2: 31262, 3: 6250, 4: 1250, 5: 250, 6: 50, 7: 10, 8: 2}
+     5   2  1        2500        440045         110011     7.213  full     50075       44.00      {1: 10955, 2: 31298, 3: 6262, 4: 1250, 5: 250, 6: 50, 7: 10}
+     5   3  0       62500      11000045        2750011     9.213  sample      185      100.00      {1: 49, 2: 112, 3: 20, 4: 1, 9: 1, 10: 2}
+     5   3  1       62500      11000045        2750011     9.213  sample      185       51.89      {1: 39, 2: 111, 3: 27, 4: 4, 6: 1, 8: 1, 9: 2}
+     5   3  2       62500      11000045        2750011     9.213  sample      185        9.73      {1: 38, 2: 117, 3: 17, 4: 9, 5: 1, 7: 1, 8: 2}
+    17   1  0        1156       1295001          80937     3.989  full     78659      100.00      {1: 36869, 2: 39334, 3: 2312, 4: 136, 5: 8}
+    17   2  0      334084     374174361       23385897     5.989  sample      185      100.00      {1: 82, 2: 97, 3: 3, 7: 3}
+    17   2  1      334084     374174361       23385897     5.989  sample      185       12.97      {1: 81, 2: 90, 3: 11, 6: 3}
+    17   3  0    96550276  108136309401     6758519337     7.989  sample      185      100.00      {1: 91, 2: 88, 3: 2, 4: 1, 9: 3}
+    17   3  1    96550276  108136309401     6758519337     7.989  sample      185       12.97      {1: 90, 2: 78, 3: 13, 5: 1, 8: 3}
+    17   3  2    96550276  108136309401     6758519337     7.989  sample      185        5.41      {1: 74, 2: 89, 3: 13, 4: 6, 7: 3}
+  All paper-scale sampled/exhaustive cells pass direct-inequality and sign-fixation checks.
+  Cumulative Part2 cell failures: 0
+
+  Endpoint/equality and parity observations for the actual form:
+    F=8K*nu-B^{2j}(2k+1) is always odd (8K*nu even, B odd, 2k+1 odd),
+    hence F=0 is impossible: the exact terminal zero case is empty on F itself.
+    Nearest endpoint values F=+-1 occur and are included in exhaustive/targeted sets.
+    observed over tested inputs: F=+1 count=12, F=-1 count=12, F=0 count=0
+    prefix endpoint equalities |P_j|*(B-1)==E_bound (K_toy): 0
+
+  Actual shell-digit redundant controls (v,w with v^2+w^2<=H_3, digit=v+A_rad*w):
+    shell-digit tuples tested=800, failures=0
+    (uses actual shell (v,w) digits, top variables set to zero, paper K; all pass)
+
+  Under-bound control (using E=D_3 instead of E_bound=8K D_3+... in raw prefix recursion):
+    K_toy cells: inputs=23476, inputs where D_3-threshold declares a decisive prefix=23434, wrong sign predictions=4396 (18.76% of declared-decisive)
+    -> the 8K factor cannot be dropped from the digit bound; optimistic E~B^{3/2} is invalid for F.
+
+  Unaligned random affine forms R=a*nu+b*k+c controls:
+    forms=16, input evaluations=1744, failures=0
+    balanced-digit first-decisive tau histogram={1: 818, 2: 760, 3: 107, 4: 4}
+    raw unaligned expansion (E_raw=(|a|+|b|)D+|c|): terminal=1658, decisive=86, failures=0
+    -> random forms are handled identically by balanced digits (typically tau=1),
+       but deriving those digits requires a full independent digit representation;
+       their raw coordinate expansion is mostly terminal like the aligned raw one.
+  Paper-scale cells: 4 exhaustive + 8 sampled, total input checks=182244
+  Part2 cumulative failures=0
+Part 2 time: 4.87s
+
+==============================================================================
+PART 3. Simultaneous quadratic encoding ledger and stopping-rule checks
+==============================================================================
+
+A. Toy counts per middle-difference cell (K_toy=B and paper K=4B^{2g}):
+   B  g  j  K_toy  D3  E_toy      M_toy  N_bound(2M+1)  m_pos=2g+j+1  m_bal  new_digits/half  pref_constraints_max
+   5  1  0     5  22      925      231          463            3      4               3                   2
+   5  2  0     5  22      925      231          463            5      4               5                   4
+   5  2  1     5  22      925      231          463            6      5               6                   5
+   5  3  0     5  22      925      231          463            7      4               7                   6
+   5  3  1     5  22      925      231          463            8      5               8                   7
+   5  3  2     5  22      925      231          463            9      6               9                   8
+  17  1  0    17 140    19321     1207         2415            3      3               3                   2
+  17  2  0    17 140    19321     1207         2415            5      3               5                   4
+  17  2  1    17 140    19321     1207         2415            6      4               6                   5
+  17  3  0    17 140    19321     1207         2415            7      3               7                   6
+  17  3  1    17 140    19321     1207         2415            8      4               8                   7
+  17  3  2    17 140    19321     1207         2415            9      5               9                   8
+   (m_pos = number of base-B positions of F including the constant digit;
+    pref_constraints_max = max preceding bounded prefixes for first-decisive at last position.)
+
+B. Paper-scale residual boundary and variable counts (K=4B^{2g}):
+   B  g  j    K_paper         log2(E_paper)  log_B(M)  N_bound~2M+1 (bits)  r=ceil(log_B(2M+1))  independent_prefix_digits
+   5  1  0          100           15     5.214                14                    6                        12
+   5  2  0         2500           19     7.213                18                    8                        32
+   5  2  1         2500           19     7.213                18                    8                        40
+   5  3  0        62500           24     9.213                23                   10                        60
+   5  3  1        62500           24     9.213                23                   10                        70
+   5  3  2        62500           24     9.213                23                   10                        80
+  17  1  0         1156           21     3.989                18                    5                        10
+  17  2  0       334084           29     5.989                26                    7                        28
+  17  2  1       334084           29     5.989                26                    7                        35
+  17  3  0     96550276           37     7.989                34                    9                        54
+  17  3  1     96550276           37     7.989                34                    9                        63
+  17  3  2     96550276           37     7.989                34                    9                        72
+
+C. Failed quadratic-encoding certificates (exact small enumerations):
+   (i) box |P1|,|P2|<=1: box points=9, sum-of-squares<=M^2 accepts 5, falsely rejects 4/9 (44.4%)
+   (i) box |P1|,|P2|<=2: box points=25, sum-of-squares<=M^2 accepts 13, falsely rejects 12/25 (48.0%)
+   (ii) sign via even J=e^2 over |e|<=10: 10 positive values all collide with negatives (10/10 ambiguous); any weight a(J) cannot separate signs
+   (ii) sign via even J=e^2 over |e|<=20: 20 positive values all collide with negatives (20/20 ambiguous); any weight a(J) cannot separate signs
+   (iii) all-zero prefix box: sum of squares==0 iff all zero on 125 points: True
+   (iv) short-box hypothesis B0<=n^{O(1)} failures for base-B digit boxes:
+        toy B=5: B=5, log2(B)=2.32; asymptotic B=2^{Theta(sqrt b)} is not b^{O(1)}
+        toy B=17: B=17, log2(B)=4.09; asymptotic B=2^{Theta(sqrt b)} is not b^{O(1)}
+        paper b=256: B=65537, log2(B)~16.00 while log2(b^2)=16.00; asymptotically log2 B=Theta(sqrt b) exceeds c log2 b for every fixed c
+        paper b=4096: B=A_rad^2+1, log2(B)~64.00 while log2(b^2)=24.00; asymptotically log2 B=Theta(sqrt b) exceeds c log2 b for every fixed c
+   (v) adding T tables with L_i'=8h_tot(m_i+1): period multiplier from h_tot growth
+        h=2, T= 1 (1 extra table (combined zero table)): log2 period multiplier=5.75 bits
+        h=2, T=20 (d=20 separate zero tables, b=256): log2 period multiplier=156.11 bits
+        h=2, T=36 (d=36 separate zero tables, b=1024): log2 period multiplier=305.42 bits
+   (vi) binary-splitting a base-B digit of magnitude ~B requires r=log2 B short bits per digit
+        B=5, g=1, d'=1: r=2.32 bits/digit, digits per half-line~3, bits/half-line~6.97
+        B=17, g=3, d'=1: r=4.09 bits/digit, digits per half-line~9, bits/half-line~36.79
+
+D. Leading-exponent checks (b = bit size, paper n=b; X=sqrt(b log2 b)):
+   b       a    d    g   log2B      log2Y      X     w_orig(L=B^{3g})  w_pref(L=B)  w_pref(L=B^{1/2})  d*log2(d)/(d*log2 b)
+       64    8   12   1      8.01       8.01   19.60           0.8338       0.6674            0.5984                   0.5975
+      256   16   20   1     16.00      16.00   45.25           0.7323       0.5876            0.5214                   0.5402
+     1024   32   36   1     32.00      32.00  101.19           0.6755       0.5460            0.4807                   0.5170
+     4096   64   64   1     64.00      64.00  221.70           0.6405       0.5238            0.4603                   0.5000
+    65536  256  222   2    256.00     512.00 1024.00           0.6626       0.5061            0.4494                   0.4872
+  1048576 1024  794   2   1024.00    2048.00 4579.47           0.6295       0.5015            0.4530                   0.4816
+   The last column tends to 0.5: adding T=d separate tables (h in every L_i')
+   contributes w=1/2 as well, doubling the w term if combined with sign intervals.
+   w_orig, w_pref(L=B), w_pref(L=B^{1/2}) all tend to 1/2; their difference is
+   O(d log log b)=o(X)=D_*: no change of the leading exponent w=1/2.
+   Halving w to 1/4 would need log2 L=O(sqrt(log2 b)) i.e. L=2^{O(sqrt(log b))}
+   (subpolynomial in b), whereas base-B digits have L>=B=2^{Theta(sqrt b)}.
+
+E. Variable and Gaussian-dimension accounting:
+   Existing section-6 variables: O(gd)=O(a)=O(sqrt b) (subdominant D_*).
+   Option 1 (one balanced digit sequence per half-line):
+     new digit vars per half-line m_pos<=3g+O(1), total O(gd)=O(a)=O(sqrt b).
+     Range B=2^{Theta(sqrt b)} not polynomial in b: short-box lemma does NOT apply.
+     If split into r=log2B=Theta(sqrt b) binary bits per digit: total Theta(g d sqrt b)=Theta(b) bits,
+     cost 2^{Theta(b)} >> 2^X (catastrophic).
+     If treated as unrestricted Gaussian variables: +O(a) dims, 2^{O(a)}=D_*; but
+     balanced range still needs sign/residual intervals of length >=B -> w=1/2.
+     If the balanced digit range were imposed by one quadratic table per digit,
+     T=3gd=Theta(a)=Theta(sqrt b) tables would grow h_tot in every L_i';
+     log2 multiplier ~T log2 T = Theta(sqrt b log b) >> X (super-leading).
+   Option 2 (independent representation of every undecided prefix):
+     b=    256: d=  20, g=  1, X=   45.25, d*(3g)*2g=       120, ratio to X= 2.652, ratio to d*log2 b=0.750
+     b=   1024: d=  36, g=  1, X=  101.19, d*(3g)*2g=       216, ratio to X= 2.135, ratio to d*log2 b=0.600
+     b=   4096: d=  64, g=  1, X=  221.70, d*(3g)*2g=       384, ratio to X= 1.732, ratio to d*log2 b=0.500
+     b=  65536: d= 222, g=  2, X= 1024.00, d*(3g)*2g=      5328, ratio to X= 5.203, ratio to d*log2 b=1.500
+     b=1048576: d= 794, g=  2, X= 4579.47, d*(3g)*2g=     19056, ratio to X= 4.161, ratio to d*log2 b=1.200
+     -> indep_vars=Theta(d g^2)=Theta(d log b)=Theta(X) for fixed alpha;
+        unrestricted Gaussian cost 2^{Omega(X)} = 2^{Omega(d log b)} (leading order),
+        uncontrolled; if hypothetically short-boxed, multiply by log log b.
+   Option 3 (shell-coordinate grouping at O(g) base-B levels):
+     2 variables per new digit per level: 6gd=O(a)=O(sqrt b) extra Gaussian vars,
+     2^{O(sqrt b)}=D_*; table cutoff ratio poly(d)^{3g} -> log2=O((log b)^{3/2})=o(X)=D_*.
+     BUT shell digits v+Aw are not pinned to the balanced range (|v+Aw| can reach D~B^{3/2} sqrt h),
+     so the digit sign/residual comparison remains an interval of length >=B -> w=1/2.
+
+F. Stopping-rule verification:
+   For any first-decisive comparison in base B, the sign/residual interval has
+   log2(2L) in [c log2 B, O(g log2 B)] = [c sqrt b, O(X)] with c>0.
+   Then log2(log2(2L)) = 0.5 log2 b + O(log log b) and
+   d * log2(log2(2L)) = 0.5 d log2 b + O(d log log b) = 0.5 d log2 b + o(X).
+   Thus (log2(2L))^d = b^{d/2+o(d)}, i.e. w=1/2 is retained, not reduced to 1/4.
+   Every attempt to encode preceding nonzero bounded prefixes separately multiplies
+   interval count by ~g (super-leading 2^{Theta(sqrt b log b)}) or table count by d
+   (w adds 1/2), or needs Omega(d log b)=Omega(X) new variables (2^{Omega(X)}).
+   STOP leading-constant claim; exact prefix identity remains valid.
+Part 3 time: 4.87s
+
+==============================================================================
+ALL DONE. Total runtime: 4.87s
+==============================================================================
+Summary pointers:
+  Part1 sequences=22811, decisive=22656, terminal=155, boundary_eq_prefixes=5358
+  Part2 K_toy inputs=23476, raw decisive=19009, raw terminal=4467, paper-scale input checks=182244, shell-digit controls=800, under-bound failures=4396; random control evals=1744
+  Part3 verdict: exact prefix identity valid; encoding stops at w=1/2.

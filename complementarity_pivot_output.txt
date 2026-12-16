@@ -1,0 +1,425 @@
+Complementarity pivot toy: exact finite study (Priority 9)
+Command: python complementarity_pivot_toy.py
+Python: 3.13.14  Platform: win32
+All arithmetic exact (Python int / fractions.Fraction). Deterministic seeds.
+No O(n^(1/3)) algorithm or ECDLP claim.
+
+------------------------------------------------------------------------------------------------------------------------------------
+0. Tiny elliptic curve sanity check
+------------------------------------------------------------------------------------------------------------------------------------
+Curve: y^2 = x^3 + x + 1 over F_3; points=[None, (0, 1), (0, 2), (1, 0)]; #E(F_3)=4
+Generator G=(0, 1); orbit k->[k]G for k=0..3: {0: None, 1: (0, 1), 2: (1, 0), 3: (0, 2)}
+Encoding: O encoded as (3,3); affine coords x,y in {0,1,2} as 2-bit integers; encoded table: {0: (3, 3), 1: (0, 1), 2: (1, 0), 3: (0, 2)}
+Verified by affine group law with modular inverses (no lookup assumed).
+
+====================================================================================================================================
+1-2. GADGET INSTANCES: TR (orthogonal ReLU) and BI (binary-indicator + equalities)
+====================================================================================================================================
+Table A: coefficient sizes and exact matrix properties
+id                                 mod   D  nnz max|M| max|q| bits diag +/n/0 sym low tri+  P PD PSD negdiag
+------------------------------------------------------------------------------------------------------------
+tr_max0_unpinned                   TR    2    3      1      1    1      1/1/0   N   Y    N  N  N   N       1
+tr_max0_pinY0                      TR    4    7      1      1    1      1/3/0   N   Y    N  N  N   N       3
+tr_max0_pinY1                      TR    4    7      1      1    1      1/3/0   N   Y    N  N  N   N       3
+tr_min_unpinned                    TR    3    5      1      1    1      1/2/0   N   Y    N  N  N   N       2
+tr_min_pinZ0                       TR    5   11      1      1    1      1/4/0   N   Y    N  N  N   N       4
+tr_min_pinZ1                       TR    5   11      1      1    1      1/4/0   N   Y    N  N  N   N       4
+tr_xor_unpinned                    TR    4    8      1      1    1      2/2/0   N   Y    N  N  N   N       2
+tr_xor_pinZ0                       TR    6   14      1      1    1      2/4/0   N   Y    N  N  N   N       4
+tr_xor_pinZ1                       TR    6   14      1      1    1      2/4/0   N   Y    N  N  N   N       4
+tr_full_adder_unpinned             TR    9   24      1      1    1      6/3/0   N   Y    N  N  N   N       3
+tr_full_adder_pinS0C0              TR   13   36      1      1    1      6/7/0   N   Y    N  N  N   N       7
+tr_full_adder_pinS0C1              TR   13   36      1      1    1      6/7/0   N   Y    N  N  N   N       7
+tr_full_adder_pinS1C0              TR   13   36      1      1    1      6/7/0   N   Y    N  N  N   N       7
+tr_full_adder_pinS1C1              TR   13   36      1      1    1      6/7/0   N   Y    N  N  N   N       7
+tr_mux_unpinned                    TR    7   15      1      1    1      4/3/0   N   Y    N  N  N   N       3
+tr_mux_pinY0                       TR    9   23      1      1    1      4/5/0   N   Y    N  N  N   N       5
+tr_mux_pinY1                       TR    9   23      1      1    1      4/5/0   N   Y    N  N  N   N       5
+tr_adder2_chain_unpinned           TR   13   34      1      1    1      9/4/0   N   Y    N  N  N   N       4
+tr_adder2_pinS2_0                  TR   15   40      1      1    1      9/6/0   N   Y    N  N  N   N       6
+tr_adder2_pinS2_1                  TR   15   40      1      1    1      9/6/0   N   Y    N  N  N   N       6
+tr_mod5corr_unpinned               TR    5   11      4      5    3      2/3/0   N   Y    N  N  N   N       3
+tr_mod5corr_pinR0                  TR    7   23      5      5    3      2/5/0   N   Y    N  N  N   N       5
+tr_mod5corr_pinR1                  TR    7   23      5      5    3      2/5/0   N   Y    N  N  N   N       5
+tr_mod5corr_pinR2                  TR    7   23      5      5    3      2/5/0   N   Y    N  N  N   N       5
+tr_mod5corr_pinR3                  TR    7   23      5      5    3      2/5/0   N   Y    N  N  N   N       5
+tr_mod5corr_pinR4                  TR    7   23      5      5    3      2/5/0   N   Y    N  N  N   N       5
+tr_mod5corr_pinR5                  TR    7   23      5      5    3      2/5/0   N   Y    N  N  N   N       5
+tr_mod5corr_pinR6                  TR    7   23      5      6    3      2/5/0   N   Y    N  N  N   N       5
+tr_elliptic_unpinned               TR    3    5      1      1    1      1/2/0   N   Y    N  N  N   N       2
+tr_elliptic_pinQ_k0                TR   11   29      2      1    2     1/10/0   N   Y    N  N  N   N      10
+tr_elliptic_pinQ_k1                TR   11   29      2      1    2     1/10/0   N   Y    N  N  N   N      10
+tr_elliptic_pinQ_k2                TR   11   29      2      1    2     1/10/0   N   Y    N  N  N   N      10
+tr_elliptic_pinQ_k3                TR   11   29      2      1    2     1/10/0   N   Y    N  N  N   N      10
+tr_elliptic_pinQ_offcurve_1_1      TR   11   29      2      1    2     1/10/0   N   Y    N  N  N   N      10
+tr_elliptic_pinQ_offcurve_2_0      TR   11   29      2      1    2     1/10/0   N   Y    N  N  N   N      10
+bi_halfadder_xor_unpinned          BI    6   14      2      1    2      0/6/0   N   Y    N  N  N   N       6
+bi_halfadder_pinS0                 BI    6   14      2      1    2      1/5/0   N   Y    N  N  N   N       5
+bi_halfadder_pinS1                 BI    6   14      2      1    2      1/5/0   N   Y    N  N  N   N       5
+bi_halfadder_pinS0T0               BI    6   14      2      1    2      2/4/0   N   Y    N  N  N   N       4
+bi_halfadder_pinS0T1               BI    6   14      2      1    2      2/4/0   N   Y    N  N  N   N       4
+bi_halfadder_pinS1T0               BI    6   14      2      1    2      2/4/0   N   Y    N  N  N   N       4
+bi_halfadder_pinS1T1               BI    6   14      2      1    2      2/4/0   N   Y    N  N  N   N       4
+bi_full_adder_unpinned             BI    7   17      2      1    2      0/7/0   N   Y    N  N  N   N       7
+bi_full_adder_pinS0C0              BI    7   17      2      1    2      2/5/0   N   Y    N  N  N   N       5
+bi_full_adder_pinS0C1              BI    7   17      2      1    2      2/5/0   N   Y    N  N  N   N       5
+bi_full_adder_pinS1C0              BI    7   17      2      1    2      2/5/0   N   Y    N  N  N   N       5
+bi_full_adder_pinS1C1              BI    7   17      2      1    2      2/5/0   N   Y    N  N  N   N       5
+bi_adder2_chain_unpinned           BI    9   23      4      1    3      0/9/0   N   Y    N  N  N   N       9
+bi_adder2_pinS0                    BI    9   23      4      1    3      3/6/0   N   Y    N  N  N   N       6
+bi_adder2_pinS1                    BI    9   23      4      1    3      3/6/0   N   Y    N  N  N   N       6
+bi_adder2_pinS2                    BI    9   23      4      1    3      3/6/0   N   Y    N  N  N   N       6
+bi_adder2_pinS3                    BI    9   23      4      1    3      3/6/0   N   Y    N  N  N   N       6
+bi_adder2_pinS4                    BI    9   23      4      1    3      3/6/0   N   Y    N  N  N   N       6
+bi_adder2_pinS5                    BI    9   23      4      1    3      3/6/0   N   Y    N  N  N   N       6
+bi_adder2_pinS6                    BI    9   23      4      1    3      3/6/0   N   Y    N  N  N   N       6
+bi_adder2_pinS7                    BI    9   23      4      1    3      3/6/0   N   Y    N  N  N   N       6
+bi_mod5corr_unpinned               BI   14   40      5      4    3     0/14/0   N   Y    N  N  N   N      14
+bi_mod5corr_pinR0                  BI   14   40      5      4    3     3/11/0   N   Y    N  N  N   N      11
+bi_mod5corr_pinR1                  BI   14   40      5      4    3     3/11/0   N   Y    N  N  N   N      11
+bi_mod5corr_pinR2                  BI   14   40      5      4    3     3/11/0   N   Y    N  N  N   N      11
+bi_mod5corr_pinR3                  BI   14   40      5      4    3     3/11/0   N   Y    N  N  N   N      11
+bi_mod5corr_pinR4                  BI   14   40      5      4    3     3/11/0   N   Y    N  N  N   N      11
+bi_mod5corr_pinR5                  BI   14   40      5      4    3     3/11/0   N   Y    N  N  N   N      11
+bi_mod5corr_pinR6                  BI   14   40      5      4    3     3/11/0   N   Y    N  N  N   N      11
+bi_mod5corr_pinR7                  BI   14   40      5      4    3     3/11/0   N   Y    N  N  N   N      11
+bi_elliptic_unpinned               BI   12   30      1      1    1     0/12/0   N   Y    N  N  N   N      12
+bi_elliptic_pinX0_0                BI   14   34      1      1    1     0/14/0   N   Y    N  N  N   N      14
+bi_elliptic_pinX0_1                BI   14   34      1      1    1     0/14/0   N   Y    N  N  N   N      14
+
+Table B: exact solution enumeration over all active sets, Boolean check, and Lemke pivots
+id                                  D  masks  feas sing sols exp spur frac nonb 1-1 mult degMin/Max Lemke       piv Lbits inSet
+-------------------------------------------------------------------------------------------------------------------------------
+tr_max0_unpinned                    2      4     3    0    2   2    0    0    0   Y    2        0/1 SOLUTION      0     1     Y
+tr_max0_pinY0                       4     16     8    0    1   1    0    0    0   Y    8        3/3 SOLUTION      0     1     Y
+tr_max0_pinY1                       4     16     4    0    1   1    0    0    0   Y    4        2/2 RAY           1     2      
+tr_min_unpinned                     3      8     6    0    4   4    0    0    0   Y    2        0/1 SOLUTION      0     1     Y
+tr_min_pinZ0                        5     32    16    0    3   3    0    0    0   Y    8        2/3 SOLUTION      0     1     Y
+tr_min_pinZ1                        5     32     8    0    1   1    0    0    0   Y    8        3/3 RAY           1     2      
+tr_xor_unpinned                     4     16    10    0    4   4    0    0    0   Y    4        0/2 SOLUTION      0     1     Y
+tr_xor_pinZ0                        6     64    32    0    2   2    0    0    0   Y   16        4/4 SOLUTION      0     1     Y
+tr_xor_pinZ1                        6     64     8    0    2   2    0    0    0   Y    4        2/2 RAY           1     2      
+tr_full_adder_unpinned              9    512    72    0    8   8    0    0    0   Y   16        2/4 SOLUTION      0     1     Y
+tr_full_adder_pinS0C0              13   8192   256    0    1   1    0    0    0   Y  256        8/8 SOLUTION      0     1     Y
+tr_full_adder_pinS0C1              13   8192   512    0    3   3    0    0    0   Y  256        7/8 RAY           1     2      
+tr_full_adder_pinS1C0              13   8192   256    0    3   3    0    0    0   Y  128        6/7 RAY           1     2      
+tr_full_adder_pinS1C1              13   8192   128    0    1   1    0    0    0   Y  128        7/7 RAY           1     2      
+tr_mux_unpinned                     7    128    48    0    8   8    0    0    0   Y   16        1/4 SOLUTION      0     1     Y
+tr_mux_pinY0                        9    512    96    0    4   4    0    0    0   Y   64        3/6 SOLUTION      0     1     Y
+tr_mux_pinY1                        9    512    96    0    4   4    0    0    0   Y   64        3/6 RAY           1     2      
+tr_adder2_chain_unpinned           13   8192   448    0   16  16    0    0    0   Y   64        3/6 SOLUTION      0     1     Y
+tr_adder2_pinS2_0                  15  32768   896    0   10  10    0    0    0   Y  256        5/8 SOLUTION      0     1     Y
+tr_adder2_pinS2_1                  15  32768   896    0    6   6    0    0    0   Y  256        7/8 RAY           1     2      
+tr_mod5corr_unpinned                5     32    10    0    8   8    0    0    0   Y    2        0/1 SOLUTION      0     3     Y
+tr_mod5corr_pinR0                   7    128    12    0    2   2    0    0    0   Y    8        2/3 SOLUTION      0     3     Y
+tr_mod5corr_pinR1                   7    128     8    0    2   2    0    0    0   Y    4        2/2 RAY           1     4      
+tr_mod5corr_pinR2                   7    128     8    0    2   2    0    0    0   Y    4        2/2 RAY           1     4      
+tr_mod5corr_pinR3                   7    128     4    0    1   1    0    0    0   Y    4        2/2 RAY           1     4      
+tr_mod5corr_pinR4                   7    128     8    0    1   1    0    0    0   Y    8        3/3 RAY           1     4      
+tr_mod5corr_pinR5                   7    128     0    0    0   0    0    0    0   Y    0  None/None RAY           1     4      
+tr_mod5corr_pinR6                   7    128     0    0    0   0    0    0    0   Y    0  None/None RAY           1     4      
+tr_elliptic_unpinned                3      8     6    0    4   4    0    0    0   Y    2        0/1 SOLUTION      0     1     Y
+tr_elliptic_pinQ_k0                11   2048   256    0    1   1    0    0    0   Y  256        8/8 SOLUTION      0     2     Y
+tr_elliptic_pinQ_k1                11   2048   512    0    1   1    0    0    0   Y  512        9/9 RAY           1     3      
+tr_elliptic_pinQ_k2                11   2048   512    0    1   1    0    0    0   Y  512        9/9 RAY           1     3      
+tr_elliptic_pinQ_k3                11   2048   256    0    1   1    0    0    0   Y  256        8/8 RAY           1     2      
+tr_elliptic_pinQ_offcurve_1_1      11   2048     0    0    0   0    0    0    0   Y    0  None/None RAY           1     3      
+tr_elliptic_pinQ_offcurve_2_0      11   2048     0    0    0   0    0    0    0   Y    0  None/None RAY           1     3      
+bi_halfadder_xor_unpinned           6     64    16    0    4   4    0    0    0   Y    4        2/2 SOLUTION      0     2     Y
+bi_halfadder_pinS0                  6     64    16    0    2   2    0    0    0   Y    8        3/3 SOLUTION      0     2     Y
+bi_halfadder_pinS1                  6     64     8    0    2   2    0    0    0   Y    4        2/2 RAY           3     2      
+bi_halfadder_pinS0T0                6     64    16    0    1   1    0    0    0   Y   16        4/4 SOLUTION      0     2     Y
+bi_halfadder_pinS0T1                6     64     8    0    1   1    0    0    0   Y    8        3/3 RAY           3     3      
+bi_halfadder_pinS1T0                6     64    16    0    2   2    0    0    0   Y    8        3/3 RAY           3     2      
+bi_halfadder_pinS1T1                6     64     0    0    0   0    0    0    0   Y    0  None/None RAY           5     3      
+bi_full_adder_unpinned              7    128    32    0    8   8    0    0    0   Y    4        2/2 SOLUTION      0     2     Y
+bi_full_adder_pinS0C0               7    128    16    0    1   1    0    0    0   Y   16        4/4 SOLUTION      0     2     Y
+bi_full_adder_pinS0C1               7    128    24    0    3   3    0    0    0   Y    8        3/3 RAY           3     3      
+bi_full_adder_pinS1C0               7    128    24    0    3   3    0    0    0   Y    8        3/3 RAY           3     2      
+bi_full_adder_pinS1C1               7    128     4    0    1   1    0    0    0   Y    4        2/2 RAY           5     3      
+bi_adder2_chain_unpinned            9    512    64    0   16  16    0    0    0   Y    4        2/2 SOLUTION      0     3     Y
+bi_adder2_pinS0                     9    512    32    0    1   1    0    0    0   Y   32        5/5 SOLUTION      0     3     Y
+bi_adder2_pinS1                     9    512    32    0    2   2    0    0    0   Y   16        4/4 RAY           3     3      
+bi_adder2_pinS2                     9    512    48    0    3   3    0    0    0   Y   16        4/4 RAY           3     4      
+bi_adder2_pinS3                     9    512    32    0    4   4    0    0    0   Y    8        3/3 RAY           5     3      
+bi_adder2_pinS4                     9    512    48    0    3   3    0    0    0   Y   16        4/4 RAY           3     4      
+bi_adder2_pinS5                     9    512    16    0    2   2    0    0    0   Y    8        3/3 RAY           5     4      
+bi_adder2_pinS6                     9    512     8    0    1   1    0    0    0   Y    8        3/3 RAY           5     4      
+bi_adder2_pinS7                     9    512     0    0    0   0    0    0    0   Y    0  None/None RAY           7     4      
+bi_mod5corr_unpinned               14  16384   128    0    8   8    0    0    0   Y   16        4/4 RAY           1     4      
+bi_mod5corr_pinR0                  14  16384   256    0    2   2    0    0    0   Y  128        7/7 RAY           1     4      
+bi_mod5corr_pinR1                  14  16384   128    0    2   2    0    0    0   Y   64        6/6 RAY           1     4      
+bi_mod5corr_pinR2                  14  16384   128    0    2   2    0    0    0   Y   64        6/6 RAY           1     4      
+bi_mod5corr_pinR3                  14  16384    32    0    1   1    0    0    0   Y   32        5/5 RAY           1     4      
+bi_mod5corr_pinR4                  14  16384    64    0    1   1    0    0    0   Y   64        6/6 RAY           1     4      
+bi_mod5corr_pinR5                  14  16384     0    0    0   0    0    0    0   Y    0  None/None RAY           1     4      
+bi_mod5corr_pinR6                  14  16384     0    0    0   0    0    0    0   Y    0  None/None RAY           1     4      
+bi_mod5corr_pinR7                  14  16384     0    0    0   0    0    0    0   Y    0  None/None RAY           1     4      
+bi_elliptic_unpinned               12   4096   256    0    4   4    0    0    0   Y   64        6/6 RAY           1     2      
+bi_elliptic_pinX0_0                14  16384   512    0    2   2    0    0    0   Y  256        8/8 RAY           1     2      
+bi_elliptic_pinX0_1                14  16384   512    0    2   2    0    0    0   Y  256        8/8 RAY           1     2      
+
+Table C: exact deterministic triangular branch-forward solve (natural order; z_i=0 first when branching)
+id                                  D r_neg  2^r_neg TB_nodes TB_branch_events TB_max_active_br TB_sols match
+-------------------------------------------------------------------------------------------------------------
+tr_max0_unpinned                    2     1        2        5                1                1       2     Y
+tr_max0_pinY0                       4     3        8        9                2                2       1     Y
+tr_max0_pinY1                       4     3        8        7                1                1       1     Y
+tr_min_unpinned                     3     2        4       11                3                2       4     Y
+tr_min_pinZ0                        5     4       16       19                4                3       3     Y
+tr_min_pinZ1                        5     4       16       13                3                2       1     Y
+tr_xor_unpinned                     4     2        4       15                3                2       4     Y
+tr_xor_pinZ0                        6     4       16       23                5                3       2     Y
+tr_xor_pinZ1                        6     4       16       19                3                2       2     Y
+tr_full_adder_unpinned              9     3        8       63                7                3       8     Y
+tr_full_adder_pinS0C0              13     7      128       87               14                4       1     Y
+tr_full_adder_pinS0C1              13     7      128       85               11                4       3     Y
+tr_full_adder_pinS1C0              13     7      128       79                8                4       3     Y
+tr_full_adder_pinS1C1              13     7      128       73                7                3       1     Y
+tr_mux_unpinned                     7     3        8       47                7                3       8     Y
+tr_mux_pinY0                        9     5       32       63               11                4       4     Y
+tr_mux_pinY1                        9     5       32       55                7                3       4     Y
+tr_adder2_chain_unpinned           13     4       16      175               15                4      16     Y
+tr_adder2_pinS2_0                  15     6       64      207               21                5      10     Y
+tr_adder2_pinS2_1                  15     6       64      187               15                4       6     Y
+tr_mod5corr_unpinned                5     3        8       31                7                3       8     Y
+tr_mod5corr_pinR0                   7     5       32       47               13                4       2     Y
+tr_mod5corr_pinR1                   7     5       32       43               11                4       2     Y
+tr_mod5corr_pinR2                   7     5       32       39                9                4       2     Y
+tr_mod5corr_pinR3                   7     5       32       35                8                4       1     Y
+tr_mod5corr_pinR4                   7     5       32       33                7                3       1     Y
+tr_mod5corr_pinR5                   7     5       32       31                7                3       0     Y
+tr_mod5corr_pinR6                   7     5       32       31                7                3       0     Y
+tr_elliptic_unpinned                3     2        4       11                3                2       4     Y
+tr_elliptic_pinQ_k0                11    10     1024       21                3                2       1     Y
+tr_elliptic_pinQ_k1                11    10     1024       27                5                3       1     Y
+tr_elliptic_pinQ_k2                11    10     1024       23                4                3       1     Y
+tr_elliptic_pinQ_k3                11    10     1024       29                6                3       1     Y
+tr_elliptic_pinQ_offcurve_1_1      11    10     1024       19                4                3       0     Y
+tr_elliptic_pinQ_offcurve_2_0      11    10     1024       19                5                3       0     Y
+bi_halfadder_xor_unpinned           6     6       64       47               19                5       4     Y
+bi_halfadder_pinS0                  6     5       32       29               10                4       2     Y
+bi_halfadder_pinS1                  6     5       32       25                8                4       2     Y
+bi_halfadder_pinS0T0                6     4       16       23                6                3       1     Y
+bi_halfadder_pinS0T1                6     4       16       17                3                2       1     Y
+bi_halfadder_pinS1T0                6     4       16       21                4                3       2     Y
+bi_halfadder_pinS1T1                6     4       16       15                3                2       0     Y
+bi_full_adder_unpinned              7     7      128      103               43                6       8     Y
+bi_full_adder_pinS0C0               7     5       32       47               14                4       1     Y
+bi_full_adder_pinS0C1               7     5       32       39                8                4       3     Y
+bi_full_adder_pinS1C0               7     5       32       45               11                4       3     Y
+bi_full_adder_pinS1C1               7     5       32       33                7                3       1     Y
+bi_adder2_chain_unpinned            9     9      512      383              175                8      16     Y
+bi_adder2_pinS0                     9     6       64      111               30                5       1     Y
+bi_adder2_pinS1                     9     6       64      109               28                5       2     Y
+bi_adder2_pinS2                     9     6       64      105               25                5       3     Y
+bi_adder2_pinS3                     9     6       64       99               21                5       4     Y
+bi_adder2_pinS4                     9     6       64       91               18                5       3     Y
+bi_adder2_pinS5                     9     6       64       85               16                5       2     Y
+bi_adder2_pinS6                     9     6       64       81               15                4       1     Y
+bi_adder2_pinS7                     9     6       64       79               15                4       0     Y
+bi_mod5corr_unpinned               14    14    16384     2857             1332               11       8     Y
+bi_mod5corr_pinR0                  14    11     2048      471              205                8       2     Y
+bi_mod5corr_pinR1                  14    11     2048      443              191                8       2     Y
+bi_mod5corr_pinR2                  14    11     2048      415              177                8       2     Y
+bi_mod5corr_pinR3                  14    11     2048      373              165                8       1     Y
+bi_mod5corr_pinR4                  14    11     2048      359              158                8       1     Y
+bi_mod5corr_pinR5                  14    11     2048      343              151                8       0     Y
+bi_mod5corr_pinR6                  14    11     2048      327              143                8       0     Y
+bi_mod5corr_pinR7                  14    11     2048      311              135                8       0     Y
+bi_elliptic_unpinned               12    12     4096      295              109                7       4     Y
+bi_elliptic_pinX0_0                14    14    16384      303              111                7       2     Y
+bi_elliptic_pinX0_1                14    14    16384      299              109                7       2     Y
+
+====================================================================================================================================
+Pin comparisons (exact solution counts; expected valid witnesses; spurious/non-Boolean counts)
+====================================================================================================================================
+tr_max0_unpinned                     D= 2 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=0..1 target={}
+tr_max0_pinY0                        D= 4 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'y': 0}
+tr_max0_pinY1                        D= 4 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target={'y': 1}
+tr_min_unpinned                      D= 3 expected= 4 solutions= 4 spurious=0 frac=0 nonBoolean=0 degPairs=0..1 target={}
+tr_min_pinZ0                         D= 5 expected= 3 solutions= 3 spurious=0 frac=0 nonBoolean=0 degPairs=2..3 target={'z': 0}
+tr_min_pinZ1                         D= 5 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'z': 1}
+tr_xor_unpinned                      D= 4 expected= 4 solutions= 4 spurious=0 frac=0 nonBoolean=0 degPairs=0..2 target={}
+tr_xor_pinZ0                         D= 6 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=4..4 target={'z': 0}
+tr_xor_pinZ1                         D= 6 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target={'z': 1}
+tr_full_adder_unpinned               D= 9 expected= 8 solutions= 8 spurious=0 frac=0 nonBoolean=0 degPairs=2..4 target={}
+tr_full_adder_pinS0C0                D=13 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=8..8 target={'sum': 0, 'carry': 0}
+tr_full_adder_pinS0C1                D=13 expected= 3 solutions= 3 spurious=0 frac=0 nonBoolean=0 degPairs=7..8 target={'sum': 0, 'carry': 1}
+tr_full_adder_pinS1C0                D=13 expected= 3 solutions= 3 spurious=0 frac=0 nonBoolean=0 degPairs=6..7 target={'sum': 1, 'carry': 0}
+tr_full_adder_pinS1C1                D=13 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=7..7 target={'sum': 1, 'carry': 1}
+tr_mux_unpinned                      D= 7 expected= 8 solutions= 8 spurious=0 frac=0 nonBoolean=0 degPairs=1..4 target={}
+tr_mux_pinY0                         D= 9 expected= 4 solutions= 4 spurious=0 frac=0 nonBoolean=0 degPairs=3..6 target={'y': 0}
+tr_mux_pinY1                         D= 9 expected= 4 solutions= 4 spurious=0 frac=0 nonBoolean=0 degPairs=3..6 target={'y': 1}
+tr_adder2_chain_unpinned             D=13 expected=16 solutions=16 spurious=0 frac=0 nonBoolean=0 degPairs=3..6 target={}
+tr_adder2_pinS2_0                    D=15 expected=10 solutions=10 spurious=0 frac=0 nonBoolean=0 degPairs=5..8 target={'s2': 0}
+tr_adder2_pinS2_1                    D=15 expected= 6 solutions= 6 spurious=0 frac=0 nonBoolean=0 degPairs=7..8 target={'s2': 1}
+tr_mod5corr_unpinned                 D= 5 expected= 8 solutions= 8 spurious=0 frac=0 nonBoolean=0 degPairs=0..1 target={}
+tr_mod5corr_pinR0                    D= 7 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=2..3 target={'r': 0}
+tr_mod5corr_pinR1                    D= 7 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target={'r': 1}
+tr_mod5corr_pinR2                    D= 7 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target={'r': 2}
+tr_mod5corr_pinR3                    D= 7 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target={'r': 3}
+tr_mod5corr_pinR4                    D= 7 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'r': 4}
+tr_mod5corr_pinR5                    D= 7 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'r': 5}
+tr_mod5corr_pinR6                    D= 7 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'r': 6}
+tr_elliptic_unpinned                 D= 3 expected= 4 solutions= 4 spurious=0 frac=0 nonBoolean=0 degPairs=0..1 target={}
+tr_elliptic_pinQ_k0                  D=11 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=8..8 target={'x0': 1, 'x1': 1, 'y0': 1, 'y1': 1}
+tr_elliptic_pinQ_k1                  D=11 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=9..9 target={'x0': 0, 'x1': 0, 'y0': 1, 'y1': 0}
+tr_elliptic_pinQ_k2                  D=11 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=9..9 target={'x0': 1, 'x1': 0, 'y0': 0, 'y1': 0}
+tr_elliptic_pinQ_k3                  D=11 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=8..8 target={'x0': 0, 'x1': 0, 'y0': 0, 'y1': 1}
+tr_elliptic_pinQ_offcurve_1_1        D=11 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'x0': 1, 'x1': 0, 'y0': 1, 'y1': 0}
+tr_elliptic_pinQ_offcurve_2_0        D=11 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'x0': 0, 'x1': 1, 'y0': 0, 'y1': 0}
+bi_halfadder_xor_unpinned            D= 6 expected= 4 solutions= 4 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target=None
+bi_halfadder_pinS0                   D= 6 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'s': 0}
+bi_halfadder_pinS1                   D= 6 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target={'s': 1}
+bi_halfadder_pinS0T0                 D= 6 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=4..4 target={'s': 0, 't': 0}
+bi_halfadder_pinS0T1                 D= 6 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'s': 0, 't': 1}
+bi_halfadder_pinS1T0                 D= 6 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'s': 1, 't': 0}
+bi_halfadder_pinS1T1                 D= 6 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'s': 1, 't': 1}
+bi_full_adder_unpinned               D= 7 expected= 8 solutions= 8 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target=None
+bi_full_adder_pinS0C0                D= 7 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=4..4 target={'s': 0, 'carry': 0}
+bi_full_adder_pinS0C1                D= 7 expected= 3 solutions= 3 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'s': 0, 'carry': 1}
+bi_full_adder_pinS1C0                D= 7 expected= 3 solutions= 3 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'s': 1, 'carry': 0}
+bi_full_adder_pinS1C1                D= 7 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target={'s': 1, 'carry': 1}
+bi_adder2_chain_unpinned             D= 9 expected=16 solutions=16 spurious=0 frac=0 nonBoolean=0 degPairs=2..2 target=None
+bi_adder2_pinS0                      D= 9 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=5..5 target={'s0': 0, 's1': 0, 's2': 0}
+bi_adder2_pinS1                      D= 9 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=4..4 target={'s0': 1, 's1': 0, 's2': 0}
+bi_adder2_pinS2                      D= 9 expected= 3 solutions= 3 spurious=0 frac=0 nonBoolean=0 degPairs=4..4 target={'s0': 0, 's1': 1, 's2': 0}
+bi_adder2_pinS3                      D= 9 expected= 4 solutions= 4 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'s0': 1, 's1': 1, 's2': 0}
+bi_adder2_pinS4                      D= 9 expected= 3 solutions= 3 spurious=0 frac=0 nonBoolean=0 degPairs=4..4 target={'s0': 0, 's1': 0, 's2': 1}
+bi_adder2_pinS5                      D= 9 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'s0': 1, 's1': 0, 's2': 1}
+bi_adder2_pinS6                      D= 9 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=3..3 target={'s0': 0, 's1': 1, 's2': 1}
+bi_adder2_pinS7                      D= 9 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'s0': 1, 's1': 1, 's2': 1}
+bi_mod5corr_unpinned                 D=14 expected= 8 solutions= 8 spurious=0 frac=0 nonBoolean=0 degPairs=4..4 target=None
+bi_mod5corr_pinR0                    D=14 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=7..7 target={'r0': 0, 'r1': 0, 'r2': 0}
+bi_mod5corr_pinR1                    D=14 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=6..6 target={'r0': 1, 'r1': 0, 'r2': 0}
+bi_mod5corr_pinR2                    D=14 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=6..6 target={'r0': 0, 'r1': 1, 'r2': 0}
+bi_mod5corr_pinR3                    D=14 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=5..5 target={'r0': 1, 'r1': 1, 'r2': 0}
+bi_mod5corr_pinR4                    D=14 expected= 1 solutions= 1 spurious=0 frac=0 nonBoolean=0 degPairs=6..6 target={'r0': 0, 'r1': 0, 'r2': 1}
+bi_mod5corr_pinR5                    D=14 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'r0': 1, 'r1': 0, 'r2': 1}
+bi_mod5corr_pinR6                    D=14 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'r0': 0, 'r1': 1, 'r2': 1}
+bi_mod5corr_pinR7                    D=14 expected= 0 solutions= 0 spurious=0 frac=0 nonBoolean=0 degPairs=None..None target={'r0': 1, 'r1': 1, 'r2': 1}
+bi_elliptic_unpinned                 D=12 expected= 4 solutions= 4 spurious=0 frac=0 nonBoolean=0 degPairs=6..6 target=None
+bi_elliptic_pinX0_0                  D=14 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=8..8 target=[(0, 0)]
+bi_elliptic_pinX0_1                  D=14 expected= 2 solutions= 2 spurious=0 frac=0 nonBoolean=0 degPairs=8..8 target=[(0, 1)]
+
+------------------------------------------------------------------------------------------------------------------------------------
+3. Positive controls
+------------------------------------------------------------------------------------------------------------------------------------
+====================================================================================================================================
+3a. Planted positive control: forward TR full adder with pinned inputs (P-matrix)
+====================================================================================================================================
+Table A: coefficient sizes and exact matrix properties
+id                                 mod   D  nnz max|M| max|q| bits diag +/n/0 sym low tri+  P PD PSD negdiag
+------------------------------------------------------------------------------------------------------------
+pos_tr_forward_fa_000              POS   9   24      1      1    1      9/0/0   N   Y    Y  Y  N   N       0
+pos_tr_forward_fa_101              POS   9   24      1      1    1      9/0/0   N   Y    Y  Y  N   N       0
+pos_tr_forward_fa_111              POS   9   24      1      1    1      9/0/0   N   Y    Y  Y  N   N       0
+
+Table B: exact solution enumeration over all active sets, Boolean check, and Lemke pivots
+id                                  D  masks  feas sing sols exp spur frac nonb 1-1 mult degMin/Max Lemke       piv Lbits inSet
+-------------------------------------------------------------------------------------------------------------------------------
+pos_tr_forward_fa_000               9    512   128    0    1   1    0    0    0   Y  128        7/7 SOLUTION      0     1     Y
+pos_tr_forward_fa_101               9    512    16    0    1   1    0    0    0   Y   16        4/4 SOLUTION      6     3     Y
+pos_tr_forward_fa_111               9    512     8    0    1   1    0    0    0   Y    8        3/3 SOLUTION      8     3     Y
+
+Table C: exact deterministic triangular branch-forward solve (natural order; z_i=0 first when branching)
+id                                  D r_neg  2^r_neg TB_nodes TB_branch_events TB_max_active_br TB_sols match
+-------------------------------------------------------------------------------------------------------------
+pos_tr_forward_fa_000               9     0        1       10                0                0       1     Y
+pos_tr_forward_fa_101               9     0        1       10                0                0       1     Y
+pos_tr_forward_fa_111               9     0        1       10                0                0       1     Y
+
+Murty least-index principal pivots on pos_tr_forward_fa_101:
+  status=SOLUTION iterations=4 z=['1', '0', '1', '1', '0', '0', '1', '0', '0']
+
+3b. Planted symmetric positive-definite (strictly convex QP) controls
+spd2_planted_z10: D=2 M=[[2, 1], [1, 2]] q=[-2, 1]
+  solutions=1 singular_masks=0 sols: z=(1,0)
+  P=True (min_minor=2, checked=3), PD=True (None), symmetric=True, lower_tri=False, tri_pos_diag=False, PSD=True
+  deg_pairs=0..0 fractional=0 min_positive=1
+  Lemke: status=SOLUTION pivots=2 max_bits=2 z=['1', '0']
+  Murty: status=SOLUTION iterations=1 z=['1', '0']
+spd3_planted_z100: D=3 M=[[2, 1, 0], [1, 3, 1], [0, 1, 2]] q=[-2, 0, 0]
+  solutions=1 singular_masks=0 sols: z=(1,0,0)
+  P=True (min_minor=2, checked=7), PD=True (None), symmetric=True, lower_tri=False, tri_pos_diag=False, PSD=True
+  deg_pairs=1..1 fractional=0 min_positive=1
+  Lemke: status=SOLUTION pivots=2 max_bits=3 z=['1', '0', '0']
+  Murty: status=SOLUTION iterations=1 z=['1', '0', '0']
+
+------------------------------------------------------------------------------------------------------------------------------------
+4. Negative controls: signed/general max, infeasible pin, fractional LP relaxation, random LCPs
+------------------------------------------------------------------------------------------------------------------------------------
+4a. Signed real max(0,x) pair u>=0,v>=0, x=u-v, uv=0 via w=(v,u):
+  M=[[0, 1], [1, 0]], q=[0, 0], D=2, active-set enumeration: 1 isolated solutions, singular_masks=2, feasible_masks=2
+  matrix P=False (min_minor=0), PD=False (diagonal M[0,0]=0<=0), PSD=False (principal submatrix [0, 1] of M+M^T det=-4<0), sym=True, tri_pos=False
+  verified ray points (z=(u,v), max(0,x)=u): z=(0,0)->0; z=(1,0)->1; z=(0,1)->0; z=(5,0)->5; z=(0,5)->0
+  => unbounded continuum of solutions (two rays), not P-matrix, no unique complementarity solution.
+
+4b. Relaxed LP/convex-hull complementarity encoding of XOR with pin z=1 (no per-bit exclusivity):
+  D=12 variables (x,y,z free nonnegative with zero rows + one dummy row per hull inequality).
+  candidate fractional_0.5_0.5_1: LCP_verified=True (x,y,z)=(1/2,1/2,1)
+  candidate integral_0_1_1: LCP_verified=True (x,y,z)=(0,1,1)
+  candidate integral_1_0_1: LCP_verified=True (x,y,z)=(1,0,1)
+  fractional point equals 1/2*(0,1,1)+1/2*(1,0,1) = (1/2,1/2,1).
+  => 0.5*(XOR witnesses) is an exact LCP solution: spurious fractional witness survives any convex
+     LP/extended/big-M relaxation that does not individually force bit exclusivity. Zero
+     rows/columns make active systems singular; continuum (not an isolated enumeration).
+
+4c. Infeasible BI pin bi_halfadder_pinS1T1: expected 0 witnesses and exact solution count = 0
+
+4d. Random integer LCP controls (fixed seeds; D=6; entries iid uniform in {-2,-1,0,1,2}):
+seed  D masks sing sols frac  P PD tri+ max|M| max|q| Lemke      piv Lbits degMin/Max
+-------------------------------------------------------------------------------------
+   0  6    64    2    1    1  N  N    N      2      2 RAY          1     3        0/0
+   1  6    64    5    0    0  N  N    N      2      2 RAY         11     8  None/None
+   2  6    64    8    0    0  N  N    N      2      2 RAY          4     6  None/None
+   3  6    64   15    1    0  N  N    N      2      2 RAY          1     3        2/2
+   4  6    64    6    0    0  N  N    N      2      2 RAY          3     4  None/None
+   5  6    64    1    0    0  N  N    N      2      2 RAY          1     3  None/None
+  seed 0: M=[[-2, 1, -1, 2, 2, 1], [1, -1, 2, 0, -2, 2], [-2, 1, 2, 0, 2, 1], [0, -2, 1, 2, 1, -1], [2, 0, -1, -1, 1, 1], [-1, 2, 2, 1, -2, -2]] q=[-2, 1, -1, 2, -1, 2] sols: z=(68/71,147/71,17/71,61/71,13/71,0)
+  seed 1: M=[[-2, 2, 0, 1, -2, 0], [1, -1, -2, 0, -2, -2], [0, 1, 1, 2, 2, 0], [2, -1, -2, 1, 1, -2], [0, -1, -1, -1, 0, 2], [-2, 2, -1, -2, -2, 1]] q=[-1, 2, 2, -2, 0, 1] sols: (none isolated)
+  seed 2: M=[[1, -2, 2, 0, 0, -2], [0, 1, 1, -1, 0, 1], [1, 1, -1, 2, -2, -1], [0, 0, -1, 0, 1, 0], [1, 2, 0, -1, -1, 2], [2, -1, -2, 1, 2, 2]] q=[1, 0, 0, 2, -1, 1] sols: (none isolated)
+  seed 3: M=[[2, 0, 2, 2, 2, 0], [2, -1, 2, -1, -1, 0], [1, -1, 1, 1, 2, 2], [-2, 0, 2, -1, 1, 0], [-1, 1, 0, 0, 2, -2], [-1, 1, -1, 1, -2, -2]] q=[-2, 1, 2, -2, -1, 1] sols: z=(0,3,1,0,0,0)
+  seed 4: M=[[2, -2, 2, -2, 0, 1], [2, 0, -1, 2, 0, 2], [-2, 2, -1, 2, -2, 0], [-1, -1, 1, 2, 0, -1], [-1, 1, -2, -1, -2, 2], [-1, -1, -1, -2, -2, 0]] q=[1, -2, -1, -2, -1, 0] sols: (none isolated)
+  seed 5: M=[[-2, -2, 1, 2, -2, -1], [-1, -1, -2, -1, 0, 2], [2, -1, 2, -2, -1, 2], [1, -2, 1, 2, 0, -1], [-2, -1, 1, -1, 2, 1], [2, -1, 2, -1, 2, -1]] q=[-2, 2, -2, 0, -1, -2] sols: (none isolated)
+
+====================================================================================================================================
+5. Summary checks and stopping-rule tally
+====================================================================================================================================
+Gadget instances (TR+BI): 68
+  exact one-to-one relation matches: 68/68
+  instances with spurious/fractional/non-Boolean/bad-LCP solutions: 0/68
+  P-matrix true: 0/68; PD true: 0/68; triangular positive diagonal: 0/68
+  Lemke returned SOLUTION: 23/68; non-solution status: 45; solution outside enumerated set: 0; max pivots=7; max rational bits=4
+  max D among gadget instances: 15; max |coefficient|: M=5, q=6
+  max active masks enumerated in one call: 32768
+  triangular branch-forward solver matched active-set enumeration on 68/68 triangular matrices; max TB nodes=2857 (max 2^r_neg=16384)
+
+Key observed facts (finite toys only):
+  * Every unpinned TR/BI gadget and every output-pinned TR/BI gadget has an exact one-to-one
+    projection onto valid Boolean/integer witnesses (no spurious fractional/non-Boolean solutions)
+    when free input bits are individually forced by w_i=1-z_i and gates use orthogonal ReLU rows.
+  * Free inputs and output-pin helpers have diagonal -1, so those matrices are NOT P, NOT PD and
+    NOT monotone (negative diagonal certificate); they are lower triangular with sign-mixed diagonal.
+    Pinning inputs as constants (forward evaluation) removes all negative diagonal rows and yields
+    a lower-triangular positive-diagonal P-matrix: unique solution, direct forward solve.
+  * Pinning an output in TR adds 2 degenerate helper indices per pinned bit (z=w=0) and D+2; in BI
+    pinning an explicit output bit costs 0 extra rows (its diagonal flips -1 to +1, reducing r_neg by 1)
+    while the equality-helper rows remain diagonal -1.
+  * Negative diagonal rows r_neg = unpinned bit variables (TR: free input bits; BI: all unpinned
+    bits) + 2*(pin gadgets or equality gadgets). Pinned BI output bits flip -1 to +1. The exact
+    triangular branch-forward solver matched enumeration on all TR/BI instances; its DFS nodes grow
+    with, but are pruned below, 2^r_neg. This is exponential in the number of unfixed bits in the
+    worst case (and 2^r_neg counts helper rows too, so it is a conservative upper-bound scale).
+  * Relaxed LP/convex-hull complementarity (no per-bit exclusivity) DOES admit fractional spurious
+    solutions at the target pin, e.g. (x,y,z)=(1/2,1/2,1) for XOR pinned to z=1.
+  * Lemke (covering vector ones, lexicographic tie-break) returned SOLUTION on 23/68 gadget
+    instances and RAY on 45/68; no cycles/limits; max pivots=7; every
+    returned solution was in the enumerated set. RAY occurs even for feasible instances (e.g. pinned
+    helper rows), so this fixed Lemke rule is not a guaranteed solver here. No polynomial pivot bound
+    is proved or observed at scale. Random controls show non-P/non-PD matrices, fractional solutions
+    and varied Lemke statuses.
+
+runtime_internal_sec=4.602
+END

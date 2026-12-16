@@ -1,0 +1,149 @@
+========================================================================================
+INTEGRAL EXTENDED FORMULATIONS FOR SMALL ARITHMETIC / ELLIPTIC GADGETS
+Priority 5 smallest exact falsifiable toy study; pure Python Fraction/integer arithmetic
+Deterministic seed=20261215. No O(n^(1/3)) or ECDLP claim. Exact rational checks only.
+========================================================================================
+
+[0] EXACT ARITHMETIC SELF-TESTS (before experiments)
+  simplex vs brute vertex enumeration: 24 random 3D bounded LPs, 48 objective solves, mismatches=0
+
+[1] LOCAL BOOLEAN GADGETS: exact graph polytopes from enumerated Boolean points
+    H-rep facets enumerated from all k-subsets; vertices reconstructed and compared
+    to the enumerated graph points (verified=True means all vertices are exactly the
+    integral graph points; no extra/fractional vertices).
+  AND            pts=  4 dim= 3 facets=  4 eq= 0 verified=True                       candidates=    4 t= 0.00s
+  XOR            pts=  4 dim= 3 facets=  4 eq= 0 verified=True                       candidates=    4 t= 0.00s
+  MUX1           pts=  8 dim= 4 facets= 12 eq= 0 verified=True                       candidates=   67 t= 0.10s
+  HA             pts=  4 dim= 3 facets=  4 eq= 1 verified=True                       candidates=    4 t= 0.00s
+  FA             pts=  8 dim= 4 facets= 16 eq= 1 verified=True                       candidates=   64 t= 0.33s
+  mult2x1        pts=  8 dim= 5 facets=  8 eq= 1 verified=True                       candidates=   48 t= 0.04s
+  mod_corr5      pts=  8 dim= 5 facets=  7 eq= 1 verified=True                       candidates=   44 t= 0.03s
+  mod_corr7      pts=  8 dim= 4 facets=  8 eq= 2 verified=True                       candidates=   64 t= 0.03s
+  valid_scalar7  pts=  7 dim= 3 facets=  7 eq= 0 verified=True                       candidates=   35 t= 0.01s
+  CT_E5_T        pts= 14 dim= 7 facets= 74 eq= 0 verified=skip_large_reconstruction  candidates= 2680 t= 2.63s
+
+[2] ARITHMETIC GLUING: full adder from exact XOR/AND/OR local hulls
+  explicit fractional feasible point for FA_local at z=1,cout=1:
+    (a,b,cin,t,c1,c2) = (1/2,1/2,1/2,1/2,1/2,1/2), z=cout=1 -> exact LP status: optimal
+    (unique integral FA preimage: a=b=cin=1,t=0,c1=1,c2=1,z=1,cout=1)
+  FA_local(XOR,AND,OR)     target-slice random objectives:  32 tests, gap=11, frac_opt=12, max_gap=14/3, example(target z,co,LP,IP,#frac)=(1, 1, '2/3', '-4', 6)
+  FA_local+sum_identity    target-slice random objectives:  32 tests, gap= 2, frac_opt= 2, max_gap=1   , example(target z,co,LP,IP,#frac)=(0, 1, '-3', '-4', 6)
+  FA_joint_hull            target-slice random objectives:  32 tests, gap= 0, frac_opt= 0, max_gap=0   , example(target z,co,LP,IP,#frac)=None
+  exact fractional witness for FA_local+sum_identity at z=0,cout=1:
+    x=a=2/3,b=2/3,cin=2/3,t=2/3,c1=2/3,c2=1/3,z=0,cout=1
+    objective LP=8/3 vs integer_opt=2 (gap 2/3); sum identity a+b+cin-z-2cout=0
+  infeasible FA input/output prefix checks (integer-infeasible; local LP status):
+    {'a': 1, 'b': 1, 'z': 1, 'cout': 0} integer_feasible=False FA_local=infeasible; FA_local+sum_identity=infeasible; FA_joint_hull=infeasible
+
+[3] TINY ELLIPTIC SCALAR-MULTIPLICATION CHAIN: E/F_5, n=7, b=3
+  curve E: y^2 = x^3 + 2x + 1 mod 5; #E = 7 (prime n=7); point codes 0..6 valid, code 7 invalid
+  point table (code -> point; code 0 = O): [None, (0, 1), (0, 4), (1, 2), (1, 3), (3, 2), (3, 3)]
+  scalar table k -> [k]G code: [0, 1, 4, 6, 5, 3, 2]
+  conditional-translation permutations on codes 0..6:
+    T (add G)  = [1, 4, 0, 2, 6, 3, 5]
+    T2 (add 2G)= [4, 6, 1, 0, 5, 2, 3]
+    T4 (add 4G)= [5, 3, 6, 4, 2, 1, 0]
+  global exact graph: 7 valid scalar points, affine dim=6, affine identities=6, facets=7
+  block pattern counts: CT0=2, CT1=14, CT2=14, J01=4, J12=28, GLOBAL=7
+  levels: L0=CT0+CT1+CT2 (independent); L1a=J01+CT2; L1b=CT0+J12;
+          L2=L0+6 affine global identities; L2f=L0+6 identities+7 global facets;
+          LJ=single exact global hull (7 patterns).
+  formulation sizes (x wires=12, lambda variables, LP vars, LP rows):
+    L0_local        : lambda=30 vars=42 rows=43
+    L1a_J01+CT2     : lambda=18 vars=30 rows=35
+    L1b_CT0+J12     : lambda=30 vars=42 rows=35
+    L2_affine_ids   : lambda=30 vars=42 rows=55
+    L2f_full_facets : lambda=30 vars=42 rows=62
+    LJ_global_hull  : lambda= 7 vars=19 rows=26
+
+  [3.1] Exact target-slice integrality (target code fixed; 7 valid targets + target 7)
+        For each valid target the integer preimage x* is unique.  A slice is
+        integral iff every free wire range is singleton {x*}; first varying wire reported.
+    L0_local        : integral_targets=[1, 3, 6], infeasible_targets=[7], fractional_targets=4
+        fractional slice witness (t, wire, lo, hi, x*_wire): (0, 's0', '0', '2/3', '0')
+        fractional slice witness (t, wire, lo, hi, x*_wire): (2, 's0', '0', '1/2', '0')
+        fractional slice witness (t, wire, lo, hi, x*_wire): (4, 's0', '0', '1', '0')
+        fractional slice witness (t, wire, lo, hi, x*_wire): (5, 's0', '0', '1/2', '0')
+    L1a_J01+CT2     : integral_targets=[1, 3, 6], infeasible_targets=[7], fractional_targets=4
+        fractional slice witness (t, wire, lo, hi, x*_wire): (0, 's0', '0', '2/3', '0')
+        fractional slice witness (t, wire, lo, hi, x*_wire): (2, 's0', '0', '1/2', '0')
+        fractional slice witness (t, wire, lo, hi, x*_wire): (4, 's0', '0', '1', '0')
+        fractional slice witness (t, wire, lo, hi, x*_wire): (5, 's0', '0', '1/2', '0')
+    L1b_CT0+J12     : integral_targets=[1, 2, 3, 4, 5, 6], infeasible_targets=[7], fractional_targets=1
+        fractional slice witness (t, wire, lo, hi, x*_wire): (0, 's0', '0', '2/3', '0')
+    L2_affine_ids   : integral_targets=[0, 1, 3, 4, 6], infeasible_targets=[7], fractional_targets=2
+        fractional slice witness (t, wire, lo, hi, x*_wire): (2, 's0', '0', '1/2', '0')
+        fractional slice witness (t, wire, lo, hi, x*_wire): (5, 's0', '0', '1/2', '0')
+    L2f_full_facets : integral_targets=[0, 1, 2, 3, 4, 5, 6], infeasible_targets=[7], fractional_targets=0
+    LJ_global_hull  : integral_targets=[0, 1, 2, 3, 4, 5, 6], infeasible_targets=[7], fractional_targets=0
+
+  [3.2] Integrality gaps on target slices: deterministic random objectives
+    L0_local        : tests=21 gap_objs= 2 frac_opt= 3 max_gap=14/3  example(t,LP,IP,#frac)=(0, '14/3', '0', 6)
+    L1a_J01+CT2     : tests=21 gap_objs= 4 frac_opt= 6 max_gap=3     example(t,LP,IP,#frac)=(4, '-2', '-5', 5)
+    L1b_CT0+J12     : tests=21 gap_objs= 1 frac_opt= 1 max_gap=2/3   example(t,LP,IP,#frac)=(0, '2/3', '0', 6)
+    L2_affine_ids   : tests=21 gap_objs= 2 frac_opt= 3 max_gap=11/2  example(t,LP,IP,#frac)=(5, '3/2', '-4', 6)
+    L2f_full_facets : tests=21 gap_objs= 0 frac_opt= 0 max_gap=0     example(t,LP,IP,#frac)=None
+    LJ_global_hull  : tests=21 gap_objs= 0 frac_opt= 0 max_gap=0     example(t,LP,IP,#frac)=None
+
+  [3.3] Infeasible target prefixes: exact LP feasibility and B&B refutation depth
+    L0_local        : scalar wrong prefixes 28 -> LP-feasible  1; state wrong guesses 84 -> LP-feasible  1
+    L1a_J01+CT2     : scalar wrong prefixes 28 -> LP-feasible  1; state wrong guesses 84 -> LP-feasible  1
+    L1b_CT0+J12     : scalar wrong prefixes 28 -> LP-feasible  0; state wrong guesses 84 -> LP-feasible  0
+    L2_affine_ids   : scalar wrong prefixes 28 -> LP-feasible  0; state wrong guesses 84 -> LP-feasible  0
+    L2f_full_facets : scalar wrong prefixes 28 -> LP-feasible  0; state wrong guesses 84 -> LP-feasible  0
+    LJ_global_hull  : scalar wrong prefixes 28 -> LP-feasible  0; state wrong guesses 84 -> LP-feasible  0
+    B&B refutation on LP-feasible integer-infeasible instances:
+      L0_local         scalar_prefix target/k=4 wrong=(1,): root_frac=['s1', 's2', 'c2_0'] -> min_depth=1 leaves=2 nodes=11
+      L0_local         state_prefix target/k=2 wrong=('c1', 1): root_frac=['s1', 's2', 'c2_0'] -> min_depth=1 leaves=2 nodes=11
+      L1a_J01+CT2      scalar_prefix target/k=4 wrong=(1,): root_frac=['s1', 's2', 'c2_0'] -> min_depth=1 leaves=2 nodes=11
+      L1a_J01+CT2      state_prefix target/k=2 wrong=('c1', 1): root_frac=['s1', 's2', 'c2_0'] -> min_depth=1 leaves=2 nodes=11
+
+  [3.4] Exact B&B on feasible fractional target slices (search for certified integer point)
+    L0_local        : fractional root targets [2, 5]; max_depth=1 total_leaves=4 details(t,depth,leaves,nodes)=[(2, 1, 2, 13), (5, 1, 2, 13)]
+    L1a_J01+CT2     : fractional root targets [2, 5]; max_depth=1 total_leaves=4 details(t,depth,leaves,nodes)=[(2, 1, 2, 13), (5, 1, 2, 13)]
+    L1b_CT0+J12     : no fractional root target slices (depth 0)
+    L2_affine_ids   : fractional root targets [2, 5]; max_depth=1 total_leaves=4 details(t,depth,leaves,nodes)=[(2, 1, 2, 13), (5, 1, 2, 13)]
+    L2f_full_facets : no fractional root target slices (depth 0)
+    LJ_global_hull  : no fractional root target slices (depth 0)
+
+[4] CONTROLS
+  [4.1] planted integral circuit (single CT1 step, scalar s=1, target code 4): exact singleton=True, B&B depth=0, leaves=1; unreachable target 6 status=infeasible
+  [4.2] arithmetic positive control: FA_joint_hull has 0 gaps in [2] (exact hull block).
+  [4.3] random code-relabeling control (same Z_7 group action, random 3-bit labeling):
+    actual E(F5) labeling: fractional_targets=4, integral_targets=3
+    relabeling 0: labels=[1, 0, 3, 5, 6, 2, 4] start=1 -> fractional=3, integral=4, infeasible=1
+    relabeling 1: labels=[0, 2, 3, 6, 1, 4, 5] start=0 -> fractional=2, integral=5, infeasible=1
+    relabeling 2: labels=[2, 4, 6, 0, 5, 3, 1] start=2 -> fractional=5, integral=2, infeasible=1
+  [4.4] random permutation triple control (arbitrary bijections on codes 0..6;
+        target-slice proxy: 2 random objectives per feasible target; gap/frac-opt counts)
+    actual E(F5) T,T2,T4: (7, 7, 4, 4, 14)
+    random triple 0: (5, 5, 1, 1, 10)
+    random triple 1: (5, 5, 0, 0, 10)
+    random triple 2: (3, 3, 0, 0, 6)
+
+[5] SUMMARY / STOPPING RULE
+  - All local gadgets have exact integral graph hulls (by V-rep enumeration and,
+    where facet-enumerated, exact vertex reconstruction = graph points).
+  - Gluing exact local hulls of XOR/AND gates for the full adder is NOT integral:
+    explicit fractional feasible point, LP/integer gaps; adding the redundant sum
+    identity reduces but does not eliminate fractional vertices; joint FA hull is integral.
+  - On the 7-point E(F5) chain, independent exact local CT hulls and adjacent-pair
+    joint hulls retain fractional target slices and fractional pseudosolutions for
+    infeasible scalar/state prefixes; exact B&B refutes surviving instances at shallow
+    depth here, but the local CT hull already has 74 facets (7D, 14 points; 63 for T^2)
+    and pair facets were not facet-enumerated (V-rep proxy used).  Affine global identities
+    eliminate prefix pseudosolutions but still leave fractional target slices; full
+    exact global hull facets restore target-slice integrality at this tiny size.
+  - Stopping rule reading: at increasing bit/state size, exact local-hull facets
+    grow quickly (74 facets for one 3-bit-state conditional translation; 2x2 multiplier
+    facet enumeration diagnostic: 16 pts dim 8 -> 20 facets but ~81 s pure Fraction
+    via naive subset enumeration); without compact facets / compact separation, the
+    local-hull intersection is not integral and branching or full joint hulls are
+    needed.  The toy neither proves a general lower bound nor supports a cube-root claim.
+
+[6] RUNTIME / SIZES
+  total wall time: 80.69 s (limit < 120 s)
+  max local facet-enumerated points: 14 (CT_E5_T, 74 facets; 2x2 mult facets omitted)
+  global graph: 7 points, dim 6, 6 affine identities, 7 facets; 3-bit scalar, 7-point curve
+  output is ASCII, deterministic seed 20261215; fractions.Fraction exact arithmetic only
+========================================================================================

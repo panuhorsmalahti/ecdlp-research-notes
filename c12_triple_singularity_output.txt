@@ -1,0 +1,493 @@
+C12 direction 01 toy -- triple point detected by excess length of a singular scheme
+Deterministic stdlib-only; exact small-field arithmetic; no ECDLP exponent claim.
+==============================================================================================
+0. LOCAL QUOTIENT DIMENSIONS (exact, rational and finite-field)
+  Q: node (2 lines)              dim=1  Hilbert=[1, 0]
+  Q: ordinary triple (3 lines)   dim=4  Hilbert=[1, 2, 1, 0]
+  Q: ordinary fourfold (4 lines) dim=9  Hilbert=[1, 2, 3, 2, 1, 0]
+  Q: 3 general lines (3 separate nodes): local dims=[1, 1, 1] sum=3 vs triple=4 (excess 1)
+  Length rule: ordinary m-fold point => local Jacobian length (m-1)^2:
+    m=2 -> 1, m=3 -> 4, m=4 -> 9; three pairs of lines not concurrent -> 3.
+
+1. PARAMETER SELECTION (ordinary prime-field curve, prime order r)
+  p=300007 (19 bits, p mod 4=3), E: y^2 = x^3 + 70809 x + 176798
+  #E(F_p)=r=299891 (19 bits), prime=True, ordinary(trace!=0)=True
+  parameter search: 8 point-count trial(s), time=4.874 s (charged)
+
+  F_p: node               dim=1 Hilbert=[1, 0]
+  F_p: ordinary_triple    dim=4 Hilbert=[1, 2, 1, 0]
+  F_p: ordinary_fourfold  dim=9 Hilbert=[1, 2, 3, 2, 1, 0]
+
+  OFF-CUBIC FOURFOLD CONTROL (lines u, v | u+v | u+2v, counts (2,1,1)):
+    L_0=1 L_1=0 L_2=0 L_01=4 L_02=4 L_12=1 L_012=9
+    IE E=1, cross-colour triples=2, local dim=9: REJECT (max concurrency 4).
+
+2. EXACT SCENARIOS b=4,6,8
+   masks: 0,1,2 = one colour; 01,02,12 = two colours; 012 = all three.
+   E = L_012 - L_01 - L_02 - L_12 + L_0 + L_1 + L_2.
+   For ordinary cubic arrangements max concurrency<=3, E = # cross-colour triples (1,1,1).
+
+----------------------------------------------------------------------------------------------
+b=4  M=C(b,2)=6 lines/colour, D=3M=18 lines, N=b^2=16, D/N=1.1250
+----------------------------------------------------------------------------------------------
+
+[b=4 planted_cross] attempts=1 rejected=[]
+  validation: 3b=12 listed pts distinct/nonzero; D=18 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(1, 1, 1): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      6    15      15     
+    1    1      6    15      15     
+    2    2      6    15      15     
+    01   01     12   66      66     
+    02   02     12   66      66     
+    12   12     12   66      66     
+    012  012    18   154     154    
+  E = 154 - 66 - 66 - 66 + 15 + 15 + 15 = 1; cross_triples=1; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=154; time=0.00385 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: status=recovered A=114214 C=48001 (C bits=16) x_cand=288493 verified=True relation_sum_O=True (extract+verify time=0.00008 s)
+  dense F_all check at planted triple q: F=0, F_U=0, F_V=0, F_W=0 (all zero=True)
+  costs: list+attempts(+quick validation)=0.00207 s; pair_formation 3M=18 sums=0.00004 s; dualisation D=18 lines=0.00000 s
+  costs: incidence pairs=153 time=0.00044 s; first_cross_pair_step=85 / 153; baseline lookups M^2=36 time=0.00010 s hits=1 first_hit_lookup=33
+  memory/bits: p_bits=19 r_bits=19 label_bits=456 D_line_coords_bits~1026; distinct_singular_pts=151 raw_inc_coord_bits=8607 inc_python_bytes=55928; L_max_bits=8
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    6    28      28       19              0.00005
+    1    6    28      28       18              0.00004
+    2    6    28      28       19              0.00004
+    01   12   91      91       19              0.00019
+    02   12   91      91       19              0.00019
+    12   12   91      91       19              0.00017
+    012  18   190     190      19              0.00052
+    dense all-subset total time=0.00118 s; largest F_all: 190 coeffs, raw payload=3610 bits, python_bytes=8152
+    derivatives: deg(D-1)=17 has 171 coeffs each; 3 partials=513 coeffs; Macaulay degree d=2D-2=34: rows=630 cols=513 entries=323190 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.01000 s
+
+[b=4 planted_monochrome] attempts=1 rejected=[]
+  validation: 3b=12 listed pts distinct/nonzero; D=18 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(3, 0, 0): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      6    16      16     
+    1    1      6    15      15     
+    2    2      6    15      15     
+    01   01     12   67      67     
+    02   02     12   67      67     
+    12   12     12   66      66     
+    012  012    18   154     154    
+  E = 154 - 67 - 67 - 66 + 16 + 15 + 15 = 0; cross_triples=0; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=151; time=0.00746 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: no cross-colour hit (nothing to recover; recovery time=0.00000 s)
+  costs: list+attempts(+quick validation)=0.00194 s; pair_formation 3M=18 sums=0.00004 s; dualisation D=18 lines=0.00000 s
+  costs: incidence pairs=153 time=0.00045 s; first_cross_pair_step=None / 153; baseline lookups M^2=36 time=0.00009 s hits=0 first_hit_lookup=None
+  memory/bits: p_bits=19 r_bits=19 label_bits=456 D_line_coords_bits~1026; distinct_singular_pts=151 raw_inc_coord_bits=8607 inc_python_bytes=55928; L_max_bits=8
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    6    28      28       19              0.00004
+    1    6    28      28       19              0.00004
+    2    6    28      28       19              0.00003
+    01   12   91      91       19              0.00017
+    02   12   91      91       19              0.00018
+    12   12   91      91       19              0.00018
+    012  18   190     190      19              0.00045
+    dense all-subset total time=0.00110 s; largest F_all: 190 coeffs, raw payload=3610 bits, python_bytes=8152
+    derivatives: deg(D-1)=17 has 171 coeffs each; 3 partials=513 coeffs; Macaulay degree d=2D-2=34: rows=630 cols=513 entries=323190 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.01307 s
+
+[b=4 generic] attempts=1 rejected=[]
+  validation: 3b=12 listed pts distinct/nonzero; D=18 pair sums distinct/nonzero; max concurrency=2; triple points=0 counts={}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      6    15      15     
+    1    1      6    15      15     
+    2    2      6    15      15     
+    01   01     12   66      66     
+    02   02     12   66      66     
+    12   12     12   66      66     
+    012  012    18   153     153    
+  E = 153 - 66 - 66 - 66 + 15 + 15 + 15 = 0; cross_triples=0; union_excess=L_012-C(D,2)=0; formula_check=True; local_quotient_calls=153; time=0.00348 s
+  local Hilbert examples: node=[1, 0] triple=None
+  recovery: no cross-colour hit (nothing to recover; recovery time=0.00000 s)
+  costs: list+attempts(+quick validation)=0.00200 s; pair_formation 3M=18 sums=0.00005 s; dualisation D=18 lines=0.00000 s
+  costs: incidence pairs=153 time=0.00044 s; first_cross_pair_step=None / 153; baseline lookups M^2=36 time=0.00008 s hits=0 first_hit_lookup=None
+  memory/bits: p_bits=19 r_bits=19 label_bits=456 D_line_coords_bits~1026; distinct_singular_pts=153 raw_inc_coord_bits=8721 inc_python_bytes=56600; L_max_bits=8
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    6    28      28       19              0.00004
+    1    6    28      28       19              0.00004
+    2    6    28      28       19              0.00004
+    01   12   91      91       19              0.00018
+    02   12   91      91       19              0.00017
+    12   12   91      91       19              0.00018
+    012  18   190     190      19              0.00047
+    dense all-subset total time=0.00112 s; largest F_all: 190 coeffs, raw payload=3610 bits, python_bytes=8152
+    derivatives: deg(D-1)=17 has 171 coeffs each; 3 partials=513 coeffs; Macaulay degree d=2D-2=34: rows=630 cols=513 entries=323190 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.00918 s
+
+[b=4 zero_coeff] attempts=1 rejected=[]
+  validation: 3b=12 listed pts distinct/nonzero; D=18 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(1, 1, 1): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      6    15      15     
+    1    1      6    15      15     
+    2    2      6    15      15     
+    01   01     12   66      66     
+    02   02     12   66      66     
+    12   12     12   66      66     
+    012  012    18   154     154    
+  E = 154 - 66 - 66 - 66 + 15 + 15 + 15 = 1; cross_triples=1; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=154; time=0.00368 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: status=discarded_zero_target_coefficient A=0 C=0 relation_sum_O=True (DISCARDED, extract time=0.00001 s)
+  dense F_all check at planted triple q: F=0, F_U=0, F_V=0, F_W=0 (all zero=True)
+  costs: list+attempts(+quick validation)=0.00191 s; pair_formation 3M=18 sums=0.00005 s; dualisation D=18 lines=0.00000 s
+  costs: incidence pairs=153 time=0.00043 s; first_cross_pair_step=86 / 153; baseline lookups M^2=36 time=0.00008 s hits=1 first_hit_lookup=35
+  memory/bits: p_bits=19 r_bits=19 label_bits=456 D_line_coords_bits~1026; distinct_singular_pts=151 raw_inc_coord_bits=8607 inc_python_bytes=55928; L_max_bits=8
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    6    28      28       19              0.00004
+    1    6    28      28       19              0.00004
+    2    6    28      28       19              0.00004
+    01   12   91      91       19              0.00017
+    02   12   91      91       19              0.00018
+    12   12   91      91       19              0.00015
+    012  18   190     190      19              0.00049
+    dense all-subset total time=0.00112 s; largest F_all: 190 coeffs, raw payload=3610 bits, python_bytes=8152
+    derivatives: deg(D-1)=17 has 171 coeffs each; 3 partials=513 coeffs; Macaulay degree d=2D-2=34: rows=630 cols=513 entries=323190 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.00937 s
+
+----------------------------------------------------------------------------------------------
+b=6  M=C(b,2)=15 lines/colour, D=3M=45 lines, N=b^2=36, D/N=1.2500
+----------------------------------------------------------------------------------------------
+
+[b=6 planted_cross] attempts=1 rejected=[]
+  validation: 3b=18 listed pts distinct/nonzero; D=45 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(1, 1, 1): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      15   105     105    
+    1    1      15   105     105    
+    2    2      15   105     105    
+    01   01     30   435     435    
+    02   02     30   435     435    
+    12   12     30   435     435    
+    012  012    45   991     991    
+  E = 991 - 435 - 435 - 435 + 105 + 105 + 105 = 1; cross_triples=1; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=991; time=0.02219 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: status=recovered A=95684 C=213677 (C bits=18) x_cand=268113 verified=True relation_sum_O=True (extract+verify time=0.00007 s)
+  dense F_all check at planted triple q: F=0, F_U=0, F_V=0, F_W=0 (all zero=True)
+  costs: list+attempts(+quick validation)=0.00512 s; pair_formation 3M=45 sums=0.00010 s; dualisation D=45 lines=0.00001 s
+  costs: incidence pairs=990 time=0.00298 s; first_cross_pair_step=449 / 990; baseline lookups M^2=225 time=0.00050 s hits=1 first_hit_lookup=168
+  memory/bits: p_bits=19 r_bits=19 label_bits=684 D_line_coords_bits~2565; distinct_singular_pts=988 raw_inc_coord_bits=56316 inc_python_bytes=370180; L_max_bits=10
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    15   136     136      19              0.00031
+    1    15   136     136      19              0.00033
+    2    15   136     136      19              0.00028
+    01   30   496     496      19              0.00180
+    02   30   496     496      19              0.00167
+    12   30   496     496      19              0.00191
+    012  45   1081    1081     19              0.00731
+    dense all-subset total time=0.01362 s; largest F_all: 1081 coeffs, raw payload=20539 bits, python_bytes=41964
+    derivatives: deg(D-1)=44 has 1035 coeffs each; 3 partials=3105 coeffs; Macaulay degree d=2D-2=88: rows=4005 cols=3105 entries=12435525 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.05562 s
+
+[b=6 planted_monochrome] attempts=1 rejected=[]
+  validation: 3b=18 listed pts distinct/nonzero; D=45 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(3, 0, 0): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      15   106     106    
+    1    1      15   105     105    
+    2    2      15   105     105    
+    01   01     30   436     436    
+    02   02     30   436     436    
+    12   12     30   435     435    
+    012  012    45   991     991    
+  E = 991 - 436 - 436 - 435 + 106 + 105 + 105 = 0; cross_triples=0; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=988; time=0.02201 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: no cross-colour hit (nothing to recover; recovery time=0.00000 s)
+  costs: list+attempts(+quick validation)=0.00528 s; pair_formation 3M=45 sums=0.00011 s; dualisation D=45 lines=0.00001 s
+  costs: incidence pairs=990 time=0.00467 s; first_cross_pair_step=None / 990; baseline lookups M^2=225 time=0.00047 s hits=0 first_hit_lookup=None
+  memory/bits: p_bits=19 r_bits=19 label_bits=684 D_line_coords_bits~2565; distinct_singular_pts=988 raw_inc_coord_bits=56316 inc_python_bytes=370180; L_max_bits=10
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    15   136     136      19              0.00032
+    1    15   136     136      19              0.00032
+    2    15   136     136      19              0.00031
+    01   30   496     496      19              0.00192
+    02   30   496     496      19              0.00193
+    12   30   496     496      19              0.00187
+    012  45   1081    1081     19              0.00606
+    dense all-subset total time=0.01274 s; largest F_all: 1081 coeffs, raw payload=20539 bits, python_bytes=41964
+    derivatives: deg(D-1)=44 has 1035 coeffs each; 3 partials=3105 coeffs; Macaulay degree d=2D-2=88: rows=4005 cols=3105 entries=12435525 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.05770 s
+
+[b=6 generic] attempts=1 rejected=[]
+  validation: 3b=18 listed pts distinct/nonzero; D=45 pair sums distinct/nonzero; max concurrency=2; triple points=0 counts={}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      15   105     105    
+    1    1      15   105     105    
+    2    2      15   105     105    
+    01   01     30   435     435    
+    02   02     30   435     435    
+    12   12     30   435     435    
+    012  012    45   990     990    
+  E = 990 - 435 - 435 - 435 + 105 + 105 + 105 = 0; cross_triples=0; union_excess=L_012-C(D,2)=0; formula_check=True; local_quotient_calls=990; time=0.02025 s
+  local Hilbert examples: node=[1, 0] triple=None
+  recovery: no cross-colour hit (nothing to recover; recovery time=0.00000 s)
+  costs: list+attempts(+quick validation)=0.00473 s; pair_formation 3M=45 sums=0.00010 s; dualisation D=45 lines=0.00001 s
+  costs: incidence pairs=990 time=0.00294 s; first_cross_pair_step=None / 990; baseline lookups M^2=225 time=0.00051 s hits=0 first_hit_lookup=None
+  memory/bits: p_bits=19 r_bits=19 label_bits=684 D_line_coords_bits~2565; distinct_singular_pts=990 raw_inc_coord_bits=56430 inc_python_bytes=370852; L_max_bits=10
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    15   136     136      19              0.00031
+    1    15   136     136      19              0.00031
+    2    15   136     136      19              0.00030
+    01   30   496     496      19              0.00188
+    02   30   496     496      19              0.00192
+    12   30   496     496      19              0.00192
+    012  45   1081    1081     19              0.00597
+    dense all-subset total time=0.01261 s; largest F_all: 1081 coeffs, raw payload=20539 bits, python_bytes=41964
+    derivatives: deg(D-1)=44 has 1035 coeffs each; 3 partials=3105 coeffs; Macaulay degree d=2D-2=88: rows=4005 cols=3105 entries=12435525 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.05106 s
+
+[b=6 zero_coeff] attempts=1 rejected=[]
+  validation: 3b=18 listed pts distinct/nonzero; D=45 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(1, 1, 1): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      15   105     105    
+    1    1      15   105     105    
+    2    2      15   105     105    
+    01   01     30   435     435    
+    02   02     30   435     435    
+    12   12     30   435     435    
+    012  012    45   991     991    
+  E = 991 - 435 - 435 - 435 + 105 + 105 + 105 = 1; cross_triples=1; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=991; time=0.02081 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: status=discarded_zero_target_coefficient A=0 C=0 relation_sum_O=True (DISCARDED, extract time=0.00001 s)
+  dense F_all check at planted triple q: F=0, F_U=0, F_V=0, F_W=0 (all zero=True)
+  costs: list+attempts(+quick validation)=0.00482 s; pair_formation 3M=45 sums=0.00009 s; dualisation D=45 lines=0.00001 s
+  costs: incidence pairs=990 time=0.00614 s; first_cross_pair_step=417 / 990; baseline lookups M^2=225 time=0.00046 s hits=1 first_hit_lookup=160
+  memory/bits: p_bits=19 r_bits=19 label_bits=684 D_line_coords_bits~2565; distinct_singular_pts=988 raw_inc_coord_bits=56316 inc_python_bytes=370180; L_max_bits=10
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    15   136     136      19              0.00028
+    1    15   136     136      19              0.00029
+    2    15   136     136      19              0.00034
+    01   30   496     496      19              0.00211
+    02   30   496     496      19              0.00207
+    12   30   496     496      19              0.00207
+    012  45   1081    1081     19              0.02516
+    dense all-subset total time=0.03233 s; largest F_all: 1081 coeffs, raw payload=20539 bits, python_bytes=41964
+    derivatives: deg(D-1)=44 has 1035 coeffs each; 3 partials=3105 coeffs; Macaulay degree d=2D-2=88: rows=4005 cols=3105 entries=12435525 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.07687 s
+
+----------------------------------------------------------------------------------------------
+b=8  M=C(b,2)=28 lines/colour, D=3M=84 lines, N=b^2=64, D/N=1.3125
+----------------------------------------------------------------------------------------------
+
+[b=8 planted_cross] attempts=3 rejected=['accidental_triple_pattern', 'accidental_triple_pattern']
+  validation: 3b=24 listed pts distinct/nonzero; D=84 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(1, 1, 1): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      28   378     378    
+    1    1      28   378     378    
+    2    2      28   378     378    
+    01   01     56   1540    1540   
+    02   02     56   1540    1540   
+    12   12     56   1540    1540   
+    012  012    84   3487    3487   
+  E = 3487 - 1540 - 1540 - 1540 + 378 + 378 + 378 = 1; cross_triples=1; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=3487; time=0.09009 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: status=recovered A=273940 C=12397 (C bits=14) x_cand=120302 verified=True relation_sum_O=True (extract+verify time=0.00007 s)
+  dense F_all check at planted triple q: F=0, F_U=0, F_V=0, F_W=0 (all zero=True)
+  costs: list+attempts(+quick validation)=0.03642 s; pair_formation 3M=84 sums=0.00016 s; dualisation D=84 lines=0.00002 s
+  costs: incidence pairs=3486 time=0.00932 s; first_cross_pair_step=1267 / 3486; baseline lookups M^2=784 time=0.00181 s hits=1 first_hit_lookup=455
+  memory/bits: p_bits=19 r_bits=19 label_bits=912 D_line_coords_bits~4788; distinct_singular_pts=3484 raw_inc_coord_bits=198588 inc_python_bytes=1320464; L_max_bits=12
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    28   435     435      19              0.00225
+    1    28   435     435      19              0.00152
+    2    28   435     435      19              0.00149
+    01   56   1653    1653     19              0.01079
+    02   56   1653    1653     19              0.01129
+    12   56   1653    1653     19              0.02583
+    012  84   3655    3655     19              0.03764
+    dense all-subset total time=0.09081 s; largest F_all: 3655 coeffs, raw payload=69445 bits, python_bytes=137132
+    derivatives: deg(D-1)=83 has 3570 coeffs each; 3 partials=10710 coeffs; Macaulay degree d=2D-2=166: rows=14028 cols=10710 entries=150239880 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.26766 s
+
+[b=8 planted_monochrome] attempts=4 rejected=['accidental_triple_pattern', 'accidental_triple_pattern', 'accidental_triple_pattern']
+  validation: 3b=24 listed pts distinct/nonzero; D=84 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(3, 0, 0): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      28   379     379    
+    1    1      28   378     378    
+    2    2      28   378     378    
+    01   01     56   1541    1541   
+    02   02     56   1541    1541   
+    12   12     56   1540    1540   
+    012  012    84   3487    3487   
+  E = 3487 - 1541 - 1541 - 1540 + 379 + 378 + 378 = 0; cross_triples=0; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=3484; time=0.06997 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: no cross-colour hit (nothing to recover; recovery time=0.00000 s)
+  costs: list+attempts(+quick validation)=0.06623 s; pair_formation 3M=84 sums=0.00017 s; dualisation D=84 lines=0.00002 s
+  costs: incidence pairs=3486 time=0.00930 s; first_cross_pair_step=None / 3486; baseline lookups M^2=784 time=0.00157 s hits=0 first_hit_lookup=None
+  memory/bits: p_bits=19 r_bits=19 label_bits=912 D_line_coords_bits~4788; distinct_singular_pts=3484 raw_inc_coord_bits=198588 inc_python_bytes=1320380; L_max_bits=12
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    28   435     435      19              0.00149
+    1    28   435     435      19              0.00148
+    2    28   435     435      19              0.00149
+    01   56   1653    1653     19              0.01361
+    02   56   1653    1653     19              0.01091
+    12   56   1653    1653     19              0.01100
+    012  84   3655    3655     19              0.03569
+    dense all-subset total time=0.07567 s; largest F_all: 3655 coeffs, raw payload=69445 bits, python_bytes=137132
+    derivatives: deg(D-1)=83 has 3570 coeffs each; 3 partials=10710 coeffs; Macaulay degree d=2D-2=166: rows=14028 cols=10710 entries=150239880 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.25322 s
+
+[b=8 generic] attempts=1 rejected=[]
+  validation: 3b=24 listed pts distinct/nonzero; D=84 pair sums distinct/nonzero; max concurrency=2; triple points=0 counts={}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      28   378     378    
+    1    1      28   378     378    
+    2    2      28   378     378    
+    01   01     56   1540    1540   
+    02   02     56   1540    1540   
+    12   12     56   1540    1540   
+    012  012    84   3486    3486   
+  E = 3486 - 1540 - 1540 - 1540 + 378 + 378 + 378 = 0; cross_triples=0; union_excess=L_012-C(D,2)=0; formula_check=True; local_quotient_calls=3486; time=0.08703 s
+  local Hilbert examples: node=[1, 0] triple=None
+  recovery: no cross-colour hit (nothing to recover; recovery time=0.00000 s)
+  costs: list+attempts(+quick validation)=0.01764 s; pair_formation 3M=84 sums=0.00018 s; dualisation D=84 lines=0.00002 s
+  costs: incidence pairs=3486 time=0.01065 s; first_cross_pair_step=None / 3486; baseline lookups M^2=784 time=0.00173 s hits=0 first_hit_lookup=None
+  memory/bits: p_bits=19 r_bits=19 label_bits=912 D_line_coords_bits~4788; distinct_singular_pts=3486 raw_inc_coord_bits=198702 inc_python_bytes=1321164; L_max_bits=12
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    28   435     435      19              0.00161
+    1    28   435     435      19              0.00202
+    2    28   435     435      19              0.00157
+    01   56   1653    1653     19              0.01113
+    02   56   1653    1653     19              0.01089
+    12   56   1653    1653     19              0.02334
+    012  84   3655    3655     19              0.04310
+    dense all-subset total time=0.09367 s; largest F_all: 3655 coeffs, raw payload=69445 bits, python_bytes=137132
+    derivatives: deg(D-1)=83 has 3570 coeffs each; 3 partials=10710 coeffs; Macaulay degree d=2D-2=166: rows=14028 cols=10710 entries=150239880 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.24359 s
+
+[b=8 zero_coeff] attempts=1 rejected=[]
+  validation: 3b=24 listed pts distinct/nonzero; D=84 pair sums distinct/nonzero; max concurrency=3; triple points=1 counts={(1, 1, 1): 1}
+  lengths (exact local quotient sums):
+    S    colors D_S  L_S     check(C(D_S,2)+excess)
+    0    0      28   378     378    
+    1    1      28   378     378    
+    2    2      28   378     378    
+    01   01     56   1540    1540   
+    02   02     56   1540    1540   
+    12   12     56   1540    1540   
+    012  012    84   3487    3487   
+  E = 3487 - 1540 - 1540 - 1540 + 378 + 378 + 378 = 1; cross_triples=1; union_excess=L_012-C(D,2)=1; formula_check=True; local_quotient_calls=3487; time=0.08853 s
+  local Hilbert examples: node=[1, 0] triple=[1, 2, 1, 0]
+  recovery: status=discarded_zero_target_coefficient A=0 C=0 relation_sum_O=True (DISCARDED, extract time=0.00001 s)
+  dense F_all check at planted triple q: F=0, F_U=0, F_V=0, F_W=0 (all zero=True)
+  costs: list+attempts(+quick validation)=0.02892 s; pair_formation 3M=84 sums=0.00017 s; dualisation D=84 lines=0.00002 s
+  costs: incidence pairs=3486 time=0.01036 s; first_cross_pair_step=155 / 3486; baseline lookups M^2=784 time=0.00159 s hits=1 first_hit_lookup=31
+  memory/bits: p_bits=19 r_bits=19 label_bits=912 D_line_coords_bits~4788; distinct_singular_pts=3484 raw_inc_coord_bits=198588 inc_python_bytes=1320520; L_max_bits=12
+  validation note: max_incidence<=3 is forced on a smooth cubic (line meets E in <=3 distinct points); validator rejects >3 (see off-cubic fourfold control).
+  dense expansion per colour subset (degree D_S, homogeneous in U,V,W mod p):
+    S    D_S  coeffs  nonzero  max_coeff_bits  time_s
+    0    28   435     435      19              0.00150
+    1    28   435     435      19              0.00147
+    2    28   435     435      19              0.00147
+    01   56   1653    1653     19              0.01147
+    02   56   1653    1653     19              0.01555
+    12   56   1653    1653     19              0.01048
+    012  84   3655    3655     19              0.03438
+    dense all-subset total time=0.07632 s; largest F_all: 3655 coeffs, raw payload=69445 bits, python_bytes=137132
+    derivatives: deg(D-1)=83 has 3570 coeffs each; 3 partials=10710 coeffs; Macaulay degree d=2D-2=166: rows=14028 cols=10710 entries=150239880 (NOT FORMED)
+  elapsed scenario (construction+lengths+baseline+dense)=0.23879 s
+
+==============================================================================================
+3. DUPLICATE-POINT CONTROLS AND RESAMPLING
+==============================================================================================
+  b=4 dup_within: first rejection=duplicate_pair_sum; total attempts=2; rejected_samples=1; accepted clean arrangement triples=0
+  b=4 dup_cross : first rejection=duplicate_pair_sum; total attempts=2; rejected_samples=1; accepted clean arrangement triples=0
+  b=4 dup_listed: first rejection=duplicate_listed_point; total attempts=2; rejected_samples=1; accepted clean arrangement triples=0
+  b=6 dup_within: first rejection=duplicate_pair_sum; total attempts=3; rejected_samples=2; accepted clean arrangement triples=0
+  b=6 dup_cross : first rejection=duplicate_pair_sum; total attempts=2; rejected_samples=1; accepted clean arrangement triples=0
+  b=6 dup_listed: first rejection=duplicate_listed_point; total attempts=2; rejected_samples=1; accepted clean arrangement triples=0
+  b=8 dup_within: first rejection=duplicate_pair_sum; total attempts=2; rejected_samples=1; accepted clean arrangement triples=0
+  b=8 dup_cross : first rejection=duplicate_pair_sum; total attempts=3; rejected_samples=2; accepted clean arrangement triples=0
+  b=8 dup_listed: first rejection=duplicate_listed_point; total attempts=2; rejected_samples=1; accepted clean arrangement triples=0
+  Duplicate pair sums coincide as dual lines => repeated factor => non-isolated
+  singular locus (infinite local length); rejected before any Jacobian work.
+
+==============================================================================================
+4. GENERIC HIT/MISS MONTE CARLO (fresh generator/target/labels; baseline M^2)
+==============================================================================================
+  b=4 M=6 trials=20: hit_trials=0 recovered=0 verified=0 discarded_zero_C=0; M^2=36; time=0.0266 s
+    theoretical mu=C(b,2)^3(1-1/r)/r=0.000720259; Poisson 1-exp(-mu)=0.00072; lower mu/(1+mu)=0.000719741; observed hit rate=0.0000
+  b=6 M=15 trials=20: hit_trials=0 recovered=0 verified=0 discarded_zero_C=0; M^2=225; time=0.0486 s
+    theoretical mu=C(b,2)^3(1-1/r)/r=0.0112541; Poisson 1-exp(-mu)=0.011191; lower mu/(1+mu)=0.0111288; observed hit rate=0.0000
+  b=8 M=28 trials=20: hit_trials=4 recovered=4 verified=4 discarded_zero_C=0; M^2=784; time=0.0908 s
+    theoretical mu=C(b,2)^3(1-1/r)/r=0.0731997; Poisson 1-exp(-mu)=0.0705848; lower mu/(1+mu)=0.068207; observed hit rate=0.2000
+    generic hit details (trial, first_lookup, status, C): [(5, 688, 'recovered', 263643), (7, 334, 'recovered', 9117), (10, 17, 'recovered', 247119), (16, 39, 'recovered', 123614)]
+
+==============================================================================================
+5. ASYMPTOTIC COST ACCOUNTING (one target; b=ceil(r^{1/6}), N=b^2)
+==============================================================================================
+  M=C(b,2)=(N-b)/2 ~ N/2; D=3M=3b(b-1)/2 = (3/2)N - O(sqrt N) = Theta(N).
+  dense degree-D bivariate (or homogeneous P^2) polynomial has
+    C(D+2,2)=((D+1)(D+2))/2 ~ (9/8)N^2 = Theta(N^2) coefficients.
+  For each r bit-size n we print log2 of the leading costs (b~2^(n/6)):
+  n(bits)  log2 N   log2(baseline M^2)  log2(dense coeffs)  log2(Macaulay entries)
+  64       21.33     40.67                42.84                89.26                 
+  128      42.67     83.33                85.50                174.59                
+  256      85.33     168.67               170.84               345.26                
+  Dense construction ops (sequential multiply by linear factor):
+    sum_{d=0}^{D-1} C(d+3,2) = C(D+3,3) ~ D^3/6 = (9/16)N^3 + lower order field ops.
+    Output-size-optimal fast product still needs Theta(N^2 polylog N) ops and
+    Theta(N^2 n) peak bits for coefficients (vs budget N^{1+o(1)}).
+  Graded saturation matrix J=(F_U,F_V,F_W) in degree d=2D-2:
+    rows=C(d+2,2)~2D^2~4.5N^2; cols=3C(d-D+3,2)~1.5D^2~3.375N^2;
+    entries~3D^4=15.1875 N^4 = Theta(N^4) field entries = Theta(nN^4) bits.
+  Dense partials: 3*C(D+1,2)~3.375N^2 coeffs; with F ~4.5N^2 coeffs.
+  Incidence/localisation: C(D,2)~1.125N^2 pair intersections and localisations;
+    each local quotient depends on <=3 lines (O(1) work), but there are Theta(N^2)
+    of them; grouping all points needs Theta(N^2 n) bits (streaming baseline O(Nn)).
+  Setup: 3b points = 6b scalar mults ~O(b log r) group ops (sublinear in N);
+    3b labels ~6bn bits; D lines ~4.5nN bits.
+  Recovery/verification: O(1) field ops + O(log r) group ops; target coeff C bits<=n.
+  Small presentation check: F and its 3 partials have an arithmetic-circuit
+    product-tree/AD presentation of O(D log D) gates (no dense expansion), and
+    the local quotient at a *supplied* point q uses <=3 incident lines, O(1).
+    Neither yields the global excess: extracting it requires locating q or summing
+    over Omega(N^2) singular points, currently Theta(N^2) pair enumeration or
+    Theta(N^2) dense coefficients (Theta(N^4) graded saturation matrix entries).
+  Hit probability: mu=C(b,2)^3(1-1/r)/r; at b=ceil(r^{1/6}), b^6/r in [1,1+o(1)],
+    so mu -> 1/8; Poisson one-shot ~1-exp(-1/8)=0.1175; lower bound mu/(1+mu)=1/9=0.1111.
+    A one-shot constant-probability witness would need near-linear setup+detector;
+    here construction/localisation is Theta(N^2), so expected cost/witness stays Theta(N^2).
+    Ceiling: one-shot witness if construction+localisation near-linear AND hit prob
+    constant (mu->1/8 gives ~0.1175).  Ceiling NOT reached: construction is Theta(N^2).
+
+  LARGEST DENSE POLYNOMIAL FORMED IN TOY: dense F_all: 3655 coefficients, raw=69445 bits, Python bytes=137132 (b=8, planted_cross, D=84)
+  LARGEST SINGLE OBJECT OVERALL IN TOY: incidence_dict: Python bytes=1321164 at b=8 generic (incidence_dict bytes=1321164; dense_F_all bytes=137132)
+  STOP VERDICT: dense degree-D expansion requires Theta(N^2) coefficients
+  (N=b^2; D~1.5N).  Proposed dense/saturation implementation is STOPPED here.
+  Exact toy local lengths were obtained by O(D^2) incidence+localisation instead;
+  that too is Theta(N^2) (pair intersections), matching baseline M^2~N^2/4 in exponent.
+  No near-linear presentation/localisation avoiding dense expansion or quadratic
+  candidate enumeration was found.  No practical ECDLP / O(n^{1/3}) claim is made.
+
+Total runtime: 6.420 s

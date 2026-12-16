@@ -1,0 +1,218 @@
+TWIN_WIDTH_TOY: first-order inversion on bounded-twin-width structures
+CODEX_NEXT_IDEAS_6.md Priority 8 / Sec.3; deterministic fixture study
+COMMAND: python twin_width_toy.py
+SEED=20261216; Python 3.13.14
+
+[1] Fixtures and arithmetic verification
+  E3_7    p=  3 a=  2 b_curve=  1 n=  7 G=(0, 1) secret=  3 Q=(2, 2) b=3  #E(F_p)=n verified, nG=O
+  E17_11  p= 17 a=  2 b_curve=  6 n= 11 G=(1, 3) secret=  7 Q=(11, 4) b=4  #E(F_p)=n verified, nG=O
+  E11_13  p= 11 a=  1 b_curve=  6 n= 13 G=(2, 4) secret=  7 Q=(7, 9) b=4  #E(F_p)=n verified, nG=O
+  E23_31  p= 23 a= 19 b_curve=  9 n= 31 G=(0, 20) secret= 17 Q=(16, 19) b=5  #E(F_p)=n verified, nG=O
+  T101    p=101 a= 59 b_curve=  6 n=107 G=(78, 4) secret= 42 Q=(47, 42) b=7  #E(F_p)=n verified, nG=O
+  T211    p=211 a=166 b_curve=158 n=227 G=(155, 121) secret=100 Q=(159, 99) b=8  #E(F_p)=n verified, nG=O
+
+[2] Explicit fixed FO formulas and tuple/quantifier audit
+  (F1) full scalar-point graph:
+       phi_full = exists s exists p [ Graph(s,p) & Q(p) & Prefix(s) ]
+       quantifiers: 2 existential; vars=2; atomic: Graph/2, Q/1, Prefix/1
+  (F2) direct M-chunk structure:
+       phi_T(M) = exists x0 ... exists x_{M-1} [ T_M(x0,...,x_{M-1})
+                   & Prefix_0(x0) & ... & Prefix_{M-1}(x_{M-1}) ]
+       quantifiers: M existential; vars=M; atoms: T_M/M + M unary prefix
+       T_M(x)  <=>  sum_j x_j 2^{offset_j} == k (mod n)  [answer-bearing]
+  (F3) pairwise M=6 structure:
+       phi_pair = exists x0..x5,u,v,w [
+          R01(x0,x1,u) & R23(x2,x3,v) & R45(x4,x5,w) & TQ(u,v,w)
+          & Prefix_0(x0) & ... & Prefix_5(x5) ]
+       quantifiers: 9 existential; vars=9; atoms: 3 ternary pair tables,
+       1 ternary top relation, 6 unary prefix predicates
+  Prefix encoding: top t=floor(b/2) bits; unary chunk predicates are
+  materialised and counted as tuples; t=0 means no prefix relation.
+
+  Fixture full scalar-point graph (F1) representation counts:
+    fixture  n   b  t  domain  unary  Graph  Q  Prefix  N_rep  N_min  matches
+    E3_7      7  3  1      14     14      7  1       4     40     26  [3]
+    E17_11   11  4  2      22     22     11  1       4     60     38  [7]
+    E11_13   13  4  2      26     26     13  1       4     70     44  [7]
+    E23_31   31  5  2      62     62     31  1       8    164    102  [17]
+    T101    107  7  3     214    214    107  1      16    552    338  [42]
+    T211    227  8  4     454    454    227  1      16   1152    698  [100]
+    (matches=1 for every fixture: phi_full returns only the secret scalar)
+
+  Direct M-chunk structures (F2), exact tuple counts for t=floor(b/2):
+    fixture  M  widths          S  bitinc  |T_M|  prefix  domain  unary  N_rep  N_min  N_inc  quant
+    E3_7     2  [2, 1]            6       5      1       5       9      9     29     20     15      2
+    E3_7     3  [1, 1, 1]         6       3      1       5       9      9     27     18     13      3
+    E17_11   2  [2, 2]            8       8      1       5      12     12     38     26     21      2
+    E17_11   3  [2, 1, 1]         8       6      1       6      12     12     37     25     19      3
+    E17_11   4  [1, 1, 1, 1]      8       4      1       6      12     12     35     23     17      4
+    E11_13   2  [2, 2]            8       8      1       5      12     12     38     26     21      2
+    E11_13   3  [2, 1, 1]         8       6      1       6      12     12     37     25     19      3
+    E11_13   4  [1, 1, 1, 1]      8       4      1       6      12     12     35     23     17      4
+    E23_31   2  [3, 2]           12      16      1       9      17     17     60     43     34      2
+    E23_31   3  [2, 2, 1]        10       9      1       7      15     15     47     32     25      3
+    E23_31   4  [2, 1, 1, 1]     10       7      1       8      15     15     46     31     23      4
+    T101     2  [4, 3]           24      44      1      17      31     31    124     93     76      2
+    T101     3  [3, 2, 2]        16      20      1      11      23     23     78     55     44      3
+    T101     4  [2, 2, 2, 1]     14      13      1      10      21     21     66     45     35      4
+    T101     6  [2, 1, 1, 1, 1, 1]   14       9      1      11      21     21     63     42     31      6
+    T211     2  [4, 4]           32      64      1      17      40     40    162    122    105      2
+    T211     3  [3, 3, 2]        20      28      1      11      28     28     96     68     57      3
+    T211     4  [2, 2, 2, 2]     16      16      1      10      24     24     75     51     41      4
+    T211     6  [2, 2, 1, 1, 1, 1]   16      12      1      12      24     24     73     49     37      6
+    All T_M witnesses verified: every tuple K satisfies K mod n = secret
+    and [K]G = Q; with t>=1 the single witness is K=secret.
+
+  Complete top-table / answer-bearing relation size comparison:
+    fixture  n   b  M  widths          |T_M|  full_top=2^b  first_pair_tables  BSGS_ops  scan_ops  n^(1/3)
+    E3_7      7  3  2  [2, 1]             1             8                  8         6         8    1.913
+    E3_7      7  3  3  [1, 1, 1]          1             8                  4         6         8    1.913
+    E17_11   11  4  2  [2, 2]             1            16                 16         8        16    2.224
+    E17_11   11  4  3  [2, 1, 1]          1            16                  8         8        16    2.224
+    E17_11   11  4  4  [1, 1, 1, 1]       1            16                  8         8        16    2.224
+    E11_13   13  4  2  [2, 2]             1            16                 16         8        16    2.351
+    E11_13   13  4  3  [2, 1, 1]          1            16                  8         8        16    2.351
+    E11_13   13  4  4  [1, 1, 1, 1]       1            16                  8         8        16    2.351
+    E23_31   31  5  2  [3, 2]             1            32                 32        12        32    3.141
+    E23_31   31  5  3  [2, 2, 1]          1            32                 16        12        32    3.141
+    E23_31   31  5  4  [2, 1, 1, 1]       1            32                 12        12        32    3.141
+    T101    107  7  2  [4, 3]             1           128                128        22       128    4.747
+    T101    107  7  3  [3, 2, 2]          1           128                 32        22       128    4.747
+    T101    107  7  4  [2, 2, 2, 1]       1           128                 24        22       128    4.747
+    T101    107  7  6  [2, 1, 1, 1, 1, 1]     1           128                 16        22       128    4.747
+    T211    227  8  2  [4, 4]             1           256                256        32       256    6.100
+    T211    227  8  3  [3, 3, 2]          1           256                 64        32       256    6.100
+    T211    227  8  4  [2, 2, 2, 2]       1           256                 32        32       256    6.100
+    T211    227  8  6  [2, 2, 1, 1, 1, 1]     1           256                 24        32       256    6.100
+    full_top=2^b enumerates all chunk tuples (answer-independent table
+    size, Theta(n)); first_pair_tables sums the first-level sum tables.
+    BSGS_ops=2*ceil(sqrt(n)); scan_ops=2^b sequential additions.
+
+  Pairwise M=6 structures (F3), exact tuple counts for t=floor(b/2):
+    fixture  b  widths          s             S  Usum  bitinc  pair_tuples  TQ  prefix  domain  unary  N_rep  N_min  N_inc  quant
+    T101     7  [2, 1, 1, 1, 1, 1] [4, 2, 2, 2, 2, 2]  14    16       9           16   1      11      37     37    111     74     63      9
+    T211     8  [2, 2, 1, 1, 1, 1] [4, 4, 2, 2, 2, 2]  16    24      12           24   1      12      48     48    145     97     85      9
+    Both F3 formulas evaluated: exactly one witness K (the secret); no
+    spurious witness.  All relation sizes are exact enumerated counts.
+
+  Existence vs prefix witness check (E3_7, secret=0, M=2, b=3):
+    |T_2|=2 (K=0 and K=7 both =0 mod 7); t=0 formula
+    returns K=[0, 7] (both reconstruct scalar 0 mod 7); t=1 prefix
+    (top bit 0) returns K=[0] only.  Prefix unary tuples t=1: 5.
+
+[3] Twin-width: exact search on tiny structures and planted positives
+  Incidence graph = domain elements + one vertex per non-unary tuple.
+  Exact partition-DP result (mode=exact) vs LB0/greedy for larger.
+
+  (a) Tiny curve/chunk direct structures:
+    fixture  M  b  domain  bitinc  |T|  N_inc  mode       tw  states  LB0  greedy
+    E3_7     2  3       9       5    1     15  heuristic    -       -    0       1
+    E17_11   2  4      12       8    1     21  heuristic    -       -    0       1
+    E11_13   2  4      12       8    1     21  heuristic    -       -    0       1
+  (b) Tiny direct chunks with T_M only (no bit-incidence component):
+    fixture  M  widths        domain  |T|  N_inc  mode       tw  states  LB0  greedy
+    E3_7     2  [2, 1]             6    1      7  exact        0       6    -       -
+    E17_11   2  [2, 2]             8    1      9  exact        0       8    -       -
+    E11_13   2  [2, 2]             8    1      9  exact        0       8    -       -
+
+  (c) Exact small graph controls (positive = bounded width):
+    graph                      N  mode    tw  states
+    P9 path                    9  exact    1      8
+    C9 cycle                   9  exact    2      8
+    K1,8 star                  9  exact    0      8
+    K4,4 complete bipartite    8  exact    0      7
+
+  (d) Pair-relation incidence core: X,Y (s each), U (s^2), tuple nodes (s^2)
+    s   N   edges  mode       tw  states  LB0  greedy  random_inc_greedy  random_inc_LB0
+     2   12     12  exact        2      84    -       -                  2              -
+     3   24     27  heuristic    -       -    2       3                  3              0
+     4   40     48  heuristic    -       -    2       5                  4              0
+     5   60     75  heuristic    -       -    2       5                  5              0
+
+[4] Twin-width: full direct/pair structures and controls (heuristic marked)
+
+  (a) Direct structure full incidence graphs (all fixtures/M):
+    fixture  M  widths        N_inc  mode       tw  states  LB0  greedy  rand_LB0  rand_greedy
+    E3_7     2  [2, 1]           15  heuristic    -       -    0       1         0            1
+    E3_7     3  [1, 1, 1]        13  heuristic    -       -    0       1         0            1
+    E17_11   2  [2, 2]           21  heuristic    -       -    0       1         1            1
+    E17_11   3  [2, 1, 1]        19  heuristic    -       -    0       1         0            1
+    E17_11   4  [1, 1, 1, 1]     17  heuristic    -       -    0       1         0            1
+    E11_13   2  [2, 2]           21  heuristic    -       -    0       1         1            1
+    E11_13   3  [2, 1, 1]        19  heuristic    -       -    0       1         0            1
+    E11_13   4  [1, 1, 1, 1]     17  heuristic    -       -    0       1         0            1
+    E23_31   2  [3, 2]           34  heuristic    -       -    0       3         0            2
+    E23_31   3  [2, 2, 1]        25  heuristic    -       -    0       1         0            1
+    E23_31   4  [2, 1, 1, 1]     23  heuristic    -       -    0       1         0            1
+    T101     2  [4, 3]           76  heuristic    -       -    0       4         0            5
+    T101     3  [3, 2, 2]        44  heuristic    -       -    0       3         0            2
+    T101     4  [2, 2, 2, 1]     35  heuristic    -       -    0       2         0            1
+    T101     6  [2, 1, 1, 1, 1, 1]     31  heuristic    -       -    0       1         0            1
+    T211     2  [4, 4]          105  heuristic    -       -    0       5         0            5
+    T211     3  [3, 3, 2]        57  heuristic    -       -    0       4         0            3
+    T211     4  [2, 2, 2, 2]     41  heuristic    -       -    0       2         0            2
+    T211     6  [2, 2, 1, 1, 1, 1]     37  heuristic    -       -    0       1         0            1
+    (random control: same domain/part sizes and same tuple counts, random
+     incidence tuples; random T_M tuples of the same size)
+
+  (b) Pairwise M=6 structures (T101,T211) and controls:
+    item                      N_inc  edges  mode       tw  states  LB0  greedy
+    T101 pair structure          63     69  heuristic    -       -    1       4
+      random incidence rep1      63     69  heuristic    -       -    0       3
+      random incidence rep2      63     69  heuristic    -       -    0       4
+      random G(N,p) same E       63     69  heuristic    -       -    0       5
+      planted C5 blowup          60    576  heuristic    -       -    0       1
+      planted path P_N           63     62  heuristic    -       -    1       2
+      dense random G(N,1/2)      63    966  heuristic    -       -   17      25
+    T211 pair structure          85     99  heuristic    -       -    1       5
+      random incidence rep1      85     99  heuristic    -       -    0       4
+      random incidence rep2      85     99  heuristic    -       -    0       5
+      random G(N,p) same E       85     99  heuristic    -       -    0       6
+      planted C5 blowup          85   1156  heuristic    -       -    0       1
+      planted path P_N           85     84  heuristic    -       -    1       2
+      dense random G(N,1/2)      85   1771  heuristic    -       -   26      35
+
+  (c) Additional planted positive / random controls:
+    graph                      N  edges  mode       tw  states  LB0  greedy
+    C5 blowup class 3          15     36  heuristic    -       -    0       1
+    C5 blowup class 7          35    196  heuristic    -       -    0       1
+    random G(15,.5) seed7      15     46  heuristic    -       -    3       5
+    random G(40,.5) seed9      40    376  heuristic    -       -    9      14
+
+[5] Construction / reconstruction costs and stopping verdict
+  C_structure for answer-bearing T_M: brute-force scan 2^b=[n,2n) group
+  operations; meet-in-the-middle/BSGS needs ~2*ceil(sqrt(n)) group ops
+  and ~ceil(sqrt(n)) memory (or sqrt(n) time, low memory Pollard rho).
+  Asymptotically these are Theta(n) or sqrt(n), both >> n^(1/3).
+  best_pair3sum_search = |U_a|*|U_b| for the two smallest pair-sum tables;
+  toy widths are uneven because b<=8, so this is only a lower proxy for
+  the equal-chunk asymptotic n^(2/3) 3SUM search over three n^(1/3) sets.
+
+  Fixture  n  b  C_structure_scan  C_structure_BSGS  n^(1/3)  best_pair3sum_search  C_reconstruct_adds
+  E3_7      7  3                 8                 6    1.913                     -                   9
+  E17_11   11  4                16                 8    2.224                     -                  12
+  E11_13   13  4                16                 8    2.351                     -                  12
+  E23_31   31  5                32                12    3.141                     -                  15
+  T101    107  7               128                22    4.747                    16                  21
+  T211    227  8               256                32    6.100                    16                  24
+
+  VERDICT (pre-registered stopping rule):
+  - A fixed FO sentence exists on every constructed augmented structure
+    (F1/F2/F3) and was evaluated exactly on the toys; all return the
+    correct scalar witness(es).
+  - NO fixed FO sentence was constructed on an affordable, publicly
+    constructible structure.  Without answer-bearing T_M / T_Q the
+    signature cannot tie the chosen chunks to Q in fixed FO (see .md).
+  - Including T_M / T_Q makes the formula tiny (M or 9 quantifiers) and
+    the structure small, but constructing T_M / T_Q solves ECDLP:
+    C_structure >= sqrt(n) generic / Theta(n) exhaustive >> n^(1/3).
+  - Replacing T by complete tables gives N_rep >= full_top = 2^b ~ n
+    (or first pair tables n^(2/3) etc.), already unaffordable.
+  - Conditional width diagnostics: direct structures are low/moderate;
+    pair-table structures grow with pair-table size (core s=2..5: exact
+    tw=2 at s=2, greedy 3,5,5 for s=3,4,5), lie in the same small band
+    as same-density random incidence structures, above planted low-width
+    controls (1-2), and well below dense random G(N,1/2) (greedy 25/35).
+  - STOP per Priority 8 stopping rule; no O(n^(1/3))/ECDLP claim.
+
+RUNTIME_SECONDS=12.305

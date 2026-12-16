@@ -1,0 +1,124 @@
+==============================================================================
+ELLIPTIC NETS / WARD NETS FOR BOUNDED POINT DECOMPOSITION - TOY STUDY
+T101: E/F_101: y^2 = x^3 + 59x + 6; claimed prime order n=107; G=(78, 4)
+==============================================================================
+
+[0] CURVE SANITY
+  #E(F_101) including O = 107; prime n=107; G on curve; [n]G=O: True
+  y^2=x^3+59x+6 checked on all 106 affine points: True
+
+[1] EXACT NET RECURRENCE VERIFICATION ON T101
+  rank1 W(n)=psi_n(G), |n|<=110:
+    Ward identities checked=625 failures=0
+    zeros at n=[-107, 0, 107] (expected multiples of 107 incl 0); group-comparison failures=0
+    oddness W(-n)=-W(n) failures=0; W(107)=0: True
+  rank2 basis P=G, Q=3G, box [-4,4]^2 (81 entries):
+    Ward/Stange recurrence identities checked=2141 failures=0
+    zeros in box=[(-3, 1), (3, -1)] (expected (3,-1),(-3,1)); additivity/zero failures=0
+    initial formula checks: W(1,1)=1=True, W(1,-1)=x_Q-x_P=True, W(2,-1) at Q=2P sample: 0 (zero at Q=2P: True)
+  rank3 basis P=3G, Q=11G, R=29G, box [-2,2]^3 (125 entries):
+    Ward/Stange recurrence identities checked=2785 failures=0
+    zeros in box (excluding origin)=[]; additivity failures in box=0
+    relation triples P1+P2-P3'=O: W(1,1,-1)=0 on 118/118
+    boundary additivity W(v)=0 iff v(P)=O on appropriate triples: checked=4082 failures=0
+
+[2] NET POLYNOMIALS N3,N4 AND ALGEBRAIC EQUIVALENCE TO SEMAEV f3,f4
+  N4 determinant derived from rank-4 recurrence: W(1111)=(Om124-Om123)/(x3-x4) = (-) det[1,x,x^2,y]/V4 : True
+  rank3 sign norm exact identity (symbolic over Z[a,b] with a=59,b=6):
+    prod_4signs N3 = V3^2 * S3  : True  (expanded difference terms=0)
+  rank4 sign norm numeric check on F_101 points:
+    prod_8signs N4 = V4^4 * S4 : 8/8 successful nonzero trials (attempts=11)
+  rank4 W(1,1,1,1) rational formula consistency:
+    permutation/recurrence consistency: 19/19 tuples agree
+    relation tuples P1+P2+P3+P4=O give W4=0: 57/57
+    mismatched non-relation tuples give nonzero: 57/57
+  Stange Omega_(1,1,1)=N3/V3 matches Prop.3.8 N3: True
+
+[3] DEGREES, TERM COUNTS, ARITHMETIC-CIRCUIT DAG SHARING
+  generic symbolic target (Tx,Ty):
+  f3=S3(x1,x2,T)      : terms=13 total_deg=4 deg_each=[2, 2, 2] tree_ops=42 cse_reps=6 cse_ops=33 dag_nodes=23 dag_gates=36 (add=12,mul=24)
+  N3(x1,y1,x2,y2;T)   : terms=6 total_deg=2 deg_each=[1, 1, 1, 1, 1, 1] tree_ops=11 cse_reps=0 cse_ops=11 dag_nodes=14 dag_gates=14 (add=5,mul=9)
+  f4=S4(x1,x2,x3,T)   : terms=439 total_deg=12 deg_each=[4, 4, 4, 4] tree_ops=2858 cse_reps=229 cse_ops=1185 dag_nodes=500 dag_gates=1850 (add=438,mul=1412)
+  N4(x1,y1,..,x3,y3;T): terms=24 total_deg=4 deg_each=[2, 1, 2, 1, 2, 1, 2, 1] tree_ops=95 cse_reps=6 cse_ops=73 dag_nodes=38 dag_gates=87 (add=23,mul=64)
+  factored forms (same polynomials, explicit shared differences):
+  N3 factored formula : terms=6 total_deg=2 deg_each=[1, 1, 1, 1, 1, 1] tree_ops=11 cse_reps=1 cse_ops=9 dag_nodes=17 dag_gates=12 (add=5,mul=7)
+  N4 factored cofactor: terms=24 total_deg=4 deg_each=[2, 1, 2, 1, 2, 1, 2, 1] tree_ops=95 cse_reps=8 cse_ops=23 dag_nodes=23 dag_gates=25 (add=9,mul=16)
+  f3 factored F3      : terms=13 total_deg=4 deg_each=[2, 2, 2] tree_ops=42 cse_reps=1 cse_ops=19 dag_nodes=25 dag_gates=21 (add=9,mul=12)
+  target-fixed expressions (mod F_101, public target T=(x_Q,y_Q)):
+    T=(53,45):
+      f3: terms=9 total_deg=4 deg_each=[2, 2] tree_ops=25 cse_ops=21
+      N3: terms=6 total_deg=2 deg_each=[1, 1, 1, 1] tree_ops=11 cse_ops=11 dag_gates=12
+      f4: terms=125 total_deg=12 deg_each=[4, 4, 4] tree_ops=648 cse_ops=331
+      N4: terms=24 total_deg=4 deg_each=[2, 1, 2, 1, 2, 1] tree_ops=89 cse_ops=65 dag_gates=77
+    T=(32,76):
+      f3: terms=9 total_deg=4 deg_each=[2, 2] tree_ops=25 cse_ops=21
+      N3: terms=6 total_deg=2 deg_each=[1, 1, 1, 1] tree_ops=11 cse_ops=11 dag_gates=12
+      f4: terms=125 total_deg=12 deg_each=[4, 4, 4] tree_ops=648 cse_ops=331
+      N4: terms=24 total_deg=4 deg_each=[2, 1, 2, 1, 2, 1] tree_ops=89 cse_ops=65 dag_gates=77
+
+[4] SPARSE F4 SOLVER COMPARISON: NET SYSTEMS vs DIRECT SEMAEV
+  Net system for k summands: variables (x_i,y_i), i=1..k;
+    eqs: N_{k+1}(P_1,...,P_k,-Q)=0, y_i^2=x_i^3+a x_i+b, L_S(x_i)=0.
+  Semaev direct system: variables x_i; eqs: f_{k+1}(x_1..x_k,x_Q)=0, L_S(x_i)=0.
+  Both are overdetermined by one; F4 is sparse Groebner proxy, not full index calculus.
+
+  k=2 summands (f3), B=2: S=[83, 84], target Q=(89, 87), witness x=[83, 84]
+    brute net-numerator solutions: true group-sum solutions=2, spurious diagonal/pole extras=4
+    positive control: some true solution has witness x-set: True
+    net numerator (4 vars): unit=False timeout=False qdim=6 basis=12 rows=42 maxcols=34 maxLMdeg=2 solver_t=0.009s wall=0.009s eq_terms=[6, 4, 3, 4, 3]
+    net saturated (5 vars): unit=False timeout=False qdim=2 basis=19 rows=82 maxcols=44 maxLMdeg=2 solver_t=0.010s wall=0.010s eq_terms=[6, 7, 4, 3, 4, 3]
+    brute Semaev x-only solutions (signs collapsed)=2 (F4 qdim expected equal)
+    Semaev direct (2 vars): unit=False timeout=False qdim=2 basis=5 rows=12 maxcols=9 maxLMdeg=2 solver_t=0.001s wall=0.001s eq_terms=[9, 3, 3]
+
+  k=2 summands (f3), B=3: S=[99, 76, 17], target Q=(53, 45), witness x=[17, 99]
+    brute net-numerator solutions: true group-sum solutions=2, spurious diagonal/pole extras=6
+    positive control: some true solution has witness x-set: True
+    net numerator (4 vars): unit=False timeout=False qdim=8 basis=21 rows=82 maxcols=58 maxLMdeg=4 solver_t=0.028s wall=0.028s eq_terms=[6, 4, 4, 4, 4]
+    net saturated (5 vars): unit=False timeout=False qdim=2 basis=32 rows=132 maxcols=66 maxLMdeg=2 solver_t=0.039s wall=0.039s eq_terms=[6, 7, 4, 4, 4, 4]
+    brute Semaev x-only solutions (signs collapsed)=2 (F4 qdim expected equal)
+    Semaev direct (2 vars): unit=False timeout=False qdim=2 basis=9 rows=28 maxcols=14 maxLMdeg=2 solver_t=0.002s wall=0.002s eq_terms=[9, 4, 4]
+
+  NEGATIVE CONTROL k=2, B=3: S=[70, 99, 16], unreachable target Q=(0, 39)
+    brute: true solutions=0, spurious numerator extras=6 (all diagonal P1=P2 if any)
+    net numerator (unsat): unit=False timeout=False qdim=6 basis=24 rows=94 maxcols=56 maxLMdeg=4 solver_t=0.024s wall=0.024s eq_terms=[4, 4, 4, 4, 4]
+    net saturated (unsat): unit=True timeout=False qdim=None basis=27 rows=92 maxcols=76 maxLMdeg=4 solver_t=0.020s wall=0.020s eq_terms=[4, 3, 4, 4, 4, 4]
+    brute Semaev x-only solutions=0
+    Semaev direct (unsat): unit=True timeout=False qdim=None basis=10 rows=32 maxcols=13 maxLMdeg=1 solver_t=0.002s wall=0.002s eq_terms=[5, 4, 4]
+
+  k=3 summands (f4), B=3: S=[45, 40, 6], target Q=(20, 46), witness x=[6, 40, 45]
+    brute net-numerator solutions: true group-sum solutions=6, spurious diagonal/pole extras=96
+    positive control: some true solution has witness x-set: True
+    net numerator (6 vars): unit=False timeout=False qdim=102 basis=60 rows=348 maxcols=722 maxLMdeg=5 solver_t=5.899s wall=5.900s eq_terms=[24, 4, 4, 4, 4, 4, 4]
+    brute Semaev x-only solutions (signs collapsed)=6 (F4 qdim expected equal)
+    Semaev direct (3 vars): unit=False timeout=False qdim=6 basis=25 rows=132 maxcols=125 maxLMdeg=3 solver_t=0.058s wall=0.058s eq_terms=[125, 4, 4, 4]
+
+  k=3 summands (f4), B=4: S=[71, 84, 81, 44], target Q=(71, 18), witness x=[44, 71, 81]
+    brute net-numerator solutions: true group-sum solutions=36, spurious diagonal/pole extras=290
+    positive control: some true solution has witness x-set: True
+    net numerator (6 vars): unit=False timeout=True qdim=None basis=66 rows=374 maxcols=1380 maxLMdeg=7 solver_t=35.524s wall=35.535s eq_terms=[24, 4, 5, 4, 5, 4, 5]
+    brute Semaev x-only solutions (signs collapsed)=25 (F4 qdim expected equal)
+    Semaev direct (3 vars): unit=False timeout=False qdim=25 basis=43 rows=240 maxcols=177 maxLMdeg=5 solver_t=0.581s wall=0.581s eq_terms=[125, 5, 5, 5]
+
+  Note: net saturated variant for k=3 was not run after the saturated
+  k=2 test already added a variable/equation and lost to Semaev; the
+  unsaturated k=3,B=4 run above tests the stopping rule (timeout).
+
+[5] COST / VERDICT SUMMARY
+  - Net recurrence verified for rank1/2/3; rank4 all-ones formula derived
+    from recurrence and checked for permutation consistency and zero law.
+  - Net numerator on full point cover is smaller than Semaev x-only:
+    N3 6 terms deg2 (vs S3 13 terms deg4, 3-var generic);
+    N4 24 terms deg4 (vs S4 439 terms deg12, 4-var generic).
+  - But this is a factor on the 2^(r-1)-fold sign cover: sign norm is
+    exactly Semaev (N3 norm=V3^2*S3; N4 norm=V4^4*S4), Vandermonde factors
+    are nonzero on distinct x.  No x-only degree/sparsity gain.
+  - Clearing denominators gives spurious diagonal components (brute extras
+    match F4 qdim excess for k=2 B=2,3 and k=3 B=3); saturation removes
+    them but adds a variable and is slower than direct Semaev.
+  - k=3, B=4: net numerator F4 times out at the limit while Semaev direct
+    completes; stopping rule triggered (equivalent to Semaev and worse in
+    the tested sparse F4 proxy).
+  - No relation collection / linear algebra / full DLP pipeline is tested.
+  - NO O(n^(1/3)) or ECDLP claim.
+
+Total runtime: 47.497 s (deterministic; seed 20261216)

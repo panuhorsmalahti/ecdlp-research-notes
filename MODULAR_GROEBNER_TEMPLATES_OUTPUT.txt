@@ -1,0 +1,79 @@
+Modular / symbolic Groebner-template probes for m=5, d=6 (family-specific)
+E/F_{q^6}, A,B not in F_q, factor base x in F_q; NOT prime-field ECDLP.
+Standard: Semaev S_6, Weil descent, Macaulay/F4/Frobenius/multiplication
+algebra, MITM, BSGS. Original toy only: these exact rank/template probes.
+
+== 1. Exact reachable x_R sets (all signed 5-multisets) ==
+  q=3: Q=q^6=729, n=757, |F|=6, 5-multisets=252, distinct reachable x_R=73, curve_x=378
+    reachable subset of curve_x: True; reach/q^6=0.1001, reach/q^5=0.300, asympt (2/15)Bx^5/q^5=0.133, reach/curve_x=0.1931, (0.01s)
+  q=5: Q=q^6=15625, n=15619, |F|=10, 5-multisets=2002, distinct reachable x_R=500, curve_x=7809
+    reachable subset of curve_x: True; reach/q^6=0.0320, reach/q^5=0.160, asympt (2/15)Bx^5/q^5=0.133, reach/curve_x=0.0640, (0.39s)
+  Reachable x_R set is Theta(q^5) among q^6 field elements (fraction Theta(1/q));
+  an exact arbitrary-set membership table therefore needs Theta(q^5) entries.
+
+== 2. Template size / degree accounting ==
+  Direct/reduced descended S_6 components: deg in field x_R <= 16 -> degree <=16
+  in six F_q coordinates z: C(22,6)=74,613 monomials per scalar coefficient.
+  Reduced function table alternative: q^6 values per coefficient (q^5 basis monomials,
+  6 scalar components). Coeff-symbolic storage min(C(22,6),q^6)*6*q^5:
+    q=3: min=729; dense symbolic coeffs = 6*243*729 = 1,062,882 F_q entries (vs 1,458 per-target truth values; factor 729x)
+    q=5: min=15,625; dense symbolic coeffs = 6*3125*15,625 = 292,968,750 F_q entries (vs 18,750 per-target truth values; factor 15,625x)
+  S_3-chain (23 vars, 24 quartic scalar eqs): x_R appears only in last 6 eqs,
+  quadratically in x_R (S_3 degree 2 in each argument) -> 1+6+21=28 monomial
+  coefficient slots per entry in z; 18/24 equations are x_R-independent.
+    chain Macaulay D=4: cols=14,950, rows=24, last-link rows=6 (28 slots/entry)
+    chain Macaulay D=8: cols=5,852,925, rows=358,800, last-link rows=89,700 (28 slots/entry)
+    chain Macaulay D=12: cols=548,354,040, rows=140,470,200, last-link rows=35,117,550 (28 slots/entry)
+  Reduced multiplication template M(x_R): rows q^5, cols 6 q^5 if all multipliers.
+    q=3: rows=243, full cols=1458, dense entries=354,294; d=2 cols=126 entries=30,618
+    q=5: rows=3125, full cols=18750, dense entries=58,593,750; d=2 cols=126 entries=393,750; d=3 cols=336 entries=1,050,000
+  Partial multiplier columns 6*|{monomials total deg <= d}|:
+    q=3: d0:1/6, d1:6/36, d2:21/126, d3:51/306, d4:96/576, d5:147/882 (multipliers/cols)
+    q=5: d0:1/6, d1:6/36, d2:21/126, d3:56/336 (multipliers/cols)
+
+== 3. Exact q=3 reduced rank-template: exhaustive all q^6=729 x_R ==
+  targets tested=729 (all F_{3^6} x_R); ground truth reachable=73, unreachable=656
+  reach3 set vs truth nsol>0 mismatches: 0
+  d=2 (126 cols x 243 rows) certificate: mismatches=59 (false_positive=0, false_negative=59)
+    first mismatches (xR, nsol, rank, cert): [(15, 0, 122, False), (24, 0, 122, False), (28, 0, 122, False), (30, 0, 122, False), (40, 0, 122, False)]
+  reachable   cert counts: {False: 73}; rank range [112,122], ranks={112: 2, 113: 2, 116: 1, 117: 2, 118: 1, 119: 1, 120: 15, 121: 9, 122: 40}
+  unreachable cert counts: {True: 597, False: 59}; rank range [119,126], ranks={119: 1, 121: 5, 122: 67, 123: 574, 126: 9}
+  d=2 misses 59 unreachable targets; d=3 recovers 59/59 (rank/cert counts {(222, True): 12, (228, True): 31, (211, True): 2, (240, True): 1, (223, True): 2, (226, True): 1, (238, True): 4, (216, True): 1, (231, True): 1, (232, True): 1, (239, True): 1, (224, True): 1, (213, True): 1})
+  exhaust time=30.62s; per-target averages: vals=11.36ms scan=0.04ms red_interp=5.61ms cols=5.03ms rank=13.95ms; truth total=11.39ms vs template total=35.95ms
+  coefficient-symbolic all-x_R table (6*243*729=1,062,882 F_3 entries): construction = sum(vals+red) ~12.37s; even with free lookup, cols+rank ~18.98ms/target > truth 11.39ms/target
+  d=2 unit certificate reconstructed for unreachable x_R=4: verified=True, nonzero multiplier coeffs=79
+  full-multiplier rank checks (1458 cols x 243 rows; rank = q^5 - nsol):
+        reach x_R=  0 nsol=61: rank_full=182, 243-nsol=182, match=True, unit_cert=False, time=0.231s
+      unreach x_R=  4 nsol= 0: rank_full=243, 243-nsol=243, match=True, unit_cert=True, time=0.359s
+
+== 4. q=5 spot controls (partial multiplier degree d=1,2,3) ==
+  reachable x_R=5756: nsol=90, truth vals=0.110s scan=0.000s, red_interp=0.084s, terms=[2438, 2620, 2660, 2593, 2605, 2289]
+    d=1: multipliers=  6, cols=  36, rank=  36, unit_cert=False, cols_t=0.011s, rank_t=0.007s
+    d=2: multipliers= 21, cols= 126, rank= 126, unit_cert=False, cols_t=0.034s, rank_t=0.040s
+    d=3: multipliers= 56, cols= 336, rank= 336, unit_cert=False, cols_t=0.085s, rank_t=0.282s
+  unreachable x_R=854: nsol=0, truth vals=0.131s scan=0.001s, red_interp=0.068s, terms=[2430, 2364, 2077, 2535, 2533, 2624]
+    d=1: multipliers=  6, cols=  36, rank=  36, unit_cert=False, cols_t=0.009s, rank_t=0.007s
+    d=2: multipliers= 21, cols= 126, rank= 126, unit_cert=False, cols_t=0.026s, rank_t=0.040s
+    d=3: multipliers= 56, cols= 336, rank= 336, unit_cert=False, cols_t=0.080s, rank_t=0.359s
+
+== 5. Fresh MITM baseline (same curves, prior m5_ext6_toy functions) ==
+  q=3: MITM attempts=11 relations=8 precompute entries=47/22 keys pre=0.40ms; solver=0.623ms/attempt; total=0.014s; verified=True
+  q=5: MITM attempts=75 relations=9 precompute entries=195/90 keys pre=1.77ms; solver=1.175ms/attempt; total=0.239s; verified=True
+  (Prior M5_EXT6 baselines: truth q=3 12.19ms, q=5 134.24ms per attempt;
+   fresh F4 q=3 15.06s with qdim=45, q=5 timeout >23s; BSGS q=3 0.21ms, q=5 0.59ms.)
+
+== 6. Verdict ==
+  1. q=3 d=2 reduced rank template: 0 false positives on 73 reachable targets,
+     597/656 unreachable certified; d=3 certifies the remaining 59/59. The
+     d2/d3 union is an exact decision rule (unit certificates impossible on
+     reachable targets) but costs ~35.9ms/target vs ~11.4ms truth-table scan;
+     even free coeff lookup leaves cols+rank slower than truth; all-x_R table
+     precompute is ~12.4s / 1.06M entries for only ~11 toy relation attempts.
+  2. At q=5 d<=3 has no unit certificate (rank full, 1 not in span) on both
+     controls; full template is 3125x18750 dense (58.6M entries) and symbolic
+     x_R coefficient tables cost 6q^{11}=293M entries at q=5.
+  3. x_R-dependence is degree 2 (S_3 chain, 28 slots) or <=16 (direct, 74,613
+     monomials), not affine: no rank-1/Schur update; per-target rank still needs
+     fresh elimination on the specialized matrix.
+  4. Family-specific only; no prime-field or practical q^{o(1)} claim.
+Total script wall time: 33.63s

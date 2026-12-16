@@ -1,0 +1,25 @@
+Genus-4 cyclic Kummer cover C -> E (W^3 = x - x1) transfer toy
+No full genus-4 Jacobian arithmetic; point counts + split-prob model.
+
+--- T101 p=101 (p mod 3=2) n=107 x1=78 ---
+  C affine points=106 (total incl. one infinity=107) distinct E x-images=53 (E affine x-orbits=53)
+  p==2 mod3: cube map bijective; C(F_p) affine=106, expected every finite E point: True
+  5000 random monic quartics root-count histogram [1849, 1674, 1225, 30, 222, 0] time=0.08s; P(4 distinct roots)=0.0444 (theory ~1/24=0.0417)
+
+--- T211 p=211 (p mod 3=1) n=227 x1=155 ---
+  C affine points=230 (total incl. one infinity=231) distinct E x-images=39 (E affine x-orbits=113)
+  p==1 mod3: cube map 3-to-1 on cubes; image x count=39 vs E x-orbits=113
+
+Cost model (genus g cover, splitting ~1/g!, N_img=Theta(n) distinct E images;
+  measured T101 N_img=107~=n, T211 N_img=79~=n/3; p/2 is x-orbit count):
+  attempts/relation ~ g! (N_img/B)^g; B relations ~ g! N_img^g / B^(g-1)
+  optimistic sparse LA B^2 -> B~N^{g/(g+1)}, total N^{2g/(g+1)}:
+    g=2: exponent 1.3333  (in terms of n~N: n^1.333)
+    g=3: exponent 1.5000  (in terms of n~N: n^1.500)
+    g=4: exponent 1.6000  (in terms of n~N: n^1.600)
+  dense LA B^3 -> balance N^g/B^(g-1)=B^3 -> B~N^{g/(g+2)},
+    total B^3 = N^{3g/(g+2)}: g=4 -> N^2; still >rho.
+  As g grows 2g/(g+1)->2 (sparse), 3g/(g+2)->3 (dense): higher genus worse.
+  Generic rho in Jac(C) size ~p^g costs p^{g/2}=n^{g/2}; for g=4 p^2=n^2.
+  Jac(C)~E x Prym_3 allows target DLP via Prym of size p^3: rho p^{3/2}=n^{3/2},
+  still worse than E rho n^{1/2}. No sub-rho/n^(1/3); negative toy/model test.

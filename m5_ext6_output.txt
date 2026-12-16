@@ -1,0 +1,107 @@
+m=5 decomposition over degree-6 extension field F_{q^6} (family-specific)
+NOT prime-field ECDLP; generic E/F_{q^6}, factor base x in F_q.
+Standard ingredients: Semaev S_6, Weil descent, overdetermined m=d-1=5
+(Joux-Vitse reduced arity), generic F4/Groebner, sparse LA.
+Original toy only: resultant evaluator, reduced-on-F_q^5 table, digit-stage
+early-rejection counts, MITM 3+2 reference, and these measurements.
+
+== Validation of exact S_6 resultant evaluator over F_{q^6} ==
+  q=3 d=6 modpoly=[1, 0, 2, 2, 0, 1, 1] A=250 B=669 n=757 Bx=3 xs=[0, 1, 2]
+    field tables O(q^6): Q=729 measured table peak 133.8 KB; curve search 55 tries/0.08s
+    resultant vs Sylvester det: 30/30 match
+    S6(factor-base 5-sum for xR)=0: 16/16;  S6(...,random wrong xR)!=0: 16/16
+  q=5 d=6 modpoly=[3, 4, 1, 3, 1, 1, 1] A=7903 B=12750 n=15619 Bx=5 xs=[0, 1, 2, 3, 4]
+    field tables O(q^6): Q=15625 measured table peak 3169.5 KB; curve search 317 tries/23.04s
+    resultant vs Sylvester det: 30/30 match
+    S6(factor-base 5-sum for xR)=0: 16/16;  S6(...,random wrong xR)!=0: 16/16
+
+== Exact monomial / Macaulay obstruction stats (m=5, d=6) ==
+Full S3 chain over F_q at q=3: 23 scalar vars, 24 scalar F_q equations, max total degree 4
+    S3(x1,x2,s2): active_vars= 8 eqs=6 max_terms/comp=  45 sum_terms= 232 union_monom=  98 maxdeg=4
+    S3(s2,x3,s3): active_vars=13 eqs=6 max_terms/comp= 481 sum_terms=2286 union_monom= 833 maxdeg=4
+    S3(s3,x4,s4): active_vars=13 eqs=6 max_terms/comp= 481 sum_terms=2286 union_monom= 833 maxdeg=4
+    S3(s4,x5,xR): active_vars= 7 eqs=6 max_terms/comp=  57 sum_terms= 297 union_monom=  84 maxdeg=4
+  total: max_terms/comp=481 sum_terms=5101 union_monomials=1827 (0.033s)
+Direct S6 descended system: 6 F_q equations in 5 vars, degree/var<=16, total deg<=80
+  dense support upper bound 17^5=1,419,857 monomials/component; 6 components=8,519,142 F_q coefficients
+  homogeneous Macaulay columns at degree 80 (5 vars): C(84,4)=1,929,501
+  initial 6-row degree-80 matrix has ~11,577,006 entries; affine degree<=80 columns=32,801,517
+Chain (23 vars, 24 degree-4 eqs), homogeneous Macaulay columns:
+  D=4: C(26,4)=14,950; D=8: C(30,8)=5,852,925; D=12: C(34,12)=548,354,040
+  (affine degree<=D: D=4 17,550; D=8 7,888,725)
+Balanced m=6 chain (30 vars, 30 degree-4 eqs, prior ext6 toy): D=4 40,920; D=8 38,608,020
+Reduced-on-F_q^5 systems (xi^q-xi added): q=3 5 vars deg<=10 hom cols D=10 1,001; q=5 deg<=20 hom cols D=20 10,626
+  (reduced representation has >=q^5 coefficients: its input size is already Theta(q^5),
+   so it is a tiny-q exact algebraic check, not a scalable solver.)
+
+== Sparse F4 probe on reduced-on-F_q^5 descended systems ==
+  q=3: truth-table build 0.007s, reduced transform 0.003s, terms/comp=[161, 177, 148, 112, 96, 106] sum=800 max_total_deg=10 truth_solutions=45
+    F4: time=15.063s unit=False timeout=False basis=113 qdim=45 rows=660 max_cols=1101 max_LM_deg=4
+    F4 quotient dim matches truth-table ordered solution count: 45 == 45 (True)
+  q=5: truth-table build 0.144s, reduced transform 0.064s, terms/comp=[2585, 2507, 2604, 2579, 2524, 2574] sum=15373 max_total_deg=20 truth_solutions=120
+    F4: time=23.928s unit=False timeout=True basis=29 qdim=None rows=36 max_cols=13308 max_LM_deg=17
+
+== End-to-end m=5 index calculus: truth-table descended solver ==
+  q=3: n=757 Bx=3 |F|=6 cols=4 attempts=11 relations=8 rel_attempts=4 failed_attempts=7
+    precompute Fcache: 27 entries in 1.34 ms; solver 12.19 ms/attempt
+    tuples_tested=2,673 (q^5/attempt); ordered_algebraic_solutions=135 ordered_sign_witnesses=320 distinct_signed_relations=8 spurious=0 relation_checks=8 verif_fail=0
+    avg digit-stage survivors per attempt (d0=0; d0=d1=0; ...): 82.73, 40.45, 25.09, 13.18, 12.27, 12.27  (q^5=243)
+    LA: calls=3 mat=(8, 4) rank=4 LA_ms=0.12; total=0.15s; solved=True verified=True
+  q=5: n=15619 Bx=5 |F|=10 cols=6 attempts=75 relations=9 rel_attempts=6 failed_attempts=69
+    precompute Fcache: 125 entries in 5.12 ms; solver 134.24 ms/attempt
+    tuples_tested=234,375 (q^5/attempt); ordered_algebraic_solutions=280 ordered_sign_witnesses=280 distinct_signed_relations=9 spurious=0 relation_checks=9 verif_fail=0
+    avg digit-stage survivors per attempt (d0=0; d0=d1=0; ...): 605.05, 125.33, 29.16, 7.68, 4.13, 3.73  (q^5=3125)
+    LA: calls=2 mat=(9, 6) rank=6 LA_ms=0.13; total=10.21s; solved=True verified=True
+
+== End-to-end m=5 reference MITM 3+2 solver (same walk seeds) ==
+  q=3: precompute 47 triples/22 x-keys in 0.23 ms; pair_scans/attempt=21
+    attempts=11 rel_attempts=4 relations=8 scans=231 lookup_hits=118 raw_hits=59 solver 0.38 ms/attempt
+    LA: mat=(8, 4) rank=4 LA_ms=0.06; total=0.01s; solved=True verified=True
+    consistency: attempts 11=11, relations 8=8, alpha_equal=True, verified_both=True
+  q=5: precompute 195 triples/90 x-keys in 1.55 ms; pair_scans/attempt=55
+    attempts=75 rel_attempts=6 relations=9 scans=4,125 lookup_hits=176 raw_hits=88 solver 0.84 ms/attempt
+    LA: mat=(9, 6) rank=6 LA_ms=0.07; total=0.19s; solved=True verified=True
+    consistency: attempts 75=75, relations 9=9, alpha_equal=True, verified_both=True
+
+== Generic BSGS baseline on same q=3/q=5 instances ==
+  q=3: n=757 sqrt(n)~27 BSGS additions=54 time=0.21 ms ok=True
+  q=5: n=15619 sqrt(n)~124 BSGS additions=125 time=0.59 ms ok=True
+
+== Cost-model comparison for d=6 (plain relation collection, no large primes) ==
+Yield per random target p_m ~= (2 Bx)^m / (m! q^6); attempts ~= (Bx+1)/p_m.
+Bx=q/2 (typical) and Bx=q (all x in F_q square, used in toy curves).
+Solver column: C_m(q) = q^{o(1)} is the unachieved assumption.
+
+ m  d-m     Bx            yield formula    pred attempts     sys vars/eqs  deg/var    if C=q^o(1)
+ 2    4    q/2     q^2/(2 q^6)=1/(2q^4)             ~q^5            2 / 6        2            q^5
+ 2    4      q          2 q^2/q^6=2/q^4           ~q^5/2            2 / 6        2            q^5
+ 5    1    q/2   q^5/(120 q^6)=1/(120q)          ~60 q^2            5 / 6       16            q^2
+ 5    1      q  (2q)^5/(120q^6)=4/(15q)        ~3.75 q^2            5 / 6       16   q^2 (LA q^2)
+ 6    0    q/2     (q)^6/(720q^6)=1/720           ~360 q            6 / 6       32   q^2 (LA q^2)
+ 6    0      q   (2q)^6/(720q^6)=64/720            ~11 q            6 / 6       32   q^2 (LA q^2)
+
+  m=2: only implemented end-to-end previously (resultant deg<=8, O(1)/attempt).
+  m=5: this file; 6 scalar equations in 5 unknowns over F_q. Reduced arity
+       costs one factor q in yield vs balanced m=6, but system is smaller.
+  m=6: balanced chain 30 vars/30 eqs deg4; direct S7 degree 32/var; not solved.
+  Toy solvers actually implemented here for m=5:
+    truth-table descended eval: q^5 tuple/resultant evals per attempt -> total q^7.
+    MITM 3+2 (q^3 triple precompute, q^2 pair scans/attempt) -> total q^4.
+    full 5-sum table: q^5 precompute/memory, O(1) query -> total q^5.
+    None achieves q^{o(1)} per attempt; all are toy/reference baselines only.
+  Memory: F_{q^6} log/exp tables O(q^6); factor base O(q); Fcache O(q^3);
+          MITM triple table O(q^3); LA matrix O(Bx^2); truth table O(q^5).
+
+== Verdict (toy-scope) ==
+1. Exact m=5 Semaev S_6 decomposition over F_{q^6} works end-to-end at q=3,5:
+   relation verification and verified DLP succeed with the descended solver.
+2. The m=5 system is genuinely overdetermined (6 F_q eqs / 5 F_q unknowns),
+   with predicted yield ~1/q (Bx~q) and ~q^2 relation attempts; But no
+   q^{o(1)} per-attempt algebraic solver was obtained. The exact reduced
+   representation has >=q^5 coefficients and F4 already times out at q=5;
+   the direct chain has 23 vars/24 eqs deg4 (D=8 Macaulay 5.85M columns).
+3. The toy solvers are baselines, not the missing solver: truth-table q^5/attempt
+   (total q^7), MITM q^2 scans/attempt after q^3 precompute (total q^4),
+   full 5-sum table q^5 memory/precompute (total q^5). None beats q^2/attempt.
+4. Family-specific only (needs subfield F_q of F_{q^6}); no prime-field claim.
+Total script wall time: 51.50s

@@ -1,0 +1,271 @@
+Lattes halving / x-only inverse dynamics diagnostic (deterministic, no RNG)
+Fixtures: T101, T211, T1009; exact integer arithmetic; ordinary prime-order curves
+Cost convention: poly_mulmod counts F_p[x] modular products; coef products counts
+coefficient multiplications in convolutions and reductions; field_est = 12*group_adds
++ coef products (one inversion-free group addition approximated by 12 F_p mults).
+
+==============================================================================
+Curve T101: y^2 = x^3 + 59x + 6 over F_101; n=107 (prime=True)
+  G=(78, 4), Q=(28, 28)
+  #E(F_p) via Legendre sum = 107 = n; quadratic twist order = 97 (odd=True)
+  planted target Q=[k]G with k=37 (independently brute-forced)
+  roots of x^3+a x+b in F_p (2-torsion x / poles of phi): 0
+  orbit x-values: (n-1)/2 = 53 distinct affine x; x([k]G)=x([-k]G) verified
+  Lattes formula phi(x(P))=x(2P) and quartic root identity: mismatches=0 over n-1=106 points
+  phi(infinity)=infinity (deg numerator 4 > deg denominator 3); no rational pole
+
+[T101] 1. Exhaustive quartic preimages for every x0 in F_p (p=101)
+  F_p-root-count histogram over all 101 values x0: {1: 101}
+  factorization all 101/101: (X-r) * irreducible cubic; cubic has no F_p or F_p^2 root; splits over F_p^3
+  character sectors (Legendre(g(x0)),Legendre(g(r))): {(1, 1): 53, (-1, -1): 48}
+  on-curve x0=53, twist-sector x0=48; no sector mixing
+  depth-1 halving root == x([k*2^-1]G) on all 53 on-curve x-values: mismatches=0
+  root extraction cost per quartic (gcd with X^p-X):
+    poly_mulmods avg=10.000 [min 10, max 10]; coef products avg=235.44 [min 213, max 237]
+    naive F_p scan would evaluate degree-4 f at 101 points (p evals) per halving
+  example fixture target x0=28:
+    f_28(X) [low->high] = [82, 10, 84, 90, 1]
+    gcd(f,X^p-X) = [7, 1]  -> unique rational root r=94; f(r)=0 verified
+    cubic factor q [low->high] = [55, 8, 83, 1]; irreducible, splits over F_p^3
+    extraction cost: 10 poly_mulmods, 237 coef products
+
+[T101] 2. Halving tree/depth for target Q=[37]G: rational branches vs algebraic preimages
+  d | x_d (unique F_p halving root) | expected x([k*2^-d]G) | F_p roots | poly_mul | coefmult | cum_mul | k*2^-d mod n
+   1 |    94 |    94 | 1 | 10 | 237 |   10 | 72
+   2 |    51 |    51 | 1 | 10 | 237 |   20 | 36
+   3 |    67 |    67 | 1 | 10 | 237 |   30 | 18
+   4 |    72 |    72 | 1 | 10 | 237 |   40 | 9
+   5 |    63 |    63 | 1 | 10 | 237 |   50 | 58
+   6 |    17 |    17 | 1 | 10 | 237 |   60 | 29
+   7 |    31 |    31 | 1 | 10 | 237 |   70 | 68
+   8 |     8 |     8 | 1 | 10 | 237 |   80 | 34
+   9 |    35 |    35 | 1 | 10 | 237 |   90 | 17
+  10 |    30 |    30 | 1 | 10 | 237 |  100 | 62
+  11 |    25 |    25 | 1 | 10 | 237 |  110 | 31
+  12 |    77 |    77 | 1 | 10 | 237 |  120 | 69
+  all 12 depths: rational root == expected x([k*2^-d]G); rational branch count=1 per level
+  algebraic tree: 4^d nodes at depth d; F_p-accessible subtree: single rational path (1 node/level);
+    level 1 has 3 nonrational siblings forming one irreducible cubic Frobenius orbit; all 4^d-1 off-path depth-d nodes are nonrational
+  sign/y lift check at each depth: one lift doubles to Q_(d-1), other to -Q_(d-1); passed 12/12
+  target half-chain cumulative cost: 120 poly_mulmods, 2844 coef products for 12 halvings
+  scalar candidates consistent with depth-12 x-chain: {k, n-k} = {37, 70} (no reduction vs x(Q))
+  exhaustive scalar check k=1..106, depths 1..8: 848 halvings, mismatches=0
+  depth-8 chain fibers: 53 distinct chains, every fiber = {k,n-k} (size 2);
+  depth-1 x alone already has the same 53 fibers -> no scalar info from deeper halving
+
+[T101] 3. BSGS vs halving-MITM on planted targets and controls (n=107)
+  x-only BSGS coverage set = all 107 residues (m=6, giants g=10, table m+1=7)
+  halving-MITM balanced coverage set = all 107 residues for every h=1..6 (A=2^h, B=ceil((n-A)/(2A)))
+  planted target scalars k (8 incl. fixture k0=37, boundary 1,2,3,5,(n-1)/2,n-2,n-1): [1, 2, 3, 5, 37, 53, 105, 106]
+  standard full-point BSGS: m=ceil(sqrt n)=11, giants=10, table=11, worst group adds=19
+    planted solved 8/8 exact (wrong=0); avg giant position=3.12, max=9
+  x-only BSGS (sign free, stride 2m): m=6, giants=10, table=7, worst group adds=15
+    planted solved 8/8 exact (wrong=0); avg giant position=0.88, avg candidates checked=1.25, avg x-matches=1.00
+  halving-MITM depth scan (worst-case work for that depth; averages over planted targets):
+    h    A    B+1  mem | wst_adds wst_roots wst_mulmod wst_coefmult | field_est | solved avg_a first avg_roots_hit avg_cand avg_matches
+     1    2    28   28 |       28         2       20.0       470.9 |     806.9 | 8/8  0.62     1.50     1.38       1.00
+     2    4    14   14 |       16         8       80.0      1883.5 |    2075.5 | 8/8  1.75     4.75     1.25       1.00
+     3    8     8    8 |       14        24      240.0      5650.5 |    5818.5 | 8/8  3.88    13.12     1.38       1.00
+     4   16     4    4 |       18        64      640.0     15067.9 |   15283.9 | 8/8  6.25    27.00     1.25       1.00
+     5   32     3    3 |       33       160     1600.0     37669.7 |   38065.7 | 8/8 10.88    56.88     1.38       1.00
+     6   64     2    2 |       64       384     3840.0     90407.3 |   91175.3 | 8/8 17.62   108.00     1.12       1.00
+  min halving-MITM field-op estimate: h=1, A=2, B+1=28, est=806.9 (= 12*adds + coefmults)
+  x-only BSGS field-op estimate: 180.0; full BSGS: 228.0; rho expected group adds sqrt(pi*n/2)=12.96 (O(1) memory)
+  ratio min halving-MITM / x-only BSGS = 4.48
+  hypothetical free-halving oracle: min group adds=14 at h=3 (mem=8) vs x-only BSGS 15 adds (mem=7); same sqrt(n) order / finite-n constant, not an exponent gain
+  with measured root extraction, field_est is 4.48x x-only BSGS
+  sign-flip control -Q: full BSGS -> 70, x-only BSGS -> 70, halving-MITM h=1 -> 70 (all = n-k0=70; x-tables identical, only full-point verification selects sign)
+  twist/off-curve control x0=[1, 3, 4]: 10-fold x-halving stays in nonsquare-g sector, never enters E(F_p) x-table (no false match)
+  sign-only pruning: x-only methods save at most a factor sqrt(2) vs full BSGS (xonly 15 vs full 19 adds), no exponent change; rho constant sqrt(pi/2)=1.253*sqrt(n)
+
+[T101] 4. Exhaustive all-target tests k=1..106
+  full BSGS: solved=106/106, wrong=0, max giant position=9
+  x-only BSGS: solved=106/106, wrong=0, max giant position=8
+  halving-MITM h=1 (A=2, B+1=28): solved=106/106, wrong=0, avg first_a=0.49, max x-matches/target=1
+  halving-MITM h=2 (A=4, B+1=14): solved=106/106, wrong=0, avg first_a=1.50, max x-matches/target=1
+  halving-MITM h=3 (A=8, B+1=8): solved=106/106, wrong=0, avg first_a=3.32, max x-matches/target=1
+
+==============================================================================
+Curve T211: y^2 = x^3 + 166x + 158 over F_211; n=227 (prime=True)
+  G=(155, 121), Q=(79, 79)
+  #E(F_p) via Legendre sum = 227 = n; quadratic twist order = 197 (odd=True)
+  planted target Q=[k]G with k=73 (independently brute-forced)
+  roots of x^3+a x+b in F_p (2-torsion x / poles of phi): 0
+  orbit x-values: (n-1)/2 = 113 distinct affine x; x([k]G)=x([-k]G) verified
+  Lattes formula phi(x(P))=x(2P) and quartic root identity: mismatches=0 over n-1=226 points
+  phi(infinity)=infinity (deg numerator 4 > deg denominator 3); no rational pole
+
+[T211] 1. Exhaustive quartic preimages for every x0 in F_p (p=211)
+  F_p-root-count histogram over all 211 values x0: {1: 211}
+  factorization all 211/211: (X-r) * irreducible cubic; cubic has no F_p or F_p^2 root; splits over F_p^3
+  character sectors (Legendre(g(x0)),Legendre(g(r))): {(-1, -1): 98, (1, 1): 113}
+  on-curve x0=113, twist-sector x0=98; no sector mixing
+  depth-1 halving root == x([k*2^-1]G) on all 113 on-curve x-values: mismatches=0
+  root extraction cost per quartic (gcd with X^p-X):
+    poly_mulmods avg=12.000 [min 12, max 12]; coef products avg=290.68 [min 261, max 292]
+    naive F_p scan would evaluate degree-4 f at 211 points (p evals) per halving
+  example fixture target x0=79:
+    f_79(X) [low->high] = [205, 85, 90, 106, 1]
+    gcd(f,X^p-X) = [33, 1]  -> unique rational root r=178; f(r)=0 verified
+    cubic factor q [low->high] = [19, 2, 73, 1]; irreducible, splits over F_p^3
+    extraction cost: 12 poly_mulmods, 292 coef products
+
+[T211] 2. Halving tree/depth for target Q=[73]G: rational branches vs algebraic preimages
+  d | x_d (unique F_p halving root) | expected x([k*2^-d]G) | F_p roots | poly_mul | coefmult | cum_mul | k*2^-d mod n
+   1 |   178 |   178 | 1 | 12 | 292 |   12 | 150
+   2 |    73 |    73 | 1 | 12 | 287 |   24 | 75
+   3 |   126 |   126 | 1 | 12 | 292 |   36 | 151
+   4 |    34 |    34 | 1 | 12 | 292 |   48 | 189
+   5 |   151 |   151 | 1 | 12 | 292 |   60 | 208
+   6 |   163 |   163 | 1 | 12 | 292 |   72 | 104
+   7 |    32 |    32 | 1 | 12 | 292 |   84 | 52
+   8 |    70 |    70 | 1 | 12 | 292 |   96 | 26
+   9 |   171 |   171 | 1 | 12 | 292 |  108 | 13
+  10 |    19 |    19 | 1 | 12 | 292 |  120 | 120
+  11 |   188 |   188 | 1 | 12 | 292 |  132 | 60
+  12 |   165 |   165 | 1 | 12 | 261 |  144 | 30
+  all 12 depths: rational root == expected x([k*2^-d]G); rational branch count=1 per level
+  algebraic tree: 4^d nodes at depth d; F_p-accessible subtree: single rational path (1 node/level);
+    level 1 has 3 nonrational siblings forming one irreducible cubic Frobenius orbit; all 4^d-1 off-path depth-d nodes are nonrational
+  sign/y lift check at each depth: one lift doubles to Q_(d-1), other to -Q_(d-1); passed 12/12
+  target half-chain cumulative cost: 144 poly_mulmods, 3468 coef products for 12 halvings
+  scalar candidates consistent with depth-12 x-chain: {k, n-k} = {73, 154} (no reduction vs x(Q))
+  exhaustive scalar check k=1..226, depths 1..8: 1808 halvings, mismatches=0
+  depth-8 chain fibers: 113 distinct chains, every fiber = {k,n-k} (size 2);
+  depth-1 x alone already has the same 113 fibers -> no scalar info from deeper halving
+
+[T211] 3. BSGS vs halving-MITM on planted targets and controls (n=227)
+  x-only BSGS coverage set = all 227 residues (m=10, giants g=12, table m+1=11)
+  halving-MITM balanced coverage set = all 227 residues for every h=1..7 (A=2^h, B=ceil((n-A)/(2A)))
+  planted target scalars k (8 incl. fixture k0=73, boundary 1,2,3,5,(n-1)/2,n-2,n-1): [1, 2, 3, 5, 73, 113, 225, 226]
+  standard full-point BSGS: m=ceil(sqrt n)=16, giants=15, table=16, worst group adds=29
+    planted solved 8/8 exact (wrong=0); avg giant position=4.88, max=14
+  x-only BSGS (sign free, stride 2m): m=10, giants=12, table=11, worst group adds=21
+    planted solved 8/8 exact (wrong=0); avg giant position=1.25, avg candidates checked=1.50, avg x-matches=1.00
+  halving-MITM depth scan (worst-case work for that depth; averages over planted targets):
+    h    A    B+1  mem | wst_adds wst_roots wst_mulmod wst_coefmult | field_est | solved avg_a first avg_roots_hit avg_cand avg_matches
+     1    2    58   58 |       58         2       24.0       581.4 |    1277.4 | 8/8  0.62     1.50     1.38       1.00
+     2    4    29   29 |       31         8       96.0      2325.4 |    2697.4 | 8/8  1.75     4.75     1.25       1.00
+     3    8    15   15 |       21        24      288.0      6976.3 |    7228.3 | 8/8  3.25    11.25     1.25       1.00
+     4   16     8    8 |       22        64      768.0     18603.4 |   18867.4 | 8/8  6.25    27.00     1.25       1.00
+     5   32     5    5 |       35       160     1920.0     46508.4 |   46928.4 | 8/8 11.88    61.88     1.38       1.00
+     6   64     3    3 |       65       384     4608.0    111620.2 |  112400.2 | 8/8 19.88   122.25     1.38       1.00
+     7  128     2    2 |      128       896    10752.0    260447.2 |  261983.2 | 8/8 36.62   259.00     1.12       1.00
+  min halving-MITM field-op estimate: h=1, A=2, B+1=58, est=1277.4 (= 12*adds + coefmults)
+  x-only BSGS field-op estimate: 252.0; full BSGS: 348.0; rho expected group adds sqrt(pi*n/2)=18.88 (O(1) memory)
+  ratio min halving-MITM / x-only BSGS = 5.07
+  hypothetical free-halving oracle: min group adds=21 at h=3 (mem=15) vs x-only BSGS 21 adds (mem=11); same sqrt(n) order / finite-n constant, not an exponent gain
+  with measured root extraction, field_est is 5.07x x-only BSGS
+  sign-flip control -Q: full BSGS -> 154, x-only BSGS -> 154, halving-MITM h=1 -> 154 (all = n-k0=154; x-tables identical, only full-point verification selects sign)
+  twist/off-curve control x0=[0, 3, 4]: 10-fold x-halving stays in nonsquare-g sector, never enters E(F_p) x-table (no false match)
+  sign-only pruning: x-only methods save at most a factor sqrt(2) vs full BSGS (xonly 21 vs full 29 adds), no exponent change; rho constant sqrt(pi/2)=1.253*sqrt(n)
+
+[T211] 4. Exhaustive all-target tests k=1..226
+  full BSGS: solved=226/226, wrong=0, max giant position=14
+  x-only BSGS: solved=226/226, wrong=0, max giant position=11
+  halving-MITM h=1 (A=2, B+1=58): solved=226/226, wrong=0, avg first_a=0.50, max x-matches/target=1
+  halving-MITM h=2 (A=4, B+1=29): solved=226/226, wrong=0, avg first_a=1.50, max x-matches/target=1
+  halving-MITM h=3 (A=8, B+1=15): solved=226/226, wrong=0, avg first_a=3.48, max x-matches/target=1
+
+==============================================================================
+Curve T1009: y^2 = x^3 + 1x + 14 over F_1009; n=1013 (prime=True)
+  G=(0, 425), Q=(779, 357)
+  #E(F_p) via Legendre sum = 1013 = n; quadratic twist order = 1007 (odd=True)
+  planted target Q=[k]G with k=701 (independently brute-forced)
+  roots of x^3+a x+b in F_p (2-torsion x / poles of phi): 0
+  orbit x-values: (n-1)/2 = 506 distinct affine x; x([k]G)=x([-k]G) verified
+  Lattes formula phi(x(P))=x(2P) and quartic root identity: mismatches=0 over n-1=1012 points
+  phi(infinity)=infinity (deg numerator 4 > deg denominator 3); no rational pole
+
+[T1009] 1. Exhaustive quartic preimages for every x0 in F_p (p=1009)
+  F_p-root-count histogram over all 1009 values x0: {1: 1009}
+  factorization all 1009/1009: (X-r) * irreducible cubic; cubic has no F_p or F_p^2 root; splits over F_p^3
+  character sectors (Legendre(g(x0)),Legendre(g(r))): {(1, 1): 506, (-1, -1): 503}
+  on-curve x0=506, twist-sector x0=503; no sector mixing
+  depth-1 halving root == x([k*2^-1]G) on all 506 on-curve x-values: mismatches=0
+  root extraction cost per quartic (gcd with X^p-X):
+    poly_mulmods avg=16.000 [min 16, max 16]; coef products avg=422.59 [min 397, max 423]
+    naive F_p scan would evaluate degree-4 f at 1009 points (p evals) per halving
+  example fixture target x0=779:
+    f_779(X) [low->high] = [773, 808, 1007, 920, 1]
+    gcd(f,X^p-X) = [19, 1]  -> unique rational root r=990; f(r)=0 verified
+    cubic factor q [low->high] = [200, 32, 901, 1]; irreducible, splits over F_p^3
+    extraction cost: 16 poly_mulmods, 397 coef products
+
+[T1009] 2. Halving tree/depth for target Q=[701]G: rational branches vs algebraic preimages
+  d | x_d (unique F_p halving root) | expected x([k*2^-d]G) | F_p roots | poly_mul | coefmult | cum_mul | k*2^-d mod n
+   1 |   990 |   990 | 1 | 16 | 397 |   16 | 857
+   2 |   271 |   271 | 1 | 16 | 423 |   32 | 935
+   3 |   806 |   806 | 1 | 16 | 423 |   48 | 974
+   4 |   947 |   947 | 1 | 16 | 423 |   64 | 487
+   5 |   513 |   513 | 1 | 16 | 423 |   80 | 750
+   6 |   751 |   751 | 1 | 16 | 423 |   96 | 375
+   7 |   721 |   721 | 1 | 16 | 423 |  112 | 694
+   8 |   908 |   908 | 1 | 16 | 423 |  128 | 347
+   9 |   231 |   231 | 1 | 16 | 423 |  144 | 680
+  10 |   722 |   722 | 1 | 16 | 423 |  160 | 340
+  11 |   963 |   963 | 1 | 16 | 423 |  176 | 170
+  12 |   621 |   621 | 1 | 16 | 423 |  192 | 85
+  all 12 depths: rational root == expected x([k*2^-d]G); rational branch count=1 per level
+  algebraic tree: 4^d nodes at depth d; F_p-accessible subtree: single rational path (1 node/level);
+    level 1 has 3 nonrational siblings forming one irreducible cubic Frobenius orbit; all 4^d-1 off-path depth-d nodes are nonrational
+  sign/y lift check at each depth: one lift doubles to Q_(d-1), other to -Q_(d-1); passed 12/12
+  target half-chain cumulative cost: 192 poly_mulmods, 5050 coef products for 12 halvings
+  scalar candidates consistent with depth-12 x-chain: {k, n-k} = {701, 312} (no reduction vs x(Q))
+  exhaustive scalar check k=1..1012, depths 1..8: 8096 halvings, mismatches=0
+  depth-8 chain fibers: 506 distinct chains, every fiber = {k,n-k} (size 2);
+  depth-1 x alone already has the same 506 fibers -> no scalar info from deeper halving
+
+[T1009] 3. BSGS vs halving-MITM on planted targets and controls (n=1013)
+  x-only BSGS coverage set = all 1013 residues (m=20, giants g=26, table m+1=21)
+  halving-MITM balanced coverage set = all 1013 residues for every h=1..9 (A=2^h, B=ceil((n-A)/(2A)))
+  planted target scalars k (8 incl. fixture k0=701, boundary 1,2,3,5,(n-1)/2,n-2,n-1): [1, 2, 3, 5, 701, 506, 1011, 1012]
+  standard full-point BSGS: m=ceil(sqrt n)=32, giants=32, table=32, worst group adds=62
+    planted solved 8/8 exact (wrong=0); avg giant position=12.25, max=31
+  x-only BSGS (sign free, stride 2m): m=20, giants=26, table=21, worst group adds=45
+    planted solved 8/8 exact (wrong=0); avg giant position=3.88, avg candidates checked=1.50, avg x-matches=1.00
+  halving-MITM depth scan (worst-case work for that depth; averages over planted targets):
+    h    A    B+1  mem | wst_adds wst_roots wst_mulmod wst_coefmult | field_est | solved avg_a first avg_roots_hit avg_cand avg_matches
+     1    2   254  254 |      254         2       32.0       845.2 |    3893.2 | 8/8  0.50     1.38     1.38       1.00
+     2    4   128  128 |      130         8      128.0      3380.7 |    4940.7 | 8/8  1.62     4.50     1.50       1.00
+     3    8    64   64 |       70        24      384.0     10142.1 |   10982.1 | 8/8  3.25    11.25     1.38       1.00
+     4   16    33   33 |       47        64     1024.0     27045.7 |   27609.7 | 8/8  6.62    28.50     1.50       1.00
+     5   32    17   17 |       47       160     2560.0     67614.2 |   68178.2 | 8/8 10.62    55.62     1.50       1.00
+     6   64     9    9 |       71       384     6144.0    162274.1 |  163126.1 | 8/8 18.62   114.75     1.50       1.00
+     7  128     5    5 |      131       896    14336.0    378639.5 |  380211.5 | 8/8 42.62   301.88     1.50       1.00
+     8  256     3    3 |      257      2048    32768.0    865461.7 |  868545.7 | 8/8 89.25   718.00     1.38       1.00
+     9  512     2    2 |      512      4608    73728.0   1947288.7 | 1953432.7 | 8/8 150.50  1359.00     1.12       1.00
+  min halving-MITM field-op estimate: h=1, A=2, B+1=254, est=3893.2 (= 12*adds + coefmults)
+  x-only BSGS field-op estimate: 540.0; full BSGS: 744.0; rho expected group adds sqrt(pi*n/2)=39.89 (O(1) memory)
+  ratio min halving-MITM / x-only BSGS = 7.21
+  hypothetical free-halving oracle: min group adds=47 at h=5 (mem=17) vs x-only BSGS 45 adds (mem=21); same sqrt(n) order / finite-n constant, not an exponent gain
+  with measured root extraction, field_est is 7.21x x-only BSGS
+  sign-flip control -Q: full BSGS -> 312, x-only BSGS -> 312, halving-MITM h=1 -> 312 (all = n-k0=312; x-tables identical, only full-point verification selects sign)
+  twist/off-curve control x0=[3, 6, 7]: 10-fold x-halving stays in nonsquare-g sector, never enters E(F_p) x-table (no false match)
+  sign-only pruning: x-only methods save at most a factor sqrt(2) vs full BSGS (xonly 45 vs full 62 adds), no exponent change; rho constant sqrt(pi/2)=1.253*sqrt(n)
+
+[T1009] 4. Exhaustive all-target tests k=1..1012
+  full BSGS: solved=1012/1012, wrong=0, max giant position=31
+  x-only BSGS: solved=1012/1012, wrong=0, max giant position=25
+  halving-MITM h=1 (A=2, B+1=254): solved=1012/1012, wrong=0, avg first_a=0.50, max x-matches/target=1
+  halving-MITM h=2 (A=4, B+1=128): solved=1012/1012, wrong=0, avg first_a=1.50, max x-matches/target=1
+  halving-MITM h=3 (A=8, B+1=64): solved=1012/1012, wrong=0, avg first_a=3.50, max x-matches/target=1
+
+==============================================================================
+Summary (falsifiable checks all passed):
+  T101: p=101, n=107; every x0 in F_p has exactly 1 rational quartic root; cubic factor irreducible with roots in F_p^3; chains match x([k*2^-d]G) all k;
+    min halving-MITM field_est=806.9 at h=1 (A=2, mem=28); no branch pruning; sign symmetry only constant; no sub-sqrt-n search observed
+  T211: p=211, n=227; every x0 in F_p has exactly 1 rational quartic root; cubic factor irreducible with roots in F_p^3; chains match x([k*2^-d]G) all k;
+    min halving-MITM field_est=1277.4 at h=1 (A=2, mem=58); no branch pruning; sign symmetry only constant; no sub-sqrt-n search observed
+  T1009: p=1009, n=1013; every x0 in F_p has exactly 1 rational quartic root; cubic factor irreducible with roots in F_p^3; chains match x([k*2^-d]G) all k;
+    min halving-MITM field_est=3893.2 at h=1 (A=2, mem=254); no branch pruning; sign symmetry only constant; no sub-sqrt-n search observed
+Verdict: NEGATIVE for exponent improvement.  x-halving is a deterministic inverse
+automorphism of phi on P^1(F_p); rational branch=1, nonrational siblings form an
+irreducible Frobenius orbit of size 3 in F_p^3, and h-fold halving only replaces k by
+k*2^{-h} mod n.  With measured root extraction, halving-MITM field cost is worse than
+x-only BSGS in all three toys; even a free-halving oracle leaves only the same sqrt(n)
+order/constant class as x-only BSGS (itself sqrt(2)*sqrt(n), worse than rho's
+sqrt(pi n/2) with O(1) memory), and loses a factor from per-branch root extraction.
+No O(n^(1/3)) or ECDLP claim is made.
+
+Internal runtime: 13.33 s

@@ -1,0 +1,286 @@
+RATIONAL GENERATING FUNCTION TOY FOR THE JOINT SCALAR GRAPH
+command: python rational_generating_function_toy.py
+seed: 20261215
+exact integer/rational arithmetic; full small orbits are an
+experimental instrument only; no O(n^(1/3))/ECDLP claim.
+
+==============================================================================
+[1] FIXTURES AND GRAPHS
+==============================================================================
+name      p    a    b    n   G        #E  orbit_check |V|
+E7_11       7    1    6   11 (1, 1)       11 ok            10
+E11_17     11    2    4   17 (0, 2)       17 ok            16
+E23_31     23    5    1   31 (0, 1)       31 ok            30
+T101      101   59    6  107 (78, 4)     107 ok           106
+fixtures: E7_11,E11_17,E23_31 are the smallest-p curves with prime
+order n=11,17,31 (searched p<220); T101 is p=101,n=107,G=(78,4).
+V_G={(s,x([s]G),y([s]G)): 1<=s<n}; |V_G|=n-1; s=0/O excluded.
+
+==============================================================================
+[2] ARITHMETIC PROGRESSIONS AND EXACT POSITIVE COVERS
+==============================================================================
+Maximal progressions in V_G (sets of >=2 points) and exact minimum
+positive progression cover when all maximal progressions have size<=3.
+name     N  maxlen  AP_len_distribution            #3AP pack3 mincover lb=ceil(N/3)
+E7_11     10     2  {2: 45}                              0     0        5      4
+E11_17    16     2  {2: 120}                             0     0        8      6
+E23_31    30     2  {2: 435}                             0     0       15     10
+T101     106     2  {2: 5565}                            0     0       53     36
+All elliptic fixtures have NO 3-term AP in V_G: every maximal
+progression has exactly 2 points, so min = ceil(N/2) = (N-M)/2
+with M=0 disjoint triples.  The general theorem only gives
+min >= ceil(N/3); exactness here follows from the absence of triples.
+No maximal progression of length >=3 was found (so no 4-AP either).
+
+==============================================================================
+[3] BOUNDED SIGNED REPRESENTATIONS: SINGLE COMMON DENOMINATOR SCAN
+==============================================================================
+For D_B=prod_{u in B}(1-m_u), P=G_V*D_B is forced.  Report
+L=|supp(P)| (numerator monomials over D_B), expansion
+E=N*2^|B| before combining, net reduction E-L, max|coef|, sum|coef|.
+
+--- E7_11 (N=10=n-1) ---
+ r=0: polynomial L=N=10
+ r=1: D1=16 nonnegative pair diffs; non-diff u support=2N=20
+      best L=18 at u=(1, 2, 0) stats={'support': 18, 'maxabs': 1, 'sumabs': 18, 'pos': 9, 'neg': 9} worst L=18
+      exact over all single nonnegative factors: L_min=18 (ratio 1.800 N)
+ r=2 bounded dict D2=39, combos=741:
+      best L=32 at ((1, 2, 0), (1, 1, 3)) stats={'support': 32, 'maxabs': 1, 'sumabs': 32, 'pos': 16, 'neg': 16}
+      E=40 reduction=8 worst L=40
+ r=2 full pair-diff dict D1=16, combos=120:
+      best L=32 at ((1, 2, 0), (1, 1, 3)) stats={'support': 32, 'maxabs': 1, 'sumabs': 32, 'pos': 16, 'neg': 16}
+ r=3 bounded U3=24, combos=2024:
+      best L=51 at ((0, 1, 0), (2, 0, 1), (2, 1, 1)) stats={'support': 51, 'maxabs': 3, 'sumabs': 56, 'pos': 25, 'neg': 26}
+      E=80 reduction=29 worst L=80
+      expansion profile for best r=2 factors:
+        step 0: factor=None support=10 maxabs=1 sumabs=10
+        step 1: factor=(1, 2, 0) support=18 maxabs=1 sumabs=18
+        step 2: factor=(1, 1, 3) support=32 maxabs=1 sumabs=32
+      best r=2 numerator coeff distribution: {-1: 16, 1: 16}
+      all-fractional lower bounds L >= supp(Q)/2^(k-1) on best B:
+        k=1: L>=18; k=2: L>=16; k=3: L>=13 (compare N=10)
+      times: r1=0.00s r2=0.03s r3=0.16s
+--- E11_17 (N=16=n-1) ---
+ r=0: polynomial L=N=16
+ r=1: D1=45 nonnegative pair diffs; non-diff u support=2N=32
+      best L=30 at u=(1, 3, 0) stats={'support': 30, 'maxabs': 1, 'sumabs': 30, 'pos': 15, 'neg': 15} worst L=30
+      exact over all single nonnegative factors: L_min=30 (ratio 1.875 N)
+ r=2 bounded dict D2=50, combos=1225:
+      best L=55 at ((2, 1, 2), (1, 5, 1)) stats={'support': 55, 'maxabs': 2, 'sumabs': 56, 'pos': 27, 'neg': 28}
+      E=64 reduction=9 worst L=64
+ r=2 full pair-diff dict D1=45, combos=990:
+      best L=55 at ((2, 1, 2), (1, 5, 1)) stats={'support': 55, 'maxabs': 2, 'sumabs': 56, 'pos': 27, 'neg': 28}
+ r=3 bounded U3=24, combos=2024:
+      best L=92 at ((0, 1, 0), (1, 2, 0), (1, 3, 0)) stats={'support': 92, 'maxabs': 1, 'sumabs': 92, 'pos': 46, 'neg': 46}
+      E=128 reduction=36 worst L=128
+      expansion profile for best r=2 factors:
+        step 0: factor=None support=16 maxabs=1 sumabs=16
+        step 1: factor=(2, 1, 2) support=30 maxabs=1 sumabs=30
+        step 2: factor=(1, 5, 1) support=55 maxabs=2 sumabs=56
+      best r=2 numerator coeff distribution: {-1: 28, 1: 26, 2: 1}
+      all-fractional lower bounds L >= supp(Q)/2^(k-1) on best B:
+        k=1: L>=30; k=2: L>=28; k=3: L>=23 (compare N=16)
+      times: r1=0.00s r2=0.07s r3=0.31s
+--- E23_31 (N=30=n-1) ---
+ r=0: polynomial L=N=30
+ r=1: D1=151 nonnegative pair diffs; non-diff u support=2N=60
+      best L=56 at u=(2, 1, 4) stats={'support': 56, 'maxabs': 1, 'sumabs': 56, 'pos': 28, 'neg': 28} worst L=58
+      exact over all single nonnegative factors: L_min=56 (ratio 1.867 N)
+ r=2 bounded dict D2=50, combos=1225:
+      best L=108 at ((4, 1, 0), (2, 1, 4)) stats={'support': 108, 'maxabs': 1, 'sumabs': 108, 'pos': 54, 'neg': 54}
+      E=120 reduction=12 worst L=120
+ r=2 full pair-diff dict D1=151, combos=11325:
+      best L=106 at ((2, 1, 4), (10, 12, 7)) stats={'support': 106, 'maxabs': 1, 'sumabs': 106, 'pos': 53, 'neg': 53}
+ r=3 bounded U3=24, combos=2024:
+      best L=176 at ((0, 1, 0), (1, 0, 2), (1, 1, 2)) stats={'support': 176, 'maxabs': 2, 'sumabs': 180, 'pos': 88, 'neg': 88}
+      E=240 reduction=64 worst L=240
+      expansion profile for best r=2 factors:
+        step 0: factor=None support=30 maxabs=1 sumabs=30
+        step 1: factor=(4, 1, 0) support=58 maxabs=1 sumabs=58
+        step 2: factor=(2, 1, 4) support=108 maxabs=1 sumabs=108
+      best r=2 numerator coeff distribution: {-1: 54, 1: 54}
+      all-fractional lower bounds L >= supp(Q)/2^(k-1) on best B:
+        k=1: L>=56; k=2: L>=54; k=3: L>=44 (compare N=30)
+      times: r1=0.01s r2=0.11s r3=1.27s
+--- T101 (N=106=n-1) ---
+ r=0: polynomial L=N=106
+ r=1: D1=1670 nonnegative pair diffs; non-diff u support=2N=212
+      best L=208 at u=(20, 14, 5) stats={'support': 208, 'maxabs': 1, 'sumabs': 208, 'pos': 104, 'neg': 104} worst L=210
+      exact over all single nonnegative factors: L_min=208 (ratio 1.962 N)
+ r=2 bounded dict D2=51, combos=1275:
+      best L=412 at ((3, 1, 3), (20, 14, 5)) stats={'support': 412, 'maxabs': 1, 'sumabs': 412, 'pos': 206, 'neg': 206}
+      E=424 reduction=12 worst L=424
+ r=3 bounded U3=24, combos=2024:
+      best L=634 at ((0, 1, 1), (2, 0, 1), (2, 1, 2)) stats={'support': 634, 'maxabs': 2, 'sumabs': 636, 'pos': 317, 'neg': 317}
+      E=848 reduction=214 worst L=848
+      expansion profile for best r=2 factors:
+        step 0: factor=None support=106 maxabs=1 sumabs=106
+        step 1: factor=(3, 1, 3) support=210 maxabs=1 sumabs=210
+        step 2: factor=(20, 14, 5) support=412 maxabs=1 sumabs=412
+      best r=2 numerator coeff distribution: {-1: 206, 1: 206}
+      all-fractional lower bounds L >= supp(Q)/2^(k-1) on best B:
+        k=1: L>=208; k=2: L>=206; k=3: L>=159 (compare N=106)
+      times: r1=0.20s r2=0.43s r3=1.36s
+
+==============================================================================
+[4] POSITIVE CONTROLS: PLANTED RATIONAL / LATTICE-POLYNOMIAL GRAPHS
+==============================================================================
+--- control affine: N=30, maxAPlen=30, AP_len_dist={30: 1} ---
+  known GF: m_a(1-m_u^N)/(1-m_u), u=(1,2,3), L=2,r=1
+  positive progression cover minimum = 1 (whole V is one AP),
+  so the elliptic <=3 intersection obstruction does not apply.
+  r=1 best L=2 at (1, 2, 3) stats={'support': 2, 'maxabs': 1, 'sumabs': 2, 'pos': 1, 'neg': 1}
+  r=2 best L=4 at ((0, 0, 1), (1, 2, 3)) stats={'support': 4, 'maxabs': 1, 'sumabs': 4, 'pos': 2, 'neg': 2} (E=120)
+  r=3 best L=122 at ((0, 0, 1), (1, 2, 1), (1, 2, 2)) stats={'support': 122, 'maxabs': 2, 'sumabs': 180, 'pos': 61, 'neg': 61} (E=240)
+  explicit L=2,r=1 rep: truncated series deg<=182 matches=True; expansion supports=[2, 30]
+  numerator stats: {'support': 2, 'maxabs': 1, 'sumabs': 2, 'pos': 1, 'neg': 1}
+--- control box: N=30, maxAPlen=5, AP_len_dist={2: 297, 3: 26, 5: 6} ---
+  planted lattice points of a box/parallelepiped; has long
+  axis/lattice-line APs (outside elliptic obstruction scope).
+  r=1 best L=12 at (0, 0, 1) stats={'support': 12, 'maxabs': 1, 'sumabs': 12, 'pos': 6, 'neg': 6}
+  r=2 best L=8 at ((0, 0, 1), (0, 1, 0)) stats={'support': 8, 'maxabs': 1, 'sumabs': 8, 'pos': 4, 'neg': 4} (E=120)
+  r=3 best L=8 at ((0, 0, 1), (0, 1, 0), (1, 0, 0)) stats={'support': 8, 'maxabs': 1, 'sumabs': 8, 'pos': 4, 'neg': 4} (E=240)
+  explicit L=8,r=3 rep: truncated series deg<=11 matches=True; expansion supports=[8, 8, 12, 30]
+  numerator stats: {'support': 8, 'maxabs': 1, 'sumabs': 8, 'pos': 4, 'neg': 4}
+--- control para: N=30, maxAPlen=5, AP_len_dist={2: 297, 3: 26, 5: 6} ---
+  planted lattice points of a box/parallelepiped; has long
+  axis/lattice-line APs (outside elliptic obstruction scope).
+  r=1 best L=12 at (1, 1, 1) stats={'support': 12, 'maxabs': 1, 'sumabs': 12, 'pos': 6, 'neg': 6}
+  r=2 best L=8 at ((1, 0, 1), (1, 1, 1)) stats={'support': 8, 'maxabs': 1, 'sumabs': 8, 'pos': 4, 'neg': 4} (E=120)
+  r=3 best L=8 at ((1, 0, 1), (1, 1, 0), (1, 1, 1)) stats={'support': 8, 'maxabs': 1, 'sumabs': 8, 'pos': 4, 'neg': 4} (E=240)
+  explicit L=8,r=3 rep: truncated series deg<=26 matches=True; expansion supports=[8, 8, 12, 30]
+  numerator stats: {'support': 8, 'maxabs': 1, 'sumabs': 8, 'pos': 4, 'neg': 4}
+
+==============================================================================
+[5] RANDOM PERMUTATION CONTROLS (SAME COORDINATE-LABEL SET)
+==============================================================================
+--- perm(E7_11): N=10 maxlen=2 dist={2: 45} #3AP=0 mincover=5 ---
+  r1_min=14 (N=10), r2_best=24 at ((1, 1, 2), (4, 2, 0)), r3_best=54
+--- perm(E11_17): N=16 maxlen=2 dist={2: 120} #3AP=0 mincover=8 ---
+  r1_min=30 (N=16), r2_best=55 at ((1, 0, 5), (7, 3, 0)), r3_best=94
+--- perm(E23_31): N=30 maxlen=2 dist={2: 435} #3AP=0 mincover=15 ---
+  r1_min=56 (N=30), r2_best=108 at ((1, 6, 0), (3, 0, 15)), r3_best=178
+--- perm(T101): N=106 maxlen=2 dist={2: 5565} #3AP=0 mincover=53 ---
+  r1_min=210 (N=106), r2_best=415 at ((5, 7, 1), (1, 9, 12)), r3_best=634
+
+==============================================================================
+[6] ENCODING / GENERATOR CHANGES
+==============================================================================
+Variants: cG for c=2,3,5 (relabelled scalar axis), and sign-bit
+encoding (s,x,eps), eps=0 if 1<=y<=(p-1)/2 else 1.
+Columns: N, maxAPlen, #3AP, mincover, r1_min, r2_bounded_best_min
+fixture  variant    N  maxlen #3AP mincover r1_min r2L  r1/N  r2L/N
+E7_11    G          10     2    0       5    18   32 1.800 3.200
+E7_11    2G         10     2    0       5    18   31 1.800 3.100
+E7_11    3G         10     2    0       5    18   32 1.800 3.200
+E7_11    5G         10     2    0       5    18   32 1.800 3.200
+E7_11    signbit    10     2    0       5    18   31 1.800 3.100
+E11_17   G          16     2    0       8    30   55 1.875 3.438
+E11_17   2G         16     2    0       8    30   55 1.875 3.438
+E11_17   3G         16     2    0       8    30   55 1.875 3.438
+E11_17   5G         16     2    0       8    30   55 1.875 3.438
+E11_17   signbit    16     2    0       8    28   51 1.750 3.188
+E23_31   G          30     2    0      15    56  108 1.867 3.600
+E23_31   2G         30     2    0      15    56  107 1.867 3.567
+E23_31   3G         30     2    0      15    56  108 1.867 3.600
+E23_31   5G         30     2    0      15    56  108 1.867 3.600
+E23_31   signbit    30     2    0      15    54  101 1.800 3.367
+T101     G         106     2    0      53   208  412 1.962 3.887
+T101     2G        106     2    0      53   208  412 1.962 3.887
+T101     3G        106     2    0      53   208  412 1.962 3.887
+T101     5G        106     2    0      53   208  412 1.962 3.887
+T101     signbit   106     2    0      53   204  400 1.925 3.774
+All variants also have maxAPlen=2 and zero 3-APs in this fixture set;
+sign-bit encoding no longer embeds the curve in a 2D line plane, yet
+the measured AP/rational statistics remain N-scale in these toys.
+
+==============================================================================
+[7] EXACT COORDINATE SLICING AND BINARY-SEARCH RECOVERY
+==============================================================================
+Restrict to A = [Y^x Z^y] R and prefix counts sum_{s<=m}[X^s]A.
+Every prefix call is computed directly by enumerating k; no oracle.
+--- E7_11 (n=11, |V|=10) ---
+  r0: L=10, r=0, U=[]
+      full slice [Y^xZ^y]R == X^s for all 10/10 targets; slice_ops_total=100 avg=10.00/target
+      binary-search recovered 10/10; calls/target=3.50 oracle_ops_total=350 avg=10.00/call
+  r1: L=18, r=1, U=[(1, 2, 0)]
+      full slice [Y^xZ^y]R == X^s for all 10/10 targets; slice_ops_total=228 avg=22.80/target
+      binary-search recovered 10/10; calls/target=3.50 oracle_ops_total=738 avg=21.09/call
+  r2: L=32, r=2, U=[(1, 2, 0), (1, 1, 3)]
+      full slice [Y^xZ^y]R == X^s for all 10/10 targets; slice_ops_total=432 avg=43.20/target
+      binary-search recovered 10/10; calls/target=3.50 oracle_ops_total=1334 avg=38.11/call
+  r0 baseline oracle cost per call = N=10; b=ceil(log2 n)=4
+--- E11_17 (n=17, |V|=16) ---
+  r0: L=16, r=0, U=[]
+      full slice [Y^xZ^y]R == X^s for all 16/16 targets; slice_ops_total=256 avg=16.00/target
+      binary-search recovered 16/16; calls/target=4.06 oracle_ops_total=1040 avg=16.00/call
+  r1: L=30, r=1, U=[(1, 3, 0)]
+      full slice [Y^xZ^y]R == X^s for all 16/16 targets; slice_ops_total=582 avg=36.38/target
+      binary-search recovered 16/16; calls/target=4.06 oracle_ops_total=2190 avg=33.69/call
+  r2: L=55, r=2, U=[(2, 1, 2), (1, 5, 1)]
+      full slice [Y^xZ^y]R == X^s for all 16/16 targets; slice_ops_total=1276 avg=79.75/target
+      binary-search recovered 16/16; calls/target=4.06 oracle_ops_total=4587 avg=70.57/call
+  r0 baseline oracle cost per call = N=16; b=ceil(log2 n)=5
+--- E23_31 (n=31, |V|=30) ---
+  r0: L=30, r=0, U=[]
+      full slice [Y^xZ^y]R == X^s for all 30/30 targets; slice_ops_total=900 avg=30.00/target
+      binary-search recovered 30/30; calls/target=4.97 oracle_ops_total=4470 avg=30.00/call
+  r1: L=56, r=1, U=[(2, 1, 4)]
+      full slice [Y^xZ^y]R == X^s for all 30/30 targets; slice_ops_total=2082 avg=69.40/target
+      binary-search recovered 30/30; calls/target=4.97 oracle_ops_total=9662 avg=64.85/call
+  r2: L=108, r=2, U=[(4, 1, 0), (2, 1, 4)]
+      full slice [Y^xZ^y]R == X^s for all 30/30 targets; slice_ops_total=6740 avg=224.67/target
+      binary-search recovered 30/30; calls/target=4.97 oracle_ops_total=24340 avg=163.36/call
+  r0 baseline oracle cost per call = N=30; b=ceil(log2 n)=5
+--- T101 (n=107, |V|=106) ---
+  r0: L=106, r=0, U=[]
+      full slice [Y^xZ^y]R == X^s for all 106/106 targets; slice_ops_total=11236 avg=106.00/target
+      binary-search recovered 106/106; calls/target=6.80 oracle_ops_total=76426 avg=106.00/call
+  r1: L=208, r=1, U=[(20, 14, 5)]
+      full slice [Y^xZ^y]R == X^s for all 106/106 targets; slice_ops_total=26512 avg=250.11/target
+      binary-search recovered 106/106; calls/target=6.80 oracle_ops_total=166712 avg=231.22/call
+  r0 baseline oracle cost per call = N=106; b=ceil(log2 n)=7
+
+==============================================================================
+[8] TRUNCATED SERIES CROSS-CHECKS AND INTERMEDIATE GROWTH
+==============================================================================
+--- E11_17 best r=1 u=(1, 3, 0): T=33, matches=True ---
+  step supports=[30, 16], maxabs=[1, 1]
+--- E23_31 best r=1 u=(2, 1, 4): T=71, matches=True ---
+  step supports=[56, 30], maxabs=[1, 1]
+--- E7_11 best r=2 factors=((1, 2, 0), (1, 1, 3)): T=25, matches=True ---
+  step supports=[32, 18, 10], maxabs=[1, 1, 1]
+
+==============================================================================
+[9] SYNTHETIC PROGRESSION-COVER SOLVER SELF-TEST
+==============================================================================
+  self-test N=6 maxlen=3 pack_formula=3 exact_dp=3
+  self-test N=6 maxlen=3 pack_formula=3 exact_dp=3
+  self-test N=6 maxlen=3 pack_formula=3 exact_dp=3
+  small self-tests passed: 3/3
+
+==============================================================================
+[10] SUMMARY / STOPPING RULE
+==============================================================================
+E7_11    n= 11 N= 10 min_positive_cover=5 (N/3=3.33) r1_min=18 r2_best=32 r3_best=51
+E11_17   n= 17 N= 16 min_positive_cover=8 (N/3=5.33) r1_min=30 r2_best=55 r3_best=92
+E23_31   n= 31 N= 30 min_positive_cover=15 (N/3=10.00) r1_min=56 r2_best=108 r3_best=176
+T101     n=107 N=106 min_positive_cover=53 (N/3=35.33) r1_min=208 r2_best=412 r3_best=634
+
+Stopping evidence in tested tiny scope:
+ - Only positive-progression/cone fits scanned are N-scale or larger;
+   no elliptic 3-AP exists in these fixtures and positive cover ~N/2.
+ - Single common denominator signed numerators have L>N for r=1,2,3
+   (bounded dictionaries); all-fractional support-norm bounds exceed N
+   for the best k=1,2,3 denominator factors found.
+ - Planted controls compress as expected (L=2 or 8 << N=30), so the
+   scan and truncation/slicing code detect genuine compact reps.
+ - Construction of P=G_V*D or best dictionaries uses the full orbit;
+   slicing uses explicit solution enumeration, no fast oracle assumed.
+ - Thus stopping triggers (positive/linear terms ~N, full-orbit
+   construction, no compact signed compression found in toy bounds);
+   signed cancellation among higher-dimensional integer cones remains
+   open beyond these bounded exact scans.  No O(n^(1/3))/ECDLP claim.
+
+internal_runtime_seconds: 12.927
+done

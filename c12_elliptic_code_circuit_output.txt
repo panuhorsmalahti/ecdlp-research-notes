@@ -1,0 +1,234 @@
+
+==============================================================================
+0. Curve and basis verification (Weierstrass and toric prime-field models)
+==============================================================================
+W2: Weierstrass y^2=x^3+1x+4 over F_23; #E=29 (prime r), trace t=-5 (ordinary), b=ceil(r^(1/6))=2, j=11, G=(0, 2)
+W3: Weierstrass y^2=x^3+3x+8 over F_401; #E=421 (prime r), trace t=-19 (ordinary), b=ceil(r^(1/6))=3, j=196, G=(0, 106)
+W4: Weierstrass y^2=x^3+2x+5 over F_2503; #E=2521 (prime r), trace t=-17 (ordinary), b=ceil(r^(1/6))=4, j=850, G=(1, 2160)
+W5: Weierstrass y^2=x^3+1x+3 over F_13001; #E=13159 (prime r), trace t=-157 (ordinary), b=ceil(r^(1/6))=5, j=11871, G=(1, 6373)
+W8: Weierstrass y^2=x^3+1x+8 over F_240007; #E=240047 (prime r), trace t=-39 (ordinary), b=ceil(r^(1/6))=8, j=215068, G=(0, 172338)
+T3: Toric X^2Y+XY^2+Z^3-16XYZ=0 over F_227; #E=249=3*83 (forced rational 3-torsion, cofactor 3), trace t=-21 (ordinary), b=ceil(r^(1/6))=3, G=(1, 127, 182)
+T4: Toric X^2Y+XY^2+Z^3-14XYZ=0 over F_2207; #E=2217=3*739 (forced rational 3-torsion, cofactor 3), trace t=-9 (ordinary), b=ceil(r^(1/6))=4, G=(1, 1377, 353)
+T5: Toric X^2Y+XY^2+Z^3-12XYZ=0 over F_36011; #E=36213=3*12071 (forced rational 3-torsion, cofactor 3), trace t=-201 (ordinary), b=ceil(r^(1/6))=5, G=(1, 1438, 23623)
+T8: Toric X^2Y+XY^2+Z^3-26XYZ=0 over F_352907; #E=353193=3*117731 (forced rational 3-torsion, cofactor 3), trace t=-285 (ordinary), b=ceil(r^(1/6))=8, G=(1, 39380, 173294)
+
+Basis L(6O) verification:
+  W5: standard basis (1,x,y,x^2,xy,x^3); alt (1,x,y,x^2,xy,y^2) transition invertible (det/rank 6); pole orders at O = 0,2,3,4,5,6.
+  W8: standard basis (1,x,y,x^2,xy,x^3); alt (1,x,y,x^2,xy,y^2) transition invertible (det/rank 6); pole orders at O = 0,2,3,4,5,6.
+  T5: toric basis (1,u,u^2,u^3,xu,xu^2), u=xy; pole orders at O = 0,2,4,6,3,5; spans 10-monomial regular space (rank 6).
+  T8: toric basis (1,u,u^2,u^3,xu,xu^2), u=xy; pole orders at O = 0,2,4,6,3,5; spans 10-monomial regular space (rank 6).
+
+==============================================================================
+1. Exact equivalence: 6 columns dependent <=> six points sum to O
+==============================================================================
+Exhaustive C(n,6) rank tests on planted fixtures (truth = cyclic label sum mod r).
+  W2 (b=2, n=6, p=23, r=29): total 6-subsets=1, zero-sum=1, rank<6=1, mismatches=0, time=0.000s; small-subset independence [total/bad]: k=1:6/0 k=2:15/0 k=3:20/0 k=4:15/0; planted zero sets=[(0, 1, 2, 3, 4, 5)]
+  W3 (b=3, n=9, p=401, r=421): total 6-subsets=84, zero-sum=1, rank<6=1, mismatches=0, time=0.001s; small-subset independence [total/bad]: k=1:9/0 k=2:36/0 k=3:84/0 k=4:126/0 k=5:126/0; planted zero sets=[(0, 1, 2, 5, 7, 8)]
+  W4 (b=4, n=12, p=2503, r=2521): total 6-subsets=924, zero-sum=1, rank<6=1, mismatches=0, time=0.011s; small-subset independence [total/bad]: k=1:12/0 k=2:66/0 k=3:220/0 k=4:495/0 k=5:792/0; planted zero sets=[(2, 5, 6, 8, 9, 11)]
+  W5 (b=5, n=15, p=13001, r=13159): total 6-subsets=5005, zero-sum=1, rank<6=1, mismatches=0, time=0.061s; small-subset independence [total/bad]: k=1:15/0 k=2:105/0 k=3:455/0 k=4:1365/0 k=5:3003/0; planted zero sets=[(0, 2, 4, 11, 12, 13)]
+  W8 (b=8, n=24, p=240007, r=240047): total 6-subsets=134596, zero-sum=1, rank<6=1, mismatches=0, time=1.616s; small-subset independence [total/bad]: k=1:24/0 k=2:276/0 k=3:2024/0 k=4:10626/0 k=5:42504/0; planted zero sets=[(3, 4, 5, 17, 18, 22)]
+  T3 (b=3, n=9, p=227, r=83): total 6-subsets=84, zero-sum=1, rank<6=1, mismatches=0, time=0.001s; small-subset independence [total/bad]: k=1:9/0 k=2:36/0 k=3:84/0 k=4:126/0 k=5:126/0; planted zero sets=[(0, 3, 4, 5, 6, 8)]
+  T4 (b=4, n=12, p=2207, r=739): total 6-subsets=924, zero-sum=1, rank<6=1, mismatches=0, time=0.012s; small-subset independence [total/bad]: k=1:12/0 k=2:66/0 k=3:220/0 k=4:495/0 k=5:792/0; planted zero sets=[(2, 5, 6, 8, 9, 10)]
+  T5 (b=5, n=15, p=36011, r=12071): total 6-subsets=5005, zero-sum=1, rank<6=1, mismatches=0, time=0.058s; small-subset independence [total/bad]: k=1:15/0 k=2:105/0 k=3:455/0 k=4:1365/0 k=5:3003/0; planted zero sets=[(2, 3, 5, 6, 13, 14)]
+  T8 (b=8, n=24, p=352907, r=117731): total 6-subsets=134596, zero-sum=2, rank<6=2, mismatches=0, time=1.871s; small-subset independence [total/bad]: k=1:24/0 k=2:276/0 k=3:2024/0 k=4:10626/0 k=5:42504/0; planted zero sets=[(2, 6, 12, 15, 17, 20), (3, 4, 5, 17, 18, 22)]
+
+Point-at-infinity / projective-column control (O label 0, projective column):
+  W5+O: O at position 8; exhaustive 6-subsets=5005, zero-sum=1, rank<6=1, mismatches=0 (0.062s); all 105 shortenings including 14 pairs with O: dim_hist={4: 105}, kdim_hist={2: 105}, pair_keys=8190, hits=15, truth=15, fp=0, fn=0, recovered_exact=True
+    hit shortenings involving O: [(0, 8), (2, 8), (6, 8), (8, 10), (8, 11)]
+  T5+O: O at position 13; exhaustive 6-subsets=5005, zero-sum=1, rank<6=1, mismatches=0 (0.064s); all 105 shortenings including 14 pairs with O: dim_hist={4: 105}, kdim_hist={2: 105}, pair_keys=8190, hits=15, truth=15, fp=0, fn=0, recovered_exact=True
+    hit shortenings involving O: [(1, 13), (2, 13), (9, 13), (10, 13), (13, 14)]
+
+==============================================================================
+2. All shortenings on b=5,8 (Weierstrass and toric): quadrics + pair-key + rank tests
+==============================================================================
+For every pair (i,j) of the 3b columns: shorten, form the degree-4 curve's two
+quadrics, hash secant pencil parameters, rank-test candidate 4-subsets, unshorten.
+[W5] shortenings=105 dim_hist={4: 105} gen_rank_hist={4: 105} kdim_hist={2: 105} (Veronese rank = 10-kdim)
+    smooth_squarefree_pencils=105 singular_or_degenerate=0
+    pair_keys=8190 buckets>=2=51 unique_candidate_4sets=15 raw_pairpair_candidates=45
+    rank_tests=15 candidate_4x4_rank_hist={3: 15} accepted_hits=15 (hit_4x4_rank={3: 15}, hit_6x6_rank={5: 15}) rejected_candidates=0 truth_hits=15 fp=0 fn=0
+    unshorten_checks=15 unshorten_fail=0 shortenings_with_hits=15 hit_distribution={1: 15} max_hits_per_shortening=1
+    recovered_6sets=1 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0075 quadrics=0.0120 smooth=0.0175 pairkeys=0.0422 ranktests=0.0005 unshorten=0.0008
+    hit_pairs (shortening -> unshortened 6-sets):
+      (0,2) -> ((0, 2, 4, 11, 12, 13),)
+      (0,4) -> ((0, 2, 4, 11, 12, 13),)
+      (0,11) -> ((0, 2, 4, 11, 12, 13),)
+      (0,12) -> ((0, 2, 4, 11, 12, 13),)
+      (0,13) -> ((0, 2, 4, 11, 12, 13),)
+      (2,4) -> ((0, 2, 4, 11, 12, 13),)
+      (2,11) -> ((0, 2, 4, 11, 12, 13),)
+      (2,12) -> ((0, 2, 4, 11, 12, 13),)
+      (2,13) -> ((0, 2, 4, 11, 12, 13),)
+      (4,11) -> ((0, 2, 4, 11, 12, 13),)
+      (4,12) -> ((0, 2, 4, 11, 12, 13),)
+      (4,13) -> ((0, 2, 4, 11, 12, 13),)
+      (11,12) -> ((0, 2, 4, 11, 12, 13),)
+      (11,13) -> ((0, 2, 4, 11, 12, 13),)
+      (12,13) -> ((0, 2, 4, 11, 12, 13),)
+    each recovered 6-set is exposed by how many shortening pairs: {(0, 2, 4, 11, 12, 13): 15} (expected 15 per zero-sum 6-set)
+[W8] shortenings=276 dim_hist={4: 276} gen_rank_hist={4: 276} kdim_hist={2: 276} (Veronese rank = 10-kdim)
+    smooth_squarefree_pencils=276 singular_or_degenerate=0
+    pair_keys=63756 buckets>=2=45 unique_candidate_4sets=15 raw_pairpair_candidates=45
+    rank_tests=15 candidate_4x4_rank_hist={3: 15} accepted_hits=15 (hit_4x4_rank={3: 15}, hit_6x6_rank={5: 15}) rejected_candidates=0 truth_hits=15 fp=0 fn=0
+    unshorten_checks=15 unshorten_fail=0 shortenings_with_hits=15 hit_distribution={1: 15} max_hits_per_shortening=1
+    recovered_6sets=1 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0330 quadrics=0.0610 smooth=0.0444 pairkeys=0.3457 ranktests=0.0011 unshorten=0.0010
+    each recovered 6-set is exposed by how many shortening pairs: {(3, 4, 5, 17, 18, 22): 15} (expected 15 per zero-sum 6-set)
+[T5] shortenings=105 dim_hist={4: 105} gen_rank_hist={4: 105} kdim_hist={2: 105} (Veronese rank = 10-kdim)
+    smooth_squarefree_pencils=105 singular_or_degenerate=0
+    pair_keys=8190 buckets>=2=45 unique_candidate_4sets=15 raw_pairpair_candidates=45
+    rank_tests=15 candidate_4x4_rank_hist={3: 15} accepted_hits=15 (hit_4x4_rank={3: 15}, hit_6x6_rank={5: 15}) rejected_candidates=0 truth_hits=15 fp=0 fn=0
+    unshorten_checks=15 unshorten_fail=0 shortenings_with_hits=15 hit_distribution={1: 15} max_hits_per_shortening=1
+    recovered_6sets=1 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0069 quadrics=0.0123 smooth=0.0160 pairkeys=0.0405 ranktests=0.0004 unshorten=0.0008
+    each recovered 6-set is exposed by how many shortening pairs: {(2, 3, 5, 6, 13, 14): 15} (expected 15 per zero-sum 6-set)
+[T8] shortenings=276 dim_hist={4: 276} gen_rank_hist={4: 276} kdim_hist={2: 276} (Veronese rank = 10-kdim)
+    smooth_squarefree_pencils=276 singular_or_degenerate=0
+    pair_keys=63756 buckets>=2=102 unique_candidate_4sets=30 raw_pairpair_candidates=90
+    rank_tests=30 candidate_4x4_rank_hist={3: 30} accepted_hits=30 (hit_4x4_rank={3: 30}, hit_6x6_rank={5: 30}) rejected_candidates=0 truth_hits=30 fp=0 fn=0
+    unshorten_checks=30 unshorten_fail=0 shortenings_with_hits=30 hit_distribution={1: 30} max_hits_per_shortening=1
+    recovered_6sets=2 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0336 quadrics=0.0652 smooth=0.0455 pairkeys=0.3533 ranktests=0.0014 unshorten=0.0020
+    each recovered 6-set is exposed by how many shortening pairs: {(2, 6, 12, 15, 17, 20): 15, (3, 4, 5, 17, 18, 22): 15} (expected 15 per zero-sum 6-set)
+
+==============================================================================
+3. Aggregate controls: multiple planted circuits, generic (no relation), negation pair
+==============================================================================
+[W5 two disjoint planted 6-sets] zeros=[(0, 4, 7, 8, 11, 13), (1, 3, 6, 9, 10, 14)]
+[W5-disjoint-two] shortenings=105 dim_hist={4: 105} gen_rank_hist={4: 105} kdim_hist={2: 105} (Veronese rank = 10-kdim)
+    pair_keys=8190 buckets>=2=114 unique_candidate_4sets=30 raw_pairpair_candidates=90
+    rank_tests=30 candidate_4x4_rank_hist={3: 30} accepted_hits=30 (hit_4x4_rank={3: 30}, hit_6x6_rank={5: 30}) rejected_candidates=0 truth_hits=30 fp=0 fn=0
+    unshorten_checks=30 unshorten_fail=0 shortenings_with_hits=30 hit_distribution={1: 30} max_hits_per_shortening=1
+    recovered_6sets=2 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0080 quadrics=0.0139 smooth=0.0000 pairkeys=0.0462 ranktests=0.0008 unshorten=0.0019
+[W5 two planted 6-sets sharing pair (1065, 4540) at positions (0, 12)] zeros=[(0, 1, 3, 7, 12, 13), (0, 4, 8, 10, 12, 14)]
+[W5-overlap-two] shortenings=105 dim_hist={4: 105} gen_rank_hist={4: 105} kdim_hist={2: 105} (Veronese rank = 10-kdim)
+    pair_keys=8190 buckets>=2=145 unique_candidate_4sets=85 raw_pairpair_candidates=145
+    rank_tests=85 candidate_4x4_rank_hist={3: 30, 4: 55} accepted_hits=30 (hit_4x4_rank={3: 30}, hit_6x6_rank={5: 30}) rejected_candidates=55 truth_hits=30 fp=0 fn=0
+    unshorten_checks=30 unshorten_fail=0 shortenings_with_hits=29 hit_distribution={1: 28, 2: 1} max_hits_per_shortening=2
+    recovered_6sets=2 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0079 quadrics=0.0141 smooth=0.0000 pairkeys=0.0466 ranktests=0.0017 unshorten=0.0019
+    hit shortening (0, 12) exposes [((0, 1, 3, 7, 12, 13), (0, 4, 8, 10, 12, 14))]
+[W5 negation pair P,-P labels (6844, 6315) at positions (0, 9); zero sets=[(0, 1, 3, 5, 9, 11)]]
+[W5-negation-pair] shortenings=105 dim_hist={4: 105} gen_rank_hist={4: 105} kdim_hist={2: 105} (Veronese rank = 10-kdim)
+    pair_keys=8190 buckets>=2=51 unique_candidate_4sets=15 raw_pairpair_candidates=45
+    rank_tests=15 candidate_4x4_rank_hist={3: 15} accepted_hits=15 (hit_4x4_rank={3: 15}, hit_6x6_rank={5: 15}) rejected_candidates=0 truth_hits=15 fp=0 fn=0
+    unshorten_checks=15 unshorten_fail=0 shortenings_with_hits=15 hit_distribution={1: 15} max_hits_per_shortening=1
+    recovered_6sets=1 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0073 quadrics=0.0128 smooth=0.0000 pairkeys=0.0441 ranktests=0.0005 unshorten=0.0009
+    column(P)=[1, 3721, 4986, 12777, 479, 11561]; column(-P)=[1, 3721, 8015, 12777, 12522, 11561]; distinct=True; x/even coords equal, y/xy coords opposite.
+[W5 generic zero-free (attempt 0)] exhaustive={'total': 5005, 'zero': 0, 'dep': 0, 'mism': 0, 'examples': []}; time=0.049s
+[W5-generic] shortenings=105 dim_hist={4: 105} gen_rank_hist={4: 105} kdim_hist={2: 105} (Veronese rank = 10-kdim)
+    smooth_squarefree_pencils=105 singular_or_degenerate=0
+    pair_keys=8190 buckets>=2=67 unique_candidate_4sets=55 raw_pairpair_candidates=55
+    rank_tests=55 candidate_4x4_rank_hist={4: 55} accepted_hits=0 (hit_4x4_rank={}, hit_6x6_rank={}) rejected_candidates=55 truth_hits=0 fp=0 fn=0
+    unshorten_checks=0 unshorten_fail=0 shortenings_with_hits=0 hit_distribution={} max_hits_per_shortening=0
+    recovered_6sets=0 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0054 quadrics=0.0092 smooth=0.0124 pairkeys=0.0329 ranktests=0.0010 unshorten=0.0000
+[W8 generic zero-free (attempt 0)] exhaustive={'total': 134596, 'zero': 0, 'dep': 0, 'mism': 0, 'examples': []}; time=1.633s
+[W8-generic] shortenings=276 dim_hist={4: 276} gen_rank_hist={4: 276} kdim_hist={2: 276} (Veronese rank = 10-kdim)
+    pair_keys=63756 buckets>=2=6 unique_candidate_4sets=0 raw_pairpair_candidates=0
+    rank_tests=0 candidate_4x4_rank_hist={} accepted_hits=0 (hit_4x4_rank={}, hit_6x6_rank={}) rejected_candidates=0 truth_hits=0 fp=0 fn=0
+    unshorten_checks=0 unshorten_fail=0 shortenings_with_hits=0 hit_distribution={} max_hits_per_shortening=0
+    recovered_6sets=0 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0282 quadrics=0.0516 smooth=0.0000 pairkeys=0.2968 ranktests=0.0008 unshorten=0.0001
+[T8 generic zero-free (attempt 3)] exhaustive={'total': 'C(24,6) label sums enumerated', 'zero': 0, 'dep': 0, 'mism': 0, 'spot_checked': 2000, 'spot_dep': 0}; time=0.034s
+[T8-generic] shortenings=276 dim_hist={4: 276} gen_rank_hist={4: 276} kdim_hist={2: 276} (Veronese rank = 10-kdim)
+    pair_keys=63756 buckets>=2=12 unique_candidate_4sets=0 raw_pairpair_candidates=0
+    rank_tests=0 candidate_4x4_rank_hist={} accepted_hits=0 (hit_4x4_rank={}, hit_6x6_rank={}) rejected_candidates=0 truth_hits=0 fp=0 fn=0
+    unshorten_checks=0 unshorten_fail=0 shortenings_with_hits=0 hit_distribution={} max_hits_per_shortening=0
+    recovered_6sets=0 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0318 quadrics=0.0597 smooth=0.0000 pairkeys=0.3331 ranktests=0.0009 unshorten=0.0001
+
+==============================================================================
+4. Equal-size random 4 x (n-2) matrix controls
+==============================================================================
+[W5 random matrices, unplanted, p=13001, 105 shortenings x C(13,4)=715 4-subsets]
+    Veronese kernel dims={0: 105} (no 2-quadric pencil); dependent 4-subsets total=5, distribution={0: 101, 1: 3, 2: 1}
+    expected total=5.775 (per shortening 0.0550); rank tests=75075; time=0.334s
+[W8 random matrices, unplanted, p=240007, 276 shortenings x C(22,4)=7315 4-subsets]
+    Veronese kernel dims={0: 276} (no 2-quadric pencil); dependent 4-subsets total=10, distribution={0: 266, 1: 10}
+    expected total=8.412 (per shortening 0.0305); rank tests=2018940; time=10.059s
+[W5 random matrices with one planted 4-circuit each, p=13001]
+    Veronese kernel dims={0: 105}; total dep 4-subsets=109 = planted 105/105 + accidental 4; distribution={1: 101, 2: 4}
+    expected accidental total ~ 5.767 (per shortening dep prob=0.000077); rank tests=75075; time=0.293s
+[W8 random matrices with one planted 4-circuit each, p=240007]
+    Veronese kernel dims={0: 276}; total dep 4-subsets=289 = planted 276/276 + accidental 13; distribution={1: 263, 2: 13}
+    expected accidental total ~ 8.411 (per shortening dep prob=0.000004); rank tests=2018940; time=10.593s
+
+==============================================================================
+5. Degeneracy and unrelated-curve controls
+==============================================================================
+[W5 alternative basis (1,x,y,x^2,xy,y^2)] exhaustive mismatches=0, zero=1, dep=1; all-shortenings hits=15, recovered exact=True, hits same as standard=True
+[W5 random GL6 row-mix] exhaustive mismatches=0; all-shortenings hits=15, truth=15, fp=0, fn=0, candidate_4sets=15 (same hit sets as standard: True)
+[W5 incomplete basis: drop x^3 (5 rows)] 6-subsets=5005, rank<6=5005 (all), zero-sum=1, mismatches=5004 -> equivalence fails: every 6 columns dependent, including 5004 non-zero-sum sets.
+[W5 non-L(6O) basis: x^4 replaces x^3 (pole order 8)] exhaustive 6-subsets=5005, zero-sum=1, rank<6=0, mismatches=1; directed: zero-sum & dependent=0, zero-sum & independent=1, nonzero-sum & dependent=0
+[W5 duplicate point control (positions 0,1 identical)] columns equal=True; subsets containing both duplicates=715, of which rank<6=715 (all); exhaustive equivalence mismatches=715.
+    shortening duplicate pair (0,1): removed-column rank=1 (not 2), shortened dim=5 (not 4), Veronese kernel dim=5 (5 = quadrics of degree-5 curve in P^4, not 2).
+    shortening non-duplicate pair (2,3): kdim=2, retained identical columns at shortened positions [0, 1]; 4x4 scan over C(13,4)=715 finds 55 dependent 4-subsets, of which 55 contain both duplicates; group-sum truth=0, spurious dependent 4-subsets vs group-sum truth=55; pair-key method undefined on duplicate secant (both quadrics vanish at w=2v).
+[2-torsion/point-at-infinity control: E:y^2=x^3-x over F_17, N=16, t=2 ordinary]
+    12 distinct projective points incl. O and all three 2-torsion points (y=0 columns); exhaustive 6-subsets=924, zero-sum=56, rank<6=56, mismatches=0; rank(O,T1,T2,T3)=4 (independent 4-set in original code); 6-set (0, 1, 2, 3, 4, 5)=O+T1+T2+T3+P+(-P) has rank 5 (dependent) and sum O.
+[Unrelated curve E2: y^2=x^3+2x+12998 over F_13001, j=2754 != j(W5)=11871]
+    15 distinct affine points sampled from small x incl. 2-torsion/sign-pairs; zero-sum 6-sets=35 (first 3: [(1, 2, 3, 4, 5, 6), (1, 2, 3, 4, 7, 8), (1, 2, 3, 4, 9, 10)]); exhaustive mismatches=0 (0.105s);
+[E2-own-code] shortenings=105 dim_hist={4: 105} gen_rank_hist={4: 105} kdim_hist={2: 105} (Veronese rank = 10-kdim)
+    pair_keys=8190 buckets>=2=1331 unique_candidate_4sets=1575 raw_pairpair_candidates=2675
+    rank_tests=1575 candidate_4x4_rank_hist={3: 525, 4: 1050} accepted_hits=525 (hit_4x4_rank={3: 525}, hit_6x6_rank={5: 525}) rejected_candidates=1050 truth_hits=525 fp=0 fn=0
+    unshorten_checks=525 unshorten_fail=0 shortenings_with_hits=91 hit_distribution={5: 84, 15: 7} max_hits_per_shortening=15
+    recovered_6sets=35 recovered_exact_truth=True anomalies=0
+    stage_times_s: shorten_cols=0.0068 quadrics=0.0120 smooth=0.0000 pairkeys=0.0411 ranktests=0.0185 unshorten=0.0224
+[Cross-model evaluation: toric T5 basis at W5 points (not L(6O) for W5)] rank(G)=6; exhaustive mismatches=1 (W5 zero-sum 6-sets=1, cross-code rank<6=0); all 105 shortenings kdim_hist={1: 105} (Veronese rank 10-kdim; no 2-quadric pencil); detector hits=0, pair_keys computed only for kdim=2: 0
+
+==============================================================================
+6. Smoothness, sharing attempts, direct baselines and cost accounting
+==============================================================================
+[Shared-quadrics test W8] full degree-6 quadrics: 21 monomials in P^5, I_C(2) dim=9 (built once in 0.0006s); shared vs direct quadrics span equal on 276/276 shortenings (bad=0, kk_bad=0); wall time all shortenings: direct(shorten+quadrics)=0.0905s, shared(shorten+polar-based)=0.1772s (asymptotically direct O(n) per pair vs shared O(1) per pair; toy constants favour direct).
+[Shared-quadrics test T8] full degree-6 quadrics: 21 monomials in P^5, I_C(2) dim=9 (built once in 0.0006s); shared vs direct quadrics span equal on 276/276 shortenings (bad=0, kk_bad=0); wall time all shortenings: direct(shorten+quadrics)=0.0927s, shared(shorten+polar-based)=0.1766s (asymptotically direct O(n) per pair vs shared O(1) per pair; toy constants favour direct).
+[Cost breakdown W5: b=5, n=15, r=13159, p=13001]
+    shorten_cols=0.0075s quadrics=0.0120s smooth=0.0175s pairkeys=0.0422s ranktests=0.0005s unshorten=0.0008s total=0.0805s
+    counted: shortenings=105, column_pair_evals=1365, pair_keys=8190, candidate_rank_tests=15, accepted_hits=15, unshorten_checks=15
+[Cost breakdown W8: b=8, n=24, r=240047, p=240007]
+    shorten_cols=0.0330s quadrics=0.0610s smooth=0.0444s pairkeys=0.3457s ranktests=0.0011s unshorten=0.0010s total=0.4863s
+    counted: shortenings=276, column_pair_evals=6072, pair_keys=63756, candidate_rank_tests=15, accepted_hits=15, unshorten_checks=15
+[Cost breakdown T5: b=5, n=15, r=12071, p=36011]
+    shorten_cols=0.0069s quadrics=0.0123s smooth=0.0160s pairkeys=0.0405s ranktests=0.0004s unshorten=0.0008s total=0.0770s
+    counted: shortenings=105, column_pair_evals=1365, pair_keys=8190, candidate_rank_tests=15, accepted_hits=15, unshorten_checks=15
+[Cost breakdown T8: b=8, n=24, r=117731, p=352907]
+    shorten_cols=0.0336s quadrics=0.0652s smooth=0.0455s pairkeys=0.3533s ranktests=0.0014s unshorten=0.0020s total=0.5011s
+    counted: shortenings=276, column_pair_evals=6072, pair_keys=63756, candidate_rank_tests=30, accepted_hits=30, unshorten_checks=30
+
+Direct enumeration baselines on the same W5/W8 planted fixtures:
+  [W5, n=15, r=13159, true zero-sum 6-sets=1]
+    direct 3-subset: triples stored=455, lookups=455, raw matches=26, recovered=1, time=0.0004s
+    direct pair-sum 3SUM: pairs stored=105, pair-of-pair iterations=5460, raw matches=57, recovered=1, time=0.0013s
+    direct 6-subset: iterations=5005, recovered=1, time=0.0033s
+  [W8, n=24, r=240047, true zero-sum 6-sets=1]
+    direct 3-subset: triples stored=2024, lookups=2024, raw matches=21, recovered=1, time=0.0015s
+    direct pair-sum 3SUM: pairs stored=276, pair-of-pair iterations=37950, raw matches=45, recovered=1, time=0.0092s
+    direct 6-subset: iterations=134596, recovered=1, time=0.0892s
+
+Combinatorial cost table (N=b^2, r ~ b^6):
+ b   n   b^2   b^3   b^4     b^6   C(n,2)  C(n,3)   C(n,6)  setup_triples  pair_keys  brute_rand_ranks  direct_pair_iter
+ 5  15    25    125    625   15625     105     455     5005          1365       8190            75075             5460
+ 8  24    64    512   4096  262144     276    2024   134596          6072      63756          2018940            37950
+  (setup_triples = C(n,2)*(n-2); pair_keys = C(n,2)*C(n-2,2); brute_rand_ranks = C(n,2)*C(n-2,4); direct_pair_iter = C(C(n,2),2).)
+
+==============================================================================
+7. Summary of exact counts and verdict
+==============================================================================
+Assertions passed: 8451
+  W5: n=15, r=13159, zeros=1, shortenings=105, kdim_hist={2: 105}, pair_keys=8190, rank_tests=15, hits=15, truth_hits=15, fp=0, fn=0, unshorten=15/0 fail, recovered=1 exact=True
+  W8: n=24, r=240047, zeros=1, shortenings=276, kdim_hist={2: 276}, pair_keys=63756, rank_tests=15, hits=15, truth_hits=15, fp=0, fn=0, unshorten=15/0 fail, recovered=1 exact=True
+  T5: n=15, r=12071, zeros=1, shortenings=105, kdim_hist={2: 105}, pair_keys=8190, rank_tests=15, hits=15, truth_hits=15, fp=0, fn=0, unshorten=15/0 fail, recovered=1 exact=True
+  T8: n=24, r=117731, zeros=2, shortenings=276, kdim_hist={2: 276}, pair_keys=63756, rank_tests=30, hits=30, truth_hits=30, fp=0, fn=0, unshorten=30/0 fail, recovered=2 exact=True
+  Generic zero-free controls: W5 hits=0 (55/55 candidate rank tests rejected), W8 hits=0, T8 hits=0 (0 candidate 4-sets after buckets).
+  Random equal-size matrices: no 2-dim quadric pencil (Veronese kernel dim 0);
+    scattered dependent 4-subsets require exhaustive C(n-2,4) rank tests per shortening.
+  Verdict: shortening detections are exact and aggregate across all pairs, but
+    quadrics+pair-key detector costs Theta(b^4) (pair keys), setup alone Theta(b^3);
+    direct 3-subset enumeration costs Theta(b^3), direct pair-sum 3SUM Theta(b^4).
+    No sharing/aggregate test beating direct enumeration or reaching N^{1+o(1)}=b^{2+o(1)}
+    was found. STOP at this ceiling; no exponent/ECDLP/practical claim.
+
+TOTAL_RUNTIME_SEC = 33.428
+ASSERTIONS_TOTAL = 8451

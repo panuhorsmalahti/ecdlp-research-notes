@@ -1,0 +1,54 @@
+# Independent audit: coordinate-guided folding (`COORDINATE_FOLDING_OPTION.md`)
+
+**Bottom line.** **Accept the negative verdict for the tested family.** The script reruns cleanly and reproduces every reported measurement; the exact gain formula and collision-to-key identity are correct; the six fixtures are valid prime-order curves; the cost formulas and thresholds are right up to the stated soft factors. The stopping rule is empirically triggered under the stated criterion. The note does need several corrections: the fresh-control slopes are misattributed, "no positive excess" is too strong for intermediate rounds, the printed `linear` reference column is off by one round, the per-round gain normalization is misstated by a factor of 2, the larger-\(n\) generator statement is sample-only, and a few accounting claims are imprecise. None changes the bottom line or creates an \(O(n^{1/3})\) claim.
+
+## Verified
+
+- **Rerun.** `python coordinate_folding_toy.py` exited `0` in **7.05 s** (stored output: `6.01 s`). The 207 decoded lines are identical to `coordinate_folding_output.txt` except the runtime line; all assertions passed. The output file is UTF-16LE.
+- **Fixtures.** All six \(p,n\) are prime, curves are nonsingular, \(G\) lies on the curve, \(nG=O\), and \(r=\lceil\log_2 n\rceil\) gives \(2^{r-1}<n\). Since \(n\mid \#E(\mathbb F_p)\) and the Hasse interval has width \(2\sqrt p<n\), \(\#E(\mathbb F_p)=n\) for all six.
+- **Exact algebra.**
+  - With \(m'_z=m_z\,1[key(z)<key(z+T)]+m_{z-T}\,1[key(z)<key(z-T)]\), expanding \(\sum_z(m'_z)^2\) gives \(M_2'=M_2+2\sum_{y\in LM_j}m_y m_{y-T}\) exactly; the two self terms are complementary by strict total order, and the cross term is supported on strict local minima. The proof is valid for arbitrary strict ranks, including \(O\) and tie cases.
+  - Every true round shows one \(x\)-tie and two \(O\)-comparisons. The formula assertion passed all \(7+8+10+11+12+12=60\) rounds.
+  - Independent coordinate-level folding for T101/T211/T1009 matched `dest_final` and the coefficient \(c(P)\) on every key. Exhaustive pair checks (all \(a,k\), \(1{,}142{,}147\) pairs) found every collision candidate \(a-b+c(aG)-c((k+b)G)\) equal to \(k\): zero bad candidates; total hits per fixture were exactly \(633,1941,9459=M_2\).
+- **Measurements reproduced exactly** (stored output = rerun):
+
+| curve | \(n\) | \(r\) | \(T_{\rm final}\) | \(T/r\) | true slope | final \(z\) (pct) | even mean \(\pm\) sd | fresh final mean | scan max\(/r\) | online \(L\) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| T101 | 107 | 7 | 5.916 | 0.845 | 0.738 | -0.95 (15.0) | 6.793 \(\pm\) 0.923 | 6.021 | 1.390 | 5 |
+| T211 | 227 | 8 | 8.551 | 1.069 | 0.882 | +0.82 (83.0) | 7.801 \(\pm\) 0.910 | 6.712 | 1.759 | 6 |
+| T1009 | 1013 | 10 | 9.338 | 0.934 | 0.879 | -0.51 (32.5) | 9.639 \(\pm\) 0.595 | 8.388 | 1.218 | 11 |
+| T2003 | 2039 | 11 | 9.981 | 0.907 | 0.817 | -1.18 (13.0) | 10.572 \(\pm\) 0.501 | 9.015 | 1.022 | 15 |
+| T3001 | 3019 | 12 | 11.734 | 0.978 | 0.914 | +0.49 (70.5) | 11.492 \(\pm\) 0.497 | 9.890 | 1.046 | 17 |
+| T4001 | 3917 | 12 | 10.798 | 0.900 | 0.861 | -1.71 (1.5) | 11.477 \(\pm\) 0.397 | 9.975 | 1.009 | 20 |
+
+  The \(M_2\), \(nM_2\), \(s=M_2/n^2\), image sizes, maxima, per-round rows, and T1009 trajectory also match the note. First-round \(T_1=1.653..1.723\). Key-target distributions match (means equal \(T\)).
+- **Generator scans.** T101/T211/T1009 are exhaustive over \(u=1..n-1\); T2003/T3001/T4001 use `u=1` plus 23 random \(u\). Scanned max\(/r\) values reproduce exactly: \(1.390,1.759,1.218,1.022,1.046,1.009\).
+- **Online simulation.** All six rows reproduce: \(L^2s=1.382,1.356,1.115,1.101,1.123,1.103\); observed mean hits \(1.495,1.110,1.244,1.118,1.145,1.210\); pooled hit-key fractions \(0.822,0.703,0.625,0.697,0.681,0.630\); cost \(2(r+1)L=80,108,242,360,442,520\), ratios to \(\sqrt n\) \(=7.73,7.17,7.60,7.97,8.04,8.31\).
+- **Cost formulas and thresholds.** \(s=M_2/n^2=\sum_z(m_z/n)^2\), \(ns=T=M_2/n\). Expected hits \(L^2s\) and success probability of order \(1-e^{-L^2s}\approx1-e^{-1}\) (at toys \(1-e^{-L^2s}=0.67..0.75\), consistent with observed \(0.63..0.82\)). With \(L=\lceil1/\sqrt s\rceil=\Theta(\sqrt{n/T})\), time \(\tilde O(r+r/\sqrt s)=\tilde O(r\sqrt{n/T}+r)\) and table memory \(\tilde O(1/\sqrt s)\) points are correct (with the caveats below). Beating \(\sqrt n\) by a growing factor requires \(r/\sqrt T\to0\), i.e. \(T\gg r^2\). Reaching \(n^{1/3+o(1)}\) total point operations requires roughly \(T\gtrsim r^2 n^{1/3}\) up to \(n^{o(1)}\)/log factors. Observed \(T/r\approx1\), so the method is worse than BSGS/rho here.
+
+## Errors and corrections
+
+1. **Fresh-control slopes misattributed (moderate; verdict lines 10-11 and §3 line 159).** The slope range `0.738..0.914` is the **true-trajectory** slope, not the fresh random controls. Fitting the printed `fresh_mean` columns gives slopes **0.723, 0.723, 0.749, 0.737, 0.748, 0.758** (T101..T4001). Thus "Fresh random orderings ... (slope 0.74..0.91)" and "fresh controls ... slope ~0.8-0.9" are wrong; line 91's "~0.7-0.85" also has an unused upper tail. They are linear and near \(2/3\) plus modest autocorrelation; the negative conclusion is unchanged.
+2. **"No positive excess" / "statistically indistinguishable" too strong (moderate; lines 8-10, 157-158; script final line).** The final-round \(z\) range is indeed \(-1.71..+0.82\) and final percentiles \(1.5\%..83\%\), but intermediate rounds have **positive** excess: T211 round 2 has \(z=+2.69\) (98.5th percentile), T211 round 1 \(z=+2.07\) (98.0%), T1009 round 3 \(z=+1.98\) (98.0%), T3001 round 1 \(z=+1.95\) (96.5%). All-round range is \(z=-2.39..+2.69\), percentiles to 98.5%. The defensible claim is **no sustained or final positive excess** (and no multiplicity correction is applied to 60 correlated tests). Also, the true final \(T\) exceeds the fresh final mean in five of six fixtures (by up to 27% at T211); "indistinguishable" is true only against the reused even control, not the fresh control.
+3. **Off-by-one in the printed `linear 1+2j/3` reference column (minor code/output bug; script line 288).** Rows are indexed by completed round \(j=0,\ldots,r-1\), so the correct fresh-order expectation in row \(j\) is \(5/3+(2/3)j=1+2(j+1)/3\), not \(1+2j/3\). The output prints `1.000, 1.667, 2.333,...` against true \(T_1,T_2,T_3,\ldots\); compare with the note's correct \(E[T_1]=5/3=1.667\). Fix to `1.0 + 2.0*(j+1)/3.0` or relabel as the pre-round baseline.
+4. **Per-round gain normalization misstated (minor; lines 138-139).** The printed column `true_gain/(2n)` is \(X_j/n\), which ranges **0.1135..0.8811** in the output. The increment in \(T\) is \(2X_j/n=(M_2'-M_2)/n\), ranging **0.227..1.762**; it is not `~0.1..0.9`. State that the printed column is half the \(T\)-increment.
+5. **Larger-\(n\) generator bound is sample-only (minor-moderate; lines 176-181 and opening).** The "\(\le1.05\) at larger toys" figure is the maximum over only 24 sampled \(u\) (including 1), not an exhaustive scan; T211's full scan shows max\(/r=1.759\) and max/median \(1.86\), so rare tail generators cannot be excluded at \(n>1013\) by 24 draws. Also the reported "median" for 24 values is the upper median (`scan_vals[12]`). Say "sampled max" and avoid a scan-wide bound.
+6. **Threshold and memory precision (minor; lines 228-236, 253).** Memory needs \(O(r)\) for the \(H_j\) points (and possibly per-entry \(c\)-values) in addition to \(O(L)\) table points; the parenthetical "plus \(O(r)\) setup/verification" is ambiguous about memory. Time includes \(O(r)\) scalar-multiplication setup for the AP start/step points and verification, hidden by \(\tilde O\). For the \(n^{1/3}\) target, the exact condition from \(r\sqrt{n/T}\le n^{1/3+o(1)}\) is \(T\ge r^2 n^{1/3-o(1)}\) (up to logs), not literally \(T\ge r^2 n^{1/3+o(1)}\): the latter is sufficient, and writing it as necessary has the \(o(1)\) sign the wrong way. Observed \(T\) misses either version by a wide margin.
+7. **Full generator-scan cost understated (minor; line 183).** In this exact mass-enumeration code one \(u\) costs \(\Theta(nr)\), so scanning all \(n-1\) generators costs \(\Theta(n^2r)\) group operations, not merely \(\Omega(nr)\). The qualitative "cannot be part of a sublinear algorithm" conclusion stands.
+8. **Unsupported consecutive-window sentence (minor; lines 208-210).** The claim that consecutive windows were checked, cluster multiple hits, and have no cost advantage is not in `coordinate_folding_toy.py` or `coordinate_folding_output.txt`; either add the check/output or remove/qualify the sentence.
+9. **Script summary inequality (minor).** The final printed sentence "`T=O(r) << r^2 and << n^(1/3)`" is numerically false at T101 and T211, where observed \(T/n^{1/3}=1.246,1.402>1\). The note's table correctly reports that \(T/n^{1/3}<1\) only from \(n=1009\) onward. Replace with "observed \(T/r\) bounded; \(T/n^{1/3}<1\) for \(n\ge1009\), decreasing." Likewise "\(T=O(r)\)" should read "\(T/r\) stayed bounded on the tested range," an empirical statement.
+
+## Stopping rule and scope
+
+The operative criterion in §4 is: abandon if \(T=ns\) grows only polynomially in \(r\) and shows no sustained multiplicative excess over reused random controls. `CODEX_NEXT_IDEAS_2.md` (priority 4) names the required phenomenon ("sustained multiplicative concentration through logarithmically many cheap point transformations") but no explicit numeric rule, so line 241's "exactly the stopping condition" is the note's own sharpening. Under it the trigger is supported: \(T/r=0.845..1.069\), true slopes \(0.74..0.91\), final \(T\) is below the even-control mean in four of six fixtures, and early positive fluctuations decay. Fresh controls also grow linearly, and no scanned generator changes the linear scale. This is an **empirical stop on six toys** (\(n\le3917\), \(r\le12\), \(H_j=[2^j]G\), canonical \((x,y)\)); it is not a proof against larger-\(n\) crossover or other translation sequences, which the note correctly lists as open. No \(O(n^{1/3})\) or ECDLP speedup is claimed.
+
+## Summary
+
+| Area | Assessment |
+|---|---|
+| Rerun / artifacts | Reproduced: exit 0, 7.05 s, all 207 lines identical except runtime; UTF-16LE output |
+| Fixtures, exact gain and collision-to-key identities | Correct; proof sound, 60/60 rounds pass, independent exhaustive checks pass |
+| Headline measurements and controls | Reproduced; qualify early-round positive \(z\) and fresh-control slopes |
+| Cost formulas / thresholds | Correct to soft factors; minor memory and \(n^{1/3}\) threshold precision fixes |
+| Generator scans and online simulation | Reproduced; larger-\(n\) scan is 24-sample only; 5-trial simulation is illustrative |
+| Stopping rule / verdict | Empirically triggered for tested family; negative verdict stands; no \(O(n^{1/3})\) claim |

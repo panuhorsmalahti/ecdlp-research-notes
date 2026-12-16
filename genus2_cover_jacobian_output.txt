@@ -1,0 +1,20 @@
+Genus-2 double cover C -> E and Jacobian relation-generation toy
+C: Y^2=(x1+W^2)^3+a(x1+W^2)+b, phi(W,Y)=(x1+W^2,Y); mu*(D_Q)=2Q in E.
+
+--- T101 p=101 n=107 B=3 ---
+  |C(F_p)| affine=114 (total=116 with 2 infinities) distinct nonramified E-images=56 E' enumerated affine=108 (excludes W=0 and infinities) pullback hom D_Q+D_R=D_(Q+R): 20/20
+  attempts=13116 split=7090 hits=9 verified=9 bad=0 rank=4/4 solved=True alpha_rec=17 true=17
+--- T101 p=101 n=107 B=5 ---
+  |C(F_p)| affine=114 (total=116 with 2 infinities) distinct nonramified E-images=56 E' enumerated affine=108 (excludes W=0 and infinities) pullback hom D_Q+D_R=D_(Q+R): 20/20
+  attempts=1169 split=613 hits=7 verified=7 bad=0 rank=6/6 solved=True alpha_rec=17 true=17
+--- T211 p=211 n=227 B=5 ---
+  |C(F_p)| affine=222 (total=224 with 2 infinities) distinct nonramified E-images=110 E' enumerated affine=206 (excludes W=0 and infinities) pullback hom D_Q+D_R=D_(Q+R): 20/20
+  attempts=13105 split=6775 hits=8 verified=8 bad=0 rank=6/6 solved=True alpha_rec=17 true=17
+
+Cost model for genus-2 cover/Jacobian relation generation:
+  split probability ~1/2; E-images N_img~p/2; factor base B images;
+  expected attempts/relation ~2(N_img/B)^2; B relations ~2N_img^2/B;
+  sparse LA B^2 (dense B^3): optimized total ~p^(4/3)=n^(4/3) (sparse)
+  or p^(3/2) (dense), far above Pollard rho n^(1/2);
+  generic rho in Jac(C) (order ~p^2) is p=n vs E rho p^(1/2).
+  No sub-rho/n^(1/3) route; negative genus-2 cover/Jacobian test.

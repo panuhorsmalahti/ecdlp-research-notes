@@ -1,0 +1,201 @@
+C11-24 coset-projector audit: recursive quotient-coset projector, exact tests and accounting
+Deterministic Python 3.13 stdlib; exact finite fields F7*, F16*, F25* and cyclic groups; no ECDLP claims.
+
+Loaded F7: p=7, m=1, q=7, |F^*|=6, orders={1: 1, 2: 1, 3: 2, 6: 2}
+Loaded F16: p=2, m=4, q=16, |F^*|=15, orders={1: 1, 3: 2, 5: 4, 15: 8}
+Loaded F25: p=5, m=2, q=25, |F^*|=24, orders={1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 8: 4, 12: 4, 24: 8}
+
+[Section 1] Exhaustive quotient-coset projector tests in F7*, F16*, F25*
+  field(q) | pairs | members | nonmembers | member splits | nonmember splits | member i-tests | nonmember i-tests(nonzero) | target updates | equiv checks | recursive pairs/calls/i-tests
+  F7(7) | 36 | 21 | 15 | 65 | 25 | 175 | 41 | 65 | 216 | 21/32/82
+  F16(16) | 225 | 147 | 78 | 533 | 142 | 3025 | 350 | 533 | 3375 | 147/266/1078
+  F25(25) | 576 | 301 | 275 | 2041 | 959 | 13575 | 3273 | 2041 | 16848 | 301/1056/2370
+
+[Section 1 summary] Field exact totals:
+  field_pairs=837 failures=0
+  field_member_pairs=469 failures=0
+  field_nonmember_pairs=368 failures=0
+  field_membership_tests=837 failures=0
+  member_split_checks=2639 failures=0
+  member_coprime_split_checks=1703 failures=0
+  member_noncoprime_split_checks=936 failures=0
+  nonmember_split_checks=1126 failures=0
+  original_vs_power_form_checks=20439 failures=0
+  member_quotient_indicator_itests=16775 failures=0
+  member_indicator_ones=2639 failures=0
+  member_quotient_pair_sum_is_one=2639 failures=0
+  nonmember_component_membership_rejected=1126 failures=0
+  nonmember_unverified_nonzero_itests=3664 failures=0
+  component_membership_tests=3765 failures=0
+  component_base_order_checks=185 failures=0
+  target_update_checks=2639 failures=0
+  target_update_ring_checks=2639 failures=0
+  residue_plus_target_update_identity=2639 failures=0
+  recursive_full_log_recoveries=469 failures=0
+  recursive_final_verification=469 failures=0
+
+[Section 2] Cyclic groups C_N embedded in F_ell^*: exhaustive small N
+  N | ell | pairs | members | nonmembers | member splits | nonmember splits | member i-tests | nonmember i-tests(nonzero) | recursive calls/i-tests/pairs
+   4 |   5 |   16 |   11 |    5 |    29 |     7 |     63 |      9 | 18/36/11
+   6 |   7 |   36 |   21 |   15 |    65 |    25 |    175 |     41 | 32/82/21
+   8 |  17 |   64 |   43 |   21 |   157 |    43 |    543 |     81 | 114/228/43
+   9 |  19 |   81 |   61 |   20 |   175 |    32 |    727 |     56 | 114/342/61
+  10 |  11 |  100 |   63 |   37 |   205 |    65 |    847 |    153 | 102/384/63
+  12 |  13 |  144 |   77 |   67 |   377 |   163 |   1575 |    369 | 192/450/77
+  15 |  31 |  225 |  147 |   78 |   533 |   142 |   3025 |    350 | 266/1078/147
+  16 |  17 |  256 |  171 |   85 |   797 |   243 |   4511 |    705 | 626/1252/171
+  18 |  19 |  324 |  183 |  141 |   875 |   367 |   5089 |   1175 | 464/1270/183
+  20 |  41 |  400 |  231 |  169 |  1189 |   431 |   7623 |   1377 | 598/1856/231
+  24 |  73 |  576 |  301 |  275 |  2041 |   959 |  13575 |   3273 | 1056/2370/301
+  25 | 101 |  625 |  521 |  104 |  1541 |   184 |  15621 |    504 | 1020/5100/521
+  27 | 109 |  729 |  547 |  182 |  2119 |   446 |  20167 |   1622 | 1572/4716/547
+  30 |  31 |  900 |  441 |  459 |  2665 |  1385 |  21175 |   5825 | 1092/3822/441
+  36 |  37 | 1296 |  671 |  625 |  5075 |  2377 |  45801 |  10575 | 2352/5958/671
+[Section 2 summary] Cyclic small-group exhaustive totals:
+  cyclic_pairs=5772 failures=0
+  cyclic_member_pairs=3489 failures=0
+  cyclic_nonmember_pairs=2283 failures=0
+  cyclic_membership_tests=5772 failures=0
+  cyclic_member_split_checks=17843 failures=0
+  cyclic_member_coprime_split_checks=11555 failures=0
+  cyclic_member_noncoprime_split_checks=6288 failures=0
+  cyclic_nonmember_split_checks=6869 failures=0
+  cyclic_component_membership_tests=24712 failures=0
+  cyclic_component_base_order_checks=1035 failures=0
+  cyclic_original_vs_power_form_checks=166632 failures=0
+  cyclic_member_quotient_indicator_itests=140517 failures=0
+  cyclic_nonmember_unverified_nonzero_itests=26115 failures=0
+  cyclic_member_pair_sum_is_one=17843 failures=0
+  cyclic_target_update_checks=17843 failures=0
+  cyclic_coprime_crt_reconstructions=11555 failures=0
+  cyclic_noncoprime_naive_inverse_fails=6288 failures=0
+  cyclic_noncoprime_ambiguity_at_least_two=6288 failures=0
+  cyclic_noncoprime_ambiguity_sum=18544 failures=0
+  cyclic_nonmember_component_rejected=6869 failures=0
+  cyclic_recursive_full_log_recoveries=3489 failures=0
+  cyclic_recursive_final_verification=3489 failures=0
+  cyclic_recursive_component_calls=9618 failures=0
+  cyclic_recursive_projector_i_tests=28944 failures=0
+  cyclic_recursive_geom_terms=98172 failures=0
+  cyclic_recursive_pow_mults_overhead=151718 failures=0
+
+[Section 3] Large-prime-factor cyclic groups (P=101) and full-order comparison
+  N=202=P*s (101*2), ell=607, selected targets=9: residue-mod-101 i-tests=909 fails=0; recovered full logs=9/9; target updates+verification pass; full-order projector i-tests=202 fails=0; outside-C_N nonmember rejected; trial-division factorization of N=5 divisor tests, factors=((2, 1), (101, 1))
+  N=303=P*s (101*3), ell=607, selected targets=9: residue-mod-101 i-tests=909 fails=0; recovered full logs=9/9; target updates+verification pass; full-order projector i-tests=303 fails=0; outside-C_N nonmember rejected; trial-division factorization of N=5 divisor tests, factors=((3, 1), (101, 1))
+  N=404=P*s (101*4), ell=809, selected targets=9: residue-mod-101 i-tests=909 fails=0; recovered full logs=9/9; target updates+verification pass; full-order projector i-tests=404 fails=0; outside-C_N nonmember rejected; trial-division factorization of N=5 divisor tests, factors=((2, 2), (101, 1))
+  Large-prime selected-target residue i-tests total=2727, full-order i-tests total=909, full log recoveries=27/27
+[Section 4] Controls: invalid order, nonmember, noncoprime, zero target
+  F7 controls: zero-target checks=12 (h=0 nonunit rejected); invalid p-divisible order claims rejected=6; too-small claims rejected=7 (member false rejects via h^r'=1: 19); proper-multiple claims rejected by exactness=16 (membership false accepts h^R=1: 18); non-annihilating claims rejected=5; invalid-split controls=1; noncoprime split examples=[]
+  F16 controls: zero-target checks=30 (h=0 nonunit rejected); invalid p-divisible order claims rejected=6; too-small claims rejected=22 (member false rejects via h^r'=1: 196); proper-multiple claims rejected by exactness=52 (membership false accepts h^R=1: 84); non-annihilating claims rejected=14; invalid-split controls=2; noncoprime split examples=[]
+  F25 controls: zero-target checks=48 (h=0 nonunit rejected); invalid p-divisible order claims rejected=6; too-small claims rejected=37 (member false rejects via h^r'=1: 319); proper-multiple claims rejected by exactness=144 (membership false accepts h^R=1: 386); non-annihilating claims rejected=23; invalid-split controls=5; noncoprime split examples=[(4, 2, 2, 2), (8, 2, 4, 2), (12, 2, 6, 2), (24, 2, 12, 2)]
+  Cyclic controls: zero-target rejects=15 (0 is not a unit of F_ell^*); outside-C_N primitive-root rejects=7 (only where ell-1>N; when ell-1=N F_ell^*=C_N has no outside element); proper-subgroup h^r=1 membership consistent and generator outside <z^2> rejected for 11 tested N.
+
+[Section 5A] Field evaluator dimensions / leading X / CRT height: full order vs canonical prime-leaf decomposition
+  q(name) m r leaves | full d,B,D,boxes,E,H,X | max-leaf p,d,B,D,boxes,E,H,X | #leaf | maxX/X_full | sumH/H_full | sumE/E_full | PH digits,pmax,BSGS_ops,sqrt(r)
+   7(F7 ) 1  2 [2] | 1,2,2,1,6,25,1.000 | p=2:1,2,2,1,6,25,1.000 | 1 | 1.000 | 1.0000 | 1.0000 | 1,2,6,1.41
+   7(F7 ) 1  3 [3] | 2,2,4,4,20,67,1.414 | p=3:2,2,4,4,20,67,1.414 | 1 | 1.000 | 1.0000 | 1.0000 | 1,3,8,1.73
+   7(F7 ) 1  6 [2, 3] | 2,4,4,4,72,223,2.181 | p=3:2,2,4,4,20,67,1.414 | 2 | 0.649 | 0.4126 | 0.3611 | 2,3,14,2.45
+  16(F16) 4  3 [3] | 2,2,4,4,20,2109,1.414 | p=3:2,2,4,4,20,2109,1.414 | 1 | 1.000 | 1.0000 | 1.0000 | 1,3,8,1.73
+  16(F16) 4  5 [5] | 2,4,4,4,72,8001,2.181 | p=5:2,4,4,4,72,8001,2.181 | 1 | 1.000 | 1.0000 | 1.0000 | 1,5,12,2.24
+  16(F16) 4 15 [3, 5] | 3,4,6,9,156,17793,2.828 | p=5:2,4,4,4,72,8001,2.181 | 2 | 0.771 | 0.5682 | 0.5897 | 2,5,20,3.87
+  25(F25) 2  2 [2] | 1,2,2,1,6,257,1.000 | p=2:1,2,2,1,6,257,1.000 | 1 | 1.000 | 1.0000 | 1.0000 | 1,2,6,1.41
+  25(F25) 2  3 [3] | 2,2,4,4,20,851,1.414 | p=3:2,2,4,4,20,851,1.414 | 1 | 1.000 | 1.0000 | 1.0000 | 1,3,8,1.73
+  25(F25) 2  4 [2, 2] | 2,2,4,4,20,851,1.414 | p=2:1,2,2,1,6,257,1.000 | 2 | 0.707 | 0.6040 | 0.6000 | 2,2,12,2.00
+  25(F25) 2  6 [2, 3] | 2,4,4,4,72,3179,2.181 | p=3:2,2,4,4,20,851,1.414 | 2 | 0.649 | 0.3485 | 0.3611 | 2,3,14,2.45
+  25(F25) 2  8 [2, 2, 2] | 2,4,4,4,72,3179,2.181 | p=2:1,2,2,1,6,257,1.000 | 3 | 0.459 | 0.2425 | 0.2500 | 3,2,18,2.83
+  25(F25) 2 12 [2, 2, 3] | 3,4,6,9,156,7031,2.828 | p=3:2,2,4,4,20,851,1.414 | 3 | 0.500 | 0.1941 | 0.2051 | 3,3,20,3.46
+  25(F25) 2 24 [2, 2, 2, 3] | 3,4,6,9,156,7031,3.407 | p=3:2,2,4,4,20,851,1.414 | 4 | 0.415 | 0.2307 | 0.2436 | 4,3,26,4.90
+
+[Section 5B] Large-prime-factor cyclic groups: full order vs prime-leaf decomposition (field F_ell)
+  N ell leaves | full d,B,D,boxes,E,H,X | max-leaf p,d,B,D,boxes,E,H,X | #leaf | maxX/X_full | sumH/H_full | maxH/H_full | PH digits,pmax,BSGS_ops,sqrt(r)
+  202 607 [2, 101] | 3,8,6,9,600,6021,4.899 | p=101:3,8,6,9,600,6021,4.433 | 2 | 0.905 | 1.0135 | 1.0000 | 2,101,42,14.21
+  303 607 [3, 101] | 3,8,6,9,600,6021,5.341 | p=101:3,8,6,9,600,6021,4.433 | 2 | 0.830 | 1.0367 | 1.0000 | 2,101,44,17.41
+  404 809 [2, 2, 101] | 3,8,6,9,600,6021,5.341 | p=101:3,8,6,9,600,6021,4.433 | 3 | 0.830 | 1.0269 | 1.0000 | 3,101,48,20.10
+
+[Section 5C] Synthetic Hexagon scaling n=256,512,1024 (m=1): full vs recursive splits (same characteristic q=2^n)
+  n split(n_i) | full d,B,log2E,log2H,log2(primes) | max-comp d,B,log2E,log2H | maxX/X_full | sumH/H_full | maxH/H_full | q-overhead H_i(q)/H_i(field size 2^n_i) for max comp
+  256 full | 10,67108864,58.64,66.64,58.64 | - | 1.000 | 1.0000 | 1.0000 | -
+  256 128+128 | 10,67108864,58.64,66.64,58.64 | 7,524288,43.61,51.61 | 0.661 | 0.0001 | 0.0000 | 2.000
+  256 85+85+86 | 10,67108864,58.64,66.64,58.64 | 6,32768,35.17,43.17 | 0.519 | 0.0000 | 0.0000 | 2.977
+  256 4x64 | 10,67108864,58.64,66.64,58.64 | 6,2048,27.17,35.17 | 0.433 | 0.0000 | 0.0000 | 4.000
+  256 192+64 | 10,67108864,58.64,66.64,58.64 | 8,16777216,54.00,62.00 | 0.843 | 0.0400 | 0.0400 | 1.333
+  256 240+16 | 10,67108864,58.64,66.64,58.64 | 9,134217728,60.34,68.34 | 0.963 | 3.2400 | 3.2400 | 1.067
+  512 full | 13,1099511627776,87.40,96.40,87.40 | - | 1.000 | 1.0000 | 1.0000 | -
+  512 256+256 | 13,1099511627776,87.40,96.40,87.40 | 10,67108864,58.64,67.64 | 0.667 | 0.0000 | 0.0000 | 2.000
+  512 170+170+172 | 13,1099511627776,87.40,96.40,87.40 | 8,4194304,50.00,59.00 | 0.526 | 0.0000 | 0.0000 | 2.977
+  512 4x128 | 13,1099511627776,87.40,96.40,87.40 | 7,524288,43.61,52.61 | 0.441 | 0.0000 | 0.0000 | 4.000
+  512 384+128 | 13,1099511627776,87.40,96.40,87.40 | 11,34359738368,76.92,85.92 | 0.846 | 0.0007 | 0.0007 | 1.333
+  512 480+32 | 13,1099511627776,87.40,96.40,87.40 | 12,1099511627776,87.17,96.17 | 0.963 | 0.8521 | 0.8521 | 1.067
+  1024 full | 17,2305843009213693952,130.17,140.17,130.17 | - | 1.000 | 1.0000 | 1.0000 | -
+  1024 512+512 | 17,2305843009213693952,130.17,140.17,130.17 | 13,1099511627776,87.40,97.40 | 0.671 | 0.0000 | 0.0000 | 2.000
+  1024 341+341+342 | 17,2305843009213693952,130.17,140.17,130.17 | 11,4294967296,70.92,80.92 | 0.530 | 0.0000 | 0.0000 | 2.994
+  1024 4x256 | 17,2305843009213693952,130.17,140.17,130.17 | 10,67108864,58.64,68.64 | 0.447 | 0.0000 | 0.0000 | 4.000
+  1024 768+256 | 17,2305843009213693952,130.17,140.17,130.17 | 15,4503599627370496,111.81,121.81 | 0.848 | 0.0000 | 0.0000 | 1.333
+  1024 960+64 | 17,2305843009213693952,130.17,140.17,130.17 | 16,1152921504606846976,128.00,138.00 | 0.964 | 0.2215 | 0.2215 | 1.067
+  Note: maxX/X_full = max_j X(r_j)/X(r) is the leading X-coefficient ratio of the total cost
+  (sum_j T(r_j) is dominated by max_j 2*sqrt(6)*X(r_j)); q-overhead compares H_i(q) to the
+  same formula evaluated with a ring of characteristic 2^{n_i} instead of q=2^n.
+
+[Section 5D] q-controlled CRT heights at n=256, split 128+128, extension degrees m=1,2,7
+  m | H_full | H_leaf(each,char q=2^256) | 2*H_leaf | 2*H_leaf/H_full | H_leaf(q=2^256)/H_leaf(char 2^128), m=1 only
+  1 | 115292150632483389953 | 3448069404230145 | 6896138808460290 | 0.000060 | 2.000e+00
+  2 | 294085056105514271233 | 8593235468354049 | 17186470936708098 | 0.000058 | -
+  7 | 1186698503580444262913 | 34278658725642753 | 68557317451285506 | 0.000058 | -
+  m=1 exact full H=115292150632483389953, leaf H(char q)=3448069404230145, leaf H(char 2^128)=1724034702115073
+
+[Section 6] Complete cost accounting: membership, certification, factorization, recursive overhead
+  Field membership tests h^r=1: 837 tests, total binary-powering mults=3855 (0 failures); each also one nonzero-target check.
+  Exact-order certification over all 45 field g: supplied factorization -> 45 claims, 111 exponentiations (g^r=1 plus g^(r/ell)!=1 per prime ell|r), powering mults=407; factor r by trial division without supplied factorization -> 42 divisor tests if repeated per g, 8 if cached per distinct r (10 distinct orders).
+  Order r NOT supplied: factor M=q-1 for all fields (trial divisor tests total=4) + stripping tests over all 45 g: 108 exponentiations, powering mults=383 (all recovered exact orders match).
+  Large-prime-field example p=1000003: M=1000002=((2, 1), (3, 1), (166667, 1)); trial-division factorization of M requires 204 divisor tests; exact order of primitive root g=2 needs 3 exponentially sized pow tests (powering mults=56).
+  Canonical recursive quotient-coset solves over all field member pairs (prime-by-prime peeling):
+    recursive_full_log_recoveries=469
+    recursive_component_calls=1354
+    recursive_component_base_order_checks=1354
+    recursive_component_membership_checks=1354
+    recursive_component_membership_pows=1354
+    recursive_component_power_raise_pows=2708
+    recursive_next_base_pows=1354
+    recursive_target_update_pows=786
+    recursive_final_verify_pows=469
+    recursive_projector_i_tests=3530
+    recursive_geom_terms=10366
+    recursive_pow_mults_overhead=19432
+  Note: each recursive component also does one ring-geometric sum of length p per i-test
+  (geom_terms = sum p^2 per call); component projector costs dominate all polynomial overheads.
+  Ordinary PH/Pollard comparison on toy/large-prime orders (operation-count estimates):
+    r | formal q,m=1 | factor digits,pmax | PH-BSGS mults | Pollard sqrt(r) | full-eval leading X | leaf max X | full #aux-primes est(log2) | leaf sum #aux-primes est(log2)
+      6 |   7 | 2,3 | 14 | 2.45 | 2.181 | 1.414 | 6.22 | 5.87
+      8 |  17 | 3,2 | 18 | 2.83 | 2.181 | 1.000 | 6.95 | 6.94
+     12 |  13 | 3,3 | 20 | 3.46 | 2.828 | 1.414 | 7.31 | 6.79
+     24 |  25 | 4,3 | 26 | 4.90 | 3.407 | 1.414 | 7.31 | 7.48
+     36 |  73 | 4,3 | 28 | 6.00 | 3.938 | 1.414 | 7.53 | 8.07
+    202 | 607 | 2,101 | 42 | 14.21 | 4.899 | 4.433 | 9.56 | 9.88
+    303 | 607 | 2,101 | 44 | 17.41 | 5.341 | 4.433 | 9.39 | 9.92
+    404 | 809 | 3,101 | 48 | 20.10 | 5.341 | 4.433 | 9.39 | 10.00
+    101 | 607 | 1,101 | 36 | 10.05 | 4.433 | 4.433 | 9.75 | 9.75
+  PH-BSGS estimate = sum_{p^e||r} e*(2 ceil_sqrt(p) + 2 ceil_log2(p)) group mults per digit
+  (plus O(log r) setup/CRT/verification); Pollard rho expected O(sqrt(r)) group ops, O(1) memory.
+
+[Section 7] Stopping-rule verdict
+  - Quotient-coset identity: Q_{r1}(i; g^{r2}, h^{r2}) = (1/r1) sum_{j<r1} (g^i h^{-1})^{j r2}
+    is exactly the indicator of i == log_g(h) mod r1 for every divisor split r=r1*r2,
+    including noncoprime/repeated-prime-power splits; target update h <- h g^{-x1}, base <- g^{r1}.
+  - Recursive prime peeling is exactly Pohlig-Hellman digit lifting where each prime-order
+    component DLP is solved by the restricted-order Hexagon projector evaluator.
+  - Total cost = sum_j T_eval(r_j) + polynomial overhead (factorization, certification,
+    membership, power raisings, target updates, CRT, final verification); this is identical
+    to PH-with-restricted-evaluator on the same leaves. No independent algorithmic gain remains.
+  - Versus full-order evaluation, the leading X coefficient drops from X(r) to max_j X(r_j)
+    (bounds sqrt(delta_max) X(r)); this is the standard PH component decomposition, not a new
+    analytic projector advantage. Versus ordinary PH with BSGS/Pollard, the evaluator components
+    are far more expensive at toy/practical sizes and only help asymptotically for huge prime
+    components under trusted factorization/order; no O(n^(1/3))/ECDLP claim is made.
+  - VERDICT: STOP as an independent algorithmic improvement; retain the quotient-coset
+    identity as the PH-decomposition theorem for the restricted analytic projector.
+
+=== EXACT TEST COUNT SUMMARY ===
+  total recorded checks (sum of counters)=1009321, unexpected failures=0
+
+=== RUNTIME ===
+Total elapsed: 1.292 s

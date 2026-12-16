@@ -1,0 +1,194 @@
+C11-11 bounded multi-atom moment reconstruction: finite exact toy diagnostics
+Deterministic stdlib-only script. No theta/Gaussian evaluator, no ECDLP or
+O(n^(1/3)) claim. Finite algebra/finite-net checks only.
+
+==============================================================================
+1. EXACT FIELD ALGEBRA: HANKEL / BERLEKAMP-MASSEY DEGENERACY CONTROLS
+==============================================================================
+
+-- 1.1 Generic distinct nonzero weights, t=1..5 (synthetic algebra)
+  t=1..5: det H_t formula and Hankel/BM reconstruction exact on 5 cases.
+
+-- 1.2 Cancelling zeroth moment M0=0 (t=2 synthetic)
+  M=[0,2,0,2]: M0=0, H2 det=97 (=-4 mod 101), P=[100, 0, 1] recovered.
+  A naive formula dividing by M0 fails; Hankel/BM do not divide by M0.
+
+-- 1.3 Zero-root atom: c0=0, BM trailing coefficient C_L=0
+  M=[2, 2, 4, 8]: H2 det=4, P=[0, 99, 1] (constant term 0),
+  BM L=2 C=[1, 99, 0] (C_L=0 retained), weights=[1, 1].
+
+-- 1.4 Zero weights and extraneous roots
+  True support 1 (root 2, weight 3), assumed t=2: H2 det=0; BM L=1 root=2 weight=3.
+  Nonminimal P=(X-2)(X-5) gives Vandermonde weights [3, 0] -> zero weight detected.
+
+-- 1.5 Repeated roots: confluent moments and p-th-power inseparable factor
+  Confluent M=[1, 9, 45, 88]: BM L=2 P=[9, 95, 1]=(X-3)^2; gcd(P,P') degree 1 -> reject.
+  F_3: P=X^3-1=(X-1)^3, derivative 0, gcd degree 3, root multiplicity 3 (p | mult) -> reject.
+
+-- 1.6 False assumed support size (synthetic and exact controls)
+  True t=2, assumed 1: H1=[13] nonzero, spurious root 48; M2 residual nonzero.
+  True t=2, assumed 3/4: H_t det=0; BM returns L=2, P=[100, 72, 1].
+  M0=0 t=1 on 2 moments: H1=0 singular; BM L=2 > 1 -> reject.
+  Corrupt [0,0,0,1] t=2: H2 singular; BM L=4 > 2 -> reject/fallback.
+
+==============================================================================
+2. GENUINE OMEGA WEIGHTS AND ACTUAL ORDER-SEARCH BALL FIXTURES
+==============================================================================
+
+-- 2.1 Example 3.3 net validation (p=13, order 9)
+  Omega(0)=10, Omega(9)=4, Omega(18)=12;
+  Omega(1..8)=0; terms at i=1 are [12, 9, 5], sum 0 mod 13.
+
+-- 2.2 Main curve p=101, E: y^2=x^3+x+1, P=(0,1), order r=21
+  Verified order r=21, chain [0,1,4,21] (odd differences [1,3,17]).
+  Sample Omega(non-solutions)=[0, 0, 0, 0, 0, 0, 0];
+  Sample Omega(i*21, i=1,2,6,11,200,205)=[54, 26, 8, 25, 42, 5].
+
+  Genuine p=101 ball fixtures (all multiplicities m_i=1, weights pairwise distinct):
+  F1_singleton: C=125, k=3, J=1, |ball|=7, max|val|=25
+    u=126(i=6,m=1,Omega=8,a=8); M[0..1]=[8, 99]
+  F2_t2: C=125, k=3, J=2, |ball|=19, max|val|=36
+    u=105(i=5,m=1,Omega=5,a=5), u=126(i=6,m=1,Omega=8,a=8); M[0..3]=[13, 18, 30, 80]
+  F3_t3: C=125, k=3, J=6, |ball|=81, max|val|=62
+    u=105(i=5,m=1,Omega=5,a=5), u=126(i=6,m=1,Omega=8,a=8), u=147(i=7,m=1,Omega=56,a=56); M[0..5]=[69, 69, 53, 27, 13, 17]
+  F4_t4: C=250, k=3, J=6, |ball|=81, max|val|=62
+    u=231(i=11,m=1,Omega=25,a=25), u=252(i=12,m=1,Omega=27,a=27), u=273(i=13,m=1,Omega=19,a=19), u=294(i=14,m=1,Omega=44,a=44); M[0..7]=[14, 99, 8, 94, 13, 60, 3, 10]
+  F_M0_t3: C=4250, k=3, J=5, |ball|=57, max|val|=57
+    u=4200(i=200,m=1,Omega=42,a=42), u=4221(i=201,m=1,Omega=54,a=54), u=4305(i=205,m=1,Omega=5,a=5); M[0..5]=[0, 43, 82, 27, 9, 23]
+    M0 = sum a_i = 0 mod 101 (genuine-ball cancelling zeroth moment).
+
+-- 2.3 C10-1 extended fixture p=1009, r=517, C=625, k=4, J=16
+  C=625,k=4,J=16: |ball|=1281, solutions u=517 (m=3,Omega=396,a=179),
+    u=1034 (m=1,Omega=935,a=935); nonzero vectors=4; M=[105, 892, 133, 181].
+
+-- 2.4 Coincident residues mod p: genuine ball on Example 3.3 (p=13, r=9)
+  C=375,k=4,J=3: |ball|=65; 8 solution integers:
+    [(225, 4), (270, 10), (351, 10), (369, 12), (396, 12), (405, 10), (495, 4), (504, 12)]
+  Coincident mod 13: u=270 and u=504 both ==10 mod 13 (weights 10+12=22==9 mod 13).
+  Field residues of all 8 integers: [0, 1, 2, 4, 5, 6, 10] (7 distinct).
+
+-- 2.5 Multiplicity divisible by characteristic p: F_81 ball (p=3, r=91)
+  F_81: E: y^2=x^3+x+alpha^2, P=(0,alpha) order 91, chain [0,91].
+  Omega(91)=46 != 0 in F_81; B=5,k=2,J=29,C=86 has m=3 reps of t=5.
+  |ball|=97, ball sum = 3*46 = 0 in F_81; sphere J=1 sum = 46 != 0.
+  All moments M_j = u^j * 3*Omega(91) vanish in F_81; visible support is empty.
+
+==============================================================================
+3. MULTI-ATOM RECONSTRUCTION ON GENUINE BALL MOMENTS
+==============================================================================
+
+-- 3.1 Exact reconstruction, lifting and point verification per fixture
+  F2_t2 (p=101, T_int=2, T_field=2):
+    H_t at t=2: det=66, status=unique; at t=2: det=66
+    BM L=2, P_asc=[100, 72, 1], roots=[4, 25]
+    weights=[5, 8] (aggregate)
+    lift interval=[89,161]: candidates=2, verified=2 -> [105, 126]
+  F3_t3 (p=101, T_int=3, T_field=3):
+    H_t at t=3: det=7, status=unique; at t=3: det=7
+    BM L=3, P_asc=[46, 20, 26, 1], roots=[4, 25, 46]
+    weights=[5, 8, 56] (aggregate)
+    lift interval=[63,187]: candidates=3, verified=3 -> [105, 126, 147]
+  F4_t4 (p=101, T_int=4, T_field=4):
+    H_t at t=4: det=71, status=unique; at t=4: det=71
+    BM L=4, P_asc=[24, 72, 53, 61, 1], roots=[29, 50, 71, 92]
+    weights=[25, 27, 19, 44] (aggregate)
+    lift interval=[188,312]: candidates=5, verified=4 -> [231, 252, 273, 294]
+  F_M0_t3 (p=101, T_int=3, T_field=3):
+    H_t at t=3: det=34, status=unique; at t=3: det=34
+    BM L=3, P_asc=[85, 44, 0, 1], roots=[59, 63, 80]
+    weights=[42, 5, 54] (aggregate)
+    lift interval=[4193,4307]: candidates=5, verified=3 -> [4200, 4221, 4305]
+  F1009_C10_1_t2 (p=1009, T_int=2, T_field=2):
+    H_t at t=2: det=276, status=unique; at t=2: det=276
+    BM L=2, P_asc=[817, 467, 1], roots=[25, 517]
+    weights=[935, 179] (aggregate)
+    lift interval=[115,1135]: candidates=2, verified=2 -> [517, 1034]
+  F13_coincident (p=13, T_int=8, T_field=7):
+    H_t at t=8: det=0, status=singular; at t=7: det=12
+    BM L=7, P_asc=[0, 8, 10, 3, 4, 2, 11, 1], roots=[0, 1, 2, 4, 5, 6, 10]
+    weights=[10, 4, 10, 4, 12, 12, 9] (aggregate)
+    lift interval=[155,595]: candidates=238, verified=8 -> [225, 270, 351, 369, 396, 405, 495, 504]
+  M0-cancelling genuine ball F_M0_t3: M0=0 yet H3 det=34 != 0; all 3 atoms reconstructed and verified.
+  F13 coincident root 10: 34 lifted candidates in interval, verified [270, 504]; total verified 8.
+
+-- 3.2 Relative to C10-1 weighted-average extraction
+  F2_t2: F=M0=13, G=M1=18, G/F=48; equals a solution residue? False
+  F3_t3: F=M0=69, G=M1=69, G/F=1; equals a solution residue? False
+  F4_t4: F=M0=14, G=M1=99, G/F=72; equals a solution residue? False
+  F_M0_t3: F=M0=0, G=M1=43; C10-1 G/F is UNDEFINED (0 not invertible).
+  F1009_C10_1_t2: F=M0=105, G=M1=892, G/F=316; equals a solution residue? False
+  F13_coincident: F=M0=9, G=M1=2, G/F=6; equals a solution residue? True
+
+-- 3.3 False assumed support sizes on genuine fixtures
+  F2 t=2, guess 1: fixed det=13 (spurious degree-1), reason=lifted_candidates_failed_point_or_membership, verified=[]; reject/escalate.
+  F2 t=2, guess 3: fixed det=0 singular, BM L=2, verified=[105, 126] -> accepted with L<t_guess.
+  F3 t=3, guess 1: fixed det=69, BM L=1, reason=lifted_candidates_failed_point_or_membership, verified=[]; reject/escalate.
+  F3 t=3, guess 2: fixed det=7, BM L=2, reason=lifted_candidates_failed_point_or_membership, verified=[]; reject/escalate.
+  F3 t=3, guess 4: fixed det=0 singular, BM L=3, verified=[105, 126, 147] -> accepted with L<t_guess.
+  F4 t=4, guess 2: fixed det=7, BM L=2, reason=non_split_or_wrong_root_count, verified=[]; reject/escalate.
+  F4 t=4, guess 3: fixed det=26, BM L=3, reason=non_split_or_wrong_root_count, verified=[]; reject/escalate.
+  F4 t=4, guess 5: fixed det=0 singular, BM L=4, verified=[231, 252, 273, 294] -> accepted with L<t_guess.
+  F13 integer t=8, guess 8: fixed det=0 (0); BM L=7, lift verified 8 integers -> [225, 270, 351, 369, 396, 405, 495, 504].
+
+-- 3.4 Zero-moment, invisible-atom and fallback controls
+  Empty/no-solution ball: M=[0, 0, 0, 0], BM L=0 -> no visible atoms.
+  Corrupt moments [0,0,0,1]: BM L=4 > t=2 -> reject/fallback.
+  u=105: point_ok=True, order_multiple=True, represented=False -> rejected by ball-membership check.
+  u=126: represented=True, verified=True.
+  u=125 (represented center, non-solution): point_ok=False, order_multiple=False -> rejected by point check.
+  F_81 p|m ball produces the same all-zero moment signature as no solution:
+    moments alone cannot distinguish; fallback to sphere/prefix works (sphere sum=46).
+
+-- 3.5 Discovery protocols and evaluator-call ledger (toy moment counts)
+  F2_t2 (T=2):
+    certified t: calls=4 (1 unweighted + 3 weighted), L=2, verified=[105, 126]
+    linear guesses: attempts=[(1, 1, 'lifted_candidates_failed_point_or_membership', 0), (2, 2, 'accepted', 2)], calls=5 (unw=1, w=4), chosen_guess=2
+    doubling guesses: guesses=[1, 2], attempts=[(1, 1, 'lifted_candidates_failed_point_or_membership', 0), (2, 2, 'accepted', 2)], calls=5 (unw=1, w=4), chosen_guess=2
+  F3_t3 (T=3):
+    certified t: calls=6 (1 unweighted + 5 weighted), L=3, verified=[105, 126, 147]
+    linear guesses: attempts=[(1, 1, 'lifted_candidates_failed_point_or_membership', 0), (2, 2, 'lifted_candidates_failed_point_or_membership', 0), (3, 3, 'accepted', 3)], calls=7 (unw=1, w=6), chosen_guess=3
+    doubling guesses: guesses=[1, 2, 4], attempts=[(1, 1, 'lifted_candidates_failed_point_or_membership', 0), (2, 2, 'lifted_candidates_failed_point_or_membership', 0), (4, 3, 'accepted', 3)], calls=9 (unw=1, w=8), chosen_guess=4
+  F4_t4 (T=4):
+    certified t: calls=8 (1 unweighted + 7 weighted), L=4, verified=[231, 252, 273, 294]
+    linear guesses: attempts=[(1, 1, 'lifted_candidates_failed_point_or_membership', 0), (2, 2, 'non_split_or_wrong_root_count', 0), (3, 3, 'non_split_or_wrong_root_count', 0), (4, 4, 'accepted', 4)], calls=9 (unw=1, w=8), chosen_guess=4
+    doubling guesses: guesses=[1, 2, 4], attempts=[(1, 1, 'lifted_candidates_failed_point_or_membership', 0), (2, 2, 'non_split_or_wrong_root_count', 0), (4, 4, 'accepted', 4)], calls=9 (unw=1, w=8), chosen_guess=4
+  F1009_C10_1_t2 (T=2):
+    certified t: calls=4 (1 unweighted + 3 weighted), L=2, verified=[517, 1034]
+    linear guesses: attempts=[(1, 1, 'lifted_candidates_failed_point_or_membership', 0), (2, 2, 'accepted', 2)], calls=5 (unw=1, w=4), chosen_guess=2
+    doubling guesses: guesses=[1, 2], attempts=[(1, 1, 'lifted_candidates_failed_point_or_membership', 0), (2, 2, 'accepted', 2)], calls=5 (unw=1, w=4), chosen_guess=2
+
+==============================================================================
+4. TOY QUERY/COST COMPARISONS AND CANDIDATE COUNTS
+==============================================================================
+
+-- 4.1 Multi-atom vs weighted average vs singleton subdivision (toy counts)
+  multi calls = 2*T_field total evaluator calls (M0 unweighted + 2*T_field-1 weighted);
+  prefix bound = k*(2*floor(sqrt(J))+1); oracle isolated = 2*T_int calls.
+  Fixture            T/Tf  |ball| multi calls  prefix bound  J+1 sphere scan  oracle isolated(2T)  avg calls
+  F2_t2               2/2      19           4             9                3                    4          2
+  F3_t3               3/3      81           6            15                7                    6          2
+  F4_t4               4/4      81           8            15                7                    8          2
+  F_M0_t3             3/3      57           6            15                6                    6          2
+  F1009_C10_1_t2      2/2    1281           4            36               17                    4          2
+  F13_coincident      8/7      65          14            12                4                   16          2
+
+  Lifting candidate counts (interval width vs p):
+  F2_t2              : interval=[89,161] width=73, p=101, roots=2, candidates=2, verified=2, rejected=0
+  F3_t3              : interval=[63,187] width=125, p=101, roots=3, candidates=3, verified=3, rejected=0
+  F4_t4              : interval=[188,312] width=125, p=101, roots=4, candidates=5, verified=4, rejected=1
+  F_M0_t3            : interval=[4193,4307] width=115, p=101, roots=3, candidates=5, verified=3, rejected=2
+  F1009_C10_1_t2     : interval=[115,1135] width=1021, p=1009, roots=2, candidates=2, verified=2, rejected=0
+  F13_coincident     : interval=[155,595] width=441, p=13, roots=7, candidates=238, verified=8, rejected=230
+
+-- 4.2 Summary of exact algebra/toy pass counts
+  Tracked assertions passed: 243
+  check() calls: run=243, pass=243, fail=0
+  Fixtures: F1 singleton, F2/F3/F4 t=2/3/4, F_M0 t=3 M0=0,
+            F1009 C10-1 t=2 m=(3,1), F13 coincident t=8(integer)/7(field),
+            F81 p|m invisible atom.
+  Degeneracy/negative controls: M0=0, root 0/c_L=0, zero weight/extraneous root,
+            repeated/confluent root, p-th-power inseparable factor, false t
+            too small/large, non-split/corrupt moments, membership/point rejects,
+            zero-moment fallback, discovery ledgers.
+  Finite field-algebra/finite-net toy only; no theta/Gaussian evaluator, no ECDLP claim.
+Deterministic total runtime: 0.402 s

@@ -1,0 +1,865 @@
+====================================================================================================
+INTEGER AUGMENTATION USING SHORT KERNEL MOVES (GRAVER MOVES): EXACT TINY STUDY
+Priority 6 of CODEX_NEXT_IDEAS_6.md; deterministic exact integer arithmetic; no O(n^(1/3))/ECDLP claim.
+Command: python integer_augmentation_toy.py   (seed=20261216; Python 3.13.14)
+====================================================================================================
+
+[S] SELF-TESTS: exact best-step optimizer verified against brute force on 300 tiny random boxes (0 mismatches).
+
+[0] FIXTURE OVERVIEW (exact matrix sizes, planted/forward fibres, bounded solutions)
+  name            category                         m    N   rank ker_rank  #solutions  #fibre_table  notes
+  ADD1            ripple-carry addition             1    4     1        3           2             4  1-bit a+b=s+2*c column equations; all vars binary
+  ADD1_UNSAT      unsat arithmetic pin              1    4     1        3           0           164  1-bit adder pins a=b=s=1,c=0; V*=1 computed over [-3,3]^4 fibre
+  ADD2            ripple-carry addition             2    8     2        6           4            16  2-bit a+b=s+2*c column equations; all vars binary
+  ADD3            ripple-carry addition             3   12     3        9           4            64  3-bit a+b=s+2*c column equations; all vars binary
+  GATE_EQ         gate equality encoding            1    4     1        3           3             4  half-adder a+b=x+2p, p=(a AND b) pinned 0; 4 vars binary
+  GATE_INEQ       gate inequality+slack encoding    3    6     3        3           3             4  AND via p-a+s1=0, p-b+s2=0, a+b-p+s3=1; six binary vars
+  CMUL_k2         constant modular multiplication   1    4     1        3           1             4  3*x mod 5, x 2-bit, q in [0,1], r in [0,4], r pinned 1; 4 vars, 1 row
+  CMUL_k3         constant modular multiplication   1    5     1        4           2             8  3*x mod 5, x 3-bit, q in [0,4], r in [0,4], r pinned 1; 5 vars, 1 row
+  CMUL_k4         constant modular multiplication   1    6     1        5           3            16  3*x mod 5, x 4-bit, q in [0,9], r in [0,4], r pinned 1; 6 vars, 1 row
+  CMUL_k5         constant modular multiplication   1    7     1        6           6            32  3*x mod 5, x 5-bit, q in [0,18], r in [0,4], r pinned 1; 7 vars, 1 row
+  MUL2            short multiplication              8   19     8       11           2            16  2-bit x 2-bit -> 4-bit product, 4 AND/XOR gate eqs + 4 column carry eqs; 19 binary vars
+  MULRED2         multiplication + reduction        5   14     5        9           3            16  2-bit x 2-bit mod 5, 4 gate eqs + 1 weighted reduction eq; r pinned 1; 14 vars
+  SCALAR_b2_n3    tiny scalar circuit               2    6     2        4           2             4  Z_3 double-and-add, gen=1, 2 scalar bits; q in [0,1]; 6 vars
+  SCALAR_b3_n7    tiny scalar circuit               3    9     3        6           1             8  Z_7 double-and-add, gen=1, 3 scalar bits; q in [0,1]; 9 vars
+  SCALAR_b3_n7_g5 tiny scalar circuit               3    9     3        6           1             8  Z_7 double-and-add, gen=5, 3 scalar bits; q in [0,2]; 9 vars
+  SCALAR_b4_n11   tiny scalar circuit               4   12     4        8           2            16  Z_11 double-and-add, gen=1, 4 scalar bits; q in [0,1]; 12 vars
+  NET4            network-flow positive control     4    8     3        5          69            69  4 nodes, 8 arcs incidence matrix; planted feasible flow [1, 1, 0, 1, 0, 1, 1, 0]; capacities [2, 2, 2, 2, 2, 2, 2, 2]
+  NET5            network-flow positive control     5    9     4        5          70            70  5 nodes, 9 arcs incidence matrix; planted feasible flow [1, 1, 1, 0, 1, 1, 0, 0, 0]; capacities [2, 2, 2, 2, 2, 2, 2, 2, 2]
+  RAND_M2_N6      random matrix negative control    2    6     2        4           5             5  seeded seed=20261216, entries [-2, -1, 0, 1, 2], bounds [0,2]^N, planted [2, 0, 1, 2, 1, 2]
+  RAND_M3_N6      random matrix negative control    3    6     3        3           6             6  seeded seed=20261217, entries [-1, 0, 1], bounds [0,2]^N, planted [1, 2, 0, 2, 2, 0]
+  RAND_CIRC       random arithmetic-row circuit control  3    8     3        5          25            25  seeded seed=20261218, 3 random rows with coefficients a shuffle of (1,1,-1,-2), N=8, bounds [0,2]
+
+====================================================================================================
+[1] EXACT BOUNDED-l1 GRAVER ENUMERATION PER FIXTURE
+  Enumerates all integer g with 0<||g||_1<=L and keeps conformally minimal ones.
+  'orbits' = oriented moves / 2 (+/- pairs). maxcoef is max |g_i| in enumerated moves.
+====================================================================================================
+
+  ADD1: A 1x4, rank=1, kernel_rank=3, Delta=2  [COMPLETE (certified; m=1 Delta=2 universal bound 2*Delta+1=5)]
+    candidates(l1<=5)=680  kernel_vectors_found=54  moves_oriented=18  orbits=9
+    support: min=2 max=3  max|coef|=2  l1: min=2 max=3
+    oriented support histogram: {2: 12, 3: 6}
+    oriented l1 histogram:      {2: 6, 3: 12}
+
+  ADD1_UNSAT: A 1x4, rank=1, kernel_rank=3, Delta=2  [COMPLETE (certified; m=1 Delta=2 universal bound 2*Delta+1=5)]
+    candidates(l1<=5)=680  kernel_vectors_found=54  moves_oriented=18  orbits=9
+    support: min=2 max=3  max|coef|=2  l1: min=2 max=3
+    oriented support histogram: {2: 12, 3: 6}
+    oriented l1 histogram:      {2: 6, 3: 12}
+
+  ADD2: A 2x8, rank=2, kernel_rank=6, Delta=2  [PARTIAL (l1<=8; universal bound 81)]
+    candidates(l1<=8)=265728  kernel_vectors_found=2724  moves_oriented=126  orbits=63
+    support: min=2 max=5  max|coef|=4  l1: min=2 max=7
+    oriented support histogram: {2: 18, 3: 30, 4: 54, 5: 24}
+    oriented l1 histogram:      {2: 12, 3: 12, 4: 36, 5: 36, 7: 30}
+
+  ADD3: A 3x12, rank=3, kernel_rank=9, Delta=2  [PARTIAL (l1<=6; universal bound 2197)]
+    candidates(l1<=6)=369304  kernel_vectors_found=2082  moves_oriented=246  orbits=123
+    support: min=2 max=6  max|coef|=2  l1: min=2 max=6
+    oriented support histogram: {2: 24, 3: 42, 4: 54, 5: 72, 6: 54}
+    oriented l1 histogram:      {2: 18, 3: 12, 4: 72, 5: 36, 6: 108}
+
+  GATE_EQ: A 1x4, rank=1, kernel_rank=3, Delta=2  [COMPLETE (certified; m=1 Delta=2 universal bound 2*Delta+1=5)]
+    candidates(l1<=5)=680  kernel_vectors_found=54  moves_oriented=18  orbits=9
+    support: min=2 max=3  max|coef|=2  l1: min=2 max=3
+    oriented support histogram: {2: 12, 3: 6}
+    oriented l1 histogram:      {2: 6, 3: 12}
+
+  GATE_INEQ: A 3x6, rank=3, kernel_rank=3, Delta=1  [PARTIAL (l1<=10; universal bound 343)]
+    candidates(l1<=10)=134244  kernel_vectors_found=144  moves_oriented=14  orbits=7
+    support: min=3 max=4  max|coef|=1  l1: min=3 max=4
+    oriented support histogram: {3: 8, 4: 6}
+    oriented l1 histogram:      {3: 8, 4: 6}
+
+  CMUL_k2: A 1x4, rank=1, kernel_rank=3, Delta=6  [COMPLETE (certified; m=1 Delta=6 universal bound 2*Delta+1=13)]
+    candidates(l1<=13)=22568  kernel_vectors_found=258  moves_oriented=42  orbits=21
+    support: min=2 max=4  max|coef|=6  l1: min=3 max=11
+    oriented support histogram: {2: 12, 3: 24, 4: 6}
+    oriented l1 histogram:      {3: 4, 4: 6, 5: 6, 6: 8, 7: 8, 8: 4, 9: 2, 10: 2, 11: 2}
+
+  CMUL_k3: A 1x5, rank=1, kernel_rank=4, Delta=12  [COMPLETE (certified; m=1 Delta=12 universal bound 2*Delta+1=25)]
+    candidates(l1<=25)=2908410  kernel_vectors_found=13030  moves_oriented=114  orbits=57
+    support: min=2 max=5  max|coef|=12  l1: min=3 max=17
+    oriented support histogram: {2: 20, 3: 58, 4: 32, 5: 4}
+    oriented l1 histogram:      {3: 6, 4: 10, 5: 16, 6: 16, 7: 18, 8: 16, 9: 12, 10: 6, 11: 8, 13: 2, 14: 2, 17: 2}
+
+  CMUL_k4: A 1x6, rank=1, kernel_rank=5, Delta=24  [PARTIAL (l1<=9; universal bound 49)]
+    candidates(l1<=9)=75516  kernel_vectors_found=582  moves_oriented=208  orbits=104
+    support: min=2 max=6  max|coef|=8  l1: min=3 max=9
+    oriented support histogram: {2: 20, 3: 64, 4: 78, 5: 42, 6: 4}
+    oriented l1 histogram:      {3: 8, 4: 12, 5: 22, 6: 32, 7: 42, 8: 46, 9: 46}
+
+  CMUL_k5: A 1x7, rank=1, kernel_rank=6, Delta=48  [PARTIAL (l1<=9; universal bound 97)]
+    candidates(l1<=9)=224142  kernel_vectors_found=1022  moves_oriented=352  orbits=176
+    support: min=2 max=7  max|coef|=8  l1: min=3 max=9
+    oriented support histogram: {2: 26, 3: 76, 4: 112, 5: 92, 6: 42, 7: 4}
+    oriented l1 histogram:      {3: 10, 4: 14, 5: 26, 6: 40, 7: 64, 8: 88, 9: 110}
+
+  MUL2: A 8x19, rank=8, kernel_rank=11, Delta=2  [PARTIAL (l1<=6; universal bound ~10^12)]
+    candidates(l1<=6)=5064792  kernel_vectors_found=158  moves_oriented=134  orbits=67
+    support: min=3 max=6  max|coef|=2  l1: min=3 max=6
+    oriented support histogram: {3: 22, 4: 38, 5: 44, 6: 30}
+    oriented l1 histogram:      {3: 8, 4: 24, 5: 24, 6: 78}
+
+  MULRED2: A 5x14, rank=5, kernel_rank=9, Delta=5  [PARTIAL (l1<=7; universal bound 345025251)]
+    candidates(l1<=7)=3800304  kernel_vectors_found=244  moves_oriented=168  orbits=84
+    support: min=2 max=7  max|coef|=5  l1: min=3 max=7
+    oriented support histogram: {2: 2, 3: 16, 4: 38, 5: 38, 6: 48, 7: 26}
+    oriented l1 histogram:      {3: 8, 4: 12, 5: 18, 6: 40, 7: 90}
+
+  SCALAR_b2_n3: A 2x6, rank=2, kernel_rank=4, Delta=3  [PARTIAL (l1<=8; universal bound 169)]
+    candidates(l1<=8)=40080  kernel_vectors_found=206  moves_oriented=68  orbits=34
+    support: min=2 max=6  max|coef|=4  l1: min=2 max=8
+    oriented support histogram: {2: 8, 3: 12, 4: 22, 5: 24, 6: 2}
+    oriented l1 histogram:      {2: 2, 4: 20, 6: 20, 8: 26}
+
+  SCALAR_b3_n7: A 3x9, rank=3, kernel_rank=6, Delta=7  [PARTIAL (l1<=8; universal bound 79507)]
+    candidates(l1<=8)=598416  kernel_vectors_found=132  moves_oriented=88  orbits=44
+    support: min=2 max=6  max|coef|=7  l1: min=2 max=8
+    oriented support histogram: {2: 10, 3: 18, 4: 24, 5: 26, 6: 10}
+    oriented l1 histogram:      {2: 2, 4: 8, 6: 6, 8: 72}
+
+  SCALAR_b3_n7_g5: A 3x9, rank=3, kernel_rank=6, Delta=7  [PARTIAL (l1<=8; universal bound 79507)]
+    candidates(l1<=8)=598416  kernel_vectors_found=46  moves_oriented=44  orbits=22
+    support: min=2 max=7  max|coef|=7  l1: min=4 max=8
+    oriented support histogram: {2: 4, 3: 12, 4: 4, 5: 16, 6: 6, 7: 2}
+    oriented l1 histogram:      {4: 2, 6: 8, 8: 34}
+
+  SCALAR_b4_n11: A 4x12, rank=4, kernel_rank=8, Delta=11  [PARTIAL (l1<=8; universal bound 62742241)]
+    candidates(l1<=8)=4673344  kernel_vectors_found=110  moves_oriented=38  orbits=19
+    support: min=2 max=8  max|coef|=4  l1: min=2 max=8
+    oriented support histogram: {2: 2, 3: 8, 4: 8, 5: 12, 6: 2, 7: 4, 8: 2}
+    oriented l1 histogram:      {2: 2, 4: 10, 6: 8, 8: 18}
+
+  NET4: A 4x8, rank=3, kernel_rank=5, Delta=1  [COMPLETE (certified; TU/simple-cycle basis l1<=4 nodes)]
+    candidates(l1<=5)=13072  kernel_vectors_found=94  moves_oriented=38  orbits=19
+    support: min=2 max=4  max|coef|=1  l1: min=2 max=4
+    oriented support histogram: {2: 4, 3: 18, 4: 16}
+    oriented l1 histogram:      {2: 4, 3: 18, 4: 16}
+
+  NET5: A 5x9, rank=4, kernel_rank=5, Delta=1  [COMPLETE (certified; TU/simple-cycle basis l1<=5 nodes)]
+    candidates(l1<=5)=22362  kernel_vectors_found=44  moves_oriented=44  orbits=22
+    support: min=3 max=5  max|coef|=1  l1: min=3 max=5
+    oriented support histogram: {3: 14, 4: 18, 5: 12}
+    oriented l1 histogram:      {3: 14, 4: 18, 5: 12}
+
+  RAND_M2_N6: A 2x6, rank=2, kernel_rank=4, Delta=2  [PARTIAL (l1<=6; universal bound 81)]
+    candidates(l1<=6)=8988  kernel_vectors_found=52  moves_oriented=44  orbits=22
+    support: min=2 max=5  max|coef|=3  l1: min=3 max=6
+    oriented support histogram: {2: 2, 3: 12, 4: 20, 5: 10}
+    oriented l1 histogram:      {3: 4, 4: 6, 5: 18, 6: 16}
+
+  RAND_M3_N6: A 3x6, rank=3, kernel_rank=3, Delta=1  [PARTIAL (l1<=6; universal bound 343)]
+    candidates(l1<=6)=8988  kernel_vectors_found=32  moves_oriented=22  orbits=11
+    support: min=2 max=5  max|coef|=2  l1: min=2 max=6
+    oriented support histogram: {2: 2, 3: 2, 4: 12, 5: 6}
+    oriented l1 histogram:      {2: 2, 3: 2, 5: 6, 6: 12}
+
+  RAND_CIRC: A 3x8, rank=3, kernel_rank=5, Delta=2  [PARTIAL (l1<=6; universal bound 2197)]
+    candidates(l1<=6)=40080  kernel_vectors_found=94  moves_oriented=54  orbits=27
+    support: min=2 max=6  max|coef|=2  l1: min=2 max=6
+    oriented support histogram: {2: 4, 3: 6, 4: 26, 5: 16, 6: 2}
+    oriented l1 histogram:      {2: 2, 3: 6, 4: 10, 5: 22, 6: 14}
+
+  Verified: every enumerated move (1898 oriented entries) satisfies A g=0 and appears in +/- pairs.
+
+====================================================================================================
+[2] CERTIFIED LARGE-COEFFICIENT GRAVER ELEMENTS IN CONSTANT MODULAR MULTIPLICATION
+  Matrix row: 3*x_0 + 6*x_1 + ... + 3*2^{k-1}*x_{k-1} - 5 q - r = 0.
+  For every k>=1, g has x_{k-1}=1, r=3*2^{k-1} (all other coords 0):
+  A g = 3*2^{k-1} - 3*2^{k-1} = 0.  It is conformally minimal: any kernel
+  vector supported on {x_{k-1}, r} must satisfy g_r = 3*2^{k-1} g_x, and a
+  singleton support is impossible.  So max|coef| >= 3*2^{k-1} and l1 >= 3*2^{k-1}+1.
+  These elements lie outside the common l1<=6 scaling cutoff for k>=3 and outside the
+  per-fixture partial cutoffs (L=9) for k=4,5; only k=2,3 are certified complete here.
+  k   support  max|coef| = l1-1   exact l1   inside l1 cutoff?
+  2      2              6                      7          yes
+  3      2             12                     13          yes
+  4      2             24                     25          NO (beyond cutoff)
+  5      2             48                     49          NO (beyond cutoff)
+
+====================================================================================================
+[3] AUGMENTATION FROM INFEASIBLE FIBRE STARTS, BOUNDED-SUPPORT CONNECTIVITY, LOCAL MINIMA
+  V(z)=sum dist(z_i,[l_i,u_i]); target_global=V* (0 for satisfiable pins, 1 for ADD1_UNSAT).
+  Cutoffs s are support limits; 'full(enumerated)' = all enumerated moves with l1<=L.
+  For PARTIAL fixtures 'stuck' means no improving move IN THE ENUMERATED SET (cutoff-limited);
+  the full Graver basis is guaranteed by the separable-convex theorem to have some improving
+  move, possibly with l1>L. For certified COMPLETE fixtures stuck under full moves is impossible.
+  Starts are wrong-target forward points and sampled fibre perturbations of solutions.
+====================================================================================================
+
+  ADD1: moves=18 (l1<=5, certified complete), solutions=2, starts(V>V*)=24, V*=0
+    start V range [1,9], mean 3.71
+    [support<=2] moves=12  starts_success=24/24 stuck=0 steps(avg/max)=1.04/2  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=3)] moves=18  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  ADD1_UNSAT: moves=18 (l1<=5, certified complete), solutions=0, starts(V>V*)=24, V*=1
+    start V range [3,13], mean 7.79
+    [support<=2] moves=12  starts_success=24/24 stuck=0 steps(avg/max)=1.75/3  solutions_components=0 (connected=n/a)  local_minima_verified=0
+    [full_enum(s<=3)] moves=18  starts_success=24/24 stuck=0 steps(avg/max)=1.58/2  solutions_components=0 (connected=n/a)  local_minima_verified=0
+
+  ADD2: moves=126 (l1<=8, PARTIAL), solutions=4, starts(V>V*)=24, V*=0
+    start V range [1,6], mean 2.50
+    [support<=2] moves=18  starts_success=20/24 stuck=4 steps(avg/max)=1.25/3  solutions_components=1 (connected=True)  local_minima_verified=20
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+    [support<=3] moves=48  starts_success=20/24 stuck=4 steps(avg/max)=1.10/2  solutions_components=1 (connected=True)  local_minima_verified=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+    [support<=4] moves=102  starts_success=24/24 stuck=0 steps(avg/max)=1.21/2  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=5)] moves=126  starts_success=24/24 stuck=0 steps(avg/max)=1.08/2  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  ADD3: moves=246 (l1<=6, PARTIAL), solutions=4, starts(V>V*)=24, V*=0
+    start V range [1,4], mean 2.17
+    [support<=2] moves=24  starts_success=7/24 stuck=17 steps(avg/max)=1.57/2  solutions_components=1 (connected=True)  local_minima_verified=17
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+    [support<=3] moves=66  starts_success=12/24 stuck=12 steps(avg/max)=1.83/3  solutions_components=1 (connected=True)  local_minima_verified=10
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+    [support<=4] moves=120  starts_success=19/24 stuck=5 steps(avg/max)=1.89/3  solutions_components=1 (connected=True)  local_minima_verified=2
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+    [full_enum(s<=6)] moves=246  starts_success=24/24 stuck=0 steps(avg/max)=1.71/3  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  GATE_EQ: moves=18 (l1<=5, certified complete), solutions=3, starts(V>V*)=24, V*=0
+    start V range [1,9], mean 3.54
+    [support<=2] moves=12  starts_success=23/24 stuck=1 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=1
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+    [full_enum(s<=3)] moves=18  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  GATE_INEQ: moves=14 (l1<=10, PARTIAL), solutions=3, starts(V>V*)=24, V*=0
+    start V range [1,9], mean 4.96
+    [support<=2] moves=0  starts_success=0/24 stuck=24 steps(avg/max)=-/None  solutions_components=3 (connected=False)  local_minima_verified=37
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=2, escape support=3 l1=3 maxcoef=1 alpha=1
+    [support<=3] moves=8  starts_success=24/24 stuck=0 steps(avg/max)=1.04/2  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=4)] moves=14  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  CMUL_k2: moves=42 (l1<=13, certified complete), solutions=1, starts(V>V*)=24, V*=0
+    start V range [1,12], mean 5.92
+    [support<=2] moves=12  starts_success=12/24 stuck=12 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=9
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=3, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=3
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=3, escape support=3 l1=3 maxcoef=1 alpha=1
+    [support<=3] moves=36  starts_success=24/24 stuck=0 steps(avg/max)=1.04/2  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=4)] moves=42  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  CMUL_k3: moves=114 (l1<=25, certified complete), solutions=2, starts(V>V*)=24, V*=0
+    start V range [1,11], mean 4.38
+    [support<=2] moves=20  starts_success=11/24 stuck=13 steps(avg/max)=1.18/3  solutions_components=2 (connected=False)  local_minima_verified=10
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=4 maxcoef=2 alpha=1 dV=2
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+    [support<=3] moves=78  starts_success=23/24 stuck=1 steps(avg/max)=1.04/2  solutions_components=1 (connected=True)  local_minima_verified=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+    [support<=4] moves=110  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=5)] moves=114  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  CMUL_k4: moves=208 (l1<=9, PARTIAL), solutions=3, starts(V>V*)=24, V*=0
+    start V range [1,8], mean 2.67
+    [support<=2] moves=20  starts_success=9/24 stuck=15 steps(avg/max)=1.22/2  solutions_components=3 (connected=False)  local_minima_verified=16
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=5 maxcoef=3 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=1, escape support=3 l1=5 maxcoef=3 alpha=1
+    [support<=3] moves=84  starts_success=22/24 stuck=2 steps(avg/max)=1.05/2  solutions_components=2 (connected=False)  local_minima_verified=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+      probed local min: V=1, escape support=4 l1=5 maxcoef=2 alpha=1
+    [support<=4] moves=162  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=6)] moves=208  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  CMUL_k5: moves=352 (l1<=9, PARTIAL), solutions=6, starts(V>V*)=24, V*=0
+    start V range [1,3], mean 1.71
+    [support<=2] moves=26  starts_success=4/24 stuck=20 steps(avg/max)=1.25/2  solutions_components=6 (connected=False)  local_minima_verified=19
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=4 maxcoef=2 alpha=1 dV=2
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=5 maxcoef=3 alpha=1 dV=1
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=2, escape support=3 l1=4 maxcoef=2 alpha=1
+    [support<=3] moves=102  starts_success=21/24 stuck=3 steps(avg/max)=1.05/2  solutions_components=4 (connected=False)  local_minima_verified=2
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+      probed local min: V=1, escape support=4 l1=5 maxcoef=2 alpha=1
+      probed local min: V=1, escape support=4 l1=5 maxcoef=2 alpha=1
+    [support<=4] moves=214  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=7)] moves=352  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  MUL2: moves=134 (l1<=6, PARTIAL), solutions=2, starts(V>V*)=24, V*=0
+    start V range [1,8], mean 2.79
+    [support<=2] moves=0  starts_success=0/24 stuck=24 steps(avg/max)=-/None  solutions_components=2 (connected=False)  local_minima_verified=46
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=6 maxcoef=2 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      probed local min: V=2, escape support=5 l1=6 maxcoef=2 alpha=1
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+    [support<=3] moves=22  starts_success=10/24 stuck=14 steps(avg/max)=1.00/1  solutions_components=2 (connected=False)  local_minima_verified=20
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=6 maxcoef=2 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      probed local min: V=2, escape support=5 l1=6 maxcoef=2 alpha=1
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+    [support<=4] moves=60  starts_success=10/24 stuck=14 steps(avg/max)=1.00/1  solutions_components=2 (connected=False)  local_minima_verified=15
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=6 maxcoef=2 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      probed local min: V=2, escape support=5 l1=6 maxcoef=2 alpha=1
+      probed local min: V=2, escape support=5 l1=5 maxcoef=1 alpha=1
+    [full_enum(s<=6)] moves=134  starts_success=23/24 stuck=1 steps(avg/max)=1.48/3  solutions_components=1 (connected=True)  local_minima_verified=1
+      stuck local min: V=2, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=11 l1=11
+      probed local min: V=2, no improving move in enumerated G_L (cutoff-limited)
+
+  MULRED2: moves=168 (l1<=7, PARTIAL), solutions=3, starts(V>V*)=24, V*=0
+    start V range [1,8], mean 2.50
+    [support<=2] moves=2  starts_success=0/24 stuck=24 steps(avg/max)=-/None  solutions_components=3 (connected=False)  local_minima_verified=58
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=7 l1=7 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=6 l1=6 maxcoef=1 alpha=1
+      probed local min: V=1, escape support=7 l1=7 maxcoef=1 alpha=1
+    [support<=3] moves=18  starts_success=14/24 stuck=10 steps(avg/max)=1.36/3  solutions_components=3 (connected=False)  local_minima_verified=18
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=7 l1=7 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=6 l1=6 maxcoef=1 alpha=1
+      probed local min: V=1, escape support=7 l1=7 maxcoef=1 alpha=1
+    [support<=4] moves=56  starts_success=15/24 stuck=9 steps(avg/max)=1.27/2  solutions_components=3 (connected=False)  local_minima_verified=14
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=7 l1=7 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=6 l1=6 maxcoef=1 alpha=1
+      probed local min: V=1, escape support=7 l1=7 maxcoef=1 alpha=1
+    [full_enum(s<=7)] moves=168  starts_success=24/24 stuck=0 steps(avg/max)=1.08/2  solutions_components=2 (connected=False)  local_minima_verified=0
+
+  SCALAR_b2_n3: moves=68 (l1<=8, PARTIAL), solutions=2, starts(V>V*)=24, V*=0
+    start V range [1,12], mean 5.21
+    [support<=2] moves=8  starts_success=22/24 stuck=2 steps(avg/max)=1.05/2  solutions_components=2 (connected=False)  local_minima_verified=7
+      stuck local min: V=3, enumerated-G_L escape support=3 l1=4 maxcoef=2 alpha=1 dV=3
+      stuck local min: V=3, enumerated-G_L escape support=3 l1=6 maxcoef=3 alpha=1 dV=3
+      probed local min: V=3, escape support=3 l1=4 maxcoef=2 alpha=1
+      probed local min: V=3, escape support=3 l1=6 maxcoef=3 alpha=1
+    [support<=3] moves=20  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=2 (connected=False)  local_minima_verified=0
+    [support<=4] moves=42  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=6)] moves=68  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  SCALAR_b3_n7: moves=88 (l1<=8, PARTIAL), solutions=1, starts(V>V*)=24, V*=0
+    start V range [1,12], mean 5.00
+    [support<=2] moves=10  starts_success=5/24 stuck=19 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=22
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=3, enumerated-G_L escape support=5 l1=8 maxcoef=3 alpha=1 dV=3
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+      probed local min: V=3, escape support=5 l1=8 maxcoef=3 alpha=1
+    [support<=3] moves=28  starts_success=20/24 stuck=4 steps(avg/max)=1.60/4  solutions_components=1 (connected=True)  local_minima_verified=4
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=8 maxcoef=3 alpha=1 dV=1
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+      probed local min: V=1, escape support=6 l1=8 maxcoef=3 alpha=1
+    [support<=4] moves=52  starts_success=20/24 stuck=4 steps(avg/max)=1.15/2  solutions_components=1 (connected=True)  local_minima_verified=4
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=6 l1=10
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=8 maxcoef=3 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=8 maxcoef=3 alpha=1 dV=1
+      probed local min: V=1, no improving move in enumerated G_L (cutoff-limited)
+      probed local min: V=1, escape support=6 l1=8 maxcoef=3 alpha=1
+    [full_enum(s<=6)] moves=88  starts_success=24/24 stuck=0 steps(avg/max)=1.04/2  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  SCALAR_b3_n7_g5: moves=44 (l1<=8, PARTIAL), solutions=1, starts(V>V*)=24, V*=0
+    start V range [1,18], mean 6.75
+    [support<=2] moves=4  starts_success=5/24 stuck=19 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=22
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=4 maxcoef=2 alpha=1 dV=2
+      probed local min: V=1, no improving move in enumerated G_L (cutoff-limited)
+      probed local min: V=2, escape support=3 l1=4 maxcoef=2 alpha=1
+    [support<=3] moves=16  starts_success=18/24 stuck=6 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=5
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=7 l1=14
+      probed local min: V=1, no improving move in enumerated G_L (cutoff-limited)
+      probed local min: V=1, no improving move in enumerated G_L (cutoff-limited)
+    [support<=4] moves=20  starts_success=18/24 stuck=6 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=7
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=7 l1=14
+      probed local min: V=1, no improving move in enumerated G_L (cutoff-limited)
+      probed local min: V=1, no improving move in enumerated G_L (cutoff-limited)
+    [full_enum(s<=7)] moves=44  starts_success=18/24 stuck=6 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=4
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+      stuck local min: V=1, no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=7 l1=14
+      probed local min: V=1, no improving move in enumerated G_L (cutoff-limited)
+      probed local min: V=1, no improving move in enumerated G_L (cutoff-limited)
+
+  SCALAR_b4_n11: moves=38 (l1<=8, PARTIAL), solutions=2, starts(V>V*)=24, V*=0
+    start V range [1,12], mean 3.75
+    [support<=2] moves=2  starts_success=7/24 stuck=17 steps(avg/max)=1.00/1  solutions_components=2 (connected=False)  local_minima_verified=31
+      stuck local min: V=3, enumerated-G_L escape support=5 l1=8 maxcoef=3 alpha=1 dV=3
+      stuck local min: V=3, enumerated-G_L escape support=5 l1=8 maxcoef=3 alpha=1 dV=3
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      probed local min: V=3, escape support=5 l1=8 maxcoef=3 alpha=1
+      probed local min: V=1, escape support=6 l1=6 maxcoef=1 alpha=1
+    [support<=3] moves=10  starts_success=21/24 stuck=3 steps(avg/max)=1.52/4  solutions_components=2 (connected=False)  local_minima_verified=5
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=6 l1=6 maxcoef=1 alpha=1
+      probed local min: V=3, escape support=8 l1=8 maxcoef=1 alpha=1
+    [support<=4] moves=18  starts_success=21/24 stuck=3 steps(avg/max)=1.33/3  solutions_components=2 (connected=False)  local_minima_verified=7
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=1, enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=6 l1=6 maxcoef=1 alpha=1
+      probed local min: V=1, escape support=5 l1=6 maxcoef=2 alpha=1
+    [full_enum(s<=8)] moves=38  starts_success=24/24 stuck=0 steps(avg/max)=1.25/3  solutions_components=2 (connected=False)  local_minima_verified=0
+
+  NET4: moves=38 (l1<=5, certified complete), solutions=69, starts(V>V*)=24, V*=0
+    start V range [1,9], mean 3.79
+    [support<=2] moves=4  starts_success=11/24 stuck=13 steps(avg/max)=1.00/1  solutions_components=16 (connected=False)  local_minima_verified=18
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=3, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=3
+      stuck local min: V=6, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=3 dV=6
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=3, escape support=3 l1=3 maxcoef=1 alpha=2
+    [support<=3] moves=22  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=4)] moves=38  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  NET5: moves=44 (l1<=5, certified complete), solutions=70, starts(V>V*)=24, V*=0
+    start V range [1,8], mean 3.62
+    [support<=2] moves=0  starts_success=0/24 stuck=24 steps(avg/max)=-/None  solutions_components=70 (connected=False)  local_minima_verified=56
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+      stuck local min: V=5, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=5
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      probed local min: V=2, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=5, escape support=3 l1=3 maxcoef=1 alpha=2
+    [support<=3] moves=14  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [support<=4] moves=32  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=5)] moves=44  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  RAND_M2_N6: moves=44 (l1<=6, PARTIAL), solutions=5, starts(V>V*)=24, V*=0
+    start V range [1,11], mean 4.54
+    [support<=2] moves=2  starts_success=6/24 stuck=18 steps(avg/max)=1.00/1  solutions_components=4 (connected=False)  local_minima_verified=37
+      stuck local min: V=1, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+      stuck local min: V=4, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=4
+      probed local min: V=1, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=2, escape support=3 l1=3 maxcoef=1 alpha=1
+    [support<=3] moves=14  starts_success=23/24 stuck=1 steps(avg/max)=1.48/4  solutions_components=2 (connected=False)  local_minima_verified=1
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+    [support<=4] moves=34  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=5)] moves=44  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  RAND_M3_N6: moves=22 (l1<=6, PARTIAL), solutions=6, starts(V>V*)=24, V*=0
+    start V range [1,12], mean 4.79
+    [support<=2] moves=2  starts_success=6/24 stuck=18 steps(avg/max)=1.00/1  solutions_components=4 (connected=False)  local_minima_verified=33
+      stuck local min: V=3, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=3
+      stuck local min: V=6, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=6
+      stuck local min: V=9, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=3 dV=9
+      probed local min: V=3, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=6, escape support=3 l1=3 maxcoef=1 alpha=2
+    [support<=3] moves=4  starts_success=13/24 stuck=11 steps(avg/max)=1.00/1  solutions_components=2 (connected=False)  local_minima_verified=12
+      stuck local min: V=2, enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=2
+      stuck local min: V=7, enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=2 dV=7
+      stuck local min: V=3, enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=2 dV=3
+      probed local min: V=2, escape support=4 l1=5 maxcoef=2 alpha=1
+      probed local min: V=7, escape support=4 l1=5 maxcoef=2 alpha=2
+    [support<=4] moves=16  starts_success=24/24 stuck=0 steps(avg/max)=1.04/2  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=5)] moves=22  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  RAND_CIRC: moves=54 (l1<=6, PARTIAL), solutions=25, starts(V>V*)=24, V*=0
+    start V range [1,9], mean 3.71
+    [support<=2] moves=4  starts_success=12/24 stuck=12 steps(avg/max)=1.00/1  solutions_components=11 (connected=False)  local_minima_verified=27
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+      stuck local min: V=2, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+      stuck local min: V=5, enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=5
+      probed local min: V=2, escape support=3 l1=3 maxcoef=1 alpha=1
+      probed local min: V=2, escape support=3 l1=3 maxcoef=1 alpha=1
+    [support<=3] moves=10  starts_success=23/24 stuck=1 steps(avg/max)=1.00/1  solutions_components=3 (connected=False)  local_minima_verified=8
+      stuck local min: V=1, enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+      probed local min: V=1, escape support=4 l1=4 maxcoef=1 alpha=1
+    [support<=4] moves=36  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+    [full_enum(s<=6)] moves=54  starts_success=24/24 stuck=0 steps(avg/max)=1.00/1  solutions_components=1 (connected=True)  local_minima_verified=0
+
+  Nonnegative box-slack initialization verified on all 504 starts: z_i-p_i+a_i=l_i, z_i+q_i-b_i=u_i, p,a,q,b>=0, sum(a+b)=V(z).
+
+====================================================================================================
+[4] SUMMARY TABLE (Graver stats and nonnegative-slack augmentation outcome, full enumerated set)
+====================================================================================================
+  'complete' = certified full Graver basis; 'no(part)' = exact only for l1<=L; stuck on a
+  no(part) row means no improving move in the enumerated set, not a failure of the full Graver basis.
+  name            category                         m   N  L  complete  moves  orbits  max_sup max_coef  enum_aug_success  enum_stuck  conn
+  ADD1               ripple-carry addition             1   4  5 yes         18      9       3        2         24/24          0  True
+  ADD1_UNSAT         unsat arithmetic pin              1   4  5 yes         18      9       3        2         24/24          0  n/a
+  ADD2               ripple-carry addition             2   8  8 no(part)   126     63       5        4         24/24          0  True
+  ADD3               ripple-carry addition             3  12  6 no(part)   246    123       6        2         24/24          0  True
+  GATE_EQ            gate equality encoding            1   4  5 yes         18      9       3        2         24/24          0  True
+  GATE_INEQ          gate inequality+slack encoding    3   6 10 no(part)    14      7       4        1         24/24          0  True
+  CMUL_k2            constant modular multiplication   1   4 13 yes         42     21       4        6         24/24          0  True
+  CMUL_k3            constant modular multiplication   1   5 25 yes        114     57       5       12         24/24          0  True
+  CMUL_k4            constant modular multiplication   1   6  9 no(part)   208    104       6        8         24/24          0  True
+  CMUL_k5            constant modular multiplication   1   7  9 no(part)   352    176       7        8         24/24          0  True
+  MUL2               short multiplication              8  19  6 no(part)   134     67       6        2         23/24          1  True
+  MULRED2            multiplication + reduction        5  14  7 no(part)   168     84       7        5         24/24          0  False
+  SCALAR_b2_n3       tiny scalar circuit               2   6  8 no(part)    68     34       6        4         24/24          0  True
+  SCALAR_b3_n7       tiny scalar circuit               3   9  8 no(part)    88     44       6        7         24/24          0  True
+  SCALAR_b3_n7_g5    tiny scalar circuit               3   9  8 no(part)    44     22       7        7         18/24          6  True
+  SCALAR_b4_n11      tiny scalar circuit               4  12  8 no(part)    38     19       8        4         24/24          0  False
+  NET4               network-flow positive control     4   8  5 yes         38     19       4        1         24/24          0  True
+  NET5               network-flow positive control     5   9  5 yes         44     22       5        1         24/24          0  True
+  RAND_M2_N6         random matrix negative control    2   6  6 no(part)    44     22       5        3         24/24          0  True
+  RAND_M3_N6         random matrix negative control    3   6  6 no(part)    22     11       5        2         24/24          0  True
+  RAND_CIRC          random arithmetic-row circuit control  3   8  6 no(part)    54     27       6        2         24/24          0  True
+
+====================================================================================================
+[5] WIDTH / SIZE SCALING VIEWS (same cutoff comparisons)
+====================================================================================================
+  Ripple-carry addition, all fixtures re-enumerated at common cutoff l1<=5:
+    k  m  N  cand(l1<=5)  kernel_vectors  graver_oriented  orbits  max_support  max_coef
+    1  1   4         680              54               18       9            3         2
+    2  2   8       13072             252               96      48            5         2
+    3  3  12       85304             450              138      69            5         2
+  Constant modular multiplication 3*x mod 5, common cutoff l1<=6 (partial for k>=3):
+    k  N  Delta  cand(l1<=6)  graver_oriented  orbits  max_support(at cut)  certified_family_maxcoef=3*2^{k-1}
+    2   4      6        1288               24      12                    4                     6
+    3   5     12        3652               48      24                    5                    12
+    4   6     24        8988               74      37                    5                    24
+    5   7     48       19824               90      45                    6                    48
+  Note: CMUL_k2 full Graver (l1<=13) has 42 oriented moves, CMUL_k3 full Graver (l1<=25) has 114 oriented moves (max support 5, max coef 12, max l1 17); common-cutoff counts are lower bounds at l1<=6.
+  Tiny scalar circuit Z_n double-and-add, common cutoff l1<=4 (partial), plus generator g=5 variant:
+    fixture         b   n  g  m   N  cand(l1<=4)  graver_oriented  orbits  max_support  max_coef
+    SCALAR_b2_n3     2   3  1   2   6        1288               22      11            4         3
+    SCALAR_b3_n7     3   7  1   3   9        5640               10       5            4         2
+    SCALAR_b3_n7_g5  3   7  5   3   9        5640                2       1            3         2
+    SCALAR_b4_n11    4  11  1   4  12       16640               12       6            4         2
+  Bounded-solution fibre connectivity (components under allowed move multiples):
+    name            #solutions  cutoffs -> components (connected?)
+    ADD1                     2  support<=2:1C, full_enum(s<=3):1C
+    ADD2                     4  support<=2:1C, support<=3:1C, support<=4:1C, full_enum(s<=5):1C
+    ADD3                     4  support<=2:1C, support<=3:1C, support<=4:1C, full_enum(s<=6):1C
+    GATE_EQ                  3  support<=2:1C, full_enum(s<=3):1C
+    GATE_INEQ                3  support<=2:3D, support<=3:1C, full_enum(s<=4):1C
+    CMUL_k3                  2  support<=2:2D, support<=3:1C, support<=4:1C, full_enum(s<=5):1C
+    CMUL_k4                  3  support<=2:3D, support<=3:2D, support<=4:1C, full_enum(s<=6):1C
+    CMUL_k5                  6  support<=2:6D, support<=3:4D, support<=4:1C, full_enum(s<=7):1C
+    MUL2                     2  support<=2:2D, support<=3:2D, support<=4:2D, full_enum(s<=6):1C
+    MULRED2                  3  support<=2:3D, support<=3:3D, support<=4:3D, full_enum(s<=7):2D
+    SCALAR_b2_n3             2  support<=2:2D, support<=3:2D, support<=4:1C, full_enum(s<=6):1C
+    SCALAR_b4_n11            2  support<=2:2D, support<=3:2D, support<=4:2D, full_enum(s<=8):2D
+    NET4                    69  support<=2:16D, support<=3:1C, full_enum(s<=4):1C
+    NET5                    70  support<=2:70D, support<=3:1C, support<=4:1C, full_enum(s<=5):1C
+    RAND_M2_N6               5  support<=2:4D, support<=3:2D, support<=4:1C, full_enum(s<=5):1C
+    RAND_M3_N6               6  support<=2:4D, support<=3:2D, support<=4:1C, full_enum(s<=5):1C
+    RAND_CIRC               25  support<=2:11D, support<=3:3D, support<=4:1C, full_enum(s<=6):1C
+
+====================================================================================================
+[6] LOCAL MINIMA / STUCK DETAILS (all fixtures)
+====================================================================================================
+  ADD2 [support<=2]: stuck_starts=4, local_minima_verified=20 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+  ADD2 [support<=3]: stuck_starts=4, local_minima_verified=1 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+  ADD3 [support<=2]: stuck_starts=17, local_minima_verified=17 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+  ADD3 [support<=3]: stuck_starts=12, local_minima_verified=10 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=2
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+  ADD3 [support<=4]: stuck_starts=5, local_minima_verified=2 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+  GATE_EQ [support<=2]: stuck_starts=1, local_minima_verified=1 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+  GATE_INEQ [support<=2]: stuck_starts=24, local_minima_verified=37 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+    stuck V=2: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=2: escape support=3 l1=3 maxcoef=1 alpha=1
+  CMUL_k2 [support<=2]: stuck_starts=12, local_minima_verified=9 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=3: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=3
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=3: escape support=3 l1=3 maxcoef=1 alpha=1
+  CMUL_k3 [support<=2]: stuck_starts=13, local_minima_verified=10 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=3 l1=4 maxcoef=2 alpha=1 dV=2
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+  CMUL_k3 [support<=3]: stuck_starts=1, local_minima_verified=1 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+  CMUL_k4 [support<=2]: stuck_starts=15, local_minima_verified=16 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=3 l1=5 maxcoef=3 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=1: escape support=3 l1=5 maxcoef=3 alpha=1
+  CMUL_k4 [support<=3]: stuck_starts=2, local_minima_verified=1 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+    local-min point V=1: escape support=4 l1=5 maxcoef=2 alpha=1
+  CMUL_k5 [support<=2]: stuck_starts=20, local_minima_verified=19 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=3 l1=4 maxcoef=2 alpha=1 dV=2
+    stuck V=1: enumerated-G_L escape support=3 l1=5 maxcoef=3 alpha=1 dV=1
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=2: escape support=3 l1=4 maxcoef=2 alpha=1
+  CMUL_k5 [support<=3]: stuck_starts=3, local_minima_verified=2 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=1
+    local-min point V=1: escape support=4 l1=5 maxcoef=2 alpha=1
+    local-min point V=1: escape support=4 l1=5 maxcoef=2 alpha=1
+  MUL2 [support<=2]: stuck_starts=24, local_minima_verified=46 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=2: enumerated-G_L escape support=5 l1=6 maxcoef=2 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    local-min point V=2: escape support=5 l1=6 maxcoef=2 alpha=1
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+  MUL2 [support<=3]: stuck_starts=14, local_minima_verified=20 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=2: enumerated-G_L escape support=5 l1=6 maxcoef=2 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    local-min point V=2: escape support=5 l1=6 maxcoef=2 alpha=1
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+  MUL2 [support<=4]: stuck_starts=14, local_minima_verified=15 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=2: enumerated-G_L escape support=5 l1=6 maxcoef=2 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    local-min point V=2: escape support=5 l1=6 maxcoef=2 alpha=1
+    local-min point V=2: escape support=5 l1=5 maxcoef=1 alpha=1
+  MUL2 [full_enum(s<=6)]: stuck_starts=1, local_minima_verified=1 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=2: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=11 l1=11
+    local-min point V=2: no improving move in enumerated G_L (cutoff-limited)
+  MULRED2 [support<=2]: stuck_starts=24, local_minima_verified=58 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=7 l1=7 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=6 l1=6 maxcoef=1 alpha=1
+    local-min point V=1: escape support=7 l1=7 maxcoef=1 alpha=1
+  MULRED2 [support<=3]: stuck_starts=10, local_minima_verified=18 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=7 l1=7 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=6 l1=6 maxcoef=1 alpha=1
+    local-min point V=1: escape support=7 l1=7 maxcoef=1 alpha=1
+  MULRED2 [support<=4]: stuck_starts=9, local_minima_verified=14 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=7 l1=7 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=6 l1=6 maxcoef=1 alpha=1
+    local-min point V=1: escape support=7 l1=7 maxcoef=1 alpha=1
+  SCALAR_b2_n3 [support<=2]: stuck_starts=2, local_minima_verified=7 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=3: enumerated-G_L escape support=3 l1=4 maxcoef=2 alpha=1 dV=3
+    stuck V=3: enumerated-G_L escape support=3 l1=6 maxcoef=3 alpha=1 dV=3
+    local-min point V=3: escape support=3 l1=4 maxcoef=2 alpha=1
+    local-min point V=3: escape support=3 l1=6 maxcoef=3 alpha=1
+  SCALAR_b3_n7 [support<=2]: stuck_starts=19, local_minima_verified=22 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    stuck V=3: enumerated-G_L escape support=5 l1=8 maxcoef=3 alpha=1 dV=3
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+    local-min point V=3: escape support=5 l1=8 maxcoef=3 alpha=1
+  SCALAR_b3_n7 [support<=3]: stuck_starts=4, local_minima_verified=4 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=6 l1=8 maxcoef=3 alpha=1 dV=1
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+    local-min point V=1: escape support=6 l1=8 maxcoef=3 alpha=1
+  SCALAR_b3_n7 [support<=4]: stuck_starts=4, local_minima_verified=4 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=6 l1=10
+    stuck V=1: enumerated-G_L escape support=6 l1=8 maxcoef=3 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=6 l1=8 maxcoef=3 alpha=1 dV=1
+    local-min point V=1: no improving move in enumerated G_L (cutoff-limited)
+    local-min point V=1: escape support=6 l1=8 maxcoef=3 alpha=1
+  SCALAR_b3_n7_g5 [support<=2]: stuck_starts=19, local_minima_verified=22 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+    stuck V=2: enumerated-G_L escape support=3 l1=4 maxcoef=2 alpha=1 dV=2
+    local-min point V=1: no improving move in enumerated G_L (cutoff-limited)
+    local-min point V=2: escape support=3 l1=4 maxcoef=2 alpha=1
+  SCALAR_b3_n7_g5 [support<=3]: stuck_starts=6, local_minima_verified=5 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=7 l1=14
+    local-min point V=1: no improving move in enumerated G_L (cutoff-limited)
+    local-min point V=1: no improving move in enumerated G_L (cutoff-limited)
+  SCALAR_b3_n7_g5 [support<=4]: stuck_starts=6, local_minima_verified=7 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=7 l1=14
+    local-min point V=1: no improving move in enumerated G_L (cutoff-limited)
+    local-min point V=1: no improving move in enumerated G_L (cutoff-limited)
+  SCALAR_b3_n7_g5 [full_enum(s<=7)]: stuck_starts=6, local_minima_verified=4 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=5 l1=10
+    stuck V=1: no improving move in enumerated G_L (cutoff-limited); explicit path to a bounded solution is a kernel vector with support=7 l1=14
+    local-min point V=1: no improving move in enumerated G_L (cutoff-limited)
+    local-min point V=1: no improving move in enumerated G_L (cutoff-limited)
+  SCALAR_b4_n11 [support<=2]: stuck_starts=17, local_minima_verified=31 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=3: enumerated-G_L escape support=5 l1=8 maxcoef=3 alpha=1 dV=3
+    stuck V=3: enumerated-G_L escape support=5 l1=8 maxcoef=3 alpha=1 dV=3
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    local-min point V=3: escape support=5 l1=8 maxcoef=3 alpha=1
+    local-min point V=1: escape support=6 l1=6 maxcoef=1 alpha=1
+  SCALAR_b4_n11 [support<=3]: stuck_starts=3, local_minima_verified=5 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=6 l1=6 maxcoef=1 alpha=1
+    local-min point V=3: escape support=8 l1=8 maxcoef=1 alpha=1
+  SCALAR_b4_n11 [support<=4]: stuck_starts=3, local_minima_verified=7 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    stuck V=1: enumerated-G_L escape support=6 l1=6 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=6 l1=6 maxcoef=1 alpha=1
+    local-min point V=1: escape support=5 l1=6 maxcoef=2 alpha=1
+  NET4 [support<=2]: stuck_starts=13, local_minima_verified=18 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=3: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=3
+    stuck V=6: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=3 dV=6
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=3: escape support=3 l1=3 maxcoef=1 alpha=2
+  NET5 [support<=2]: stuck_starts=24, local_minima_verified=56 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    stuck V=2: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+    stuck V=5: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=5
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    local-min point V=2: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=5: escape support=3 l1=3 maxcoef=1 alpha=2
+  RAND_M2_N6 [support<=2]: stuck_starts=18, local_minima_verified=37 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=1
+    stuck V=2: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+    stuck V=4: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=4
+    local-min point V=1: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=2: escape support=3 l1=3 maxcoef=1 alpha=1
+  RAND_M2_N6 [support<=3]: stuck_starts=1, local_minima_verified=1 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+  RAND_M3_N6 [support<=2]: stuck_starts=18, local_minima_verified=33 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=3: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=3
+    stuck V=6: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=6
+    stuck V=9: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=3 dV=9
+    local-min point V=3: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=6: escape support=3 l1=3 maxcoef=1 alpha=2
+  RAND_M3_N6 [support<=3]: stuck_starts=11, local_minima_verified=12 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=2: enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=1 dV=2
+    stuck V=7: enumerated-G_L escape support=4 l1=5 maxcoef=2 alpha=2 dV=7
+    stuck V=3: enumerated-G_L escape support=5 l1=5 maxcoef=1 alpha=2 dV=3
+    local-min point V=2: escape support=4 l1=5 maxcoef=2 alpha=1
+    local-min point V=7: escape support=4 l1=5 maxcoef=2 alpha=2
+  RAND_CIRC [support<=2]: stuck_starts=12, local_minima_verified=27 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=2: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+    stuck V=2: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=1 dV=2
+    stuck V=5: enumerated-G_L escape support=3 l1=3 maxcoef=1 alpha=2 dV=5
+    local-min point V=2: escape support=3 l1=3 maxcoef=1 alpha=1
+    local-min point V=2: escape support=3 l1=3 maxcoef=1 alpha=1
+  RAND_CIRC [support<=3]: stuck_starts=1, local_minima_verified=8 (stuck points plus sampled solution perturbations checked against all allowed moves)
+    NOTE: this fixture's move list is PARTIAL (cutoff-limited); 'no improving move' refers only to enumerated moves.
+    stuck V=1: enumerated-G_L escape support=4 l1=4 maxcoef=1 alpha=1 dV=1
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+    local-min point V=1: escape support=4 l1=4 maxcoef=1 alpha=1
+
+====================================================================================================
+[7] COST LEDGER (measured counters and asymptotic reading)
+====================================================================================================
+  Enumerated candidate vectors (sum of per-fixture stats; shared cached matrices repeated per fixture): 18870794
+  Total fixture starts: 504; MAX_STARTS=24; slack-initialized starts verified: 504
+  C_encode: matrix A is m x N with integer entries; bit length O(log Delta);
+            gadgets: add k-bit -> N=4k, m=k; scalar circuit b bits -> N=3b, m=b;
+            MUL2 -> N=19, m=8; MULRED2 -> N=14, m=5 (4 gate eqs + 1 weighted eq).
+  C_M:      bounded-l1 Graver enumeration scans sum_{s<=L} C(N,s) C(l-1,s-1) 2^s vectors;
+            exponential in N,L in general. Universal l1 bound (2m*Delta+1)^m can be huge;
+            for CMUL, certified Graver elements need coefficient 3*2^{k-1} (bit length O(k)).
+  C_S:      each greedy step scans M moves (or M_s short moves); our MoveSet scans each move
+            and its O(N) breakpoints, so O(A * M * N) exact integer ops per augmentation start.
+            Measured move counts/orbits and step counts are tabulated above.
+  C_verify: evaluate A z=b and box bounds in O(mN) integer ops; bit length grows with
+            coordinate/move coefficients (for CMUL witness coefficients O(2^k)).
+  T = C_encode + C_M + A*C_S + C_verify. A compact implicit move generator helps only if
+  it outputs an improving move without embedded search; see discussion in the report.
+  No O(n^(1/3)) or ECDLP claim is made anywhere in this output.
+
+====================================================================================================
+RUNTIME_INTERNAL_SEC=24.870
+====================================================================================================

@@ -1,0 +1,182 @@
+Independent verification of the nonsplit cocycle point-pair matrix rank theorem
+Command: python verify_cocycle_rank.py   (stdout saved to verify_cocycle_rank_output.txt)
+Python: 3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]
+Platform: Windows-11-10.0.26300-SP0
+NumPy: 2.5.5
+Deterministic: no random module; fixed LCG only in consequence sanity check.
+
+=== Brute force all normalized tables for n=2,3 (parameterization audit) ===
+  n=2: normalized tables=2, cocycles=2 (=n^(n-1)=2), matches g-parameterization=True
+  n=3: normalized tables=81, cocycles=9 (=n^(n-1)=9), matches g-parameterization=True
+
+=== Exhaustive prime-order checks (all normalized 2-cocycles) ===
+
+=== Prime n=2 (field F_2, char 2) ===
+  elapsed=0.000s
+  normalized cocycles enumerated (g(0)=0): 2 (expected n^(n-1)=2)
+  full cocycle identity: cocycles=2, triples checked=16, violations=0
+  normalization violations=0; symmetry violations=0
+  lambda==0 (split) count=1 (expected n^(n-2)=1); lambda!=0 (nonsplit) count=1 (expected 1)
+  split <=> lambda==0 exceptions=0
+  split rank distribution (rank: count): {0: 1}
+  split ranks > n-2: 0 (all nonzero split ranks <= n-2 is expected)
+  nonsplit rank distribution: {1: 1}
+  nonsplit rank != n-1 exceptions=0
+  nonsplit ordinary n x (n-1) column-difference rank != n-1: 0
+  first nonsplit (g,lambda,rank,is_split)=((0, 1), 1, 1, False)
+  first nonzero split (g,lambda,rank,is_split)=None
+  RESULT n=2: PASS
+
+=== Prime n=3 (field F_3, char 3) ===
+  elapsed=0.000s
+  normalized cocycles enumerated (g(0)=0): 9 (expected n^(n-1)=9)
+  full cocycle identity: cocycles=9, triples checked=243, violations=0
+  normalization violations=0; symmetry violations=0
+  lambda==0 (split) count=3 (expected n^(n-2)=3); lambda!=0 (nonsplit) count=6 (expected 6)
+  split <=> lambda==0 exceptions=0
+  split rank distribution (rank: count): {0: 1, 1: 2}
+  split ranks > n-2: 0 (all nonzero split ranks <= n-2 is expected)
+  nonsplit rank distribution: {2: 6}
+  nonsplit rank != n-1 exceptions=0
+  nonsplit ordinary n x (n-1) column-difference rank != n-1: 0
+  first nonsplit (g,lambda,rank,is_split)=((0, 0, 1), 1, 2, False)
+  first nonzero split (g,lambda,rank,is_split)=((0, 1, 2), 0, 1, True)
+  RESULT n=3: PASS
+
+=== Prime n=5 (field F_5, char 5) ===
+  elapsed=0.036s
+  normalized cocycles enumerated (g(0)=0): 625 (expected n^(n-1)=625)
+  full cocycle identity: cocycles=625, triples checked=78,125, violations=0
+  normalization violations=0; symmetry violations=0
+  lambda==0 (split) count=125 (expected n^(n-2)=125); lambda!=0 (nonsplit) count=500 (expected 500)
+  split <=> lambda==0 exceptions=0
+  split rank distribution (rank: count): {0: 1, 1: 4, 2: 20, 3: 100}
+  split ranks > n-2: 0 (all nonzero split ranks <= n-2 is expected)
+  nonsplit rank distribution: {4: 500}
+  nonsplit rank != n-1 exceptions=0
+  nonsplit ordinary n x (n-1) column-difference rank != n-1: 0
+  first nonsplit (g,lambda,rank,is_split)=((0, 0, 0, 0, 1), 1, 4, False)
+  first nonzero split (g,lambda,rank,is_split)=((0, 0, 0, 1, 4), 0, 3, True)
+  RESULT n=5: PASS
+
+=== Prime n=7 (field F_7, char 7) ===
+  elapsed=12.287s
+  normalized cocycles enumerated (g(0)=0): 117,649 (expected n^(n-1)=117,649)
+  full cocycle identity: cocycles=117,649, triples checked=40,353,607, violations=0
+  normalization violations=0; symmetry violations=0
+  lambda==0 (split) count=16,807 (expected n^(n-2)=16,807); lambda!=0 (nonsplit) count=100,842 (expected 100,842)
+  split <=> lambda==0 exceptions=0
+  split rank distribution (rank: count): {0: 1, 1: 6, 2: 42, 3: 294, 4: 2058, 5: 14406}
+  split ranks > n-2: 0 (all nonzero split ranks <= n-2 is expected)
+  nonsplit rank distribution: {6: 100842}
+  nonsplit rank != n-1 exceptions=0
+  nonsplit ordinary n x (n-1) column-difference rank != n-1: 0
+  first nonsplit (g,lambda,rank,is_split)=((0, 0, 0, 0, 0, 0, 1), 1, 6, False)
+  first nonzero split (g,lambda,rank,is_split)=((0, 0, 0, 0, 0, 1, 6), 0, 5, True)
+  RESULT n=7: PASS
+
+=== Codex scaled-carry + all normalized coboundaries counts ===
+  n=2: parameter pairs=2 (expected (n-1)n^(n-1)=2), distinct cocycles=1 (expected 1), multiplicity=2, rank!=n-1 exceptions=0, lambda values=[1], PASS
+  n=3: parameter pairs=18 (expected (n-1)n^(n-1)=18), distinct cocycles=6 (expected 6), multiplicity=3, rank!=n-1 exceptions=0, lambda values=[1, 2], PASS
+  n=5: parameter pairs=2500 (expected (n-1)n^(n-1)=2500), distinct cocycles=500 (expected 500), multiplicity=5, rank!=n-1 exceptions=0, lambda values=[1, 2, 3, 4], PASS
+  n=7: not looped with duplicate f (would be 6*7^6=705,894 parameter pairs);
+       all 7^6=117,649 unique cocycles were exhaustively checked above, and the
+       n-to-1 fiber/multiplicity formula follows from the n<=5 checks and proof.
+
+=== Scope checks outside prime n ===
+
+--- Group Z/4, field F_2 (m composite/nonprime relative to char 2) ---
+  normalized cocycles=8 (expected p^(m-1)=8), distinct normalized coboundaries=4
+  full n^3 cocycle-identity violations (cocycles): 0; normalization violations=0
+  split count=4, nonsplit count=4
+  split rank distribution={0: 1, 1: 1, 2: 2}
+  nonsplit rank distribution={3: 4}
+  exceptions to split <=> lambda==0: 0/8
+  exceptions to nonsplit => rank==m-1 (3): 0/4
+
+--- Group Z/8, field F_2 (m composite/nonprime relative to char 2) ---
+  normalized cocycles=128 (expected p^(m-1)=128), distinct normalized coboundaries=64
+  full n^3 cocycle-identity violations (cocycles): 0; normalization violations=0
+  split count=64, nonsplit count=64
+  split rank distribution={0: 1, 1: 1, 2: 2, 3: 4, 4: 8, 5: 16, 6: 32}
+  nonsplit rank distribution={7: 64}
+  exceptions to split <=> lambda==0: 0/128
+  exceptions to nonsplit => rank==m-1 (7): 0/64
+
+--- Group Z/9, field F_3 (m composite/nonprime relative to char 3) ---
+  normalized cocycles=6561 (expected p^(m-1)=6561), distinct normalized coboundaries=2187
+  full n^3 cocycle-identity violations (cocycles): 0; normalization violations=0
+  split count=2187, nonsplit count=4374
+  split rank distribution={0: 1, 1: 2, 2: 6, 3: 18, 4: 54, 5: 162, 6: 486, 7: 1458}
+  nonsplit rank distribution={8: 4374}
+  exceptions to split <=> lambda==0: 0/6561
+  exceptions to nonsplit => rank==m-1 (8): 0/4374
+
+--- Group Z/4, field F_3 (m composite/nonprime relative to char 3) ---
+  normalized cocycles=27 (expected p^(m-1)=27), distinct normalized coboundaries=27
+  full n^3 cocycle-identity violations (cocycles): 0; normalization violations=0
+  split count=27, nonsplit count=0
+  split rank distribution={0: 1, 1: 2, 2: 8, 3: 16}
+  nonsplit rank distribution={}
+  exceptions to split <=> lambda==0: 18/27
+  exceptions to nonsplit => rank==m-1 (3): 0/0
+  example (split<=>lambda failure): g=[0, 0, 0, 1], lambda=1, split=True, rank=3
+    matrix rows: [[0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 1], [0, 1, 1, 1]]
+  example (lam!=0, split=True, rank<m-1): g=[0, 0, 1, 1], lambda=2, split=True, rank=2
+    matrix rows: [[0, 0, 0, 0], [0, 0, 1, 1], [0, 1, 2, 1], [0, 1, 1, 0]]
+
+--- Group Z/6, field F_2 (m composite/nonprime relative to char 2) ---
+  normalized cocycles=32 (expected p^(m-1)=32), distinct normalized coboundaries=16
+  full n^3 cocycle-identity violations (cocycles): 0; normalization violations=0
+  split count=16, nonsplit count=16
+  split rank distribution={0: 1, 2: 3, 4: 12}
+  nonsplit rank distribution={1: 1, 3: 3, 5: 12}
+  exceptions to split <=> lambda==0: 0/32
+  exceptions to nonsplit => rank==m-1 (5): 4/16
+  COUNTEREXAMPLE (nonsplit rank): g=[0, 0, 0, 1, 1, 1], lambda=1, split=False, rank=3 (< m-1=5)
+    matrix rows: [[0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1], [0, 0, 1, 0, 0, 1], [0, 1, 0, 1, 0, 1], [0, 1, 0, 0, 1, 0], [0, 1, 1, 1, 0, 0]]
+
+--- Group Z/6, field F_3 (m composite/nonprime relative to char 3) ---
+  normalized cocycles=243 (expected p^(m-1)=243), distinct normalized coboundaries=81
+  full n^3 cocycle-identity violations (cocycles): 0; normalization violations=0
+  split count=81, nonsplit count=162
+  split rank distribution={0: 1, 1: 4, 2: 10, 3: 30, 4: 36}
+  nonsplit rank distribution={2: 6, 3: 12, 4: 36, 5: 108}
+  exceptions to split <=> lambda==0: 0/243
+  exceptions to nonsplit => rank==m-1 (5): 54/162
+  COUNTEREXAMPLE (nonsplit rank): g=[0, 0, 0, 0, 1, 1], lambda=2, split=False, rank=4 (< m-1=5)
+    matrix rows: [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1], [0, 0, 0, 1, 2, 1], [0, 0, 1, 2, 2, 1], [0, 1, 2, 2, 2, 1], [0, 1, 1, 1, 1, 0]]
+
+--- Group Z/6, field F_5 (m composite/nonprime relative to char 5) ---
+  normalized cocycles=3125 (expected p^(m-1)=3125), distinct normalized coboundaries=3125
+  full n^3 cocycle-identity violations (cocycles): 0; normalization violations=0
+  split count=3125, nonsplit count=0
+  split rank distribution={0: 1, 1: 4, 2: 48, 3: 192, 4: 576, 5: 2304}
+  nonsplit rank distribution={}
+  exceptions to split <=> lambda==0: 2500/3125
+  exceptions to nonsplit => rank==m-1 (5): 0/0
+  example (split<=>lambda failure): g=[0, 0, 0, 0, 0, 1], lambda=1, split=True, rank=5
+    matrix rows: [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 1], [0, 0, 0, 1, 1, 1], [0, 0, 1, 1, 1, 1], [0, 1, 1, 1, 1, 1]]
+  example (lam!=0, split=True, rank<m-1): g=[0, 0, 0, 0, 1, 1], lambda=2, split=True, rank=4
+    matrix rows: [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1], [0, 0, 0, 1, 2, 1], [0, 0, 1, 2, 2, 1], [0, 1, 2, 2, 2, 1], [0, 1, 1, 1, 1, 0]]
+
+=== Consequence sanity: point-separable factorization c(P,R)=sum_l a_l(P)b_l(R) ===
+  (rank(AB)<=r; representative nonsplit carry cocycle has rank n-1)
+  n=3: carry rank=2 (expected 2), factor trials=24 (r=0..1), rank(AB)>r violations=0, factorizations equal to carry=0, PASS
+  n=5: carry rank=4 (expected 4), factor trials=48 (r=0..3), rank(AB)>r violations=0, factorizations equal to carry=0, PASS
+  n=7: carry rank=6 (expected 6), factor trials=72 (r=0..5), rank(AB)>r violations=0, factorizations equal to carry=0, PASS
+
+=== SUMMARY ===
+Total script runtime: 13.936 s
+Prime check times: n=2:0.000s, n=3:0.000s, n=5:0.036s, n=7:12.287s
+Prime scope: all n=2,3,5,7 normalized cocycles passed rank=n-1 when lambda!=0,
+  split<=>lambda=0, full cocycle identity, symmetry, and ordinary-difference rank.
+Composite scope summary (m,p): total, split, nonsplit, split-ineq-exc, rank-exc
+  (m=4,p=2): total=8, split=4, nonsplit=4, relation_exc=0, rank_exc=0
+  (m=8,p=2): total=128, split=64, nonsplit=64, relation_exc=0, rank_exc=0
+  (m=9,p=3): total=6561, split=2187, nonsplit=4374, relation_exc=0, rank_exc=0
+  (m=4,p=3): total=27, split=27, nonsplit=0, relation_exc=18, rank_exc=0
+  (m=6,p=2): total=32, split=16, nonsplit=16, relation_exc=0, rank_exc=4
+  (m=6,p=3): total=243, split=81, nonsplit=162, relation_exc=0, rank_exc=54
+  (m=6,p=5): total=3125, split=3125, nonsplit=0, relation_exc=2500, rank_exc=0
+OVERALL: PASS

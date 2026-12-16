@@ -1,0 +1,239 @@
+C10 finite-structure audit: Ideas 10 (Hankel bases), 12 (rational heights), 14 (subgroup projectors)
+Python deterministic stdlib script; start time recorded; output saved by caller.
+
+Loaded F7: p=7, m=1, q=7, |F^*|=6, orders={1: 1, 2: 1, 3: 2, 6: 2}
+Loaded F16: p=2, m=4, q=16, |F^*|=15, orders={1: 1, 3: 2, 5: 4, 15: 8}
+Loaded F25: p=5, m=2, q=25, |F^*|=24, orders={1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 8: 4, 12: 4, 24: 8}
+
+
+[Idea 10] Field F7: p=7, m=1, q=7, M=6
+  F7: Teich multiplicative pairs=36, distinct units=6 (expected 6), lift-choice tests=0/0
+  order histogram of F_q^*: {1: 1, 2: 1, 3: 2, 6: 2}
+  d=2, B=4: all 6 g tested; pairs(g,h)=36; chain=12, rho=18, Hankel-eq-in-R=6/6, alpha-equations checked=36, failures=0; digit-pair phase checks=256
+    distinct U_k values in R over all g (hist): {1: 3, 2: 3} (max 3 from k=a+b)
+    distinct u_k log entries over all (g,h) (hist): {1: 27, 2: 9} vs d^2=4 matrix cells
+    representative g (order 6): distinct ring U_k=2, distinct specialized U_k mod r=2, distinct logs u_k=2, distinct matrix alpha entries=2 out of d^2=4
+  d=3, B=2: all 6 g tested; pairs(g,h)=36; chain=24, rho=30, Hankel-eq-in-R=24/24, alpha-equations checked=144, failures=0; digit-pair phase checks=64
+    distinct U_k values in R over all g (hist): {1: 1, 2: 3, 3: 2} (max 5 from k=a+b)
+    distinct u_k log entries over all (g,h) (hist): {1: 11, 2: 17, 3: 8} vs d^2=9 matrix cells
+    representative g (order 6): distinct ring U_k=3, distinct specialized U_k mod r=3, distinct logs u_k=3, distinct matrix alpha entries=3 out of d^2=9
+  F7 field-specialized random control at r=5, t=0, d=3: structured satisfies 4/4 Hankel equations; 200 random log matrices satisfy 224/800
+
+[Idea 10] Field F16: p=2, m=4, q=16, M=15
+  F16: Teich multiplicative pairs=225, distinct units=15 (expected 15), lift-choice tests=15/15
+  order histogram of F_q^*: {1: 1, 3: 2, 5: 4, 15: 8}
+  d=2, B=4: all 15 g tested; pairs(g,h)=225; chain=30, rho=45, Hankel-eq-in-R=15/15, alpha-equations checked=225, failures=0; digit-pair phase checks=256
+    distinct U_k values in R over all g (hist): {1: 3, 2: 12} (max 3 from k=a+b)
+    distinct u_k log entries over all (g,h) (hist): {1: 71, 2: 154} vs d^2=4 matrix cells
+    representative g (order 15): distinct ring U_k=2, distinct specialized U_k mod r=2, distinct logs u_k=2, distinct matrix alpha entries=2 out of d^2=4
+  d=3, B=4: all 15 g tested; pairs(g,h)=225; chain=60, rho=75, Hankel-eq-in-R=60/60, alpha-equations checked=900, failures=0; digit-pair phase checks=4096
+    distinct U_k values in R over all g (hist): {1: 3, 2: 12} (max 5 from k=a+b)
+    distinct u_k log entries over all (g,h) (hist): {1: 71, 2: 154} vs d^2=9 matrix cells
+    representative g (order 15): distinct ring U_k=2, distinct specialized U_k mod r=2, distinct logs u_k=2, distinct matrix alpha entries=2 out of d^2=9
+  F16 field-specialized random control at r=7, t=3, d=3: structured satisfies 4/4 Hankel equations; 200 random log matrices satisfy 150/800
+
+[Idea 10] Field F25: p=5, m=2, q=25, M=24
+  F25: Teich multiplicative pairs=576, distinct units=24 (expected 24), lift-choice tests=24/24
+  order histogram of F_q^*: {1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 8: 4, 12: 4, 24: 8}
+  d=2, B=8: all 24 g tested; pairs(g,h)=576; chain=48, rho=72, Hankel-eq-in-R=24/24, alpha-equations checked=576, failures=0; digit-pair phase checks=4096
+    distinct U_k values in R over all g (hist): {1: 1, 2: 9, 3: 14} (max 3 from k=a+b)
+    distinct u_k log entries over all (g,h) (hist): {1: 50, 2: 262, 3: 264} vs d^2=4 matrix cells
+    representative g (order 24): distinct ring U_k=3, distinct specialized U_k mod r=3, distinct logs u_k=3, distinct matrix alpha entries=3 out of d^2=4
+  d=3, B=4: all 24 g tested; pairs(g,h)=576; chain=96, rho=120, Hankel-eq-in-R=96/96, alpha-equations checked=2304, failures=0; digit-pair phase checks=4096
+    distinct U_k values in R over all g (hist): {1: 3, 2: 9, 3: 12} (max 5 from k=a+b)
+    distinct u_k log entries over all (g,h) (hist): {1: 98, 2: 262, 3: 216} vs d^2=9 matrix cells
+    representative g (order 24): distinct ring U_k=3, distinct specialized U_k mod r=3, distinct logs u_k=3, distinct matrix alpha entries=3 out of d^2=9
+  F25 field-specialized random control at r=11, t=5, d=3: structured satisfies 4/4 Hankel equations; 200 random log matrices satisfy 78/800
+
+[Idea 10] Synthetic Hankel vs independent-random controls (mod L=1000003)
+  d | Hankel distinct/rank/disp | random distinct[range]/rank/disp | Hankel-eq (structured fail, random sat)
+  2 | [3] / [2] / [2] | 4-4 / [2] / [2] | (0/50 fail, 0/50 sat)
+  3 | [5] / [3] / [2] | 9-9 / [3] / [3] | (0/200 fail, 0/200 sat)
+  4 | [7] / [4] / [2] | 16-16 / [4] / [4] | (0/450 fail, 0/450 sat)
+  5 | [9] / [5] / [2] | 25-25 / [5] / [5] | (0/800 fail, 0/800 sat)
+  6 | [11] / [6] / [2] | 36-36 / [6] / [6] | (0/1250 fail, 0/1250 sat)
+  Note: random distinct counts d^2; adjacent Hankel equations tested are alpha[a+1][b]=alpha[a][b+1] (d-1)^2 in number.
+
+[Idea 10] First structure loss in the Hexagon lattice pipeline (exact rationals)
+  pipeline example: F25, d=3, B=4, auxiliary r=11, t=5, kappa=10
+  stage 0 integer alpha (d x d): distinct=3/9, adjacent-eq failures=0/4, dense rank=3/3, displacement rank=2
+  stage 1 frequency/fractional A=[alpha]_k/k: adjacent-eq failures=0/4, displacement rank=2
+  stage 2 lattice basis F_0 with nonuniform widths sx=['1', '1/2', '1/4'], sy=['1', '1/2', '1/4']: off-block Hankel-eq failures=4/4, off-block displacement rank=3
+  stage 2 uniform-width control sy=[1,1,1]: off-block Hankel-eq failures=0/4; whole basis F_0 is block triangular (diagonal top-left, scalar bottom-right), not Hankel.
+  stage 3 Gram G=F_0 F_0^T: Hankel form of whole Gram: uniform-width=False, nonuniform=False; distinct entries uniform=11/36, nonuniform=15/36
+  stage 4 after exact LLL: events total=13, first event=('swap', 3, 2, 1), first nonzero size-reduction=('size', 1, 0, -1), first swap=('swap', 3, 2, 1); transform E off-diagonal nonzeros=6/30, max|E_ij|=1, rows mixing >1 original row=1/6, top-right block Hankel-eq failures=2/4.
+    reduced-row coordinate combinations E (integer rows in original basis):
+      [0, 0, 0, 0, 0, 1]
+      [0, 0, 0, 0, 1, 0]
+      [0, 0, 0, 1, 0, 0]
+      [1, 0, 0, 1, 0, 0]
+      [0, 1, 0, 0, 0, 0]
+      [0, 0, 1, 0, 0, 0]
+
+[Idea 10] Structured Hankel matvec vs dense: exact mod 998244353 convolution
+  d | dense mults d^2 | NTT size/butterflies | NTT correct | dense us | Hankel+conv us | speedup
+    4 |    16 |   16/   96 | yes |     4.00 |    72.17 |  0.06x
+    8 |    64 |   32/  240 | yes |    12.59 |   112.67 |  0.11x
+   16 |   256 |   64/  576 | yes |    18.32 |   149.12 |  0.12x
+   32 |  1024 |  128/ 1344 | yes |    71.86 |   328.08 |  0.22x
+   64 |  4096 |  256/ 3072 | yes |   245.54 |   748.39 |  0.33x
+  128 | 16384 |  512/ 6912 | yes |   915.50 |  1688.77 |  0.54x
+  Note: NTT works for a single NTT prime; general moduli/rational phase entries need CRT/sign handling and extra reduction. d~10 at n=256 is in the dense-favored range.
+
+[Idea 10] Distinct coefficient counts at Hexagon-like field sizes
+  n=log2(q) | d | B | d^2 matrix cells | 2d-1 U params | 3d-1 distinct bases | d^2+d paper bases | cell/param ratio | paper/distinct ratio
+    32 |  5 |   128 |    25 |    9 |   14 |    30 |   2.78x |  2.14x
+    64 |  6 |  2048 |    36 |   11 |   17 |    42 |   3.27x |  2.47x
+   128 |  7 | 524288 |    49 |   13 |   20 |    56 |   3.77x |  2.80x
+   256 | 10 | 67108864 |   100 |   19 |   29 |   110 |   5.26x |  3.79x
+   512 | 13 | 1099511627776 |   169 |   25 |   38 |   182 |   6.76x |  4.79x
+  1024 | 17 | 2305843009213693952 |   289 |   33 |   50 |   306 |   8.76x |  6.12x
+
+
+[Idea 12] Rational reconstruction on small prime and prime-power moduli (exhaustive)
+  M (type) | units | unit-fail | nonunit-represented | avg log2 a | avg log2 signed | avg log2 max(|u|,v) | max(max(|u|,v)) | avg bits saved vs pos | vs signed
+   7 (prime      ) |  6 | 0/6 | 0/0 |  1.58 |  0.86 |  0.67 |   2 |  0.92 |  0.19
+   9 (prime-power) |  6 | 0/6 | 2/2 |  1.85 |  1.00 |  0.67 |   2 |  1.19 |  0.33
+  11 (prime      ) | 10 | 0/10 | 0/0 |  2.18 |  1.38 |  1.03 |   3 |  1.15 |  0.35
+  16 (prime-power) |  8 | 0/8 | 7/7 |  2.62 |  1.68 |  1.37 |   5 |  1.25 |  0.31
+  25 (prime-power) | 20 | 0/20 | 4/4 |  3.26 |  2.32 |  1.43 |   4 |  1.82 |  0.89
+  27 (prime-power) | 18 | 0/18 | 8/8 |  3.36 |  2.40 |  1.70 |   5 |  1.66 |  0.70
+  49 (prime-power) | 42 | 0/42 | 6/6 |  4.21 |  3.24 |  1.91 |   6 |  2.30 |  1.33
+[Idea 12] 2D Gauss-lattice reconstruction agrees with exhaustive on 210 unit residues for M in (7,9,11,16,25,27,49,101).
+
+[Idea 12] Power identity a^e v^H == u^e v^(H-e) mod M and exact homogenized scalar sum
+  M=7: power identity checks=42 all passed
+  M=9: power identity checks=56 all passed
+  M=16: power identity checks=105 all passed
+  M=25: power identity checks=168 all passed
+  scalar-sum toy M=7: exact Z mod M=0, N mod M=0, V=1, N == V*Z mod M verified; 2^2*2^2=16 terms
+  scalar-sum toy M=16: exact Z mod M=0, N mod M=0, V=3, N == V*Z mod M verified; 2^2*2^2=16 terms
+  scalar-sum toy M=25: exact Z mod M=9, N mod M=22, V=8, N == V*Z mod M verified; 2^2*2^2=16 terms
+
+[Idea 12] Exact homogenized scalar sums: term heights and CRT modulus bits
+  M | bases (cells+V) | max|term| naive -> rat | sum|terms| bits naive -> rat | CRT bits naive -> rat | N == V*Z mod M
+  11 | d=2, 4 cell bases + 2 V bases | 10.32 -> 7.75 | 11 -> 10 | 12 -> 11 | yes
+  16 | d=2, 4 cell bases + 2 V bases | 12.68 -> 10.14 | 13 -> 12 | 14 -> 13 | yes
+  25 | d=2, 4 cell bases + 2 V bases | 12.00 -> 9.00 | 13 -> 10 | 14 -> 11 | yes
+  exponent-box control M=1000003, a=653160, (u,v)=(-404,839), actual e in 0..2: naive exact-sum CRT bits=40, tightened H=2 CRT bits=22, loose box bound H=10 CRT bits=99 (loose is worse by 59 bits).
+
+[Idea 12] Rational-reconstruction controls: denominator blow-up and unit failures
+  M=101, a=50: balanced (u,v)=(-1,2) height=max=2; forced u=1 gives (1,99) max=99 (49.5x worse than balanced, 2.0x vs original a)
+  M=101, a=99: balanced (u,v)=(-2,1) height=max=2; forced u=1 gives (1,50) max=50 (25.0x worse than balanced, 0.5x vs original a)
+  M=16, a=11: balanced (u,v)=(1,3) height=max=3; forced u=1 gives (1,3) max=3 (1.0x worse than balanced, 0.3x vs original a)
+  M=9, a=8: balanced (u,v)=(-1,1) height=max=1; forced u=1 gives (1,8) max=8 (8.0x worse than balanced, 1.0x vs original a)
+  M=16, a=9: valid balanced=(-5,3) max=5; smallest non-unit-denominator congruence=(u=2,v=2) max=2, gcd(v,M)=2 -> MUST reject (v not a unit)
+  term-control M=65537, a=20000: (u,v)=(95,213), H=100; at e=0 naive term height=0 bits but homogenized term height=H*log2(v)=773.47 bits; max-bound still improves since H*log2(max(|u|,v))=773.47 < H*log2(a)=1428.77
+  term-control M=65537, a=50000: (u,v)=(-49,232), H=100; at e=0 naive term height=0 bits but homogenized term height=H*log2(v)=785.80 bits; max-bound still improves since H*log2(max(|u|,v))=785.80 < H*log2(a)=1560.96
+  term-control M=65537, a=34454: (u,v)=(46,175), H=100; at e=0 naive term height=0 bits but homogenized term height=H*log2(v)=745.12 bits; max-bound still improves since H*log2(max(|u|,v))=745.12 < H*log2(a)=1507.24
+
+[Idea 12] Realistic Hexagon height/CRT accounting for n=256 and extension degrees
+  n=256, d=10, B=67108864, E=450359963408138240 (~2^58.6), ceil(log2 R0)=139
+  m (extension degree) | ceil log2(mq) | ceil log2 A_nu | naive H | base term | rational base term (x1/2) | H saving fraction | saving if base term halved
+   1 |  256 |  396 | 115292150632483389953 | 115292150632483389440 | 57646075316241694720 |  50.0% |  50.0%
+   2 |  257 |  396 | 294085056105514271233 | 115742510595891527680 | 57871255297945763840 |  19.7% |  19.7%
+   3 |  258 |  396 | 472877961578545152513 | 116192870559299665920 | 58096435279649832960 |  12.3% |  12.3%
+   4 |  258 |  396 | 651220507088167895553 | 116192870559299665920 | 58096435279649832960 |   8.9% |   8.9%
+   7 |  259 |  396 | 1186698503580444262913 | 116643230522707804160 | 58321615261353902080 |   4.9% |   4.9%
+  Note: the base-norm term is E*ceil(log2(mq)); the shifted-reduction term K*ceil(log2 A_nu), K=(m-1)E, is unchanged by rational bases. For m=1 the base term is the only E-term, so halving it halves H; for m>=2 it is a small fraction.
+
+[Idea 12] Scalar prime-field base families (actual Hexagon digit bases, m=1)
+  prime p=1000003, n=20, official d=4, B=32; distinct U params=7, V=4
+  family h=2: M=1000003, bases=11, nontrivial v>1=10, trivial/fallback=1, sum log2 heights: positive=192.83, signed=181.16, rational=86.66; mean saving vs positive=9.652 bits/base, vs signed=8.591 bits/base; max(max(|u|,v)/a)=1.0000
+    examples (a,u,v): [(2, 2, 1), (954414, -427, 680), (539960, 730, 463), (500526, -153, 953), (512410, -203, 685), (342590, -391, 108)]
+  family h=3: M=1000003, bases=11, nontrivial v>1=10, trivial/fallback=1, sum log2 heights: positive=186.18, signed=179.26, rational=87.53; mean saving vs positive=8.968 bits/base, vs signed=8.340 bits/base; max(max(|u|,v)/a)=1.0000
+    examples (a,u,v): [(2, 2, 1), (954414, -427, 680), (539960, 730, 463), (500526, -153, 953), (512410, -203, 685), (342590, -391, 108)]
+  family h=5: M=1000003, bases=11, nontrivial v>1=10, trivial/fallback=1, sum log2 heights: positive=193.75, signed=178.47, rational=87.80; mean saving vs positive=9.632 bits/base, vs signed=8.243 bits/base; max(max(|u|,v)/a)=1.0000
+    examples (a,u,v): [(2, 2, 1), (954414, -427, 680), (539960, 730, 463), (500526, -153, 953), (512410, -203, 685), (342590, -391, 108)]
+  family h=7: M=1000003, bases=11, nontrivial v>1=10, trivial/fallback=1, sum log2 heights: positive=191.94, signed=179.38, rational=82.48; mean saving vs positive=9.951 bits/base, vs signed=8.809 bits/base; max(max(|u|,v)/a)=1.0000
+    examples (a,u,v): [(2, 2, 1), (954414, -427, 680), (539960, 730, 463), (500526, -153, 953), (512410, -203, 685), (342590, -391, 108)]
+  family h=12345: M=1000003, bases=11, nontrivial v>1=10, trivial/fallback=1, sum log2 heights: positive=194.11, signed=175.60, rational=88.59; mean saving vs positive=9.593 bits/base, vs signed=7.910 bits/base; max(max(|u|,v)/a)=1.0000
+    examples (a,u,v): [(2, 2, 1), (954414, -427, 680), (539960, 730, 463), (500526, -153, 953), (512410, -203, 685), (342590, -391, 108)]
+  family h=1000002: M=1000003, bases=11, nontrivial v>1=6, trivial/fallback=5, sum log2 heights: positive=135.54, signed=109.69, rational=56.85; mean saving vs positive=7.154 bits/base, vs signed=4.804 bits/base; max(max(|u|,v)/a)=1.0000
+    examples (a,u,v): [(2, 2, 1), (954414, -427, 680), (539960, 730, 463), (500526, -153, 953), (512410, -203, 685), (342590, -391, 108)]
+  Synthetic scalar-base families at M=1000003:
+  small bases [2,3,5,7,11,13,17,19,23,29,31]: M=1000003, bases=11, nontrivial v>1=0, trivial/fallback=11, sum log2 heights: positive=37.55, signed=37.55, rational=37.55; mean saving vs positive=0.000 bits/base, vs signed=0.000 bits/base; max(max(|u|,v)/a)=1.0000
+    examples (a,u,v): [(2, 2, 1), (3, 3, 1), (5, 5, 1), (7, 7, 1), (11, 11, 1), (13, 13, 1)]
+  near-square bases around p/2: M=1000003, bases=11, nontrivial v>1=11, trivial/fallback=0, sum log2 heights: positive=208.25, signed=208.24, rational=85.30; mean saving vs positive=11.178 bits/base, vs signed=11.177 bits/base; max(max(|u|,v)/a)=0.0015
+    examples (a,u,v): [(500000, -3, 2), (500037, 71, 2), (500074, 145, 2), (500111, 219, 2), (500148, 293, 2), (500185, 367, 2)]
+  random residues (seed 5): M=1000003, bases=11, nontrivial v>1=11, trivial/fallback=0, sum log2 heights: positive=203.64, signed=199.84, rational=101.98; mean saving vs positive=9.242 bits/base, vs signed=8.897 bits/base; max(max(|u|,v)/a)=0.0060
+    examples (a,u,v): [(653160, -404, 839), (831878, 913, 571), (339564, -283, 321), (237719, 239, 631), (485499, -448, 793), (599160, 494, 237)]
+
+
+[Idea 14] Field F7: p=7, q=7, M=q-1=6, order histogram={1: 1, 2: 1, 3: 2, 6: 2}
+  membership checks=36: member pairs=21, nonmember pairs=15; h^r=1 iff member failures: member_bad=0, nonmember_bad=0
+  restricted 1/r projector in R on MEMBERS: i-tests=95, failures=0, pair-sum failures=0; on nonmembers h^r!=1 controls: nonmember i-tests=31, nonzero restricted values=31 (pair-level nonzero 15/15); these are expected failures of the unverified formula.
+  full 1/(q-1) projector in R on all pairs: i-tests=126, failures=0
+  proper-subgroup counts: r=1: #g=1, member pairs=1, nonmember pairs=5; r=2: #g=1, member pairs=2, nonmember pairs=4; r=3: #g=2, member pairs=6, nonmember pairs=6
+
+[Idea 14] Field F16: p=2, q=16, M=q-1=15, order histogram={1: 1, 3: 2, 5: 4, 15: 8}
+  membership checks=225: member pairs=147, nonmember pairs=78; h^r=1 iff member failures: member_bad=0, nonmember_bad=0
+  restricted 1/r projector in R on MEMBERS: i-tests=1919, failures=0, pair-sum failures=0; on nonmembers h^r!=1 controls: nonmember i-tests=286, nonzero restricted values=286 (pair-level nonzero 78/78); these are expected failures of the unverified formula.
+  full 1/(q-1) projector in R on all pairs: i-tests=2205, failures=0
+  proper-subgroup counts: r=1: #g=1, member pairs=1, nonmember pairs=14; r=3: #g=2, member pairs=6, nonmember pairs=24; r=5: #g=4, member pairs=20, nonmember pairs=40
+
+[Idea 14] Field F25: p=5, q=25, M=q-1=24, order histogram={1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 8: 4, 12: 4, 24: 8}
+  membership checks=576: member pairs=301, nonmember pairs=275; h^r=1 iff member failures: member_bad=0, nonmember_bad=0
+  restricted 1/r projector in R on MEMBERS: i-tests=5567, failures=0, pair-sum failures=0; on nonmembers h^r!=1 controls: nonmember i-tests=1657, nonzero restricted values=1657 (pair-level nonzero 275/275); these are expected failures of the unverified formula.
+  full 1/(q-1) projector in R on all pairs: i-tests=7224, failures=0
+  proper-subgroup counts: r=1: #g=1, member pairs=1, nonmember pairs=23; r=2: #g=1, member pairs=2, nonmember pairs=22; r=3: #g=2, member pairs=6, nonmember pairs=42; r=4: #g=2, member pairs=8, nonmember pairs=40; r=6: #g=2, member pairs=12, nonmember pairs=36; r=8: #g=4, member pairs=32, nonmember pairs=64; r=12: #g=4, member pairs=48, nonmember pairs=48
+
+[Idea 14] Common-exponent refinement tests (verified g^R=h^R=1, R|M, R>ord(g))
+  common-exponent proper-multiple control F7: (g,R,h) triples=5 (g order< R<M, R|M, h^R=1), nonmember pairs=3; i-tests=13 (member 5, nonmember 8), failures=0
+  common-exponent proper-multiple control F16: (g,R,h) triples=8 (g order< R<M, R|M, h^R=1), nonmember pairs=6; i-tests=34 (member 8, nonmember 26), failures=0
+  common-exponent proper-multiple control F25: (g,R,h) triples=165 (g order< R<M, R|M, h^R=1), nonmember pairs=111; i-tests=1597 (member 507, nonmember 1090), failures=0
+
+[Idea 14] Cyclic groups C_N embedded in F_ell^* (exact finite-field character projectors)
+  N | ell | pairs | member | nonmember | member restricted i-tests/fails | nonmember restricted nonzero/total | full i-tests/fails
+   5 |  11 |   25 |   21 |    4 |   101/0 |     4/    4 |   105/0
+   6 |   7 |   36 |   21 |   15 |    95/0 |    31/   31 |   126/0
+   7 |  29 |   49 |   43 |    6 |   295/0 |     6/    6 |   301/0
+   8 |  17 |   64 |   43 |   21 |   293/0 |    51/   51 |   344/0
+   9 |  19 |   81 |   61 |   20 |   505/0 |    44/   44 |   549/0
+  10 |  11 |  100 |   63 |   37 |   505/0 |   125/  125 |   630/0
+  12 |  13 |  144 |   77 |   67 |   703/0 |   221/  221 |   924/0
+  15 |  31 |  225 |  147 |   78 |  1919/0 |   286/  286 |  2205/0
+  16 |  17 |  256 |  171 |   85 |  2341/0 |   395/  395 |  2736/0
+  Totals: pairs=980, member restricted i-tests=6757, failures=0; nonmember restricted nonzero=1163; full i-tests=7920, failures=0
+
+[Idea 14] Digit-domain shrink under promised subgroup order r << q
+  field(q) | r | d_q,B_q,D_q,boxes_per_boxpair | d_r,B_r,D_r | ratio d_r/d_q | box pairs ratio (d_r/d_q)^2 | B_r/B_q
+  F7(7) | r= 2 | d_q=2,B_q=4,D_q=4,d_q^2=4 | d_r=1,B_r=2,D_r=2 | 0.500 | 0.250 | 0.500
+  F7(7) | r= 3 | d_q=2,B_q=4,D_q=4,d_q^2=4 | d_r=2,B_r=2,D_r=4 | 1.000 | 1.000 | 0.500
+  F16(16) | r= 3 | d_q=3,B_q=4,D_q=6,d_q^2=9 | d_r=2,B_r=2,D_r=4 | 0.667 | 0.444 | 0.500
+  F16(16) | r= 5 | d_q=3,B_q=4,D_q=6,d_q^2=9 | d_r=2,B_r=4,D_r=4 | 0.667 | 0.444 | 1.000
+  F25(25) | r= 2 | d_q=3,B_q=4,D_q=6,d_q^2=9 | d_r=1,B_r=2,D_r=2 | 0.333 | 0.111 | 0.500
+  F25(25) | r= 3 | d_q=3,B_q=4,D_q=6,d_q^2=9 | d_r=2,B_r=2,D_r=4 | 0.667 | 0.444 | 0.500
+  F25(25) | r= 4 | d_q=3,B_q=4,D_q=6,d_q^2=9 | d_r=2,B_r=2,D_r=4 | 0.667 | 0.444 | 0.500
+  F25(25) | r= 6 | d_q=3,B_q=4,D_q=6,d_q^2=9 | d_r=2,B_r=4,D_r=4 | 0.667 | 0.444 | 1.000
+  F25(25) | r= 8 | d_q=3,B_q=4,D_q=6,d_q^2=9 | d_r=2,B_r=4,D_r=4 | 0.667 | 0.444 | 1.000
+  F25(25) | r=12 | d_q=3,B_q=4,D_q=6,d_q^2=9 | d_r=3,B_r=4,D_r=6 | 1.000 | 1.000 | 1.000
+  Asymptotic promised scaling: if r=q^delta, n_r~delta*n, d_r~sqrt(delta)*d_q in leading log scale? More precisely sqrt(log r log log r) ~ sqrt(delta)*sqrt(log q log log q), so the leading X-coefficient scales by sqrt(delta); q-controlled additive factors remain.
+
+[Idea 14] Cost accounting: promised order vs establishing order, and comparisons
+  Generic/promised comparison on toy subgroups (operation counts, not runtimes):
+  q | r | M=q-1 | delta=log r/log q | log2(E_r)/log2(E_q) actual digits | Pollard sqrt(r) | PH sqrt(pmax) | full-field order count uses full q
+      7 |  2 |     6 |  0.356 |  0.419 |   1.41 |   1.41 | yes
+      7 |  3 |     6 |  0.565 |  0.700 |   1.73 |   1.73 | yes
+      7 |  6 |     6 |  0.921 |  1.000 |   2.45 |   1.73 | yes
+     16 |  3 |    15 |  0.396 |  0.593 |   1.73 |   1.73 | yes
+     16 |  5 |    15 |  0.580 |  0.847 |   2.24 |   2.24 | yes
+     25 |  2 |    24 |  0.215 |  0.355 |   1.41 |   1.41 | yes
+     25 |  3 |    24 |  0.341 |  0.593 |   1.73 |   1.73 | yes
+     25 |  4 |    24 |  0.431 |  0.593 |   2.00 |   1.41 | yes
+     25 |  6 |    24 |  0.557 |  0.847 |   2.45 |   1.73 | yes
+     25 |  8 |    24 |  0.646 |  0.847 |   2.83 |   1.41 | yes
+     25 | 12 |    24 |  0.772 |  1.000 |   3.46 |   1.73 | yes
+    257 |  2 |   256 |  0.125 |  0.280 |   1.41 |   1.41 | yes
+    257 |  4 |   256 |  0.250 |  0.468 |   2.00 |   1.41 | yes
+    257 |  8 |   256 |  0.375 |  0.669 |   2.83 |   1.41 | yes
+  65537 |  2 | 65536 |  0.062 |  0.184 |   1.41 |   1.41 | yes
+  65537 |  4 | 65536 |  0.125 |  0.308 |   2.00 |   1.41 | yes
+  65537 |  8 | 65536 |  0.187 |  0.440 |   2.83 |   1.41 | yes
+  PH = Pohlig-Hellman with known factorization (largest prime factor sqrt(pmax) group ops per factor); Pollard rho/lambda expected O(sqrt(r)) group ops.
+
+=== RUNTIME ===
+Idea 10 section: 0.311 s
+Idea 12 section: 0.057 s
+Idea 14 section: 1.014 s
+Total elapsed: 1.384 s

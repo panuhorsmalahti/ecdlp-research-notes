@@ -1,0 +1,177 @@
+Hessian cubic model X^3+Y^3+Z^3=3dXYZ: exact toy decomposition study
+Deterministic seed 20261216; pure F_p / F_{p^2} toy tests; no ECDLP claim.
+
+==============================================================================
+1. EXACT SYMBOLIC DEGREE / TERM COUNTS (integer arithmetic, generic toy curve)
+==============================================================================
+Short Weierstrass from H_d: A=12(d^3-1)=84, aW=-864, bW=-5616 (d=2)
+Polynomial                         vars terms  total_deg  deg_per_var
+Weierstrass S3 (generic)             3    13       4       [2, 2, 2]
+  S3 with target T fixed             2     9       4       [2, 2]
+Hessian H3(u1,u2,u3) (generic d)      3    20       5       [2, 2, 2]
+  H3 with target T fixed             2     9       4       [2, 2]
+Weierstrass S4(x1,x2,x3,T fixed)     3   125      12       [4, 4, 4]
+Hessian H4(u1,u2,u3,T fixed)         3   125      12       [4, 4, 4]
+
+Chain m=3 (target fixed) equations (symbolic intermediate s):
+  Weierstrass: S3(x1,x2,s) has 13 terms/deg 4; S3(s,x3,T) has 9 terms/deg 4
+  Hessian    : H3(u1,u2,s) has 20 terms/deg 5; H3(s,u3,T) has 9 terms/deg 4
+  Direct H4 with T fixed has the SAME (terms,total deg,per-var deg) as Weierstrass S4;
+  it is the Mobius-cleared transform x_s=A/(u+d)-9d^2 of the same relation.
+  Note: H3 generic has 20 terms, total deg 5, degree <=2 per variable;
+  the lower generic total degree vs S3 comes from the Mobius shift alignment.
+
+==============================================================================
+2. HESSIAN CHORD-TANGENT GROUP LAW: EXACT CHECKS ON SMALL PRIMES
+==============================================================================
+Exhaustive group check H_0/F_11: #points=12, all_on_curve=True, closure=True, identity/inverse_ok=True, dbl_formula=True, commutative=True, associative_all_triples(12^3)=True
+  element orders histogram: {1: 1, 2: 1, 3: 2, 4: 2, 6: 2, 12: 4}
+  prime p=13 (p mod 3=1), d=0: #H(F_p)=9, rational flexes XYZ=0: 9 (orders 1/3 count: 1/8), 9-torsion_rational=True
+  prime p=31 (p mod 3=1), d=3: #H(F_p)=27, rational flexes XYZ=0: 9 (orders 1/3 count: 1/8), 9-torsion_rational=True
+  prime p=11 (p mod 3=2), d=0: #H(F_p)=12, rational flexes XYZ=0: 3 (orders 1/3 count: 1/2), 9-torsion_rational=False
+  prime p=59 (p mod 3=2), d=2: #H(F_p)=69, rational flexes XYZ=0: 3 (orders 1/3 count: 1/2), 9-torsion_rational=False
+
+Direct Hessian fixture H_2/F_59: #points=69=3*23
+  generator G=(1, 29, 20), ord(G)=23, subgroup_exhaustive_assoc=True, full_group_sample_300_assoc=True
+
+  conversion Hessian<->short Weierstrass verified on all 69 points: True
+  short Weierstrass of H_2/F_59: y^2 = x^3 + 21 x + 48 (A=25)
+
+==============================================================================
+3. FAMILY RESTRICTIONS: RATIONAL 3-TORSION, j-MAP, EXTENSION DEGREE
+==============================================================================
+   p  p%3 smooth_d       orders(min..max) bad_3 bad_9 prime_order>3
+   5    2        4                   3..9     0     0             0
+   7    1        4                   9..9     0     0             0
+  11    2       10                  6..18     0     0             0
+  13    1       10                  9..18     0     0             0
+  17    2       16                 12..24     0     0             0
+  19    1       16                 18..27     0     0             0
+  23    2       22                 15..33     0     0             0
+  29    2       28                 21..39     0     0             0
+  31    1       28                 27..36     0     0             0
+  37    1       34                 27..45     0     0             0
+  41    2       40                 30..54     0     0             0
+  43    1       40                 36..54     0     0             0
+  47    2       46                 36..60     0     0             0
+  53    2       52                 42..66     0     0             0
+  59    2       58                 45..75     0     0             0
+  61    1       58                 54..72     0     0             0
+  67    1       64                 54..81     0     0             0
+  71    2       70                 57..87     0     0             0
+  73    1       70                 63..90     0     0             0
+  79    1       76                 63..90     0     0             0
+  83    2       82                66..102     0     0             0
+  89    2       88                72..108     0     0             0
+  97    1       94                81..117     0     0             0
+ 101    2      100                84..120     0     0             0
+TOTAL smooth d tested=1110; violations of 3|N: 0; violations of 9|N for p=1 mod3: 0; prime full orders >3: 0
+Conclusion: every Hessian H_d(F_p) has 3 | #H_d(F_p), and for p=1 mod3
+all 9 flexes are rational so 9 | #H_d(F_p); no prime-order Hessian (n>3) over F_p.
+
+T101 p=101,a=59,b=6,n=107 prime: j(E)=36, #Hessian_j_image(F_101)=50, j(E) in image=False (so not even an F_101 twist of a Hessian model)
+p=31 E: y^2=x^3+3x+11, #E=37 prime: j(E)=30, #Hessian_j_image(F_31)=3, j(E) in image=True (E is a quadratic twist of H_d for d=3,6,8,...; becomes isomorphic over F_{31^2})
+
+curve                                    #E  trace psi3 factor degrees  deg roots Fp/Fp2
+T101 p101 E:y2=x3+59x+6, n=107          107     -5 [4]                  0/0             
+p31  E:y2=x3+3x+11,  n=37                37     -5 [1,1,1,1]            4/4             
+p13  E:y2=x3+4x+1,   n=19                19     -5 [1,3]                1/1             
+p7   E:y2=x3+3x+5,   n=7                  7      1 [1,3]                1/1             
+  psi3 = 3x^4+6a x^2+12b x-a^2. No rational 3-torsion (N prime !=3).
+  Split [1,1,1,1] => Frob_p=-I on E[3] => full E[3] rational over F_{p^2}.
+  [1,3] => Frob_p=-I+N (unipotent); E[3] not full over F_{p^2}, a rational
+           3-isogeny divides out the unique invariant line; its quotient has
+           Frob=-I and is Hessian over F_{p^2}; E itself is Hessian over F_{p^6}.
+  [4] => Frob_p order 8 in GL_2(F_3) (T^2-T+2 irreducible); Frob^4=-I,
+         x-coords of E[3] lie in F_{p^4}, full E[3] only over F_{p^8}.
+
+==============================================================================
+4. DECOMPOSITION POLYNOMIALS AND F4 SYSTEM COMPARISON (H_2/F_59, n=23)
+==============================================================================
+Fixture: p=59, d=2, #H(F_p)=69=3*23, G=(1, 29, 20), ord(G)=23
+  u-orbits in subgroup: 11 (values [2, 10, 24, 31, 34, 36, 38, 39, 41, 50, 52]); outside-subgroup u control candidates: 34
+  mod p term counts: H3=20, f3W=13; H3(.,.,T=1)=9-term support
+
+Exactness m=2 B=2 S=[2, 38] T=39: ordered tuples=4, zero_iff_truth matches=4/4, zero_count=1, truth_count=1, reachable_u_count=4; outside-subgroup control Tu=0 zeros=0
+Exactness m=3 B=2 S=[2, 38] T=41: ordered tuples=8, zero_iff_truth matches=8/8, zero_count=3, truth_count=3, reachable_u_count=8; outside-subgroup control Tu=0 zeros=0
+
+Exactness m=2 B=3 S=[36, 41, 50] T=41: ordered tuples=9, zero_iff_truth matches=9/9, zero_count=2, truth_count=2, reachable_u_count=7; outside-subgroup control Tu=0 zeros=0
+Exactness m=3 B=3 S=[36, 41, 50] T=34: ordered tuples=27, zero_iff_truth matches=27/27, zero_count=9, truth_count=9, reachable_u_count=11; outside-subgroup control Tu=0 zeros=0
+
+F4-style sparse Groebner comparison (same fixture/subgroup/target; time limit 8 s)
+  m=2 B=2 S_u=[2, 38] S_x=[44, 31] T_u=50 T_x=11 reachable, ord(R)=23
+    W direct m2  vars=2 eqs=3 eq_degs=[4, 2, 2] eq_terms=[9, 3, 3] -> unit=False timeout=False qdim=2 basis=5 rows=12 maxcols=9 time=0.001s [complete]
+    H direct m2  vars=2 eqs=3 eq_degs=[4, 2, 2] eq_terms=[9, 3, 3] -> unit=False timeout=False qdim=2 basis=5 rows=12 maxcols=9 time=0.001s [complete]
+    W direct nonreach   m=2 B=2 Tu=0 -> unit=True timeout=False qdim=None basis=6 rows=16 maxcols=9 time=0.001s [UNIT]
+    H direct nonreach   m=2 B=2 Tu=0 -> unit=True timeout=False qdim=None basis=6 rows=16 maxcols=9 time=0.001s [UNIT]
+
+  m=3 B=2 S_u=[2, 38] S_x=[44, 31] T_u=24 T_x=58 reachable, ord(R)=23
+    W direct m3  vars=3 eqs=4 eq_degs=[12, 2, 2, 2] eq_terms=[116, 3, 3, 3] -> unit=False timeout=False qdim=3 basis=9 rows=36 maxcols=116 time=0.019s [complete]
+    H direct m3  vars=3 eqs=4 eq_degs=[12, 2, 2, 2] eq_terms=[122, 3, 3, 3] -> unit=False timeout=False qdim=3 basis=9 rows=36 maxcols=122 time=0.018s [complete]
+    W chain m3   vars=4 eqs=5 eq_degs=[4, 4, 2, 2, 2] eq_terms=[13, 9, 3, 3, 3] -> unit=False timeout=False qdim=3 basis=21 rows=118 maxcols=59 time=0.033s [complete]
+    H chain m3   vars=4 eqs=5 eq_degs=[5, 4, 2, 2, 2] eq_terms=[20, 9, 3, 3, 3] -> unit=False timeout=False qdim=3 basis=21 rows=118 maxcols=60 time=0.035s [complete]
+    W direct nonreach   m=3 B=2 Tu=0 -> unit=True timeout=False qdim=None basis=11 rows=48 maxcols=125 time=0.021s [UNIT]
+    H direct nonreach   m=3 B=2 Tu=0 -> unit=True timeout=False qdim=None basis=11 rows=48 maxcols=97 time=0.019s [UNIT]
+
+  m=2 B=3 S_u=[36, 41, 50] S_x=[19, 3, 11] T_u=38 T_x=31 reachable, ord(R)=23
+    W direct m2  vars=2 eqs=3 eq_degs=[4, 3, 3] eq_terms=[9, 4, 4] -> unit=False timeout=False qdim=4 basis=7 rows=20 maxcols=14 time=0.001s [complete]
+    H direct m2  vars=2 eqs=3 eq_degs=[4, 3, 3] eq_terms=[9, 4, 4] -> unit=False timeout=False qdim=4 basis=7 rows=20 maxcols=14 time=0.001s [complete]
+
+  m=3 B=3 S_u=[36, 41, 50] S_x=[19, 3, 11] T_u=36 T_x=19 reachable, ord(R)=23
+    W direct m3  vars=3 eqs=4 eq_degs=[12, 3, 3, 3] eq_terms=[119, 4, 4, 4] -> unit=False timeout=False qdim=10 basis=21 rows=108 maxcols=119 time=0.082s [complete]
+    H direct m3  vars=3 eqs=4 eq_degs=[12, 3, 3, 3] eq_terms=[125, 4, 4, 4] -> unit=False timeout=False qdim=10 basis=21 rows=108 maxcols=125 time=0.087s [complete]
+    W chain m3   vars=4 eqs=5 eq_degs=[4, 4, 3, 3, 3] eq_terms=[13, 9, 4, 4, 4] -> unit=False timeout=False qdim=12 basis=38 rows=206 maxcols=101 time=0.275s [complete]
+    H chain m3   vars=4 eqs=5 eq_degs=[5, 4, 3, 3, 3] eq_terms=[20, 9, 4, 4, 4] -> unit=False timeout=False qdim=15 basis=43 rows=234 maxcols=114 time=0.423s [complete]
+
+Projective Hessian chain sizing (factor points Z_i=1, intermediate states projective):
+  m=2: 4 vars (X1,Y1,X2,Y2), 5 eqs (2 cubics deg3, 2 L_S deg B, 1 collinearity det deg3);
+  m=3: 9 vars (6 factor + 3 state), 9 eqs (3 factor cubics + 3 L_S + 1 state cubic + 2 dets).
+  projective Hessian m=2 B=2: vars=4, eqs=5, max_deg=3, max_terms=max(4,B+1,6)=6, dense_monomials_<=maxdeg=C(4+3,3)=35
+  projective Hessian m=2 B=3: vars=4, eqs=5, max_deg=3, max_terms=max(4,B+1,6)=6, dense_monomials_<=maxdeg=C(4+3,3)=35
+  projective Hessian m=3 B=2: vars=9, eqs=9, max_deg=3, max_terms=max(4,B+1,6)=6, dense_monomials_<=maxdeg=C(9+3,3)=220
+  projective Hessian m=3 B=3: vars=9, eqs=9, max_deg=3, max_terms=max(4,B+1,6)=6, dense_monomials_<=maxdeg=C(9+3,3)=220
+  (collinearity determinant alone treats P1=P2 automatically as det=0, so the
+   projective incidence system has diagonal/tangency extraneous solutions unless
+   saturated/split; the exact x-only H3/H4 systems above handle tangency.)
+
+==============================================================================
+5. EXTENSION TRACK: ORDINARY PRIME-ORDER CURVE OVER F_{31^2}
+==============================================================================
+p=31 (p mod 3=1): E: y^2=x^3+3x+11, #E(F_p)=37 prime, trace=-5, j(E)=30; generator G_E=(2, 5)
+Hessian H_3/F_31: short Weierstrass y^2=x^3+17x+9, #H(F_p)=27=3^3 (full rational 3-torsion over F_p), j=30
+#E(F_{p^2}) = 37*(2p+2-N) = 999 = 9*111; psi3 factor profile = [1,1,1,1]
+F_{p^2} = F_31[w]/(w^2-3); twist scaling u=(0, 3) (u^2=(27, 0), u^3=(0, 19))
+  aH=aE*u^4=(16, 0), bH=bE*u^6=(29, 0); X_H=u^2 x_E, Y_H=u^3 y_E
+Conversion/curve checks on all 37 points: True; distinct images=37; ord(H_G)=37 ok=True; homomorphism all 1369 pairs=True; extension associativity sample(300)=True
+Fp2 H3 exactness (m=2,B=2): #subgroup u-orbits=18 (non-Fp u-values=0), S=[(0, 0), (1, 0)], T=(7, 0); ordered pairs=4, zero_iff_truth=4/4, zeros=2, truth=2
+  Note: here d_H in F_p (quadratic-twist subcase), so even the subgroup u-values
+  descend to F_p (all 18 u-orbits have zero w-component); F_{p^2} is still required
+  for the actual Hessian point coordinates (w-components), full projective law, and
+  twist isomorphism.  For generic d in F_{p^2}\F_p, u-values are genuine Fp2 pairs.
+  Cost of extension track: all field elements are pairs in F_{p^2}; Fp2 mul is
+  3-4 base multiplications/mod reductions, inversion one base inverse + mult;
+  plus linear twist/Hessian conversions.  An Fp2 system split over Fp doubles
+  variable/equation count (2 Fp coordinates per Fp2 variable).
+
+T101 over F_101: psi3 profile [4] (deg roots in Fp/Fp2 = 0/0); no rational 3-torsion and no full E[3] over F_101 or F_{101^2};
+  Frob_p has order 8 on E[3] (T^2-T+2 irreducible over F_3), so full E[3]
+  and a Hessian level-3 structure appear only over F_{101^8} (8x field cost).
+
+==============================================================================
+6. SUMMARY / STOPPING VERDICT
+==============================================================================
+- Hessian group law (chord-tangent, bidegree (2,2) addition, degree-4 doubling)
+  verified exhaustively on small F_p toys and on the F_{p^2} extension image.
+- Over F_p every Hessian curve has rational 3-torsion (3 | order; 9 | order
+  if p=1 mod3), so no ordinary prime-order Hessian model exists over F_p.
+- Over F_{p^2}: only curves with Frob_p=-I on E[3] (psi3 split [1,1,1,1])
+  become Hessian directly; unipotent [1,3] curves need a 3-isogeny quotient;
+  T101 ([4]) needs F_{101^8}.  Conversion/extension cost is >=2x-8x field size.
+- Natural invariant u=(X+Y)/Z gives H3 with 20 terms/deg5 (generic) vs S3's
+  13 terms/deg4; fixed target both have 9 terms/deg4.  Direct H4 fixed-target
+  has 125 terms/deg12/deg4-per-var, exactly matching Weierstrass S4; chain
+  intermediate is 20/deg5 vs 13/deg4.  Same elimination bottleneck, no degree
+  or asymptotic gain; F4 sizes/times are comparable (model-specific constant
+  factors only).  Stopping rule triggered: no sub-rho or n^(1/3) claim.
+
+Total runtime: 1.387 s

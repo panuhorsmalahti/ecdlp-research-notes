@@ -1,0 +1,652 @@
+PSD rigidity toy study (Priority 5, CODEX_NEXT_IDEAS_6.md)
+==============================================================================
+Command: python psd_rigidity_toy.py
+Exact arithmetic: Python fractions.Fraction; no float PSD verdicts.
+Scope: finite toy instances, D<=9 (main gadget table D<=5).
+No O(n^(1/3)) algorithm, no ECDLP claim; see option document.
+
+Section 0. Exact-algebra self-tests
+------------------------------------------------------------------------------
+  exact LDL PSD/rank tests: 11/11 passed
+  exact RREF/nullspace/row-space tests: 2/2 passed
+  rank-one Boolean truth-table checks (AND/XOR/HA/MUX): passed
+
+Section 1. Per-instance exact results
+------------------------------------------------------------------------------
+[AND_free] family=gadget D=4 wires=['z', 'x', 'y']
+  constraints m=5  symmetric vars N=10  rank(A)=5  affine_dim=5
+  rank-one/Boolean completions=4  r_bool_enum=2 (2^r=4)
+  target labels=bool:000, bool:001, bool:010, bool:111
+  span dim of known feasible ranges k_span=4  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=0, dim_y_solution=0, rank_y_eqs=5
+  max rank upper bound over residual dual span=0 -> dual kernel lower bound=4
+  exact PSD stress: only trivial Omega=0 (no nonzero stress found; k_span=D=4)
+  kernel_dim of Omega=0 is D=4
+  minimum stress kernel dimension = 4 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  alternative frac_half_rank2: exact constraints=yes PSD=yes rank=2
+  bit lengths: constraints=1 alt=2 stress=0 y=0
+  verdict: NOT UNIQUE (4 rank-one completions; explicit fractional/higher-rank alternative)
+
+[AND_pin_z1] family=gadget D=4 wires=['z', 'x', 'y']
+  constraints m=6  symmetric vars N=10  rank(A)=6  affine_dim=4
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:111
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=2, dim_y_solution=2, rank_y_eqs=4
+  max rank upper bound over residual dual span=3 -> dual kernel lower bound=1
+  exact PSD stress: found source=coeff:[1, -4] rank=3 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 6, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=1 alt=0 stress=3 y=3
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+
+[AND_pin_z0] family=gadget D=4 wires=['z', 'x', 'y']
+  constraints m=6  symmetric vars N=10  rank(A)=6  affine_dim=4
+  rank-one/Boolean completions=3  r_bool_enum=2 (2^r=4)
+  target labels=bool:000, bool:001, bool:010
+  span dim of known feasible ranges k_span=3  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=1, dim_y_solution=1, rank_y_eqs=5
+  max rank upper bound over residual dual span=1 -> dual kernel lower bound=3
+  exact PSD stress: found source=coeff:[1] rank=1 kernel_dim=3
+  stress in constraint span: yes (y multipliers length 6, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 3 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=3, rank constraints on Sym(K)=4, reduced affine dim=2
+  alternative frac_half_rank2: exact constraints=yes PSD=yes rank=2
+  bit lengths: constraints=1 alt=2 stress=1 y=1
+  verdict: NOT UNIQUE (3 rank-one completions; explicit fractional/higher-rank alternative)
+
+[XOR_free] family=gadget D=4 wires=['z', 'x', 'y']
+  constraints m=5  symmetric vars N=10  rank(A)=5  affine_dim=5
+  rank-one/Boolean completions=4  r_bool_enum=2 (2^r=4)
+  target labels=bool:000, bool:011, bool:101, bool:110
+  span dim of known feasible ranges k_span=4  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=0, dim_y_solution=0, rank_y_eqs=5
+  max rank upper bound over residual dual span=0 -> dual kernel lower bound=4
+  exact PSD stress: only trivial Omega=0 (no nonzero stress found; k_span=D=4)
+  kernel_dim of Omega=0 is D=4
+  minimum stress kernel dimension = 4 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  alternative frac_half_rank4: exact constraints=yes PSD=yes rank=4
+  bit lengths: constraints=2 alt=3 stress=0 y=0
+  verdict: NOT UNIQUE (4 rank-one completions; explicit fractional/higher-rank alternative)
+
+[XOR_pin_z1] family=gadget D=4 wires=['z', 'x', 'y']
+  constraints m=6  symmetric vars N=10  rank(A)=6  affine_dim=4
+  rank-one/Boolean completions=2  r_bool_enum=1 (2^r=2)
+  target labels=bool:101, bool:110
+  span dim of known feasible ranges k_span=2  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=2, dim_y_solution=2, rank_y_eqs=4
+  max rank upper bound over residual dual span=2 -> dual kernel lower bound=2
+  exact PSD stress: found source=coeff:[1, -4] rank=2 kernel_dim=2
+  stress in constraint span: yes (y multipliers length 6, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 2 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=2, rank constraints on Sym(K)=2, reduced affine dim=1
+  alternative frac_half_rank2: exact constraints=yes PSD=yes rank=2
+  bit lengths: constraints=2 alt=2 stress=3 y=3
+  verdict: NOT UNIQUE (2 rank-one completions; explicit fractional/higher-rank alternative)
+
+[XOR_pin_z0] family=gadget D=4 wires=['z', 'x', 'y']
+  constraints m=6  symmetric vars N=10  rank(A)=6  affine_dim=4
+  rank-one/Boolean completions=2  r_bool_enum=1 (2^r=2)
+  target labels=bool:000, bool:011
+  span dim of known feasible ranges k_span=2  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=2, dim_y_solution=2, rank_y_eqs=4
+  max rank upper bound over residual dual span=2 -> dual kernel lower bound=2
+  exact PSD stress: found source=coeff:[-3, 4] rank=2 kernel_dim=2
+  stress in constraint span: yes (y multipliers length 6, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 2 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=2, rank constraints on Sym(K)=2, reduced affine dim=1
+  alternative frac_half_rank2: exact constraints=yes PSD=yes rank=2
+  bit lengths: constraints=2 alt=2 stress=2 y=3
+  verdict: NOT UNIQUE (2 rank-one completions; explicit fractional/higher-rank alternative)
+
+[XOR_pin_x1_y0] family=gadget D=4 wires=['z', 'x', 'y']
+  constraints m=7  symmetric vars N=10  rank(A)=7  affine_dim=3
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:110
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=3, dim_y_solution=3, rank_y_eqs=4
+  max rank upper bound over residual dual span=3 -> dual kernel lower bound=1
+  exact PSD stress: found source=hint0 rank=3 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 7, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=4 y=4
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+
+[MUX_free] family=gadget D=5 wires=['z', 'a', 'b', 's']
+  constraints m=6  symmetric vars N=15  rank(A)=6  affine_dim=9
+  rank-one/Boolean completions=8  r_bool_enum=3 (2^r=8)
+  target labels=bool:0000, bool:0001, bool:0010, bool:0101, bool:1011, bool:1100, bool:1110, bool:1111
+  span dim of known feasible ranges k_span=5  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=0, dim_y_solution=0, rank_y_eqs=6
+  max rank upper bound over residual dual span=0 -> dual kernel lower bound=5
+  exact PSD stress: only trivial Omega=0 (no nonzero stress found; k_span=D=5)
+  kernel_dim of Omega=0 is D=5
+  minimum stress kernel dimension = 5 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  alternative frac_half_rank5: exact constraints=yes PSD=yes rank=5
+  bit lengths: constraints=1 alt=3 stress=0 y=0
+  verdict: NOT UNIQUE (8 rank-one completions; explicit fractional/higher-rank alternative)
+
+[MUX_pin_s0_z1] family=gadget D=5 wires=['z', 'a', 'b', 's']
+  constraints m=8  symmetric vars N=15  rank(A)=8  affine_dim=7
+  rank-one/Boolean completions=2  r_bool_enum=1 (2^r=2)
+  target labels=bool:1100, bool:1110
+  span dim of known feasible ranges k_span=2  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=2, dim_y_solution=2, rank_y_eqs=6
+  max rank upper bound over residual dual span=2 -> dual kernel lower bound=3
+  exact PSD stress: found source=coeff:[1, -4] rank=2 kernel_dim=3
+  stress in constraint span: yes (y multipliers length 8, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 3 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=3, rank constraints on Sym(K)=4, reduced affine dim=2
+  alternative frac_b_half_rank2: exact constraints=yes PSD=yes rank=2
+  bit lengths: constraints=1 alt=2 stress=3 y=3
+  verdict: NOT UNIQUE (2 rank-one completions; explicit fractional/higher-rank alternative)
+
+[MUX_forward_a1b0s1] family=gadget D=5 wires=['z', 'a', 'b', 's']
+  constraints m=9  symmetric vars N=15  rank(A)=9  affine_dim=6
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:0101
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=4, dim_y_solution=4, rank_y_eqs=5
+  max rank upper bound over residual dual span=5 -> dual kernel lower bound=0
+  exact PSD stress: found source=coeff:[1, -2, 2, -2] rank=4 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 9, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=1 alt=0 stress=3 y=3
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+
+[HA_free] family=adder D=5 wires=['s', 'a', 'b', 'c']
+  constraints m=7  symmetric vars N=15  rank(A)=7  affine_dim=8
+  rank-one/Boolean completions=4  r_bool_enum=2 (2^r=4)
+  target labels=bool:0000, bool:0111, bool:1010, bool:1100
+  span dim of known feasible ranges k_span=5  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=0, dim_y_solution=0, rank_y_eqs=7
+  max rank upper bound over residual dual span=0 -> dual kernel lower bound=5
+  exact PSD stress: only trivial Omega=0 (no nonzero stress found; k_span=D=5)
+  kernel_dim of Omega=0 is D=5
+  minimum stress kernel dimension = 5 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  alternative frac_a_b_half_c_quarter_rank5: exact constraints=yes PSD=yes rank=5
+  bit lengths: constraints=2 alt=4 stress=0 y=0
+  verdict: NOT UNIQUE (4 rank-one completions; explicit fractional/higher-rank alternative)
+
+[HA_pin_c1] family=adder D=5 wires=['s', 'a', 'b', 'c']
+  constraints m=8  symmetric vars N=15  rank(A)=8  affine_dim=7
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:0111
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=3, dim_y_solution=3, rank_y_eqs=5
+  max rank upper bound over residual dual span=4 -> dual kernel lower bound=1
+  exact PSD stress: found source=coeff:[1, 2, -4] rank=4 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 8, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=3 y=3
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+
+[HA_pin_s1_c0] family=adder D=5 wires=['s', 'a', 'b', 'c']
+  constraints m=9  symmetric vars N=15  rank(A)=9  affine_dim=6
+  rank-one/Boolean completions=2  r_bool_enum=1 (2^r=2)
+  target labels=bool:1010, bool:1100
+  span dim of known feasible ranges k_span=2  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=3, dim_y_solution=3, rank_y_eqs=6
+  max rank upper bound over residual dual span=3 -> dual kernel lower bound=2
+  exact PSD stress: found source=coeff:[1, -4, 1] rank=3 kernel_dim=2
+  stress in constraint span: yes (y multipliers length 9, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 2 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=2, rank constraints on Sym(K)=2, reduced affine dim=1
+  alternative frac_a_b_half_rank2: exact constraints=yes PSD=yes rank=2
+  bit lengths: constraints=2 alt=2 stress=3 y=3
+  verdict: NOT UNIQUE (2 rank-one completions; explicit fractional/higher-rank alternative)
+
+[HA_forward_a1b1] family=adder D=5 wires=['s', 'a', 'b', 'c']
+  constraints m=9  symmetric vars N=15  rank(A)=9  affine_dim=6
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:0111
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=4, dim_y_solution=4, rank_y_eqs=5
+  max rank upper bound over residual dual span=5 -> dual kernel lower bound=0
+  exact PSD stress: found source=coeff:[1, -1, -4, -4] rank=4 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 9, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=4 y=4
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+
+[RAND_HA_pin_a1s0] family=random_pin_control D=5 wires=['s', 'a', 'b', 'c']
+  constraints m=9  symmetric vars N=15  rank(A)=9  affine_dim=6
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:0111
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=4, dim_y_solution=4, rank_y_eqs=5
+  max rank upper bound over residual dual span=5 -> dual kernel lower bound=0
+  exact PSD stress: found source=coeff:[-2, -1, -6, 6] rank=4 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 9, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=4 y=3
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+  note: fixed-seed random pin control on half-adder
+
+[RAND_HA_pin_b1c0] family=random_pin_control D=5 wires=['s', 'a', 'b', 'c']
+  constraints m=9  symmetric vars N=15  rank(A)=9  affine_dim=6
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:1010
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=4, dim_y_solution=4, rank_y_eqs=5
+  max rank upper bound over residual dual span=5 -> dual kernel lower bound=0
+  exact PSD stress: found source=coeff:[-3, -5, -4, 6] rank=4 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 9, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=3 y=3
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+  note: fixed-seed random pin control on half-adder
+
+[RAND_HA_pin_a1s1] family=random_pin_control D=5 wires=['s', 'a', 'b', 'c']
+  constraints m=9  symmetric vars N=15  rank(A)=9  affine_dim=6
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:1100
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=4, dim_y_solution=4, rank_y_eqs=5
+  max rank upper bound over residual dual span=5 -> dual kernel lower bound=0
+  exact PSD stress: found source=coeff:[5, 2, -6, -6] rank=4 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 9, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=4 y=4
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+  note: fixed-seed random pin control on half-adder
+
+[RAND_HA_pin_s1] family=random_pin_control D=5 wires=['s', 'a', 'b', 'c']
+  constraints m=8  symmetric vars N=15  rank(A)=8  affine_dim=7
+  rank-one/Boolean completions=2  r_bool_enum=1 (2^r=2)
+  target labels=bool:1010, bool:1100
+  span dim of known feasible ranges k_span=2  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=2, dim_y_solution=2, rank_y_eqs=6
+  max rank upper bound over residual dual span=2 -> dual kernel lower bound=3
+  exact PSD stress: found source=coeff:[1, -4] rank=2 kernel_dim=3
+  stress in constraint span: yes (y multipliers length 8, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 3 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=3, rank constraints on Sym(K)=4, reduced affine dim=2
+  bit lengths: constraints=2 alt=0 stress=3 y=3
+  verdict: NOT UNIQUE (2 rank-one completions)
+  note: fixed-seed random pin control on half-adder
+
+[FA_pin_s1_cout1] family=adder D=9 wires=['t', 'a', 'b', 'u', 'v', 'cin', 's', 'cout']
+  constraints m=16  symmetric vars N=45  rank(A)=16  affine_dim=29
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:01110111
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=7, dim_y_solution=7, rank_y_eqs=9
+  max rank upper bound over residual dual span=9 -> dual kernel lower bound=0
+  exact PSD stress: found source=hint0 rank=8 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 16, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=8 y=8
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+  note: hint stress from approximate discovery; exact verified
+
+[CIRC_add1_2bit] family=circuit D=6 wires=['s0', 'x0', 's1', 'x1', 'c1']
+  constraints m=11  symmetric vars N=21  rank(A)=11  affine_dim=10
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:01100
+  span dim of known feasible ranges k_span=1  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=5, dim_y_solution=5, rank_y_eqs=6
+  max rank upper bound over residual dual span=6 -> dual kernel lower bound=0
+  exact PSD stress: found source=hint0 rank=5 kernel_dim=1
+  stress in constraint span: yes (y multipliers length 11, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 1 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=1, rank constraints on Sym(K)=1, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=4 y=3
+  verdict: UNIQUE PSD COMPLETION (exact kernel-1 stress certificate)
+  note: x0,x1 unknown; output pins determine both; unique Boolean and PSD
+
+[CIRC_sel_unique_bool_flex] family=circuit D=6 wires=['z', 'x', 'y', 'n', 'w']
+  constraints m=11  symmetric vars N=21  rank(A)=11  affine_dim=10
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=bool:10100
+  span dim of known feasible ranges k_span=3  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=3, dim_y_solution=3, rank_y_eqs=8
+  max rank upper bound over residual dual span=3 -> dual kernel lower bound=3
+  exact PSD stress: found source=coeff:[1, -4, 1] rank=3 kernel_dim=3
+  stress in constraint span: yes (y multipliers length 11, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 3 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=3, rank constraints on Sym(K)=5, reduced affine dim=1
+  alternative frac_half_rank2: exact constraints=yes PSD=yes rank=2
+  bit lengths: constraints=2 alt=2 stress=3 y=3
+  verdict: NOT UNIQUE (explicit fractional/higher-rank alternative)
+  note: unique Boolean witness but non-unique PSD completion: stopping-rule instance
+
+[CTRL_simplex3] family=control_positive D=3 wires=[]
+  constraints m=6  symmetric vars N=6  rank(A)=6  affine_dim=0
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=simplex_G
+  span dim of known feasible ranges k_span=2  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=1, dim_y_solution=1, rank_y_eqs=5
+  max rank upper bound over residual dual span=1 -> dual kernel lower bound=2
+  exact PSD stress: found source=coeff:[1] rank=1 kernel_dim=2
+  stress in constraint span: yes (y multipliers length 6, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 2 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=2, rank constraints on Sym(K)=3, reduced affine dim=0
+  bit lengths: constraints=2 alt=0 stress=2 y=2
+  verdict: UNIQUE PSD COMPLETION (stress face K dim 2; reduced affine dim 0 on Sym(K))
+  note: all 6 entries pinned; unique rank-2 Gram; dual kernel dim=rank G=2
+
+[CTRL_boundary_unique3] family=control_positive D=3 wires=[]
+  constraints m=4  symmetric vars N=6  rank(A)=4  affine_dim=2
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=known_G_rank2
+  span dim of known feasible ranges k_span=2  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=1, dim_y_solution=1, rank_y_eqs=3
+  max rank upper bound over residual dual span=1 -> dual kernel lower bound=2
+  exact PSD stress: found source=coeff:[1] rank=1 kernel_dim=2
+  stress in constraint span: yes (y multipliers length 4, verified sum y_k C_k = Omega)
+  stress annihilates all targets/alts: yes
+  minimum stress kernel dimension = 2 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  stress face reduction: dim K=ker(Omega)=2, rank constraints on Sym(K)=3, reduced affine dim=0
+  bit lengths: constraints=1 alt=0 stress=1 y=1
+  verdict: UNIQUE PSD COMPLETION (stress face K dim 2; reduced affine dim 0 on Sym(K))
+  note: G02,G12 free; G22=0 plus PSD forces row/col 2 zero; unique
+
+[CTRL_flexible2] family=control_flexible D=2 wires=[]
+  constraints m=2  symmetric vars N=3  rank(A)=2  affine_dim=1
+  rank-one/Boolean completions=1  r_bool_enum=0 (2^r=1)
+  target labels=J_rank1
+  span dim of known feasible ranges k_span=2  (primal lower bound on stress kernel dim)
+  residual dual space annihilating known ranges: dim_Omega=0, dim_y_solution=0, rank_y_eqs=2
+  max rank upper bound over residual dual span=0 -> dual kernel lower bound=2
+  exact PSD stress: only trivial Omega=0 (no nonzero stress found; k_span=D=2)
+  kernel_dim of Omega=0 is D=2
+  minimum stress kernel dimension = 2 (exact: lower bound max(k_span,dual_rank_bound) matches stress)
+  alternative identity_rank2: exact constraints=yes PSD=yes rank=2
+  bit lengths: constraints=1 alt=1 stress=0 y=0
+  verdict: NOT UNIQUE (explicit fractional/higher-rank alternative)
+  note: diag fixed to 1, offdiag free; I_2 is a rank-2 rational completion
+
+Section 2. Exact alternative PSD completions (all entries rational)
+------------------------------------------------------------------------------
+[AND_free] alternative frac_half_rank2 rank=2 (wires=['z', 'x', 'y'])
+    [1, 1/2, 1/2, 1/2]
+    [1/2, 1/2, 1/2, 1/2]
+    [1/2, 1/2, 1/2, 1/2]
+    [1/2, 1/2, 1/2, 1/2]
+
+[AND_pin_z0] alternative frac_half_rank2 rank=2 (wires=['z', 'x', 'y'])
+    [1, 0, 1/2, 1/2]
+    [0, 0, 0, 0]
+    [1/2, 0, 1/2, 0]
+    [1/2, 0, 0, 1/2]
+
+[XOR_free] alternative frac_half_rank4 rank=4 (wires=['z', 'x', 'y'])
+    [1, 1/2, 1/2, 1/2]
+    [1/2, 1/2, 1/4, 1/4]
+    [1/2, 1/4, 1/2, 1/4]
+    [1/2, 1/4, 1/4, 1/2]
+
+[XOR_pin_z1] alternative frac_half_rank2 rank=2 (wires=['z', 'x', 'y'])
+    [1, 1, 1/2, 1/2]
+    [1, 1, 1/2, 1/2]
+    [1/2, 1/2, 1/2, 0]
+    [1/2, 1/2, 0, 1/2]
+
+[XOR_pin_z0] alternative frac_half_rank2 rank=2 (wires=['z', 'x', 'y'])
+    [1, 0, 1/2, 1/2]
+    [0, 0, 0, 0]
+    [1/2, 0, 1/2, 1/2]
+    [1/2, 0, 1/2, 1/2]
+
+[MUX_free] alternative frac_half_rank5 rank=5 (wires=['z', 'a', 'b', 's'])
+    [1, 1/2, 1/2, 1/2, 1/2]
+    [1/2, 1/2, 1/4, 1/4, 1/4]
+    [1/2, 1/4, 1/2, 1/4, 1/4]
+    [1/2, 1/4, 1/4, 1/2, 1/4]
+    [1/2, 1/4, 1/4, 1/4, 1/2]
+
+[MUX_pin_s0_z1] alternative frac_b_half_rank2 rank=2 (wires=['z', 'a', 'b', 's'])
+    [1, 1, 1, 1/2, 0]
+    [1, 1, 1, 1/2, 0]
+    [1, 1, 1, 1/2, 0]
+    [1/2, 1/2, 1/2, 1/2, 0]
+    [0, 0, 0, 0, 0]
+
+[HA_free] alternative frac_a_b_half_c_quarter_rank5 rank=5 (wires=['s', 'a', 'b', 'c'])
+    [1, 1/2, 1/2, 1/2, 1/4]
+    [1/2, 1/2, 1/4, 1/4, 1/8]
+    [1/2, 1/4, 1/2, 1/4, 1/8]
+    [1/2, 1/4, 1/4, 1/2, 1/8]
+    [1/4, 1/8, 1/8, 1/8, 1/4]
+
+[HA_pin_s1_c0] alternative frac_a_b_half_rank2 rank=2 (wires=['s', 'a', 'b', 'c'])
+    [1, 1, 1/2, 1/2, 0]
+    [1, 1, 1/2, 1/2, 0]
+    [1/2, 1/2, 1/2, 0, 0]
+    [1/2, 1/2, 0, 1/2, 0]
+    [0, 0, 0, 0, 0]
+
+[CIRC_sel_unique_bool_flex] alternative frac_half_rank2 rank=2 (wires=['z', 'x', 'y', 'n', 'w'])
+    [1, 1, 1/2, 1/2, 1/2, 0]
+    [1, 1, 1/2, 1/2, 1/2, 0]
+    [1/2, 1/2, 1/2, 0, 0, 0]
+    [1/2, 1/2, 0, 1/2, 1/2, 0]
+    [1/2, 1/2, 0, 1/2, 1/2, 0]
+    [0, 0, 0, 0, 0, 0]
+
+[CTRL_flexible2] alternative identity_rank2 rank=2 (wires=[])
+    [1, 0]
+    [0, 1]
+
+Section 3. Exact rational dual stress certificates (PSD Omega in span of constraints)
+------------------------------------------------------------------------------
+[AND_pin_z1] source=coeff:[1, -4] rank=3 kernel_dim=1 y_bits=3 stress_bits=3
+  y multipliers = [4, 3, 1, 1, 1, -4]
+    [4, -3, -1/2, -1/2]
+    [-3, 3, 0, 0]
+    [-1/2, 0, 1, -1/2]
+    [-1/2, 0, -1/2, 1]
+
+[AND_pin_z0] source=coeff:[1] rank=1 kernel_dim=3 y_bits=1 stress_bits=1
+  y multipliers = [0, 1, 0, 0, 0, 1]
+    [0, 0, 0, 0]
+    [0, 1, 0, 0]
+    [0, 0, 0, 0]
+    [0, 0, 0, 0]
+
+[XOR_pin_z1] source=coeff:[1, -4] rank=2 kernel_dim=2 y_bits=3 stress_bits=3
+  y multipliers = [4, 3, 1, 1, 1, -4]
+    [4, -3, -1, -1]
+    [-3, 3, 0, 0]
+    [-1, 0, 1, 1]
+    [-1, 0, 1, 1]
+
+[XOR_pin_z0] source=coeff:[-3, 4] rank=2 kernel_dim=2 y_bits=3 stress_bits=2
+  y multipliers = [0, 1, 3, 3, -3, 4]
+    [0, 0, 0, 0]
+    [0, 1, 0, 0]
+    [0, 0, 3, -3]
+    [0, 0, -3, 3]
+
+[XOR_pin_x1_y0] source=hint0 rank=3 kernel_dim=1 y_bits=4 stress_bits=4
+  y multipliers = [12, 5, 7, 4, -5, -12, 9]
+    [12, -5, -7, 5]
+    [-5, 5, 0, 0]
+    [-7, 0, 7, -5]
+    [5, 0, -5, 4]
+
+[MUX_pin_s0_z1] source=coeff:[1, -4] rank=2 kernel_dim=3 y_bits=3 stress_bits=3
+  y multipliers = [4, 4, 0, 0, 1, 0, 1, -4]
+    [4, -4, 0, 0, 0]
+    [-4, 4, 0, 0, 0]
+    [0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 1]
+
+[MUX_forward_a1b0s1] source=coeff:[1, -2, 2, -2] rank=4 kernel_dim=1 y_bits=3 stress_bits=3
+  y multipliers = [4, 1, 2, 1, 1, 1, -2, 2, -2]
+    [4, 0, -5/2, 1/2, -3/2]
+    [0, 1, 0, 0, 0]
+    [-5/2, 0, 2, 0, 1/2]
+    [1/2, 0, 0, 1, -1/2]
+    [-3/2, 0, 1/2, -1/2, 1]
+
+[HA_pin_c1] source=coeff:[1, 2, -4] rank=4 kernel_dim=1 y_bits=3 stress_bits=3
+  y multipliers = [4, 1, 1, 1, 2, 1, 2, -4]
+    [4, 0, -1, -1, -2]
+    [0, 1, 0, 0, 0]
+    [-1, 0, 1, 0, 0]
+    [-1, 0, 0, 1, 0]
+    [-2, 0, 0, 0, 2]
+
+[HA_pin_s1_c0] source=coeff:[1, -4, 1] rank=3 kernel_dim=2 y_bits=3 stress_bits=3
+  y multipliers = [4, 3, 1, 1, 1, 1, 0, -4, 1]
+    [4, -3, -1, -1, 0]
+    [-3, 3, 0, 0, 0]
+    [-1, 0, 1, 1, 0]
+    [-1, 0, 1, 1, 0]
+    [0, 0, 0, 0, 1]
+
+[HA_forward_a1b1] source=coeff:[1, -1, -4, -4] rank=4 kernel_dim=1 y_bits=4 stress_bits=4
+  y multipliers = [8, 1, 2, 2, 1, 1, -1, -4, -4]
+    [8, 0, -7/2, -7/2, -1]
+    [0, 1, 0, 0, 0]
+    [-7/2, 0, 2, 3/2, 0]
+    [-7/2, 0, 3/2, 2, 0]
+    [-1, 0, 0, 0, 1]
+
+[RAND_HA_pin_a1s0] source=coeff:[-2, -1, -6, 6] rank=4 kernel_dim=1 y_bits=3 stress_bits=4
+  y multipliers = [6, 4, 7, 1, 1, -2, -1, -6, 6]
+    [6, 0, -11/2, 1/2, -1]
+    [0, 4, 0, 0, 0]
+    [-11/2, 0, 7, -3/2, 0]
+    [1/2, 0, -3/2, 1, 0]
+    [-1, 0, 0, 0, 1]
+
+[RAND_HA_pin_b1c0] source=coeff:[-3, -5, -4, 6] rank=4 kernel_dim=1 y_bits=3 stress_bits=3
+  y multipliers = [4, 3, 2, 1, 1, -3, -5, -4, 6]
+    [4, -3, 1/2, -1, 0]
+    [-3, 3, 0, 0, 0]
+    [1/2, 0, 2, -1/2, 0]
+    [-1, 0, -1/2, 1, 0]
+    [0, 0, 0, 0, 1]
+
+[RAND_HA_pin_a1s1] source=coeff:[5, 2, -6, -6] rank=4 kernel_dim=1 y_bits=4 stress_bits=4
+  y multipliers = [12, 1, 11, 3, 2, 5, 2, -6, -6]
+    [12, -1, -11, -4, 0]
+    [-1, 1, 0, 0, 0]
+    [-11, 0, 11, 4, 0]
+    [-4, 0, 4, 3, 0]
+    [0, 0, 0, 0, 2]
+
+[RAND_HA_pin_s1] source=coeff:[1, -4] rank=2 kernel_dim=3 y_bits=3 stress_bits=3
+  y multipliers = [4, 3, 1, 1, 0, 1, 0, -4]
+    [4, -3, -1, -1, 0]
+    [-3, 3, 0, 0, 0]
+    [-1, 0, 1, 1, 0]
+    [-1, 0, 1, 1, 0]
+    [0, 0, 0, 0, 0]
+
+[FA_pin_s1_cout1] source=hint0 rank=8 kernel_dim=1 y_bits=8 stress_bits=8
+  y multipliers = [156, 12, 2, 2, 2, 8, 18, 124, 8, 2, 4, 8, 18, 6, -142, -14]
+    [156, -14, -2, -2, -2, -3, -18, -124, -8]
+    [-14, 12, 0, 0, 0, 0, 14, 0, 0]
+    [-2, 0, 2, 0, 0, 0, 0, 0, 0]
+    [-2, 0, 0, 2, 0, 0, 0, 0, 0]
+    [-2, 0, 0, 0, 2, 3, 0, 0, 0]
+    [-3, 0, 0, 0, 3, 8, 0, 0, 0]
+    [-18, 14, 0, 0, 0, 0, 18, 0, 0]
+    [-124, 0, 0, 0, 0, 0, 0, 124, 0]
+    [-8, 0, 0, 0, 0, 0, 0, 0, 8]
+
+[CIRC_add1_2bit] source=hint0 rank=5 kernel_dim=1 y_bits=3 stress_bits=4
+  y multipliers = [6, 2, 5, 3, 1, 2, -2, 3, 2, 4, -6]
+    [8, 0, -5, -3, -2, 0]
+    [0, 2, 0, 0, 0, 0]
+    [-5, 0, 5, 0, 2, 0]
+    [-3, 0, 0, 3, 0, 0]
+    [-2, 0, 2, 0, 1, 0]
+    [0, 0, 0, 0, 0, 2]
+
+[CIRC_sel_unique_bool_flex] source=coeff:[1, -4, 1] rank=3 kernel_dim=3 y_bits=3 stress_bits=3
+  y multipliers = [4, 3, 1, 1, 0, 1, 1, 0, 0, -4, 1]
+    [4, -3, -1, -1, 0, 0]
+    [-3, 3, 0, 0, 0, 0]
+    [-1, 0, 1, 1, 0, 0]
+    [-1, 0, 1, 1, 0, 0]
+    [0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 1]
+
+[CTRL_simplex3] source=coeff:[1] rank=1 kernel_dim=2 y_bits=2 stress_bits=2
+  y multipliers = [1/2, 1/2, 1/2, 1, 1, 1]
+    [1/2, 1/2, 1/2]
+    [1/2, 1/2, 1/2]
+    [1/2, 1/2, 1/2]
+
+[CTRL_boundary_unique3] source=coeff:[1] rank=1 kernel_dim=2 y_bits=1 stress_bits=1
+  y multipliers = [0, 0, 1, 0]
+    [0, 0, 0]
+    [0, 0, 0]
+    [0, 0, 1]
+
+Section 4. Size, precision, and Boolean-enumeration cost table
+------------------------------------------------------------------------------
+name                        D  n   m rankA affdim #bool r_bool k_span min_kdim stress_rank alt_rank  bits(c/a/s/y)
+AND_free                    4  3   5     5      5     4      2      4        4     0(triv)        2  1/2/0/0
+AND_pin_z1                  4  3   6     6      4     1      0      1        1           3        -  1/0/3/3
+AND_pin_z0                  4  3   6     6      4     3      2      3        3           1        2  1/2/1/1
+XOR_free                    4  3   5     5      5     4      2      4        4     0(triv)        4  2/3/0/0
+XOR_pin_z1                  4  3   6     6      4     2      1      2        2           2        2  2/2/3/3
+XOR_pin_z0                  4  3   6     6      4     2      1      2        2           2        2  2/2/2/3
+XOR_pin_x1_y0               4  3   7     7      3     1      0      1        1           3        -  2/0/4/4
+MUX_free                    5  4   6     6      9     8      3      5        5     0(triv)        5  1/3/0/0
+MUX_pin_s0_z1               5  4   8     8      7     2      1      2        3           2        2  1/2/3/3
+MUX_forward_a1b0s1          5  4   9     9      6     1      0      1        1           4        -  1/0/3/3
+HA_free                     5  4   7     7      8     4      2      5        5     0(triv)        5  2/4/0/0
+HA_pin_c1                   5  4   8     8      7     1      0      1        1           4        -  2/0/3/3
+HA_pin_s1_c0                5  4   9     9      6     2      1      2        2           3        2  2/2/3/3
+HA_forward_a1b1             5  4   9     9      6     1      0      1        1           4        -  2/0/4/4
+RAND_HA_pin_a1s0            5  4   9     9      6     1      0      1        1           4        -  2/0/4/3
+RAND_HA_pin_b1c0            5  4   9     9      6     1      0      1        1           4        -  2/0/3/3
+RAND_HA_pin_a1s1            5  4   9     9      6     1      0      1        1           4        -  2/0/4/4
+RAND_HA_pin_s1              5  4   8     8      7     2      1      2        3           2        -  2/0/3/3
+FA_pin_s1_cout1             9  8  16    16     29     1      0      1        1           8        -  2/0/8/8
+CIRC_add1_2bit              6  5  11    11     10     1      0      1        1           5        -  2/0/4/3
+CIRC_sel_unique_bool_flex   6  5  11    11     10     1      0      3        3           3        2  2/2/3/3
+CTRL_simplex3               3  0   6     6      0     1      0      2        2           1        -  2/0/2/2
+CTRL_boundary_unique3       3  0   4     4      2     1      0      2        2           1        -  1/0/1/1
+CTRL_flexible2              2  0   2     2      1     1      0      2        2     0(triv)        2  1/1/0/0
+
+Column meanings: relaxation D=n_wires+1; symmetric vars N=D(D+1)/2; r_bool=ceil(log2(#rank-one completions)) enumeration exponent; bits(c/a/s/y)=max numerator/denominator bit length of constraint data, alternative matrix, stress matrix, certificate y.  For zero stress bits=0.
+
+Section 5. Accounting mapping (toy measurement; no asymptotic claim)
+------------------------------------------------------------------------------
+  sum of per-instance exact analysis time = 3.967 s
+  C_formulation: build m affine constraints on N symmetric entries; sizes D,n,m,rankA above.
+  C_dual       : nullspace of dual equations in m unknowns plus rational stress search (dim_Omega above).
+  C_PSD        : exact LDL PSD/rank checks on D x D rational matrices (no floating solver).
+  C_cert       : exact y multipliers/stress verification; bit lengths in bits(s/y) above.
+  C_recovery   : exact rational alternative/witness extraction; if r_bool Boolean params remain,
+                 add 2^r_bool enumeration (r_bool column); PSD face freedom is continuous when
+                 an alternative exists, so Boolean enumeration alone does not remove it.
+  Stopping rule: persistent flexible completions in pinned circuits trigger stop (see CIRC_sel).
+
+runtime_internal_sec = 4.071582

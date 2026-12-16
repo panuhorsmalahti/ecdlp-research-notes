@@ -1,0 +1,191 @@
+==============================================================================
+C11-18: restricted interval-window lower bound toy (deterministic)
+==============================================================================
+Dictionary from windows.tex for L=2^K, interval [0,L), beta=-1/2, A0=4:
+  E0(u) = F((u+1/2)/L) - F((u+1/2-L)/L)
+  b_j(u)= F(2^j (u+1/2)/L) - F(2^(j-1)(u+1/2)/L), j=1..J
+  r_j(u)= F(2^j (u+1/2-L)/L) - F(2^(j-1)(u+1/2-L)/L)
+  J=ceil(log2(2*A0*L))=K+3, columns=1+2J=2K+7.
+  Exact smoothed window: E0 + sum_j (b_j - r_j) = E_{sigma_J}.
+  Paper group coefficients are +1 (coarse/left) and -1 (right).
+
+------------------------------------------------------------------------------
+PART 1. Evaluation matrices, exact telescoping, conditioning/SVD
+------------------------------------------------------------------------------
+K=4 L=16 J=7: full rows=20, sample rows=7 (-1,0 + 3 dyadic + L-1,L), cols=15
+  exact +/-1 telescoping max|res|: full=2.220e-16, sample=2.220e-16
+  sample grid SVD: rank=7/7, smin=0.007488, smax=1.52, cond=203
+  full grid SVD: numerical sleading=2.927, smallest=1.248e-22, cond=2.345e+22 (finest columns nearly redundant on Z)
+  interval-certified exact smoothed-window boundary error <= 5.828e-24
+K=6 L=64 J=9: full rows=68, sample rows=9 (-1,0 + 5 dyadic + L-1,L), cols=19
+  exact +/-1 telescoping max|res|: full=2.220e-16, sample=2.776e-17
+  sample grid SVD: rank=9/9, smin=0.00729, smax=1.682, cond=231
+  full grid SVD: numerical sleading=5.688, smallest=5.466e-23, cond=1.041e+23 (finest columns nearly redundant on Z)
+  interval-certified exact smoothed-window boundary error <= 5.828e-24
+K=8 L=256 J=11: full rows=260, sample rows=11 (-1,0 + 7 dyadic + L-1,L), cols=23
+  exact +/-1 telescoping max|res|: full=2.220e-16, sample=5.551e-17
+  sample grid SVD: rank=11/11, smin=0.007223, smax=1.824, cond=252
+  full grid SVD: numerical sleading=11.26, smallest=5.609e-23, cond=2.008e+23 (finest columns nearly redundant on Z)
+  interval-certified exact smoothed-window boundary error <= 5.828e-24
+K=10 L=1024 J=13: full rows=1028, sample rows=13 (-1,0 + 9 dyadic + L-1,L), cols=27
+  exact +/-1 telescoping max|res|: full=2.220e-16, sample=1.110e-16
+  sample grid SVD: rank=13/13, smin=0.006757, smax=1.955, cond=289
+  full grid SVD: numerical sleading=22.47, smallest=9.796e-23, cond=2.293e+23 (finest columns nearly redundant on Z)
+  interval-certified exact smoothed-window boundary error <= 5.828e-24
+
+Explicit sample evaluation matrix A_sample for K=4 (L=16, J=7):
+rows u = [-1, 0, 1, 2, 4, 15, 16]
+cols   = ['E0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7']
+target = [0, 1, 1, 1, 1, 1, 0]
+ u= -1:  0.463912 -0.031027 -0.060739 -0.111574 -0.160396 -0.098951 -0.006094 -0.000000 -0.004869 -0.000000  0.000000  0.000000  0.000000  0.000000  0.000000
+ u=  0:  0.523633  0.031027  0.060739  0.111574  0.160396  0.098951  0.006094  0.000000 -0.007584 -0.000001  0.000000  0.000000  0.000000  0.000000  0.000000
+ u=  1:  0.581340  0.087926  0.145568  0.143556  0.029971  0.000085  0.000000  0.000000 -0.011552 -0.000003  0.000000  0.000000  0.000000  0.000000  0.000000
+ u=  2:  0.635129  0.130935  0.158120  0.057735  0.000864  0.000000  0.000000  0.000000 -0.017205 -0.000012  0.000000  0.000000  0.000000  0.000000  0.000000
+ u=  4:  0.723790  0.161135  0.076872  0.002401  0.000000  0.000000  0.000000  0.000000 -0.035644 -0.000157 -0.000000  0.000000  0.000000  0.000000  0.000000
+ u= 15:  0.523633  0.007584  0.000001  0.000000  0.000000  0.000000  0.000000  0.000000 -0.031027 -0.060739 -0.111574 -0.160396 -0.098951 -0.006094 -0.000000
+ u= 16:  0.463912  0.004869  0.000000  0.000000  0.000000  0.000000  0.000000  0.000000  0.031027  0.060739  0.111574  0.160396  0.098951  0.006094  0.000000
+
+------------------------------------------------------------------------------
+PART 2. Bounded-amplification dual LP bounds (full integer grid)
+  bound(B) = max_{||y||_1<=1} y^T t - B max_j |y^T A_j|.
+  Any c with ||c||_1 <= B on ANY column subset has error >= bound(B).
+  In particular m sparse columns with |c_j|<=C have B = C*m.
+------------------------------------------------------------------------------
+K=4 L=16 J=7 cols=15
+  C=1 bound vs m (m columns, |c_j|<=1): m=1:0.47637, m=2:0.39237, m=3:0.33177, m=4:0.28214, m=5:0.23271, m=6:0.18535, m=8:0.09795, m=10:0.01126
+  largest m with LP bound > 1e-4 (threshold C*m): C=1:m<=11, C=2:m<=5, C=4:m<=2, C=8:m<=1
+  sample grid (boundary+dyadic+L-1,L) C=1 largest m with bound>1e-4: 9
+K=6 L=64 J=9 cols=19
+  C=1 bound vs m (m columns, |c_j|<=1): m=1:0.49863, m=2:0.43305, m=3:0.38783, m=4:0.34642, m=5:0.30922, m=6:0.27348, m=8:0.20234, m=10:0.13667, m=12:0.07125, m=14:0.00732
+  largest m with LP bound > 1e-4 (threshold C*m): C=1:m<=15, C=2:m<=7, C=4:m<=3, C=8:m<=1
+  sample grid (boundary+dyadic+L-1,L) C=1 largest m with bound>1e-4: 11
+K=8 L=256 J=11 cols=23
+  C=1 bound vs m (m columns, |c_j|<=1): m=1:0.50423, m=2:0.45228, m=3:0.41658, m=4:0.38479, m=5:0.35346, m=6:0.32260, m=8:0.26174, m=10:0.20094, m=12:0.14041, m=14:0.09042, m=16:0.04711, m=18:0.00508
+  largest m with LP bound > 1e-4 (threshold C*m): C=1:m<=19, C=2:m<=9, C=4:m<=4, C=8:m<=2
+  sample grid (boundary+dyadic+L-1,L) C=1 largest m with bound>1e-4: 13
+K=10 L=1024 J=13 cols=27
+  C=1 bound vs m (m columns, |c_j|<=1): m=1:0.50563, m=2:0.46362, m=3:0.43377, m=4:0.40454, m=5:0.37535, m=6:0.34615, m=8:0.28797, m=10:0.22982, m=12:0.17819, m=14:0.13622, m=16:0.10039, m=18:0.06687, m=20:0.03516, m=22:0.00388, m=23:0.00027
+  largest m with LP bound > 1e-4 (threshold C*m): C=1:m<=23, C=2:m<=11, C=4:m<=5, C=8:m<=2
+  sample grid (boundary+dyadic+L-1,L) C=1 largest m with bound>1e-4: 15
+
+Certified interval dual certificates (quantized rational y, DPS=80):
+ K=4 C=1 B=10: LP_float=0.011257 | support_nz=9 den_bits=24 tau_low=0.44304674 delta_up=0.043178983 certified_lower=0.01125691 PASS=True
+   support rows (u: y_u): -1:-0.2590, 1:+0.0512, 2:+0.1201, 7:+0.0846, 8:+0.0537, 13:+0.1219, 14:+0.0115, 16:-0.2591, 17:-0.0388
+ K=6 C=1 B=14: LP_float=0.007322 | support_nz=13 den_bits=24 tau_low=0.4058572 delta_up=0.028466858 certified_lower=0.0073211863 PASS=True
+   support rows (u: y_u): -2:-0.0356, -1:-0.2308, 0:-0.0604, 2:+0.0751, 6:+0.0204, 7:+0.0665, 18:+0.0685, 45:+0.0788, 56:+0.0412, 57:+0.0429, 61:+0.0727, 64:-0.1702, 65:-0.0367
+ K=8 C=1 B=16: LP_float=0.047105 | support_nz=17 den_bits=24 tau_low=0.3870222 delta_up=0.021244847 certified_lower=0.047104654 PASS=True
+   support rows (u: y_u): -2:-0.0503, -1:-0.1756, 0:-0.0525, 3:+0.0089, 4:+0.0697, 16:+0.0749, 17:+0.0077, 61:+0.0647, 62:+0.0111, 193:+0.0772, 238:+0.0101, 239:+0.0728, 251:+0.0697, 252:+0.0089 ...
+ K=10 C=1 B=18: LP_float=0.066871 | support_nz=21 den_bits=24 tau_low=0.35228713 delta_up=0.015856531 certified_lower=0.06686957 PASS=True
+   support rows (u: y_u): -2:-0.0376, -1:-0.1549, 0:-0.0631, 3:+0.0065, 4:+0.0522, 16:+0.0492, 17:+0.0133, 65:+0.0388, 66:+0.0237, 248:+0.0574, 775:+0.0023, 776:+0.0548, 957:+0.0218, 958:+0.0407 ...
+ K=8 C=1 B=18: LP_float=0.005078 certified_lower=0.0050782417 PASS=True
+
+------------------------------------------------------------------------------
+PART 3. Unrestricted signed coefficients: sparse MILP and controls
+------------------------------------------------------------------------------
+3a. Exact m-sparse Chebyshev MILP on full integer grid (cap |c_j|<=1000;
+    optimal coefficients stay far below cap; status 0 = proven optimum).
+ K=6 L=64 cols=19:
+   m= 1: err=0.492433 status=0 maxcoef=1.01 chosen=['E0'] (0.02s)
+   m= 2: err=0.491215 status=0 maxcoef=4.97 chosen=['E0', 'r1'] (0.13s)
+   m= 3: err=0.235980 status=0 maxcoef=3.76 chosen=['E0', 'b5', 'r5'] (0.17s)
+   m= 4: err=0.234041 status=0 maxcoef=3.76 chosen=['E0', 'b5', 'r1', 'r5'] (0.30s)
+   m= 5: err=0.124975 status=0 maxcoef=3.2 chosen=['E0', 'b2', 'b5', 'r2', 'r5'] (0.31s)
+   m= 6: err=0.109193 status=0 maxcoef=3.12 chosen=['E0', 'b2', 'b5', 'r1', 'r3', 'r6'] (0.33s)
+   m= 8: err=0.041654 status=0 maxcoef=2.24 chosen=['E0', 'b1', 'b3', 'b5', 'b7', 'r2', 'r4', 'r6'] (0.42s)
+   m=10: err=0.025008 status=0 maxcoef=2.21 chosen=['E0', 'b1', 'b2', 'b4', 'b6', 'r1', 'r2', 'r3', 'r5', 'r7'] (0.25s)
+   m=12: err=0.020707 status=0 maxcoef=5.82 chosen=['E0', 'b1', 'b2', 'b3', 'b5', 'b6', 'b7', 'r1', 'r2', 'r3', 'r4', 'r6'] (0.33s)
+   m=14: err=0.002066 status=0 maxcoef=2.11 chosen=['E0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6'] (0.23s)
+ K=8 L=256 cols=23:
+   m= 1: err=0.498108 status=0 maxcoef=1.01 chosen=['E0'] (0.11s)
+   m= 2: err=0.498108 status=0 maxcoef=5.38 chosen=['E0', 'b2'] (0.71s)
+   m= 3: err=0.267218 status=0 maxcoef=3.88 chosen=['E0', 'b7', 'r7'] (0.63s)
+   m= 4: err=0.266777 status=0 maxcoef=3.88 chosen=['E0', 'b1', 'b7', 'r7'] (1.18s)
+   m= 5: err=0.175255 status=0 maxcoef=3.5 chosen=['E0', 'b3', 'b7', 'r3', 'r7'] (2.41s)
+   m= 6: err=0.175255 status=0 maxcoef=3.5 chosen=['E0', 'b3', 'b7', 'r3', 'r7'] (4.04s)
+
+3b. Sample-grid-only vs full-grid: unrestricted cancellation controls (K=8).
+ dyadic-only interior rows 1,2,...,64 (no endpoints):
+   m=1: sample_err=0.171133 maxcoef=1.66 chosen=['E0'] | full_grid_uniform_err=0.816471
+   m=2: sample_err=0.033330 maxcoef=2.8 chosen=['E0', 'b1'] | full_grid_uniform_err=1.042594
+   m=3: sample_err=0.000392 maxcoef=7.74 chosen=['E0', 'b1', 'r1'] | full_grid_uniform_err=1.070382
+   m=4: sample_err=0.000068 maxcoef=7.79 chosen=['E0', 'b1', 'b4', 'r1'] | full_grid_uniform_err=1.071622
+ sample+boundary rows [-1, 0, 1, 2, 4, 8, 16, 32, 64, 255, 256]:
+   m=1: sample_err=0.498108 maxcoef=1.01 chosen=['E0'] | full_grid_uniform_err=0.498108
+   m=2: sample_err=0.498105 maxcoef=255 chosen=['E0', 'r2'] | full_grid_uniform_err=40.771031
+   m=3: sample_err=0.241651 maxcoef=127 chosen=['E0', 'b8', 'r2'] | full_grid_uniform_err=20.465017
+   m=4: sample_err=0.163566 maxcoef=127 chosen=['E0', 'b4', 'b8', 'r2'] | full_grid_uniform_err=20.379645
+   m=5: sample_err=0.085102 maxcoef=127 chosen=['E0', 'b2', 'b5', 'b8', 'r2'] | full_grid_uniform_err=20.293847
+   m=6: sample_err=0.021259 maxcoef=128 chosen=['E0', 'b2', 'b4', 'b6', 'b8', 'r2'] | full_grid_uniform_err=20.224045
+
+3c. Exact interpolation on sample+boundary geometric rows (cancellation/conditioning).
+ cols=['E0', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'], cond=982, max|coef|=14.8
+ sample_err=2.220e-16, full_grid_uniform_err=0.498109
+ coeffs= [1.012, 3.001, -1.226, 3.212, -1.302, 3.75, -3.366, 13.102, -14.83]
+ alternate exact interpolant (E0,b2..b8,b10): cond=1.23e+04, max|coef|=240, full_err=0.498109
+
+3d. Backward greedy elimination on full grid (achievable sparse upper bounds, unrestricted).
+ K=8 L=256: m=22:0.0000, m=20:0.0000, m=18:0.0021, m=17:0.0021, m=16:0.0206, m=14:0.0245, m=12:0.0273, m=10:0.0482, m=8:0.1630, m=6:0.2221
+   smallest greedy m with error <= thresholds: eps=0.05:m=10, eps=0.02:m=17, eps=0.01:m=17, eps=0.003:m=17
+ K=10 L=1024: m=22:0.0021, m=21:0.0021, m=20:0.0206, m=18:0.0244, m=17:0.0245, m=16:0.0254, m=14:0.0277, m=12:0.0483, m=10:0.1523, m=8:0.1643, m=6:0.2419
+   smallest greedy m with error <= thresholds: eps=0.05:m=12, eps=0.02:m=21, eps=0.01:m=21, eps=0.003:m=21
+
+------------------------------------------------------------------------------
+PART 4. Controls: truncated scales and artificial easy intervals
+------------------------------------------------------------------------------
+4a. Truncated scale collections J'<=J (K=6, L=64, Jfull=9), full grid.
+ J'  cols  trunc +/-1 err   best unrestricted err (maxcoef)   best |c|<=1 err
+  1   3   0.484379          0.463993 (3.53)              0.484379
+  2   5   0.468782          0.410349 (6.04)              0.468782
+  3   7   0.437755          0.326008 (6.99)              0.437755
+  4   9   0.377016          0.208480 (5.81)              0.377016
+  5  11   0.265442          0.085328 (3.75)              0.265442
+  6  13   0.105046          0.002122 (1.76)              0.105046
+  7  15   0.006094          0.000000 (1.06)              0.006094
+  8  17   0.000000          0.000000 (1.06)              0.000000
+  9  19   0.000000          0.000000 (1.06)              0.000000
+
+4b. Artificial easy intervals/targets (full grid).
+ Artificial target = single admitted column b4 (K=6): 1-column error=0.000e+00
+ Artificial target = coarse admitted column E0 (K=6): 1-column error=0.000e+00
+ Short intervals L=1,2,4,8 (K=0..3): minimal exact m-sparse MILP with error<0.01
+   K=0 L=1 J=3 cols=7: min_m(error<0.01)=3, err=5.234e-06
+   K=1 L=2 J=4 cols=9: min_m(error<0.01)=5, err=0.000e+00
+   K=2 L=4 J=5 cols=11: min_m(error<0.01)=5, err=1.361e-03
+   K=3 L=8 J=6 cols=13: min_m(error<0.01)=7, err=2.234e-03
+
+------------------------------------------------------------------------------
+PART 5. Tensor-product behavior across coordinates (d=2, K=4, L=16)
+------------------------------------------------------------------------------
+ 1D K=4 dual at B1=5: LP=0.232707, certified: tau1_low=0.4798542, delta1_up=0.049429502, lower=0.23270669, PASS=True
+ Tensor dual y=y1(x)y1(y): tau2_low=0.23026005, delta2_up=0.0024432757, ratio~94.2424
+   certified tensor bound for ||c||_1 <= 20: 0.18139454 (PASS=True)
+   certified tensor bound for ||c||_1 <= 40: 0.13252903 (PASS=True)
+   certified tensor bound for ||c||_1 <= 60: 0.083663513 (PASS=True)
+   certified tensor bound for ||c||_1 <= 80: 0.034798 (PASS=True)
+ Exact tensor product representation: 225 terms, full-grid error=4.441e-16
+ Shared-scale diagonal subset (15 terms): best full-grid error=0.545912, max|coef|=77.3
+ Same scale-label pairs (29 terms): best full-grid error=0.451096, max|coef|=1.03e+08
+
+------------------------------------------------------------------------------
+SUMMARY
+------------------------------------------------------------------------------
+Representation class: D_K = {E0} U {b_j,r_j : 1<=j<=J}, J=K+3, on integer
+window [0,2^K); exact +/-1 telescoping uses all 1+2J = 2K+7 columns.
+Bounded amplification: interval-certified duals prove positive lower bounds
+for ||c||_1 <= C*m (e.g. K=8,C=1,m=16 error>=0.0471; m=18 error>=0.00508).
+Critical m with positive dual bound grows ~2K+3 = Theta(log L) for C=1.
+Unrestricted signed: full-grid MILP K=6 m=6:0.1092, m=8:0.0417, m=12:0.0207,
+m=14:0.00207; K=8 m<=6 err>=0.1753; greedy K=8/K=10 thresholds:
+err<=0.05 at m=10/12, err<=0.01 at m=17/21 (upper bounds on min m).
+Sample-only trap: on dyadic interior rows 1..64 (K=8), m=3 gives err=3.9e-4
+but full-grid error=1.070; exact interpolation on 9 rows has cond~982,
+max|coef|~15, sample error~0, full-grid error~0.5. Unrestricted cancellation
+therefore evades any locality proof based on interior sample rows alone.
+Tensor product: 1D certified (tau,delta) squares give product bound;
+certified tensor bound at ||c||_1<=80: 0.034798; shared-scale
+diagonal subsets fail with full-grid error >0.45.
+Scope: restricted 1D/tensor dictionary toy; no unrestricted theorem without
+coefficient control; no O(n^(1/3)), ECDLP, or leading-constant claim.
+
+Assertions: 64 passed, 0 failed
+Runtime: 29.51 s (DPS=80, Python 3.13.14)

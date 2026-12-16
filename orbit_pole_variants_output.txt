@@ -1,0 +1,328 @@
+﻿STRUCTURED ORBIT-POLE VARIANTS: COLLISION-ENERGY DIAGNOSTIC
+seed=20261215
+All measurements are exact known-label diagnostics on the full orbit.
+No algorithmic O(n^(1/3)) or ECDLP claim is made.
+
+[0] Fixture validation
+  primary T101   p= 101 n= 107 n-p=  +6 m=2 D_yH1/H=2m+1=5 #E=n #G order n
+  primary T211   p= 211 n= 227 n-p= +16 m=3 D_yH1/H=2m+1=7 #E=n #G order n
+  primary T1009  p=1009 n=1013 n-p=  +4 m=5 D_yH1/H=2m+1=11 #E=n #G order n
+  control E11_13 p=  11 n=  13 n-p=  +2 m=2 D_yH1/H=2m+1=5 #E=n #G order n
+  control E17_11 p=  17 n=  11 n-p=  -6 m=2 D_yH1/H=2m+1=5 #E=n #G order n
+  control E23_31 p=  23 n=  31 n-p=  +8 m=2 D_yH1/H=2m+1=5 #E=n #G order n
+
+[1] Primary curves T101/T211/T1009: exact metrics at m=floor(n^(1/3))/2
+    Variants: structured high-degree orbit-pole families listed in VARIANT_NAMES.
+    Controls: 99 random distinct pole sets of same m (and weight pattern); 999 value-shuffles/permutation.
+    C=ordered residual collisions; N=finite domain (poles excluded); img=#image residuals.
+
+FIXTURE T101: p=101 n=107 m=2 half=53 N_random_baseline=n=107, Q=2
+  yH'/H             D=  5 N= 102 C=  106 C/n=0.991 C/(nD)=0.1981 maxb= 4 img=  65 (0.637) | ctrl C/n=0.895 C/ctrl=1.106 pC=0.260 pMax=0.770 perm p=0.233
+  H'/H              D=  4 N= 103 C=   90 C/n=0.841 C/(nD)=0.2103 maxb= 4 img=  67 (0.650) | ctrl C/n=0.913 C/ctrl=0.921 pC=0.750 pMax=0.850 perm p=0.728
+  xH'/H             D=  4 N= 103 C=  102 C/n=0.953 C/(nD)=0.2383 maxb= 4 img=  63 (0.612) | ctrl C/n=0.936 C/ctrl=1.019 pC=0.380 pMax=0.950 perm p=0.368
+  yH''/H            D=  4 N= 103 C=  106 C/n=0.991 C/(nD)=0.2477 maxb= 4 img=  66 (0.641) | ctrl C/n=0.907 C/ctrl=1.092 pC=0.270 pMax=0.670 perm p=0.297
+  H''/H             D=  4 N= 103 C=   94 C/n=0.879 C/(nD)=0.2196 maxb= 4 img=  67 (0.650) | ctrl C/n=0.914 C/ctrl=0.961 pC=0.630 pMax=0.850 perm p=0.598
+  y(H'/H)^2         D=  8 N= 103 C=  110 C/n=1.028 C/(nD)=0.1285 maxb= 4 img=  64 (0.621) | ctrl C/n=0.910 C/ctrl=1.129 pC=0.240 pMax=0.680 perm p=0.214
+  yxH'/H            D=  7 N= 102 C=   74 C/n=0.692 C/(nD)=0.0988 maxb= 3 img=  71 (0.696) | ctrl C/n=0.903 C/ctrl=0.766 pC=0.900 pMax=1.000 perm p=0.968
+  yx^2H'/H          D=  9 N= 102 C=   94 C/n=0.879 C/(nD)=0.0976 maxb= 4 img=  66 (0.647) | ctrl C/n=0.889 C/ctrl=0.988 pC=0.550 pMax=0.640 perm p=0.553
+  yH'/H+1           D=  5 N= 102 C=  106 C/n=0.991 C/(nD)=0.1981 maxb= 5 img=  66 (0.647) | ctrl C/n=0.902 C/ctrl=1.099 pC=0.290 pMax=0.140 perm p=0.234
+  yH'/H+x           D=  6 N= 102 C=   70 C/n=0.654 C/(nD)=0.1090 maxb= 3 img=  71 (0.696) | ctrl C/n=0.895 C/ctrl=0.731 pC=0.970 pMax=1.000 perm p=0.977
+  yH'/H+x^2         D=  8 N= 102 C=  102 C/n=0.953 C/(nD)=0.1192 maxb= 3 img=  61 (0.598) | ctrl C/n=0.912 C/ctrl=1.046 pC=0.410 pMax=1.000 perm p=0.324
+  w=j               D=  5 N= 102 C=   90 C/n=0.841 C/(nD)=0.1682 maxb= 4 img=  69 (0.676) | ctrl C/n=0.905 C/ctrl=0.929 pC=0.600 pMax=0.730 perm p=0.694
+  w=1/j             D=  5 N= 102 C=   90 C/n=0.841 C/(nD)=0.1682 maxb= 4 img=  67 (0.657) | ctrl C/n=0.900 C/ctrl=0.935 pC=0.650 pMax=0.680 perm p=0.690
+  w=j^2             D=  5 N= 102 C=   92 C/n=0.860 C/(nD)=0.1720 maxb= 4 img=  63 (0.618) | ctrl C/n=0.883 C/ctrl=0.973 pC=0.560 pMax=0.590 perm p=0.635
+  w=(-1)^j          D=  4 N= 103 C=  128 C/n=1.196 C/(nD)=0.2991 maxb= 5 img=  61 (0.592) | ctrl C/n=0.935 C/ctrl=1.279 pC=0.120 pMax=0.140 perm p=0.037
+  w=chi(j)          D=  4 N= 103 C=   74 C/n=0.692 C/(nD)=0.1729 maxb= 3 img=  70 (0.680) | ctrl C/n=0.893 C/ctrl=0.774 pC=0.910 pMax=1.000 perm p=0.978
+  w=zeta^j          D=  5 N= 102 C=   76 C/n=0.710 C/(nD)=0.1421 maxb= 3 img=  70 (0.686) | ctrl C/n=0.918 C/ctrl=0.773 pC=0.900 pMax=0.990 perm p=0.941
+  w=zeta^j zerosum  D=  4 N= 103 C=   78 C/n=0.729 C/(nD)=0.1822 maxb= 4 img=  73 (0.709) | ctrl C/n=0.875 C/ctrl=0.834 pC=0.860 pMax=0.580 perm p=0.954
+  w=j zerosum       D=  4 N= 103 C=   74 C/n=0.692 C/(nD)=0.1729 maxb= 3 img=  70 (0.680) | ctrl C/n=0.922 C/ctrl=0.750 pC=0.950 pMax=1.000 perm p=0.979
+  seg shift n/4     D=  5 N= 102 C=   86 C/n=0.804 C/(nD)=0.1607 maxb= 3 img=  67 (0.657) | ctrl C/n=0.885 C/ctrl=0.908 pC=0.700 pMax=1.000 perm p=0.779
+  coset c*[1..m]    D=  5 N= 102 C=  136 C/n=1.271 C/(nD)=0.2542 maxb= 4 img=  57 (0.559) | ctrl C/n=0.879 C/ctrl=1.446 pC=0.020 pMax=0.510 perm p=0.007
+  2seg diff         D=  8 N=  99 C=   84 C/n=0.785 C/(nD)=0.0981 maxb= 4 img=  66 (0.667) | ctrl C/n=0.863 C/ctrl=0.909 pC=0.700 pMax=0.610 perm p=0.704
+  2seg sum          D=  9 N=  98 C=   98 C/n=0.916 C/(nD)=0.1018 maxb= 5 img=  68 (0.694) | ctrl C/n=0.818 C/ctrl=1.120 pC=0.310 pMax=0.150 perm p=0.260
+  2seg product      D=  8 N=  99 C=   52 C/n=0.486 C/(nD)=0.0607 maxb= 3 img=  75 (0.758) | ctrl C/n=0.853 C/ctrl=0.570 pC=1.000 pMax=1.000 perm p=1.000
+  SUMMARY T101: max C/n=1.271, max C/(nD)=0.2991, max maxb=5, min permutation p=0.007
+
+FIXTURE T211: p=211 n=227 m=3 half=113 N_random_baseline=n=227, Q=2
+  yH'/H             D=  7 N= 220 C=  208 C/n=0.916 C/(nD)=0.1309 maxb= 4 img= 142 (0.645) | ctrl C/n=0.959 C/ctrl=0.955 pC=0.600 pMax=0.910 perm p=0.579
+  H'/H              D=  6 N= 221 C=  220 C/n=0.969 C/(nD)=0.1615 maxb= 4 img= 141 (0.638) | ctrl C/n=0.948 C/ctrl=1.022 pC=0.430 pMax=0.980 perm p=0.366
+  xH'/H             D=  6 N= 221 C=  186 C/n=0.819 C/(nD)=0.1366 maxb= 4 img= 147 (0.665) | ctrl C/n=0.929 C/ctrl=0.882 pC=0.940 pMax=0.950 perm p=0.930
+  yH''/H            D=  6 N= 221 C=  180 C/n=0.793 C/(nD)=0.1322 maxb= 4 img= 149 (0.674) | ctrl C/n=0.920 C/ctrl=0.862 pC=0.870 pMax=0.880 perm p=0.966
+  H''/H             D=  6 N= 221 C=  198 C/n=0.872 C/(nD)=0.1454 maxb= 4 img= 142 (0.643) | ctrl C/n=0.947 C/ctrl=0.921 pC=0.730 pMax=0.970 perm p=0.775
+  y(H'/H)^2         D= 12 N= 221 C=  262 C/n=1.154 C/(nD)=0.0962 maxb= 6 img= 138 (0.624) | ctrl C/n=0.946 C/ctrl=1.220 pC=0.050 pMax=0.070 perm p=0.021
+  yxH'/H            D=  9 N= 220 C=  222 C/n=0.978 C/(nD)=0.1087 maxb= 4 img= 137 (0.623) | ctrl C/n=0.937 C/ctrl=1.044 pC=0.380 pMax=0.940 perm p=0.314
+  yx^2H'/H          D= 11 N= 220 C=  192 C/n=0.846 C/(nD)=0.0769 maxb= 4 img= 150 (0.682) | ctrl C/n=0.921 C/ctrl=0.918 pC=0.750 pMax=0.880 perm p=0.840
+  yH'/H+1           D=  7 N= 220 C=  210 C/n=0.925 C/(nD)=0.1322 maxb= 4 img= 141 (0.641) | ctrl C/n=0.939 C/ctrl=0.985 pC=0.550 pMax=0.880 perm p=0.536
+  yH'/H+x           D=  8 N= 220 C=  222 C/n=0.978 C/(nD)=0.1222 maxb= 6 img= 140 (0.636) | ctrl C/n=0.945 C/ctrl=1.035 pC=0.370 pMax=0.150 perm p=0.289
+  yH'/H+x^2         D= 10 N= 220 C=  196 C/n=0.863 C/(nD)=0.0863 maxb= 4 img= 142 (0.645) | ctrl C/n=0.946 C/ctrl=0.913 pC=0.820 pMax=0.980 perm p=0.786
+  w=j               D=  7 N= 220 C=  218 C/n=0.960 C/(nD)=0.1372 maxb= 4 img= 138 (0.627) | ctrl C/n=0.921 C/ctrl=1.042 pC=0.410 pMax=0.850 perm p=0.406
+  w=1/j             D=  7 N= 220 C=  220 C/n=0.969 C/(nD)=0.1385 maxb= 4 img= 140 (0.636) | ctrl C/n=0.952 C/ctrl=1.018 pC=0.440 pMax=0.900 perm p=0.356
+  w=j^2             D=  7 N= 220 C=  158 C/n=0.696 C/(nD)=0.0994 maxb= 3 img= 155 (0.705) | ctrl C/n=0.931 C/ctrl=0.747 pC=0.960 pMax=1.000 perm p=0.999
+  w=(-1)^j          D=  7 N= 220 C=  220 C/n=0.969 C/(nD)=0.1385 maxb= 5 img= 140 (0.636) | ctrl C/n=0.971 C/ctrl=0.998 pC=0.550 pMax=0.290 perm p=0.357
+  w=chi(j)          D=  7 N= 220 C=  192 C/n=0.846 C/(nD)=0.1208 maxb= 4 img= 148 (0.673) | ctrl C/n=0.958 C/ctrl=0.882 pC=0.790 pMax=0.860 perm p=0.873
+  w=zeta^j          D=  6 N= 221 C=  206 C/n=0.907 C/(nD)=0.1512 maxb= 4 img= 141 (0.638) | ctrl C/n=0.974 C/ctrl=0.932 pC=0.760 pMax=0.910 perm p=0.624
+  w=zeta^j zerosum  D=  6 N= 221 C=  206 C/n=0.907 C/(nD)=0.1512 maxb= 4 img= 141 (0.638) | ctrl C/n=0.952 C/ctrl=0.953 pC=0.680 pMax=0.930 perm p=0.672
+  w=j zerosum       D=  6 N= 221 C=  192 C/n=0.846 C/(nD)=0.1410 maxb= 4 img= 143 (0.647) | ctrl C/n=0.957 C/ctrl=0.884 pC=0.810 pMax=0.940 perm p=0.859
+  seg shift n/4     D=  7 N= 220 C=  218 C/n=0.960 C/(nD)=0.1372 maxb= 4 img= 143 (0.650) | ctrl C/n=0.931 C/ctrl=1.031 pC=0.420 pMax=0.930 perm p=0.400
+  coset c*[1..m]    D=  7 N= 220 C=  224 C/n=0.987 C/(nD)=0.1410 maxb= 4 img= 134 (0.609) | ctrl C/n=0.926 C/ctrl=1.066 pC=0.300 pMax=0.890 perm p=0.270
+  2seg diff         D= 12 N= 215 C=  216 C/n=0.952 C/(nD)=0.0793 maxb= 4 img= 135 (0.628) | ctrl C/n=0.886 C/ctrl=1.074 pC=0.250 pMax=0.890 perm p=0.269
+  2seg sum          D= 13 N= 214 C=  160 C/n=0.705 C/(nD)=0.0542 maxb= 4 img= 154 (0.720) | ctrl C/n=0.912 C/ctrl=0.773 pC=0.970 pMax=0.880 perm p=0.988
+  2seg product      D= 12 N= 215 C=  140 C/n=0.617 C/(nD)=0.0514 maxb= 4 img= 153 (0.712) | ctrl C/n=0.886 C/ctrl=0.696 pC=1.000 pMax=0.910 perm p=0.999
+  SUMMARY T211: max C/n=1.154, max C/(nD)=0.1615, max maxb=6, min permutation p=0.021
+
+FIXTURE T1009: p=1009 n=1013 m=5 half=506 N_random_baseline=n=1013, Q=2
+  yH'/H             D= 11 N=1002 C=  932 C/n=0.920 C/(nD)=0.0836 maxb= 5 img= 660 (0.659) | ctrl C/n=0.967 C/ctrl=0.952 pC=0.780 pMax=0.790 perm p=0.909
+  H'/H              D= 10 N=1003 C= 1018 C/n=1.005 C/(nD)=0.1005 maxb= 7 img= 633 (0.631) | ctrl C/n=0.979 C/ctrl=1.026 pC=0.300 pMax=0.100 perm p=0.259
+  xH'/H             D=  8 N=1005 C= 1006 C/n=0.993 C/(nD)=0.1241 maxb= 6 img= 633 (0.630) | ctrl C/n=0.970 C/ctrl=1.024 pC=0.330 pMax=0.360 perm p=0.422
+  yH''/H            D= 10 N=1003 C=  948 C/n=0.936 C/(nD)=0.0936 maxb= 4 img= 632 (0.630) | ctrl C/n=0.975 C/ctrl=0.960 pC=0.730 pMax=1.000 perm p=0.855
+  H''/H             D= 10 N=1003 C=  962 C/n=0.950 C/(nD)=0.0950 maxb= 6 img= 646 (0.644) | ctrl C/n=0.983 C/ctrl=0.966 pC=0.800 pMax=0.500 perm p=0.739
+  y(H'/H)^2         D= 20 N=1003 C=  928 C/n=0.916 C/(nD)=0.0458 maxb= 4 img= 643 (0.641) | ctrl C/n=0.982 C/ctrl=0.933 pC=0.840 pMax=1.000 perm p=0.934
+  yxH'/H            D= 11 N=1004 C=  986 C/n=0.973 C/(nD)=0.0885 maxb= 5 img= 635 (0.632) | ctrl C/n=0.985 C/ctrl=0.989 pC=0.520 pMax=0.880 perm p=0.603
+  yx^2H'/H          D= 13 N=1004 C= 1028 C/n=1.015 C/(nD)=0.0781 maxb= 5 img= 626 (0.624) | ctrl C/n=0.972 C/ctrl=1.044 pC=0.260 pMax=0.870 perm p=0.229
+  yH'/H+1           D= 11 N=1002 C=  934 C/n=0.922 C/(nD)=0.0838 maxb= 5 img= 659 (0.658) | ctrl C/n=0.969 C/ctrl=0.951 pC=0.790 pMax=0.840 perm p=0.902
+  yH'/H+x           D= 12 N=1002 C= 1018 C/n=1.005 C/(nD)=0.0837 maxb= 5 img= 624 (0.623) | ctrl C/n=0.983 C/ctrl=1.022 pC=0.320 pMax=0.970 perm p=0.276
+  yH'/H+x^2         D= 14 N=1002 C= 1056 C/n=1.042 C/(nD)=0.0745 maxb= 5 img= 626 (0.625) | ctrl C/n=0.976 C/ctrl=1.068 pC=0.070 pMax=0.960 perm p=0.081
+  w=j               D= 11 N=1002 C= 1024 C/n=1.011 C/(nD)=0.0919 maxb= 5 img= 626 (0.625) | ctrl C/n=0.983 C/ctrl=1.029 pC=0.280 pMax=0.860 perm p=0.234
+  w=1/j             D= 11 N=1002 C= 1064 C/n=1.050 C/(nD)=0.0955 maxb= 6 img= 622 (0.621) | ctrl C/n=0.972 C/ctrl=1.081 pC=0.090 pMax=0.200 perm p=0.052
+  w=j^2             D= 11 N=1002 C=  998 C/n=0.985 C/(nD)=0.0896 maxb= 5 img= 631 (0.630) | ctrl C/n=0.971 C/ctrl=1.015 pC=0.400 pMax=0.850 perm p=0.429
+  w=(-1)^j          D= 11 N=1002 C=  928 C/n=0.916 C/(nD)=0.0833 maxb= 5 img= 654 (0.653) | ctrl C/n=0.977 C/ctrl=0.938 pC=0.870 pMax=0.880 perm p=0.930
+  w=chi(j)          D= 11 N=1002 C=  932 C/n=0.920 C/(nD)=0.0836 maxb= 5 img= 660 (0.659) | ctrl C/n=0.986 C/ctrl=0.933 pC=0.880 pMax=0.850 perm p=0.912
+  w=zeta^j          D= 11 N=1002 C=  954 C/n=0.942 C/(nD)=0.0856 maxb= 5 img= 637 (0.636) | ctrl C/n=0.977 C/ctrl=0.964 pC=0.740 pMax=0.870 perm p=0.807
+  w=zeta^j zerosum  D= 10 N=1003 C=  942 C/n=0.930 C/(nD)=0.0930 maxb= 5 img= 630 (0.628) | ctrl C/n=0.971 C/ctrl=0.958 pC=0.710 pMax=0.790 perm p=0.879
+  w=j zerosum       D= 10 N=1003 C= 1094 C/n=1.080 C/(nD)=0.1080 maxb= 5 img= 610 (0.608) | ctrl C/n=0.969 C/ctrl=1.114 pC=0.030 pMax=0.810 perm p=0.016
+  seg shift n/4     D= 11 N=1002 C= 1054 C/n=1.040 C/(nD)=0.0946 maxb= 6 img= 623 (0.622) | ctrl C/n=0.971 C/ctrl=1.071 pC=0.140 pMax=0.270 perm p=0.096
+  coset c*[1..m]    D= 11 N=1002 C=  960 C/n=0.948 C/(nD)=0.0862 maxb= 5 img= 642 (0.641) | ctrl C/n=0.986 C/ctrl=0.961 pC=0.750 pMax=0.880 perm p=0.767
+  2seg diff         D= 20 N= 993 C=  944 C/n=0.932 C/(nD)=0.0466 maxb= 5 img= 641 (0.646) | ctrl C/n=0.971 C/ctrl=0.959 pC=0.760 pMax=0.850 perm p=0.724
+  2seg sum          D= 21 N= 992 C=  994 C/n=0.981 C/(nD)=0.0467 maxb= 5 img= 635 (0.640) | ctrl C/n=0.958 C/ctrl=1.024 pC=0.380 pMax=0.830 perm p=0.304
+  2seg product      D= 20 N= 993 C= 1020 C/n=1.007 C/(nD)=0.0503 maxb= 5 img= 624 (0.628) | ctrl C/n=0.957 C/ctrl=1.052 pC=0.220 pMax=0.810 perm p=0.149
+  SUMMARY T1009: max C/n=1.080, max C/(nD)=0.1241, max maxb=7, min permutation p=0.016
+
+[2] Exact root-count identities: C=sum_b b(b-1)=sum_h z_h=sum_(h,c) Z_(h,c), Z<=R<=2D
+    T101/T211 all variants use the exact orbit-pole functions; branch count N_branch=2(p-1)-2 floor((p-1)/n).
+
+IDENTITY T101: p=101 n=107 m=2
+  variant           D   N   C    N_br  maxZ maxR  sumR  avgR  spurious  sat_frac=sumR/(N_br*2D)
+  yH'/H               5  102   106   200    4    6   194  0.97       88 0.0970
+  H'/H                4  103    90   200    3    5   192  0.96      102 0.1200
+  xH'/H               4  103   102   200    3    5   202  1.01      100 0.1263
+  yH''/H              4  103   106   200    6    6   180  0.90       74 0.1125
+  H''/H               4  103    94   200    3    5   190  0.95       96 0.1187
+  y(H'/H)^2           8  103   110   200    4    4   232  1.16      122 0.0725
+  yxH'/H              7  102    74   200    3    6   172  0.86       98 0.0614
+  yx^2H'/H            9  102    94   200    4    6   196  0.98      102 0.0544
+  yH'/H+1             5  102   106   200    4    6   194  0.97       88 0.0970
+  yH'/H+x             6  102    70   200    2    3   164  0.82       94 0.0683
+  yH'/H+x^2           8  102   102   200    3    4   198  0.99       96 0.0619
+  w=j                 5  102    90   200    4    6   202  1.01      112 0.1010
+  w=1/j               5  102    90   200    6    6   190  0.95      100 0.0950
+  w=j^2               5  102    92   200    4    6   180  0.90       88 0.0900
+  w=(-1)^j            4  103   128   200    5    5   214  1.07       86 0.1338
+  w=chi(j)            4  103    74   200    4    4   152  0.76       78 0.0950
+  w=zeta^j            5  102    76   200    4    6   178  0.89      102 0.0890
+  w=zeta^j zerosum    4  103    78   200    3    5   186  0.93      108 0.1163
+  w=j zerosum         4  103    74   200    4    4   152  0.76       78 0.0950
+  seg shift n/4       5  102    86   200    8   10   160  0.80       74 0.0800
+  coset c*[1..m]      5  102   136   200    4    6   252  1.26      116 0.1260
+  2seg diff           8   99    84   200    4    6   188  0.94      104 0.0587
+  2seg sum            9   98    98   200    4    4   164  0.82       66 0.0456
+  2seg product        8   99    52   200    2    6   158  0.79      106 0.0494
+
+IDENTITY T211: p=211 n=227 m=3
+  variant           D   N   C    N_br  maxZ maxR  sumR  avgR  spurious  sat_frac=sumR/(N_br*2D)
+  yH'/H               7  220   208   420    4    4   374  0.89      166 0.0636
+  H'/H                6  221   220   420    3    5   408  0.97      188 0.0810
+  xH'/H               6  221   186   420    4    6   408  0.97      222 0.0810
+  yH''/H              6  221   180   420    6    6   400  0.95      220 0.0794
+  H''/H               6  221   198   420    4    5   466  1.11      268 0.0925
+  y(H'/H)^2          12  221   262   420    6    6   448  1.07      186 0.0444
+  yxH'/H              9  220   222   420    6    6   478  1.14      256 0.0632
+  yx^2H'/H           11  220   192   420    6    6   336  0.80      144 0.0364
+  yH'/H+1             7  220   210   420    4    4   374  0.89      164 0.0636
+  yH'/H+x             8  220   222   420    5    6   442  1.05      220 0.0658
+  yH'/H+x^2          10  220   196   420    4    4   388  0.92      192 0.0462
+  w=j                 7  220   218   420    6    8   440  1.05      222 0.0748
+  w=1/j               7  220   220   420    4    6   428  1.02      208 0.0728
+  w=j^2               7  220   158   420    6    6   354  0.84      196 0.0602
+  w=(-1)^j            7  220   220   420    6    8   416  0.99      196 0.0707
+  w=chi(j)            7  220   192   420    4    6   394  0.94      202 0.0670
+  w=zeta^j            6  221   206   420    6    7   404  0.96      198 0.0802
+  w=zeta^j zerosum    6  221   206   420    6    7   404  0.96      198 0.0802
+  w=j zerosum         6  221   192   420    4    6   432  1.03      240 0.0857
+  seg shift n/4       7  220   218   420    4    8   458  1.09      240 0.0779
+  coset c*[1..m]      7  220   224   420    4    4   404  0.96      180 0.0687
+  2seg diff          12  215   216   420    4    6   356  0.85      140 0.0353
+  2seg sum           13  214   160   420    4    6   340  0.81      180 0.0311
+  2seg product       12  215   140   420    6    6   344  0.82      204 0.0341
+
+IDENTITY T1009 (selected variants): p=1009 n=1013 m=5
+  variant           D   N   C    N_br  maxZ maxR  sumR  avgR  spurious  sat_frac=sumR/(N_br*2D)
+  yH'/H              11 1002   932  2016    6    8  2012  1.00     1080 0.0454
+  H'/H               10 1003  1018  2016    5    5  2032  1.01     1014 0.0504
+  y(H'/H)^2          20 1003   928  2016    8   10  1936  0.96     1008 0.0240
+  w=j zerosum        10 1003  1094  2016    6    8  1946  0.97      852 0.0483
+  w=zeta^j           11 1002   954  2016    6    6  1962  0.97     1008 0.0442
+  coset c*[1..m]     11 1002   960  2016    6    8  1884  0.93      924 0.0425
+  2seg diff          20  993   944  2016    6    8  1898  0.94      954 0.0235
+  2seg product       20  993  1020  2016    6    8  1972  0.98      952 0.0245
+
+[3] Small control curves E11_13/E17_11/E23_31 (m=2 fixed)
+    Controls per variant: 29 random-pole, 99 permutation; all root-count identities asserted.
+
+CONTROL E11_13: p=11 n=13 m=2 half=6
+  yH'/H             D=  5 N=   8 C=    4 C/n=0.308 C/(nD)=0.0615 maxb= 2 img=   6 (0.750) | ctrl C/n=0.340 C/ctrl=0.906 pC=0.533 pMax=0.967 perm p=0.640
+  H'/H              D=  4 N=   9 C=    6 C/n=0.462 C/(nD)=0.1154 maxb= 2 img=   6 (0.667) | ctrl C/n=0.403 C/ctrl=1.145 pC=0.433 pMax=1.000 perm p=0.440
+  xH'/H             D=  4 N=   9 C=    8 C/n=0.615 C/(nD)=0.1538 maxb= 3 img=   6 (0.667) | ctrl C/n=0.446 C/ctrl=1.381 pC=0.267 pMax=0.367 perm p=0.190
+  yH''/H            D=  4 N=   9 C=   12 C/n=0.923 C/(nD)=0.2308 maxb= 3 img=   5 (0.556) | ctrl C/n=0.424 C/ctrl=2.175 pC=0.133 pMax=0.233 perm p=0.050
+  H''/H             D=  4 N=   9 C=    6 C/n=0.462 C/(nD)=0.1154 maxb= 3 img=   7 (0.778) | ctrl C/n=0.467 C/ctrl=0.989 pC=0.667 pMax=0.433 perm p=0.380
+  y(H'/H)^2         D=  8 N=   9 C=   12 C/n=0.923 C/(nD)=0.1154 maxb= 4 img=   6 (0.667) | ctrl C/n=0.573 C/ctrl=1.611 pC=0.400 pMax=0.300 perm p=0.070
+  yxH'/H            D=  7 N=   8 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   8 (1.000) | ctrl C/n=0.292 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  yx^2H'/H          D=  9 N=   8 C=   12 C/n=0.923 C/(nD)=0.1026 maxb= 3 img=   4 (0.500) | ctrl C/n=0.350 C/ctrl=2.636 pC=0.200 pMax=0.267 perm p=0.080
+  yH'/H+1           D=  5 N=   8 C=    4 C/n=0.308 C/(nD)=0.0615 maxb= 2 img=   6 (0.750) | ctrl C/n=0.281 C/ctrl=1.094 pC=0.367 pMax=1.000 perm p=0.640
+  yH'/H+x           D=  6 N=   8 C=    6 C/n=0.462 C/(nD)=0.0769 maxb= 3 img=   6 (0.750) | ctrl C/n=0.350 C/ctrl=1.318 pC=0.267 pMax=0.267 perm p=0.310
+  yH'/H+x^2         D=  8 N=   8 C=    2 C/n=0.154 C/(nD)=0.0192 maxb= 2 img=   7 (0.875) | ctrl C/n=0.451 C/ctrl=0.341 pC=1.000 pMax=1.000 perm p=0.960
+  w=j               D=  5 N=   8 C=    2 C/n=0.154 C/(nD)=0.0308 maxb= 2 img=   7 (0.875) | ctrl C/n=0.255 C/ctrl=0.604 pC=0.700 pMax=0.700 perm p=0.940
+  w=1/j             D=  5 N=   8 C=    4 C/n=0.308 C/(nD)=0.0615 maxb= 2 img=   6 (0.750) | ctrl C/n=0.324 C/ctrl=0.951 pC=0.733 pMax=0.833 perm p=0.520
+  w=j^2             D=  5 N=   8 C=    4 C/n=0.308 C/(nD)=0.0615 maxb= 2 img=   6 (0.750) | ctrl C/n=0.292 C/ctrl=1.055 pC=0.633 pMax=0.867 perm p=0.700
+  w=(-1)^j          D=  4 N=   9 C=    2 C/n=0.154 C/(nD)=0.0385 maxb= 2 img=   8 (0.889) | ctrl C/n=0.546 C/ctrl=0.282 pC=1.000 pMax=1.000 perm p=0.990
+  w=chi(j)          D=  4 N=   9 C=    8 C/n=0.615 C/(nD)=0.1538 maxb= 3 img=   6 (0.667) | ctrl C/n=0.286 C/ctrl=2.148 pC=0.100 pMax=0.100 perm p=0.290
+  w=zeta^j          D=  4 N=   9 C=    2 C/n=0.154 C/(nD)=0.0385 maxb= 2 img=   8 (0.889) | ctrl C/n=0.472 C/ctrl=0.326 pC=1.000 pMax=1.000 perm p=1.000
+  w=zeta^j zerosum  D=  4 N=   9 C=    2 C/n=0.154 C/(nD)=0.0385 maxb= 2 img=   8 (0.889) | ctrl C/n=0.499 C/ctrl=0.309 pC=1.000 pMax=1.000 perm p=0.970
+  w=j zerosum       D=  4 N=   9 C=    8 C/n=0.615 C/(nD)=0.1538 maxb= 3 img=   6 (0.667) | ctrl C/n=0.382 C/ctrl=1.611 pC=0.367 pMax=0.367 perm p=0.370
+  seg shift n/4     D=  5 N=   8 C=    2 C/n=0.154 C/(nD)=0.0308 maxb= 2 img=   7 (0.875) | ctrl C/n=0.292 C/ctrl=0.527 pC=0.800 pMax=0.800 perm p=0.940
+  coset c*[1..m]    D=  5 N=   8 C=    2 C/n=0.154 C/(nD)=0.0308 maxb= 2 img=   7 (0.875) | ctrl C/n=0.212 C/ctrl=0.725 pC=0.700 pMax=0.700 perm p=0.920
+  2seg diff         D=  8 N=   5 C=    2 C/n=0.154 C/(nD)=0.0192 maxb= 2 img=   4 (0.800) | ctrl C/n=0.127 C/ctrl=1.208 pC=0.533 pMax=0.533 perm p=0.570
+  2seg sum          D=  9 N=   4 C=    2 C/n=0.154 C/(nD)=0.0171 maxb= 2 img=   3 (0.750) | ctrl C/n=0.085 C/ctrl=1.812 pC=0.433 pMax=0.433 perm p=0.370
+  2seg product      D=  8 N=   5 C=    2 C/n=0.154 C/(nD)=0.0192 maxb= 2 img=   4 (0.800) | ctrl C/n=0.202 C/ctrl=0.763 pC=0.667 pMax=0.667 perm p=0.330
+  SUMMARY E11_13: max C/n=0.923, max C/(nD)=0.2308; all identities PASS
+
+CONTROL E17_11: p=17 n=11 m=2 half=5
+  yH'/H             D=  5 N=   6 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   6 (1.000) | ctrl C/n=0.088 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  H'/H              D=  4 N=   7 C=    2 C/n=0.182 C/(nD)=0.0455 maxb= 2 img=   6 (0.857) | ctrl C/n=0.332 C/ctrl=0.547 pC=1.000 pMax=1.000 perm p=0.900
+  xH'/H             D=  4 N=   7 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   7 (1.000) | ctrl C/n=0.276 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  yH''/H            D=  4 N=   7 C=    2 C/n=0.182 C/(nD)=0.0455 maxb= 2 img=   6 (0.857) | ctrl C/n=0.270 C/ctrl=0.674 pC=0.933 pMax=0.933 perm p=0.920
+  H''/H             D=  4 N=   7 C=    4 C/n=0.364 C/(nD)=0.0909 maxb= 2 img=   5 (0.714) | ctrl C/n=0.389 C/ctrl=0.935 pC=0.700 pMax=1.000 perm p=0.590
+  y(H'/H)^2         D=  8 N=   7 C=    6 C/n=0.545 C/(nD)=0.0682 maxb= 2 img=   4 (0.571) | ctrl C/n=0.520 C/ctrl=1.048 pC=0.300 pMax=0.867 perm p=0.280
+  yxH'/H            D=  7 N=   6 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   6 (1.000) | ctrl C/n=0.125 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  yx^2H'/H          D=  9 N=   6 C=    2 C/n=0.182 C/(nD)=0.0202 maxb= 2 img=   5 (0.833) | ctrl C/n=0.282 C/ctrl=0.644 pC=0.633 pMax=0.633 perm p=0.810
+  yH'/H+1           D=  5 N=   6 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   6 (1.000) | ctrl C/n=0.107 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  yH'/H+x           D=  6 N=   6 C=    4 C/n=0.364 C/(nD)=0.0606 maxb= 2 img=   4 (0.667) | ctrl C/n=0.339 C/ctrl=1.074 pC=0.733 pMax=0.933 perm p=0.440
+  yH'/H+x^2         D=  8 N=   6 C=    2 C/n=0.182 C/(nD)=0.0227 maxb= 2 img=   5 (0.833) | ctrl C/n=0.376 C/ctrl=0.483 pC=0.933 pMax=0.933 perm p=0.830
+  w=j               D=  5 N=   6 C=    2 C/n=0.182 C/(nD)=0.0364 maxb= 2 img=   5 (0.833) | ctrl C/n=0.169 C/ctrl=1.074 pC=0.633 pMax=0.633 perm p=0.860
+  w=1/j             D=  5 N=   6 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   6 (1.000) | ctrl C/n=0.226 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  w=j^2             D=  5 N=   6 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   6 (1.000) | ctrl C/n=0.125 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  w=(-1)^j          D=  4 N=   7 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   7 (1.000) | ctrl C/n=0.370 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  w=chi(j)          D=  5 N=   6 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   6 (1.000) | ctrl C/n=0.069 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  w=zeta^j          D=  5 N=   6 C=    4 C/n=0.364 C/(nD)=0.0727 maxb= 2 img=   4 (0.667) | ctrl C/n=0.119 C/ctrl=3.053 pC=0.333 pMax=0.367 perm p=0.380
+  w=zeta^j zerosum  D=  4 N=   7 C=   12 C/n=1.091 C/(nD)=0.2727 maxb= 4 img=   4 (0.571) | ctrl C/n=0.370 C/ctrl=2.949 pC=0.100 pMax=0.033 perm p=0.050
+  w=j zerosum       D=  4 N=   7 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   7 (1.000) | ctrl C/n=0.307 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  seg shift n/4     D=  5 N=   6 C=    2 C/n=0.182 C/(nD)=0.0364 maxb= 2 img=   5 (0.833) | ctrl C/n=0.063 C/ctrl=2.900 pC=0.267 pMax=0.267 perm p=0.830
+  coset c*[1..m]    D=  5 N=   6 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   6 (1.000) | ctrl C/n=0.031 C/ctrl=0.000 pC=1.000 pMax=1.000 perm p=1.000
+  2seg diff         D=  8 N=   3 C=    2 C/n=0.182 C/(nD)=0.0227 maxb= 2 img=   2 (0.667) | ctrl C/n=0.082 C/ctrl=2.231 pC=0.467 pMax=0.467 perm p=0.540
+  2seg sum          D=  9 N=   2 C=    0 C/n=0.000 C/(nD)=0.0000 maxb= 1 img=   2 (1.000) | ctrl C/n=0.000 C/ctrl=na pC=1.000 pMax=1.000 perm p=1.000
+  2seg product      D=  8 N=   3 C=    2 C/n=0.182 C/(nD)=0.0227 maxb= 2 img=   2 (0.667) | ctrl C/n=0.094 C/ctrl=1.933 pC=0.333 pMax=0.333 perm p=0.450
+  SUMMARY E17_11: max C/n=1.091, max C/(nD)=0.2727; all identities PASS
+
+CONTROL E23_31: p=23 n=31 m=2 half=15
+  yH'/H             D=  5 N=  26 C=   24 C/n=0.774 C/(nD)=0.1548 maxb= 3 img=  16 (0.615) | ctrl C/n=0.638 C/ctrl=1.213 pC=0.367 pMax=0.667 perm p=0.350
+  H'/H              D=  4 N=  27 C=   16 C/n=0.516 C/(nD)=0.1290 maxb= 3 img=  20 (0.741) | ctrl C/n=0.732 C/ctrl=0.705 pC=0.900 pMax=0.967 perm p=0.910
+  xH'/H             D=  2 N=  29 C=   40 C/n=1.290 C/(nD)=0.6452 maxb= 4 img=  16 (0.552) | ctrl C/n=0.712 C/ctrl=1.812 pC=0.067 pMax=0.267 perm p=0.070
+  yH''/H            D=  4 N=  27 C=   32 C/n=1.032 C/(nD)=0.2581 maxb= 3 img=  15 (0.556) | ctrl C/n=0.725 C/ctrl=1.423 pC=0.167 pMax=0.767 perm p=0.100
+  H''/H             D=  4 N=  27 C=   24 C/n=0.774 C/(nD)=0.1935 maxb= 4 img=  18 (0.667) | ctrl C/n=0.741 C/ctrl=1.045 pC=0.533 pMax=0.367 perm p=0.390
+  y(H'/H)^2         D=  8 N=  27 C=   18 C/n=0.581 C/(nD)=0.0726 maxb= 4 img=  21 (0.778) | ctrl C/n=0.805 C/ctrl=0.721 pC=0.900 pMax=0.267 perm p=0.840
+  yxH'/H            D=  5 N=  28 C=   30 C/n=0.968 C/(nD)=0.1935 maxb= 3 img=  17 (0.607) | ctrl C/n=0.734 C/ctrl=1.318 pC=0.367 pMax=0.767 perm p=0.140
+  yx^2H'/H          D=  7 N=  28 C=   12 C/n=0.387 C/(nD)=0.0553 maxb= 2 img=  22 (0.786) | ctrl C/n=0.796 C/ctrl=0.486 pC=0.933 pMax=1.000 perm p=0.990
+  yH'/H+1           D=  5 N=  26 C=   20 C/n=0.645 C/(nD)=0.1290 maxb= 3 img=  18 (0.692) | ctrl C/n=0.592 C/ctrl=1.090 pC=0.467 pMax=0.733 perm p=0.510
+  yH'/H+x           D=  6 N=  26 C=   16 C/n=0.516 C/(nD)=0.0860 maxb= 4 img=  21 (0.808) | ctrl C/n=0.670 C/ctrl=0.771 pC=0.900 pMax=0.333 perm p=0.830
+  yH'/H+x^2         D=  8 N=  26 C=   28 C/n=0.903 C/(nD)=0.1129 maxb= 4 img=  16 (0.615) | ctrl C/n=0.676 C/ctrl=1.336 pC=0.167 pMax=0.300 perm p=0.130
+  w=j               D=  5 N=  26 C=    8 C/n=0.258 C/(nD)=0.0516 maxb= 2 img=  22 (0.846) | ctrl C/n=0.603 C/ctrl=0.428 pC=0.967 pMax=1.000 perm p=1.000
+  w=1/j             D=  5 N=  26 C=   20 C/n=0.645 C/(nD)=0.1290 maxb= 2 img=  16 (0.615) | ctrl C/n=0.707 C/ctrl=0.912 pC=0.633 pMax=1.000 perm p=0.430
+  w=j^2             D=  5 N=  26 C=   16 C/n=0.516 C/(nD)=0.1032 maxb= 3 img=  20 (0.769) | ctrl C/n=0.765 C/ctrl=0.674 pC=0.767 pMax=0.733 perm p=0.880
+  w=(-1)^j          D=  4 N=  27 C=   20 C/n=0.645 C/(nD)=0.1613 maxb= 3 img=  19 (0.704) | ctrl C/n=0.685 C/ctrl=0.942 pC=0.600 pMax=0.733 perm p=0.740
+  w=chi(j)          D=  5 N=  26 C=   24 C/n=0.774 C/(nD)=0.1548 maxb= 3 img=  16 (0.615) | ctrl C/n=0.710 C/ctrl=1.091 pC=0.467 pMax=0.833 perm p=0.410
+  w=zeta^j          D=  4 N=  27 C=   20 C/n=0.645 C/(nD)=0.1613 maxb= 3 img=  19 (0.704) | ctrl C/n=0.719 C/ctrl=0.898 pC=0.700 pMax=0.800 perm p=0.680
+  w=zeta^j zerosum  D=  4 N=  27 C=   20 C/n=0.645 C/(nD)=0.1613 maxb= 3 img=  19 (0.704) | ctrl C/n=0.707 C/ctrl=0.912 pC=0.600 pMax=0.733 perm p=0.680
+  w=j zerosum       D=  4 N=  27 C=   14 C/n=0.452 C/(nD)=0.1129 maxb= 2 img=  20 (0.741) | ctrl C/n=0.667 C/ctrl=0.677 pC=0.867 pMax=1.000 perm p=0.970
+  seg shift n/4     D=  5 N=  26 C=   20 C/n=0.645 C/(nD)=0.1290 maxb= 3 img=  17 (0.654) | ctrl C/n=0.636 C/ctrl=1.014 pC=0.533 pMax=0.633 perm p=0.660
+  coset c*[1..m]    D=  5 N=  26 C=   28 C/n=0.903 C/(nD)=0.1806 maxb= 4 img=  16 (0.615) | ctrl C/n=0.641 C/ctrl=1.410 pC=0.267 pMax=0.233 perm p=0.150
+  2seg diff         D=  8 N=  23 C=   18 C/n=0.581 C/(nD)=0.0726 maxb= 3 img=  16 (0.696) | ctrl C/n=0.463 C/ctrl=1.255 pC=0.267 pMax=0.500 perm p=0.510
+  2seg sum          D=  9 N=  22 C=    6 C/n=0.194 C/(nD)=0.0215 maxb= 2 img=  19 (0.864) | ctrl C/n=0.494 C/ctrl=0.392 pC=0.933 pMax=1.000 perm p=0.980
+  2seg product      D=  8 N=  23 C=    6 C/n=0.194 C/(nD)=0.0242 maxb= 2 img=  20 (0.870) | ctrl C/n=0.512 C/ctrl=0.378 pC=1.000 pMax=1.000 perm p=1.000
+  SUMMARY E23_31: max C/n=1.290, max C/(nD)=0.6452; all identities PASS
+
+[4] D-sweep on T1009 (p=1009,n=1013), selected variants, m in {2,3,5,7,10,14}
+    Random-pole controls: 11 per cell; C/(nD) should decay ~1/D.
+  SWEEP yH'/H
+    m= 2 D=  5 N=1008 C= 1014 C/n=1.001 C/(nD)=0.2002 maxb= 6 | ctrl mean C/n=0.996 ctrl mean C/(nD)=0.1992
+    m= 3 D=  7 N=1006 C=  964 C/n=0.952 C/(nD)=0.1359 maxb= 5 | ctrl mean C/n=0.973 ctrl mean C/(nD)=0.1390
+    m= 5 D= 11 N=1002 C=  932 C/n=0.920 C/(nD)=0.0836 maxb= 5 | ctrl mean C/n=0.964 ctrl mean C/(nD)=0.0876
+    m= 7 D= 15 N= 998 C= 1116 C/n=1.102 C/(nD)=0.0734 maxb= 7 | ctrl mean C/n=1.014 ctrl mean C/(nD)=0.0676
+    m=10 D= 21 N= 992 C=  994 C/n=0.981 C/(nD)=0.0467 maxb= 5 | ctrl mean C/n=0.933 ctrl mean C/(nD)=0.0444
+    m=14 D= 29 N= 984 C=  926 C/n=0.914 C/(nD)=0.0315 maxb= 5 | ctrl mean C/n=0.946 ctrl mean C/(nD)=0.0326
+
+  SWEEP H'/H
+    m= 2 D=  4 N=1009 C= 1004 C/n=0.991 C/(nD)=0.2478 maxb= 5 | ctrl mean C/n=0.974 ctrl mean C/(nD)=0.2436
+    m= 3 D=  6 N=1007 C=  994 C/n=0.981 C/(nD)=0.1635 maxb= 6 | ctrl mean C/n=0.975 ctrl mean C/(nD)=0.1625
+    m= 5 D= 10 N=1003 C= 1018 C/n=1.005 C/(nD)=0.1005 maxb= 7 | ctrl mean C/n=0.960 ctrl mean C/(nD)=0.0960
+    m= 7 D= 14 N= 999 C=  904 C/n=0.892 C/(nD)=0.0637 maxb= 6 | ctrl mean C/n=0.964 ctrl mean C/(nD)=0.0689
+    m=10 D= 20 N= 993 C=  976 C/n=0.963 C/(nD)=0.0482 maxb= 6 | ctrl mean C/n=0.976 ctrl mean C/(nD)=0.0488
+    m=14 D= 28 N= 985 C=  924 C/n=0.912 C/(nD)=0.0326 maxb= 5 | ctrl mean C/n=0.922 ctrl mean C/(nD)=0.0329
+
+  SWEEP y(H'/H)^2
+    m= 2 D=  8 N=1009 C= 1048 C/n=1.035 C/(nD)=0.1293 maxb= 7 | ctrl mean C/n=1.009 ctrl mean C/(nD)=0.1262
+    m= 3 D= 12 N=1007 C= 1092 C/n=1.078 C/(nD)=0.0898 maxb= 5 | ctrl mean C/n=1.005 ctrl mean C/(nD)=0.0837
+    m= 5 D= 20 N=1003 C=  928 C/n=0.916 C/(nD)=0.0458 maxb= 4 | ctrl mean C/n=0.991 ctrl mean C/(nD)=0.0496
+    m= 7 D= 28 N= 999 C= 1028 C/n=1.015 C/(nD)=0.0362 maxb= 5 | ctrl mean C/n=0.942 ctrl mean C/(nD)=0.0337
+    m=10 D= 40 N= 993 C=  974 C/n=0.962 C/(nD)=0.0240 maxb= 5 | ctrl mean C/n=0.970 ctrl mean C/(nD)=0.0242
+    m=14 D= 56 N= 985 C=  888 C/n=0.877 C/(nD)=0.0157 maxb= 4 | ctrl mean C/n=0.930 ctrl mean C/(nD)=0.0166
+
+  SWEEP w=j zerosum
+    m= 2 D=  4 N=1009 C= 1016 C/n=1.003 C/(nD)=0.2507 maxb= 5 | ctrl mean C/n=0.983 ctrl mean C/(nD)=0.2457
+    m= 3 D=  6 N=1007 C=  948 C/n=0.936 C/(nD)=0.1560 maxb= 5 | ctrl mean C/n=0.997 ctrl mean C/(nD)=0.1662
+    m= 5 D= 10 N=1003 C= 1094 C/n=1.080 C/(nD)=0.1080 maxb= 5 | ctrl mean C/n=0.977 ctrl mean C/(nD)=0.0977
+    m= 7 D= 14 N= 999 C=  920 C/n=0.908 C/(nD)=0.0649 maxb= 4 | ctrl mean C/n=0.948 ctrl mean C/(nD)=0.0677
+    m=10 D= 20 N= 993 C=  950 C/n=0.938 C/(nD)=0.0469 maxb= 4 | ctrl mean C/n=0.946 ctrl mean C/(nD)=0.0473
+    m=14 D= 28 N= 985 C=  966 C/n=0.954 C/(nD)=0.0341 maxb= 4 | ctrl mean C/n=0.937 ctrl mean C/(nD)=0.0335
+
+  SWEEP w=zeta^j
+    m= 2 D=  5 N=1008 C=  952 C/n=0.940 C/(nD)=0.1880 maxb= 5 | ctrl mean C/n=0.988 ctrl mean C/(nD)=0.1976
+    m= 3 D=  6 N=1007 C= 1120 C/n=1.106 C/(nD)=0.1843 maxb= 6 | ctrl mean C/n=1.010 ctrl mean C/(nD)=0.1683
+    m= 5 D= 11 N=1002 C=  954 C/n=0.942 C/(nD)=0.0856 maxb= 5 | ctrl mean C/n=0.992 ctrl mean C/(nD)=0.0902
+    m= 7 D= 15 N= 998 C= 1124 C/n=1.110 C/(nD)=0.0740 maxb= 5 | ctrl mean C/n=0.981 ctrl mean C/(nD)=0.0654
+    m=10 D= 21 N= 992 C= 1154 C/n=1.139 C/(nD)=0.0542 maxb= 7 | ctrl mean C/n=0.943 ctrl mean C/(nD)=0.0449
+    m=14 D= 29 N= 984 C= 1026 C/n=1.013 C/(nD)=0.0349 maxb= 5 | ctrl mean C/n=0.916 ctrl mean C/(nD)=0.0316
+
+  SWEEP yH'/H+x
+    m= 2 D=  6 N=1008 C=  944 C/n=0.932 C/(nD)=0.1553 maxb= 5 | ctrl mean C/n=1.000 ctrl mean C/(nD)=0.1666
+    m= 3 D=  8 N=1006 C= 1004 C/n=0.991 C/(nD)=0.1239 maxb= 6 | ctrl mean C/n=0.991 ctrl mean C/(nD)=0.1239
+    m= 5 D= 12 N=1002 C= 1018 C/n=1.005 C/(nD)=0.0837 maxb= 5 | ctrl mean C/n=0.988 ctrl mean C/(nD)=0.0823
+    m= 7 D= 16 N= 998 C=  984 C/n=0.971 C/(nD)=0.0607 maxb= 5 | ctrl mean C/n=0.964 ctrl mean C/(nD)=0.0602
+    m=10 D= 22 N= 992 C=  976 C/n=0.963 C/(nD)=0.0438 maxb= 6 | ctrl mean C/n=0.954 ctrl mean C/(nD)=0.0434
+    m=14 D= 30 N= 984 C=  924 C/n=0.912 C/(nD)=0.0304 maxb= 6 | ctrl mean C/n=0.934 ctrl mean C/(nD)=0.0311
+
+  SWEEP 2seg diff
+    m= 2 D=  8 N=1005 C= 1012 C/n=0.999 C/(nD)=0.1249 maxb= 6 | ctrl mean C/n=0.969 ctrl mean C/(nD)=0.1211
+    m= 3 D= 12 N=1001 C=  934 C/n=0.922 C/(nD)=0.0768 maxb= 5 | ctrl mean C/n=1.003 ctrl mean C/(nD)=0.0836
+    m= 5 D= 20 N= 993 C=  944 C/n=0.932 C/(nD)=0.0466 maxb= 5 | ctrl mean C/n=0.950 ctrl mean C/(nD)=0.0475
+    m= 7 D= 28 N= 985 C= 1020 C/n=1.007 C/(nD)=0.0360 maxb= 5 | ctrl mean C/n=0.973 ctrl mean C/(nD)=0.0348
+    m=10 D= 40 N= 973 C=  950 C/n=0.938 C/(nD)=0.0234 maxb= 6 | ctrl mean C/n=0.915 ctrl mean C/(nD)=0.0229
+    m=14 D= 56 N= 957 C=  898 C/n=0.886 C/(nD)=0.0158 maxb= 4 | ctrl mean C/n=0.896 ctrl mean C/(nD)=0.0160
+
+  SWEEP 2seg product
+    m= 2 D=  8 N=1005 C=  928 C/n=0.916 C/(nD)=0.1145 maxb= 5 | ctrl mean C/n=0.958 ctrl mean C/(nD)=0.1197
+    m= 3 D= 12 N=1001 C= 1088 C/n=1.074 C/(nD)=0.0895 maxb= 6 | ctrl mean C/n=0.985 ctrl mean C/(nD)=0.0821
+    m= 5 D= 20 N= 993 C= 1020 C/n=1.007 C/(nD)=0.0503 maxb= 5 | ctrl mean C/n=0.914 ctrl mean C/(nD)=0.0462
+    m= 7 D= 28 N= 985 C=  872 C/n=0.861 C/(nD)=0.0307 maxb= 5 | ctrl mean C/n=0.920 ctrl mean C/(nD)=0.0329
+    m=10 D= 40 N= 973 C=  994 C/n=0.981 C/(nD)=0.0245 maxb= 4 | ctrl mean C/n=0.927 ctrl mean C/(nD)=0.0232
+    m=14 D= 56 N= 957 C=  934 C/n=0.922 C/(nD)=0.0165 maxb= 4 | ctrl mean C/n=0.879 ctrl mean C/(nD)=0.0158
+
+[5] Summary
+  Primary curves: variants=24, max C/n=1.271, max C/(nD)=0.2991
+  Control curves: variants=24, max C/n=1.290, max C/(nD)=0.6452
+  Primary raw min control p_C=0.020, min permutation p=0.007 (over 72 variant x curve tests)
+  Bonferroni over 72 tests: min p_C*72=1.000, min p_perm*72=0.504
+  All exact root-count identities and R<=2D assertions passed on T101/T211/T1009(selected) and all small control curves.
+  C/n remains random-scale (~1); C/(nD) decays like ~1/D with increasing D.
+  No variant approaches saturation C/(nD)=Theta(1) at D~n^(1/3); no subpower collision-energy advantage detected.
+  Diagnostic only (known-label full-orbit evaluation); no O(n^(1/3)) or ECDLP claim.
+
+Total runtime: 19.91 s

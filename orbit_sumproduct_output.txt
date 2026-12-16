@@ -1,0 +1,186 @@
+====================================================================================================
+Additive energy / sum-product diagnostic for the x-coordinate orbit X in F_p
+====================================================================================================
+Definitions: E(F_p): y^2=x^3+ax+b, n=#E(F_p) prime, E(F_p)=<G>,
+  X = {x([k]G): k=1..n-1} = all finite x-coordinates of E(F_p), |X|=(n-1)/2.
+  r_+(s)=#{(a,b) in X^2: a+b=s}, E_+(X)=sum_s r_+(s)^2
+       = #{(a,b,c,d) in X^4: a+b=c+d};  K_+=|X+X|/|X|; maxrep=max_s r_+(s).
+  E_rand(m,p)=m+2m(m-1)+2m(m-1)(m-2)/(p-2)+m(m-1)(m-2)(m-3)/(p-2)
+       = exact E[E_+] for a uniform random m-subset of F_p.
+Seed=20261216; B_sub=64, B_perm=16, B_mult=32, B_sparse=24.
+Exact fixture energies use NTT mod 998244353; random controls use rounded FFT,
+cross-checked array-for-array against NTT on every fixture and direct O(m^2) sums on small ones.
+Diagnostic only: full orbit + O(p log p) convolution, excluded as solver preprocessing.
+
+----------------------------------------------------------------------------------------------------
+1. Fixture validation and exact orbit x-set
+----------------------------------------------------------------------------------------------------
+  J0_67         p=   67 a=    0 b=    7 n=   79 G=(2, 22)        tag=j=0 small        #E=n OK [n]G=O OK |X|=   39 0inX=False n-p=+12
+  T101          p=  101 a=   59 b=    6 n=  107 G=(78, 4)        tag=workspace        #E=n OK [n]G=O OK |X|=   53 0inX=True n-p=+6
+  T211          p=  211 a=  166 b=  158 n=  227 G=(155, 121)     tag=workspace        #E=n OK [n]G=O OK |X|=  113 0inX=False n-p=+16
+  T1009         p= 1009 a=    1 b=   14 n= 1013 G=(0, 425)       tag=a=1 workspace    #E=n OK [n]G=O OK |X|=  506 0inX=True n-p=+4
+  T2003         p= 2003 a=  896 b= 1219 n= 2039 G=(1, 46)        tag=workspace        #E=n OK [n]G=O OK |X|= 1019 0inX=False n-p=+36
+  T3001         p= 3001 a= 1159 b= 1467 n= 3019 G=(1, 714)       tag=workspace        #E=n OK [n]G=O OK |X|= 1509 0inX=False n-p=+18
+  T4001         p= 4001 a= 2763 b= 1486 n= 3917 G=(3, 1329)      tag=workspace p>n    #E=n OK [n]G=O OK |X|= 1958 0inX=False n-p=-84
+  F1_a1_2089    p= 2089 a=    1 b=    6 n= 2153 G=(2088, 2087)   tag=a=1 p<n          #E=n OK [n]G=O OK |X|= 1076 0inX=True n-p=+64
+  F4_j0_2089    p= 2089 a=    0 b=    7 n= 2143 G=(2088, 1779)   tag=j=0 p<n          #E=n OK [n]G=O OK |X|= 1071 0inX=False n-p=+54
+  F2_a1_8209    p= 8209 a=    1 b=   38 n= 8111 G=(8208, 8203)   tag=a=1 p>n          #E=n OK [n]G=O OK |X|= 4055 0inX=True n-p=-98
+  F5_j0_8209    p= 8209 a=    0 b=    7 n= 8293 G=(8208, 5341)   tag=j=0 p<n          #E=n OK [n]G=O OK |X|= 4146 0inX=False n-p=+84
+  F3_a1_32803   p=32803 a=    1 b=    1 n=32533 G=(32799, 26739) tag=a=1 p>n          #E=n OK [n]G=O OK |X|=16266 0inX=True n-p=-270
+  F6_j0_32803   p=32803 a=    0 b=    7 n=32497 G=(32802, 22454) tag=j=0 p>n          #E=n OK [n]G=O OK |X|=16248 0inX=False n-p=-306
+
+  j=0 (CM) multiplicative symmetries of X (distinct from additive structure):
+    J0_67        : p=1 mod 3, zeta=37, zeta*X=X -> True
+    F4_j0_2089   : p=1 mod 3, zeta=1262, zeta*X=X -> True
+    F5_j0_8209   : p=1 mod 3, zeta=3265, zeta*X=X -> True
+    F6_j0_32803  : p=1 mod 3, zeta=5022, zeta*X=X -> True
+
+----------------------------------------------------------------------------------------------------
+2. Exactness and identity checks
+----------------------------------------------------------------------------------------------------
+  NTT vs rounded-FFT full representation arrays equal on all 13 fixtures (max |rounding error|=4.093e-12).
+  Exact NTT convolution time over all fixtures (plus arrays): 1.579 s.
+  direct O(m^2) pair sums == NTT == FFT for J0_67  (m=  39, m^2=   1521 pairs): E=34887 |X+X|=67 maxrep=27
+  direct O(m^2) pair sums == NTT == FFT for T101   (m=  53, m^2=   2809 pairs): E=79261 |X+X|=101 maxrep=35
+  direct O(m^2) pair sums == NTT == FFT for T211   (m= 113, m^2=  12769 pairs): E=778685 |X+X|=211 maxrep=72
+  direct O(m^2) pair sums == NTT == FFT for T1009  (m= 506, m^2= 256036 pairs): E=65095322 |X+X|=1009 maxrep=283
+  random reordering of X leaves exact additive energy invariant (set statistic check): OK.
+  difference representation identity E_-(X)=E_+(X) verified on all fixtures: OK.
+  Exact multiplicative companion records (NTT) computed in 1.568 s.
+
+----------------------------------------------------------------------------------------------------
+3. Exact additive structure of X across fixtures
+----------------------------------------------------------------------------------------------------
+fixture            p      n      m  |X+X|      K+  |X-X|      K-              E_+           E_rand   E+/Ernd    E+/m^3  maxr
+J0_67             67     79     39     67  1.7179     67  1.7179           34,887         35,059.8  0.995071  0.588125    27
+T101             101    107     53    101  1.9057    101  1.9057           79,261         79,392.4  0.998345  0.532393    35
+T211             211    227    113    211  1.8673    211  1.8673          778,685        778,245.1  1.000565  0.539668    72
+T1009           1009   1013    506   1009  1.9941   1009  1.9941       65,095,322     65,096,963.8  0.999975  0.502456   283
+T2003           2003   2039   1019   2003  1.9657   2003  1.9657      538,798,899    538,790,543.9  1.000016  0.509218   561
+T3001           3001   3019   1509   3001  1.9887   3001  1.9887    1,728,925,129  1,728,915,708.0  1.000005  0.503163   810
+T4001           4001   3917   1958   4001  2.0434   4001  2.0434    3,675,452,782  3,675,517,416.2  0.999982  0.489635  1018
+F1_a1_2089      2089   2153   1076   2089  1.9414   2089  1.9414      642,210,904    642,212,887.6  0.999997  0.515514   596
+F4_j0_2089      2089   2143   1071   2089  1.9505   2089  1.9505      630,362,271    630,369,132.3  0.999989  0.513123   589
+F2_a1_8209      8209   8111   4055   8209  2.0244   8209  2.0244   32,944,571,895 32,944,597,298.1  0.999999  0.494096  2090
+F5_j0_8209      8209   8293   4146   8209  1.9800   8209  1.9800   36,002,208,918 36,002,158,435.0  1.000001  0.505174  2181
+F3_a1_32803    32803  32533  16266  32803  2.0167  32803  2.0167 2,134,208,099,706 2,134,208,649,352.7  1.000000  0.495900  8240
+F6_j0_32803    32803  32497  16248  32803  2.0189  32803  2.0189 2,124,775,639,272 2,124,778,023,344.2  0.999999  0.495351  8211
+
+  Cauchy-Davenport guarantee: 2m-1>=p for 9/13 fixtures (J0_67,T101,T211,T1009,T2003,T3001,F1_a1_2089,F4_j0_2089,F5_j0_8209), so |X+X|=p is forced there.
+  For the remaining fixtures the empirical |X+X| is reported above.
+
+----------------------------------------------------------------------------------------------------
+4. Controls and planted positive controls
+----------------------------------------------------------------------------------------------------
+  RS = uniform random m-subset of F_p; RP = image pi(X) under uniform random
+  permutation pi of F_p.  AP = {0,1,...,m-1} subset F_p (same size m).
+
+fixture                RS_mean       RS_sd      z_X  tail>=          RP_mean     z_RP             AP_E  AP/Ernd  AP/maxr       z_AP
+J0_67                 35,066.5        93.3   -1.923   1.000         35,077.2   -1.845           39,999   1.1409       39       52.8
+T101                  79,398.9       162.5   -0.849   0.797         79,424.5   -0.885           99,309   1.2509       53      122.6
+T211                 778,279.6       722.5    0.561   0.188        778,378.0    0.492          963,089   1.2375      113      255.8
+T1009             65,097,344.8     5,995.8   -0.337   0.594     65,094,094.2    0.275       86,369,654   1.3268      506     3547.9
+T2003            538,791,262.9    17,270.8    0.442   0.312    538,793,673.8    0.259      705,407,859   1.3092     1019     9647.3
+T3001          1,728,914,557.6    30,027.4    0.352   0.266  1,728,904,672.5    0.747    2,290,745,621   1.3250     1509    18710.6
+T4001          3,675,518,054.8    52,658.7   -1.240   0.891  3,675,531,576.2   -1.427    5,004,340,594   1.3615     1958    25234.6
+F1_a1_2089       642,213,971.2    15,773.6   -0.194   0.578    642,213,479.8   -0.173      830,595,004   1.2933     1076    11942.8
+F4_j0_2089       630,368,826.9    15,841.8   -0.414   0.625    630,369,499.0   -0.506      819,037,239   1.2993     1071    11909.5
+F2_a1_8209    32,944,590,020.6   133,152.1   -0.136   0.484 32,944,584,060.5   -0.101   44,450,978,935   1.3493     4055    86415.4
+F5_j0_8209    36,002,161,915.6   152,591.0    0.308   0.391 36,002,162,622.8    0.354   47,511,461,374   1.3197     4146    75425.8
+F3_a1_32803   2,134,208,640,878.1 1,073,939.6   -0.504   0.672 2,134,208,599,250.5   -0.472 2,869,135,411,486   1.3444    16266   684327.8
+F6_j0_32803   2,124,777,944,497.8   923,299.3   -2.497   1.000 2,124,778,274,990.0   -2.811 2,859,620,968,744   1.3458    16248   795888.2
+
+  Positive-control AP details (same size m; wrap modulo p handled by exact NTT):
+  fixture            m  |AP+AP|     K_AP  |AP-AP|  AP_maxr             AP_E  AP_E/E_X    no-wrap formula
+  J0_67             39       67   1.7179       67       39           39,999    1.1465 wrap (cyclic)
+  T101              53      101   1.9057      101       53           99,309    1.2529 wrap (cyclic)
+  T211             113      211   1.8673      211      113          963,089    1.2368 wrap (cyclic)
+  T1009            506     1009   1.9941     1009      506       86,369,654    1.3268 wrap (cyclic)
+  T2003           1019     2003   1.9657     2003     1019      705,407,859    1.3092 wrap (cyclic)
+  T3001           1509     3001   1.9887     3001     1509    2,290,745,621    1.3250 wrap (cyclic)
+  T4001           1958     3915   1.9995     3915     1958    5,004,340,594    1.3616         5004340594
+  F1_a1_2089      1076     2089   1.9414     2089     1076      830,595,004    1.2933 wrap (cyclic)
+  F4_j0_2089      1071     2089   1.9505     2089     1071      819,037,239    1.2993 wrap (cyclic)
+  F2_a1_8209      4055     8109   1.9998     8109     4055   44,450,978,935    1.3493        44450978935
+  F5_j0_8209      4146     8209   1.9800     8209     4146   47,511,461,374    1.3197 wrap (cyclic)
+  F3_a1_32803    16266    32531   1.9999    32531    16266 2,869,135,411,486    1.3444      2869135411486
+  F6_j0_32803    16248    32495   1.9999    32495    16248 2,859,620,968,744    1.3458      2859620968744
+
+  Control/random-formula mean ratio: RS=1.00002499 (min 0.99999933, max 1.00019110); RP=1.00007950.
+  Max FFT rounding deviation over fixture+Sec.4 control convolutions: 5.457e-12.
+
+----------------------------------------------------------------------------------------------------
+5. Scaling summary
+----------------------------------------------------------------------------------------------------
+  log-log slope log E_+ vs log p: 2.921261
+  log-log slope log E_+ vs log m: 2.978544
+  log-log slope log(E_+/E_rand) vs log p: +0.000445 (E_+/E_rand range 0.995071..1.000565, mean 0.999534)
+  E_+/E_rand exclusion: min=0.995071 max=1.000565; AP E/E_rand range 1.1409..1.3615.
+  Leading random behavior at density rho=m/p~1/2:
+    E_rand = p^3 rho^4 + 2 p^2 rho^2 (1-rho)^2 + O(p)
+           ~ m^3/2 + m^2/2 + O(m)  (in m, since p~2m); leading cubic m^3/2,
+    not quadratic m^2; the diagonal 2m^2-m is only a lower-order/lower bound.
+  AP positive control: E_AP = (2m^3+m)/3 (no wrap) -> E_AP/m^3 -> 2/3, ~4/3 of random
+    leading term; max rep = m vs random ~m/2+O(sqrt(m log m)).
+
+----------------------------------------------------------------------------------------------------
+6. Sparse-density sensitivity check (supplementary; NOT same-size)
+----------------------------------------------------------------------------------------------------
+  At density 1/2 sumset/doubling are saturated; this check verifies the test
+  detects additive structure when density is below saturation.
+       p    m0  AP |A+A|    AP K  AP maxr         AP E   rand mean E rand maxr       AP Z AP sumset?
+    1009    32        63   1.969       32       21,856       2,918.7         9      237.1 rand|A+A|~423
+    8209    91       181   1.989       91      502,411      24,474.3        12     2362.0 rand|A+A|~3304
+   32803   182       363   1.995      182    4,019,106      98,727.7        14    11238.6 rand|A+A|~13123
+  (For sparse random A, |A+A| already covers almost all of F_p while AP has
+   |A+A|=2m0-1 and much larger energy; at density 1/2 this gap disappears.)
+
+----------------------------------------------------------------------------------------------------
+7. Multiplicative / sum-product companion (distinct from additive energy)
+----------------------------------------------------------------------------------------------------
+  X* = X\{0} subset F_p^*; r_x(g)=#{(a,b) in (X*)^2: ab=g};
+  E_x(X*)=sum_g r_x(g)^2; |X.X| counted in F_p (includes 0 iff 0 in X).
+  fixture           m*   |X.X|     K_x  maxrx              E_x        ctrl_mean     ctrl_sd      z_x  E_x/ctrl zeta*X=X
+J0_67             39      66  1.6923     30           36,207         35,546.3        68.7    9.622  1.018587     True
+T101              52     101  1.9423     34           74,464         74,396.2       213.3    0.318  1.000911        -
+T211             113     210  1.8584     74          782,425        781,898.8       694.4    0.758  1.000673        -
+T1009            505    1009  1.9980    288       64,656,445     64,648,756.2     7,080.9    1.086  1.000119        -
+T2003           1019    2002  1.9647    570      539,077,945    539,058,855.9    14,486.1    1.318  1.000035        -
+T3001           1509    3000  1.9881    822    1,729,483,471  1,729,484,962.0    17,751.6   -0.084  0.999999        -
+T4001           1958    4000  2.0429   1034    3,676,417,034  3,676,422,962.6    40,728.7   -0.146  0.999998        -
+F1_a1_2089      1075    2089  1.9433    597      640,127,701    640,138,625.2    23,172.5   -0.471  0.999983        -
+F4_j0_2089      1071    2088  1.9496    612      631,529,649    630,668,586.3    14,982.5   57.471  1.001365     True
+F2_a1_8209      4054    8209  2.0249   2108   32,916,135,182 32,916,133,371.9   145,155.3    0.012  1.000000        -
+F5_j0_8209      4146    8208  1.9797   2223   36,019,049,220 36,006,544,146.9   129,085.7   96.874  1.000347     True
+F3_a1_32803    16265   32803  2.0168   8269 2,133,748,649,437 2,133,748,644,561.4   894,422.0    0.005  1.000000        -
+F6_j0_32803    16248   32802  2.0188   8313 2,125,044,800,622 2,124,842,701,882.6 1,116,111.3  181.074  1.000095     True
+  Multiplicative control ratio E_x/ctrl range 1.0000..1.0186.
+  j=0 rows with zeta*X=X carry a genuine multiplicative (CM) symmetry; additive
+  energy is a different operation and is reported separately in Sec. 3.
+
+====================================================================================================
+8. Cost accounting and stopping verdict
+====================================================================================================
+  Cost of this diagnostic (excluded as ECDLP preprocessing):
+    * orbit enumeration X: n-1 sequential group additions, O(n) group ops, O(n) memory;
+    * exact additive energy via direct pair sums: O(m^2) = O(n^2) time/memory;
+    * via NTT/FFT convolution: O(p log p)=O(n log n) time, O(p)=O(n) memory
+      (p=Theta(n) by Hasse for prime-order E/F_p), plus O(p) validation;
+    * any algorithmic use would require discovering/exploiting additive structure
+      without full-orbit enumeration or O(p log p) convolution (subcube-root route);
+      none is exhibited. No O(n^(1/3)) or ECDLP claim is made.
+  Structural note: for prime-order E(F_p), X is the set of all finite x-coordinates
+    of E(F_p), depends only on the curve (not on G or target k), and field addition
+    of x-values is not the elliptic-curve group law.
+  Measured stop-test summary:
+    * additive sumsets: |X+X|=|X-X|=p on 13/13 fixtures; K_+ range 1.7179..2.0434 (~p/m~2).
+    * E_+/E_rand range 0.995071..1.000565; RS z range -2.497..0.561; RP z range -2.811..0.747;
+      upper-tail fraction >= E_X over RS controls range 0.188..1.000 (no significant upper-tail additive energy excess).
+    * no compressed sumset / sublinear additive representation appears; sumset/doubling
+      are saturated and additive energy tracks the random-subset exact baseline.
+    * observable j=0 excess is multiplicative (zeta*X=X CM symmetry, Sec.7), not additive.
+  STOPPING RULE TRIGGERED for the additive energy / sum-product direction: random-scale
+    energy/doubling and no sublinear representation.  Abandon as solver lead.
+  Final max FFT rounding deviation including sparse controls: 5.457e-12.
+  Total deterministic runtime: 18.469 s (seed=20261216).
+====================================================================================================

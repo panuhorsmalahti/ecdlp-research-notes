@@ -1,0 +1,785 @@
+IMPLICIT ALGEBRAIC LIST RECOVERY IN CHARACTERISTIC n -- EXACT TOY OUTPUT
+deterministic command: python implicit_list_recovery_toy.py
+capture command used: python implicit_list_recovery_toy.py > implicit_list_recovery_output.txt
+python: 3.13.14 | numpy: 2.5.5
+seed=20261216; curve arithmetic affine mod p; scalar/coefficient arithmetic F_n; n prime
+
+FIXTURES (all prime-order; G on curve; [n]G=O; distinct orbit)
+name     p    a    b    n    b_bits  G          #E   n^(1/9)  n^(1/9) approx
+E11_13     11    1    6   13     4   (2, 4)       13   1.32975  1.330
+E17_11     17    2    6   11     4   (1, 3)       11   1.30530  1.305
+E23_31     23    5    1   31     5   (0, 1)       31   1.46456  1.465
+T101      101   59    6  107     7   (78, 4)     107   1.68069  1.681
+T211      211  166  158  227     8   (155, 121)  227   1.82718  1.827
+
+FEATURE DICTIONARIES (nested cumulative prefixes; all values reduced mod n)
+F1 (6):  1, xbar, ybar, xbar^2, xbar*ybar, ybar^2 where xbar=x mod n, ybar=y mod n
+F2 (8):  for u in {x,y}: q_u=floor(u/n), c_u=floor(p*u/n), s_u=(p*u) mod n, and
+         q_x*c_x, q_y*c_y  (the remainders r_u=u mod n are xbar,ybar already in F1)
+         F2 effective rank: on p<n fixtures (E11_13,E23_31,T101,T211) every coordinate
+         lift u<n, so q_u=0, q_u*c_u=0 and s_u=(p*u) mod n = p*(u mod n) mod n is an
+         F1-linear combination of xbar,ybar; only c_x,c_y add new rank (2 effective
+         features, not 8; the other 6 are counted in feat_null).  On T101/T211 the full
+         46-feature rank is 37 (6 F2 nulls + 3 F3 nulls = 9 feat_null).  On E17_11
+         (p=17>n=11) q_u is nonzero and F2 adds 4 effective features (M_eff=10 at M=14).
+F3 (10): base B=2^ceil(bitlen(p)/2) limbs xl,xh,yl,yh and all 6 pairwise limb products
+F4 (22): 6 coords (xbar_P,ybar_P,xbar_2P,ybar_2P,xbar_P+G,ybar_P+G); 4 linear aux terms
+         + all 18 quadratic monomials involving at least one aux coord (not P-only/constant)
+Conventions: integer coordinate lifts are in [0,p-1]; O has no affine coords; aux 2P or
+P+G equal to O use (0,0); row i=0 (P=O) has phi(O)=0 vector so its row is zero.
+Features used on restricted training samples are only those of the S sampled points;
+no full-orbit scan enters the restricted fit or validation.
+
+======================================================================================================================
+PART A. FULL-LABEL DIAGNOSTIC (all n scalars; diagnostic only, NOT public discovery)
+======================================================================================================================
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E11_13: p=11 a=1 b=6 n=13 G=(2, 4)  probe_targets=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  n^(1/9)=1.329755 ; affordable dense budget D<=n^(1/9) means D<=1.330 (integer D<=1)
+  d=2 SWEEP M=1..46: first M with K_info>0 is M=4 (D=12; M_eff=4; rankA=11; K_info=1)
+  d=2 F1         M= 6 D= 18 | M_eff= 6 feat_null= 0 rank= 12 K_info=  6 | rel=6 nondeg=72/72 degen=0 deg{2:72} roots[min=1 mean=1.958 max=2] hit=72/72 rate=1.0000 maxrel=1.000 validrel=6
+  d=2 F1+F2      M=14 D= 42 | M_eff= 8 feat_null= 6 rank= 12 K_info= 12 | rel=12 nondeg=142/144 degen=2 deg{1:46,2:96} roots[min=1 mean=1.662 max=2] hit=142/142 rate=1.0000 maxrel=1.000 validrel=12
+  d=2 F1+F2+F3   M=24 D= 72 | M_eff=12 feat_null=12 rank= 12 K_info= 24 | rel=24 nondeg=264/288 degen=24 deg{1:132,2:132} roots[min=1 mean=1.500 max=2] hit=264/264 rate=1.0000 maxrel=1.000 validrel=24
+  d=2 F1+F2+F3+F4 M=46 D=138 | M_eff=12 feat_null=34 rank= 12 K_info= 24 | rel=24 nondeg=264/288 degen=24 deg{1:132,2:132} roots[min=1 mean=1.500 max=2] hit=264/264 rate=1.0000 maxrel=1.000 validrel=24
+  d=2 FIRST-M      M= 4 D= 12 | M_eff= 4 feat_null= 0 rank= 11 K_info=  1 | rel=1 nondeg=12/12 degen=0 deg{2:12} roots[min=2 mean=2.000 max=2] hit=12/12 rate=1.0000 maxrel=1.000 validrel=1
+  d=3 SWEEP M=1..46: first M with K_info>0 is M=4 (D=16; M_eff=4; rankA=12; K_info=4)
+  d=3 F1         M= 6 D= 24 | M_eff= 6 feat_null= 0 rank= 12 K_info= 12 | rel=12 nondeg=144/144 degen=0 deg{2:72,3:72} roots[min=1 mean=1.938 max=3] hit=144/144 rate=1.0000 maxrel=1.000 validrel=12
+  d=3 F1+F2      M=14 D= 56 | M_eff= 8 feat_null= 6 rank= 12 K_info= 20 | rel=20 nondeg=238/240 degen=2 deg{1:46,2:96,3:96} roots[min=1 mean=1.861 max=3] hit=238/238 rate=1.0000 maxrel=1.000 validrel=20
+  d=3 F1+F2+F3   M=24 D= 96 | M_eff=12 feat_null=12 rank= 12 K_info= 36 | rel=36 nondeg=396/432 degen=36 deg{1:132,2:132,3:132} roots[min=1 mean=2.000 max=3] hit=396/396 rate=1.0000 maxrel=1.000 validrel=36
+  d=3 F1+F2+F3+F4 M=46 D=184 | M_eff=12 feat_null=34 rank= 12 K_info= 36 | rel=36 nondeg=396/432 degen=36 deg{1:132,2:132,3:132} roots[min=1 mean=2.000 max=3] hit=396/396 rate=1.0000 maxrel=1.000 validrel=36
+  d=3 FIRST-M      M= 4 D= 16 | M_eff= 4 feat_null= 0 rank= 12 K_info=  4 | rel=4 nondeg=48/48 degen=0 deg{2:12,3:36} roots[min=1 mean=2.042 max=3] hit=48/48 rate=1.0000 maxrel=1.000 validrel=4
+  d=4 SWEEP M=1..46: first M with K_info>0 is M=3 (D=15; M_eff=3; rankA=12; K_info=3)
+  d=4 F1         M= 6 D= 30 | M_eff= 6 feat_null= 0 rank= 12 K_info= 18 | rel=18 nondeg=216/216 degen=0 deg{2:72,3:72,4:72} roots[min=1 mean=1.931 max=4] hit=216/216 rate=1.0000 maxrel=1.000 validrel=18
+  d=4 F1+F2      M=14 D= 70 | M_eff= 8 feat_null= 6 rank= 12 K_info= 28 | rel=28 nondeg=334/336 degen=2 deg{1:46,2:96,3:96,4:96} roots[min=1 mean=1.835 max=4] hit=334/334 rate=1.0000 maxrel=1.000 validrel=28
+  d=4 F1+F2+F3   M=24 D=120 | M_eff=12 feat_null=12 rank= 12 K_info= 48 | rel=48 nondeg=528/576 degen=48 deg{1:132,2:132,3:132,4:132} roots[min=1 mean=2.500 max=4] hit=528/528 rate=1.0000 maxrel=1.000 validrel=48
+  d=4 F1+F2+F3+F4 M=46 D=230 | M_eff=12 feat_null=34 rank= 12 K_info= 48 | rel=48 nondeg=528/576 degen=48 deg{1:132,2:132,3:132,4:132} roots[min=1 mean=2.500 max=4] hit=528/528 rate=1.0000 maxrel=1.000 validrel=48
+  d=4 FIRST-M      M= 3 D= 15 | M_eff= 3 feat_null= 0 rank= 12 K_info=  3 | rel=3 nondeg=36/36 degen=0 deg{4:36} roots[min=1 mean=2.028 max=4] hit=36/36 rate=1.0000 maxrel=1.000 validrel=3
+  d=8 SWEEP M=1..46: first M with K_info>0 is M=2 (D=18; M_eff=2; rankA=12; K_info=6)
+  d=8 F1         M= 6 D= 54 | M_eff= 6 feat_null= 0 rank= 12 K_info= 42 | rel=42 nondeg=504/504 degen=0 deg{2:72,3:72,4:72,5:72,6:72,7:72,8:72} roots[min=1 mean=1.879 max=7] hit=504/504 rate=1.0000 maxrel=1.000 validrel=42
+  d=8 F1+F2      M=14 D=126 | M_eff= 8 feat_null= 6 rank= 12 K_info= 60 | rel=60 nondeg=718/720 degen=2 deg{1:46,2:96,3:96,4:96,5:96,6:96,7:96,8:96} roots[min=1 mean=1.818 max=7] hit=718/718 rate=1.0000 maxrel=1.000 validrel=60
+  d=8 F1+F2+F3   M=24 D=216 | M_eff=12 feat_null=12 rank= 12 K_info= 96 | rel=96 nondeg=1056/1152 degen=96 deg{1:132,2:132,3:132,4:132,5:132,6:132,7:132,8:132} roots[min=1 mean=2.750 max=6] hit=1056/1056 rate=1.0000 maxrel=1.000 validrel=96
+  d=8 F1+F2+F3+F4 M=46 D=414 | M_eff=12 feat_null=34 rank= 12 K_info= 96 | rel=96 nondeg=1056/1152 degen=96 deg{1:132,2:132,3:132,4:132,5:132,6:132,7:132,8:132} roots[min=1 mean=2.750 max=6] hit=1056/1056 rate=1.0000 maxrel=1.000 validrel=96
+  d=8 FIRST-M      M= 2 D= 18 | M_eff= 2 feat_null= 0 rank= 12 K_info=  6 | rel=6 nondeg=72/72 degen=0 deg{6:24,7:24,8:24} roots[min=2 mean=2.389 max=3] hit=72/72 rate=1.0000 maxrel=1.000 validrel=6
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E17_11: p=17 a=2 b=6 n=11 G=(1, 3)  probe_targets=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  n^(1/9)=1.305300 ; affordable dense budget D<=n^(1/9) means D<=1.305 (integer D<=1)
+  d=2 SWEEP M=1..46: first M with K_info>0 is M=4 (D=12; M_eff=4; rankA=10; K_info=2)
+  d=2 F1         M= 6 D= 18 | M_eff= 6 feat_null= 0 rank= 10 K_info=  8 | rel=8 nondeg=76/80 degen=4 deg{1:25,2:51} roots[min=1 mean=1.592 max=2] hit=76/76 rate=1.0000 maxrel=1.000 validrel=8
+  d=2 F1+F2      M=14 D= 42 | M_eff=10 feat_null= 4 rank= 10 K_info= 20 | rel=20 nondeg=146/200 degen=54 deg{1:73,2:73} roots[min=1 mean=1.500 max=2] hit=146/146 rate=1.0000 maxrel=1.000 validrel=20
+  d=2 F1+F2+F3   M=24 D= 72 | M_eff=10 feat_null=14 rank= 10 K_info= 20 | rel=20 nondeg=146/200 degen=54 deg{1:73,2:73} roots[min=1 mean=1.500 max=2] hit=146/146 rate=1.0000 maxrel=1.000 validrel=20
+  d=2 F1+F2+F3+F4 M=46 D=138 | M_eff=10 feat_null=36 rank= 10 K_info= 20 | rel=20 nondeg=146/200 degen=54 deg{1:73,2:73} roots[min=1 mean=1.500 max=2] hit=146/146 rate=1.0000 maxrel=1.000 validrel=20
+  d=2 FIRST-M      M= 4 D= 12 | M_eff= 4 feat_null= 0 rank= 10 K_info=  2 | rel=2 nondeg=16/20 degen=4 deg{2:16} roots[min=2 mean=2.000 max=2] hit=16/16 rate=1.0000 maxrel=1.000 validrel=2
+  d=3 SWEEP M=1..46: first M with K_info>0 is M=3 (D=12; M_eff=3; rankA=10; K_info=2)
+  d=3 F1         M= 6 D= 24 | M_eff= 6 feat_null= 0 rank= 10 K_info= 14 | rel=14 nondeg=136/140 degen=4 deg{1:34,2:51,3:51} roots[min=1 mean=1.728 max=3] hit=136/136 rate=1.0000 maxrel=1.000 validrel=14
+  d=3 F1+F2      M=14 D= 56 | M_eff=10 feat_null= 4 rank= 10 K_info= 30 | rel=30 nondeg=219/300 degen=81 deg{1:73,2:73,3:73} roots[min=1 mean=1.333 max=2] hit=219/219 rate=1.0000 maxrel=1.000 validrel=30
+  d=3 F1+F2+F3   M=24 D= 96 | M_eff=10 feat_null=14 rank= 10 K_info= 30 | rel=30 nondeg=219/300 degen=81 deg{1:73,2:73,3:73} roots[min=1 mean=1.333 max=2] hit=219/219 rate=1.0000 maxrel=1.000 validrel=30
+  d=3 F1+F2+F3+F4 M=46 D=184 | M_eff=10 feat_null=36 rank= 10 K_info= 30 | rel=30 nondeg=219/300 degen=81 deg{1:73,2:73,3:73} roots[min=1 mean=1.333 max=2] hit=219/219 rate=1.0000 maxrel=1.000 validrel=30
+  d=3 FIRST-M      M= 3 D= 12 | M_eff= 3 feat_null= 0 rank= 10 K_info=  2 | rel=2 nondeg=20/20 degen=0 deg{2:1,3:19} roots[min=1 mean=2.250 max=3] hit=20/20 rate=1.0000 maxrel=1.000 validrel=2
+  d=4 SWEEP M=1..46: first M with K_info>0 is M=2 (D=10; M_eff=2; rankA=9; K_info=1)
+  d=4 F1         M= 6 D= 30 | M_eff= 6 feat_null= 0 rank= 10 K_info= 20 | rel=20 nondeg=195/200 degen=5 deg{1:42,2:51,3:51,4:51} roots[min=1 mean=1.744 max=3] hit=195/195 rate=1.0000 maxrel=1.000 validrel=20
+  d=4 F1+F2      M=14 D= 70 | M_eff=10 feat_null= 4 rank= 10 K_info= 40 | rel=40 nondeg=292/400 degen=108 deg{1:73,2:73,3:73,4:73} roots[min=1 mean=1.500 max=2] hit=292/292 rate=1.0000 maxrel=1.000 validrel=40
+  d=4 F1+F2+F3   M=24 D=120 | M_eff=10 feat_null=14 rank= 10 K_info= 40 | rel=40 nondeg=292/400 degen=108 deg{1:73,2:73,3:73,4:73} roots[min=1 mean=1.500 max=2] hit=292/292 rate=1.0000 maxrel=1.000 validrel=40
+  d=4 F1+F2+F3+F4 M=46 D=230 | M_eff=10 feat_null=36 rank= 10 K_info= 40 | rel=40 nondeg=292/400 degen=108 deg{1:73,2:73,3:73,4:73} roots[min=1 mean=1.500 max=2] hit=292/292 rate=1.0000 maxrel=1.000 validrel=40
+  d=4 FIRST-M      M= 2 D= 10 | M_eff= 2 feat_null= 0 rank=  9 K_info=  1 | rel=1 nondeg=10/10 degen=0 deg{4:10} roots[min=2 mean=2.800 max=4] hit=10/10 rate=1.0000 maxrel=1.000 validrel=1
+  d=8 SWEEP M=1..46: first M with K_info>0 is M=2 (D=18; M_eff=2; rankA=10; K_info=8)
+  d=8 F1         M= 6 D= 54 | M_eff= 6 feat_null= 0 rank= 10 K_info= 44 | rel=44 nondeg=433/440 degen=7 deg{1:76,2:51,3:51,4:51,5:51,6:51,7:51,8:51} roots[min=1 mean=1.827 max=6] hit=433/433 rate=1.0000 maxrel=1.000 validrel=44
+  d=8 F1+F2      M=14 D=126 | M_eff=10 feat_null= 4 rank= 10 K_info= 80 | rel=80 nondeg=584/800 degen=216 deg{1:73,2:73,3:73,4:73,5:73,6:73,7:73,8:73} roots[min=1 mean=2.000 max=5] hit=584/584 rate=1.0000 maxrel=1.000 validrel=80
+  d=8 F1+F2+F3   M=24 D=216 | M_eff=10 feat_null=14 rank= 10 K_info= 80 | rel=80 nondeg=584/800 degen=216 deg{1:73,2:73,3:73,4:73,5:73,6:73,7:73,8:73} roots[min=1 mean=2.000 max=5] hit=584/584 rate=1.0000 maxrel=1.000 validrel=80
+  d=8 F1+F2+F3+F4 M=46 D=414 | M_eff=10 feat_null=36 rank= 10 K_info= 80 | rel=80 nondeg=584/800 degen=216 deg{1:73,2:73,3:73,4:73,5:73,6:73,7:73,8:73} roots[min=1 mean=2.000 max=5] hit=584/584 rate=1.0000 maxrel=1.000 validrel=80
+  d=8 FIRST-M      M= 2 D= 18 | M_eff= 2 feat_null= 0 rank= 10 K_info=  8 | rel=8 nondeg=80/80 degen=0 deg{4:14,5:12,6:18,7:18,8:18} roots[min=2 mean=3.575 max=7] hit=80/80 rate=1.0000 maxrel=1.000 validrel=8
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E23_31: p=23 a=5 b=1 n=31 G=(0, 1)  probe_targets=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+  n^(1/9)=1.464559 ; affordable dense budget D<=n^(1/9) means D<=1.465 (integer D<=1)
+  d=2 SWEEP M=1..46: first M with K_info>0 is M=17 (D=51; M_eff=10; rankA=29; K_info=1)
+  d=2 F1         M= 6 D= 18 | M_eff= 6 feat_null= 0 rank= 18 K_info=  0 | K=0 (no relation)
+  d=2 F1+F2      M=14 D= 42 | M_eff= 8 feat_null= 6 rank= 24 K_info=  0 | K=0 (no relation)
+  d=2 F1+F2+F3   M=24 D= 72 | M_eff=15 feat_null= 9 rank= 30 K_info= 15 | rel=15 nondeg=448/450 degen=2 deg{1:61,2:387} roots[min=1 mean=1.846 max=2] hit=448/448 rate=1.0000 maxrel=1.000 validrel=15
+  d=2 F1+F2+F3+F4 M=46 D=138 | M_eff=30 feat_null=16 rank= 30 K_info= 60 | rel=60 nondeg=1616/1800 degen=184 deg{1:808,2:808} roots[min=1 mean=1.500 max=2] hit=1616/1616 rate=1.0000 maxrel=1.000 validrel=60
+  d=2 FIRST-M      M=17 D= 51 | M_eff=10 feat_null= 7 rank= 29 K_info=  1 | rel=1 nondeg=30/30 degen=0 deg{2:30} roots[min=2 mean=2.000 max=2] hit=30/30 rate=1.0000 maxrel=1.000 validrel=1
+  d=3 SWEEP M=1..46: first M with K_info>0 is M=11 (D=44; M_eff=8; rankA=30; K_info=2)
+  d=3 F1         M= 6 D= 24 | M_eff= 6 feat_null= 0 rank= 24 K_info=  0 | K=0 (no relation)
+  d=3 F1+F2      M=14 D= 56 | M_eff= 8 feat_null= 6 rank= 30 K_info=  2 | rel=2 nondeg=60/60 degen=0 deg{2:4,3:56} roots[min=1 mean=2.067 max=3] hit=60/60 rate=1.0000 maxrel=1.000 validrel=2
+  d=3 F1+F2+F3   M=24 D= 96 | M_eff=15 feat_null= 9 rank= 30 K_info= 30 | rel=30 nondeg=894/900 degen=6 deg{1:120,2:387,3:387} roots[min=1 mean=1.828 max=3] hit=894/894 rate=1.0000 maxrel=1.000 validrel=30
+  d=3 F1+F2+F3+F4 M=46 D=184 | M_eff=30 feat_null=16 rank= 30 K_info= 90 | rel=90 nondeg=2424/2700 degen=276 deg{1:808,2:808,3:808} roots[min=1 mean=2.000 max=3] hit=2424/2424 rate=1.0000 maxrel=1.000 validrel=90
+  d=3 FIRST-M      M=11 D= 44 | M_eff= 8 feat_null= 3 rank= 30 K_info=  2 | rel=2 nondeg=60/60 degen=0 deg{2:4,3:56} roots[min=1 mean=2.067 max=3] hit=60/60 rate=1.0000 maxrel=1.000 validrel=2
+  d=4 SWEEP M=1..46: first M with K_info>0 is M=6 (D=30; M_eff=6; rankA=29; K_info=1)
+  d=4 F1         M= 6 D= 30 | M_eff= 6 feat_null= 0 rank= 29 K_info=  1 | rel=1 nondeg=30/30 degen=0 deg{3:2,4:28} roots[min=1 mean=2.000 max=4] hit=30/30 rate=1.0000 maxrel=1.000 validrel=1
+  d=4 F1+F2      M=14 D= 70 | M_eff= 8 feat_null= 6 rank= 30 K_info= 10 | rel=10 nondeg=300/300 degen=0 deg{2:4,3:67,4:229} roots[min=1 mean=2.023 max=4] hit=300/300 rate=1.0000 maxrel=1.000 validrel=10
+  d=4 F1+F2+F3   M=24 D=120 | M_eff=15 feat_null= 9 rank= 30 K_info= 45 | rel=45 nondeg=1343/1350 degen=7 deg{1:182,2:387,3:387,4:387} roots[min=1 mean=1.832 max=4] hit=1343/1343 rate=1.0000 maxrel=1.000 validrel=45
+  d=4 F1+F2+F3+F4 M=46 D=230 | M_eff=30 feat_null=16 rank= 30 K_info=120 | rel=120 nondeg=3232/3600 degen=368 deg{1:808,2:808,3:808,4:808} roots[min=1 mean=2.000 max=3] hit=3232/3232 rate=1.0000 maxrel=1.000 validrel=120
+  d=8 SWEEP M=1..46: first M with K_info>0 is M=4 (D=36; M_eff=4; rankA=30; K_info=6)
+  d=8 F1         M= 6 D= 54 | M_eff= 6 feat_null= 0 rank= 30 K_info= 24 | rel=24 nondeg=720/720 degen=0 deg{3:3,4:41,5:154,6:174,7:174,8:174} roots[min=1 mean=1.890 max=6] hit=720/720 rate=1.0000 maxrel=1.000 validrel=24
+  d=8 F1+F2      M=14 D=126 | M_eff= 8 feat_null= 6 rank= 30 K_info= 42 | rel=42 nondeg=1260/1260 degen=0 deg{2:6,3:109,4:229,5:229,6:229,7:229,8:229} roots[min=1 mean=1.970 max=5] hit=1260/1260 rate=1.0000 maxrel=1.000 validrel=42
+  d=8 F1+F2+F3   M=24 D=216 | M_eff=15 feat_null= 9 rank= 30 K_info=105 | rel=105 nondeg=3132/3150 degen=18 deg{1:423,2:387,3:387,4:387,5:387,6:387,7:387,8:387} roots[min=1 mean=1.816 max=7] hit=3132/3132 rate=1.0000 maxrel=1.000 validrel=105
+  d=8 F1+F2+F3+F4 M=46 D=414 | M_eff=30 feat_null=16 rank= 30 K_info=240 | rel=240 nondeg=6464/7200 degen=736 deg{1:808,2:808,3:808,4:808,5:808,6:808,7:808,8:808} roots[min=1 mean=2.750 max=6] hit=6464/6464 rate=1.0000 maxrel=1.000 validrel=240
+  d=8 FIRST-M      M= 4 D= 36 | M_eff= 4 feat_null= 0 rank= 30 K_info=  6 | rel=6 nondeg=180/180 degen=0 deg{6:4,7:60,8:116} roots[min=1 mean=1.928 max=5] hit=180/180 rate=1.0000 maxrel=1.000 validrel=6
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE T101: p=101 a=59 b=6 n=107 G=(78, 4)  probe_targets=[1, 2, 3, 5, 7, 11, 17, 23, 29, 37, 53, 79, 106]
+  n^(1/9)=1.680688 ; affordable dense budget D<=n^(1/9) means D<=1.681 (integer D<=1)
+  d=2 SWEEP M=1..46: first M with K_info>0 is M=45 (D=135; M_eff=36; rankA=106; K_info=2)
+  d=2 F1         M= 6 D= 18 | M_eff= 6 feat_null= 0 rank= 18 K_info=  0 | K=0 (no relation)
+  d=2 F1+F2      M=14 D= 42 | M_eff= 8 feat_null= 6 rank= 24 K_info=  0 | K=0 (no relation)
+  d=2 F1+F2+F3   M=24 D= 72 | M_eff=15 feat_null= 9 rank= 45 K_info=  0 | K=0 (no relation)
+  d=2 F1+F2+F3+F4 M=46 D=138 | M_eff=37 feat_null= 9 rank=106 K_info=  5 | rel=5 nondeg=65/65 degen=0 deg{1:1,2:64} roots[min=1 mean=1.985 max=2] hit=65/65 rate=1.0000 maxrel=1.000 validrel=5
+  d=2 FIRST-M      M=45 D=135 | M_eff=36 feat_null= 9 rank=106 K_info=  2 | rel=2 nondeg=26/26 degen=0 deg{2:26} roots[min=2 mean=2.000 max=2] hit=26/26 rate=1.0000 maxrel=1.000 validrel=2
+  d=3 SWEEP M=1..46: first M with K_info>0 is M=36 (D=144; M_eff=27; rankA=106; K_info=2)
+  d=3 F1         M= 6 D= 24 | M_eff= 6 feat_null= 0 rank= 24 K_info=  0 | K=0 (no relation)
+  d=3 F1+F2      M=14 D= 56 | M_eff= 8 feat_null= 6 rank= 32 K_info=  0 | K=0 (no relation)
+  d=3 F1+F2+F3   M=24 D= 96 | M_eff=15 feat_null= 9 rank= 60 K_info=  0 | K=0 (no relation)
+  d=3 F1+F2+F3+F4 M=46 D=184 | M_eff=37 feat_null= 9 rank=106 K_info= 42 | rel=42 nondeg=546/546 degen=0 deg{1:3,2:111,3:432} roots[min=1 mean=2.009 max=3] hit=546/546 rate=1.0000 maxrel=1.000 validrel=42
+  d=3 FIRST-M      M=36 D=144 | M_eff=27 feat_null= 9 rank=106 K_info=  2 | rel=2 nondeg=26/26 degen=0 deg{3:26} roots[min=1 mean=1.846 max=3] hit=26/26 rate=1.0000 maxrel=1.000 validrel=2
+  d=4 SWEEP M=1..46: first M with K_info>0 is M=31 (D=155; M_eff=22; rankA=106; K_info=4)
+  d=4 F1         M= 6 D= 30 | M_eff= 6 feat_null= 0 rank= 30 K_info=  0 | K=0 (no relation)
+  d=4 F1+F2      M=14 D= 70 | M_eff= 8 feat_null= 6 rank= 40 K_info=  0 | K=0 (no relation)
+  d=4 F1+F2+F3   M=24 D=120 | M_eff=15 feat_null= 9 rank= 75 K_info=  0 | K=0 (no relation)
+  d=4 F1+F2+F3+F4 M=46 D=230 | M_eff=37 feat_null= 9 rank=106 K_info= 79 | rel=79 nondeg=1027/1027 degen=0 deg{1:3,2:160,3:432,4:432} roots[min=1 mean=1.969 max=4] hit=1027/1027 rate=1.0000 maxrel=1.000 validrel=79
+  d=4 FIRST-M      M=31 D=155 | M_eff=22 feat_null= 9 rank=106 K_info=  4 | rel=4 nondeg=52/52 degen=0 deg{4:52} roots[min=1 mean=1.827 max=4] hit=52/52 rate=1.0000 maxrel=1.000 validrel=4
+  d=8 SWEEP M=1..46: first M with K_info>0 is M=20 (D=180; M_eff=12; rankA=106; K_info=2)
+  d=8 F1         M= 6 D= 54 | M_eff= 6 feat_null= 0 rank= 54 K_info=  0 | K=0 (no relation)
+  d=8 F1+F2      M=14 D=126 | M_eff= 8 feat_null= 6 rank= 72 K_info=  0 | K=0 (no relation)
+  d=8 F1+F2+F3   M=24 D=216 | M_eff=15 feat_null= 9 rank=106 K_info= 29 | rel=29 nondeg=377/377 degen=0 deg{6:2,7:205,8:170} roots[min=1 mean=1.942 max=5] hit=377/377 rate=1.0000 maxrel=1.000 validrel=29
+  d=8 F1+F2+F3+F4 M=46 D=414 | M_eff=37 feat_null= 9 rank=106 K_info=227 | rel=227 nondeg=2951/2951 degen=0 deg{1:6,2:353,3:432,4:432,5:432,6:432,7:432,8:432} roots[min=1 mean=1.972 max=7] hit=2951/2951 rate=1.0000 maxrel=1.000 validrel=227
+  d=8 FIRST-M      M=20 D=180 | M_eff=12 feat_null= 8 rank=106 K_info=  2 | rel=2 nondeg=26/26 degen=0 deg{7:1,8:25} roots[min=1 mean=1.846 max=4] hit=26/26 rate=1.0000 maxrel=1.000 validrel=2
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE T211: p=211 a=166 b=158 n=227 G=(155, 121)  probe_targets=[1, 2, 3, 5, 7, 11, 17, 23, 29, 37, 53, 79, 226]
+  n^(1/9)=1.827177 ; affordable dense budget D<=n^(1/9) means D<=1.827 (integer D<=1)
+  d=2 SWEEP M=1..46: no nonzero informative kernel (K_info=0 for all M<=46)
+  d=2 F1         M= 6 D= 18 | M_eff= 6 feat_null= 0 rank= 18 K_info=  0 | K=0 (no relation)
+  d=2 F1+F2      M=14 D= 42 | M_eff= 8 feat_null= 6 rank= 24 K_info=  0 | K=0 (no relation)
+  d=2 F1+F2+F3   M=24 D= 72 | M_eff=15 feat_null= 9 rank= 45 K_info=  0 | K=0 (no relation)
+  d=2 F1+F2+F3+F4 M=46 D=138 | M_eff=37 feat_null= 9 rank=111 K_info=  0 | K=0 (no relation)
+  d=3 SWEEP M=1..46: no nonzero informative kernel (K_info=0 for all M<=46)
+  d=3 F1         M= 6 D= 24 | M_eff= 6 feat_null= 0 rank= 24 K_info=  0 | K=0 (no relation)
+  d=3 F1+F2      M=14 D= 56 | M_eff= 8 feat_null= 6 rank= 32 K_info=  0 | K=0 (no relation)
+  d=3 F1+F2+F3   M=24 D= 96 | M_eff=15 feat_null= 9 rank= 60 K_info=  0 | K=0 (no relation)
+  d=3 F1+F2+F3+F4 M=46 D=184 | M_eff=37 feat_null= 9 rank=148 K_info=  0 | K=0 (no relation)
+  d=4 SWEEP M=1..46: no nonzero informative kernel (K_info=0 for all M<=46)
+  d=4 F1         M= 6 D= 30 | M_eff= 6 feat_null= 0 rank= 30 K_info=  0 | K=0 (no relation)
+  d=4 F1+F2      M=14 D= 70 | M_eff= 8 feat_null= 6 rank= 40 K_info=  0 | K=0 (no relation)
+  d=4 F1+F2+F3   M=24 D=120 | M_eff=15 feat_null= 9 rank= 75 K_info=  0 | K=0 (no relation)
+  d=4 F1+F2+F3+F4 M=46 D=230 | M_eff=37 feat_null= 9 rank=185 K_info=  0 | K=0 (no relation)
+  d=8 SWEEP M=1..46: first M with K_info>0 is M=35 (D=315; M_eff=26; rankA=226; K_info=8)
+  d=8 F1         M= 6 D= 54 | M_eff= 6 feat_null= 0 rank= 54 K_info=  0 | K=0 (no relation)
+  d=8 F1+F2      M=14 D=126 | M_eff= 8 feat_null= 6 rank= 72 K_info=  0 | K=0 (no relation)
+  d=8 F1+F2+F3   M=24 D=216 | M_eff=15 feat_null= 9 rank=135 K_info=  0 | K=0 (no relation)
+  d=8 F1+F2+F3+F4 M=46 D=414 | M_eff=37 feat_null= 9 rank=226 K_info=107 | rel=107 nondeg=1391/1391 degen=0 deg{5:3,6:466,7:461,8:461} roots[min=1 mean=2.013 max=7] hit=1391/1391 rate=1.0000 maxrel=1.000 validrel=107
+  d=8 FIRST-M      M=35 D=315 | M_eff=26 feat_null= 9 rank=226 K_info=  8 | rel=8 nondeg=104/104 degen=0 deg{7:1,8:103} roots[min=1 mean=1.981 max=5] hit=104/104 rate=1.0000 maxrel=1.000 validrel=8
+
+======================================================================================================================
+PART B. SMALLEST FEATURE DIMENSION M FOR A NONTRIVIAL FULL-LABEL RELATION vs INTERPOLATION
+======================================================================================================================
+name     d  M_first D_first D_eff   M_eff rankA K_info  D_eff/(n-1)  D_first/n  budget_D<=n^(1/9)?
+E11_13    2        4      12    12     4    11      1         1.000      0.923  NO
+E11_13    3        4      16    16     4    12      4         1.333      1.231  NO
+E11_13    4        3      15    15     3    12      3         1.250      1.154  NO
+E11_13    8        2      18    18     2    12      6         1.500      1.385  NO
+E17_11    2        4      12    12     4    10      2         1.200      1.091  NO
+E17_11    3        3      12    12     3    10      2         1.200      1.091  NO
+E17_11    4        2      10    10     2     9      1         1.000      0.909  NO
+E17_11    8        2      18    18     2    10      8         1.800      1.636  NO
+E23_31    2       17      51    30    10    29      1         1.000      1.645  NO
+E23_31    3       11      44    32     8    30      2         1.067      1.419  NO
+E23_31    4        6      30    30     6    29      1         1.000      0.968  NO
+E23_31    8        4      36    36     4    30      6         1.200      1.161  NO
+T101      2       45     135   108    36   106      2         1.019      1.262  NO
+T101      3       36     144   108    27   106      2         1.019      1.346  NO
+T101      4       31     155   110    22   106      4         1.038      1.449  NO
+T101      8       20     180   108    12   106      2         1.019      1.682  NO
+T211      2  none    (K_info=0 all M<=46; max D_eff=111 < n-1=226; nominal max D=138)
+T211      3  none    (K_info=0 all M<=46; max D_eff=148 < n-1=226; nominal max D=184)
+T211      4  none    (K_info=0 all M<=46; max D_eff=185 < n-1=226; nominal max D=230)
+T211      8       35     315   234    26   226      8         1.035      1.388  NO
+
+Interpretation: at the first nontrivial full-label relation, D_eff=(d+1)*M_eff (the
+number of independent coefficient unknowns after dropping features null on the orbit)
+is at or just above n-1 (ordinary interpolation capacity; rankA=n-1 in 13 of 17
+reported rows, with tiny-n rank drop rankA=n-2 giving D_eff=n-1 equality in 4 rows:
+  E11_13 d=2, E17_11 d=4, E23_31 d=2, E23_31 d=4).
+Nominal D_first can be larger when null/orbit-dependent feature columns are counted
+(e.g. T211 d=4 M=46 has M_eff=37, D_eff=185<226, not 175).  Never is D_first <= n^(1/9).
+
+======================================================================================================================
+PART C. RESTRICTED PUBLIC FIT AND HELD-OUT VALIDATION
+======================================================================================================================
+Protocol per (fixture,d,prefix M):
+  D=(d+1)M; S=min((n-1)//2, D+4) deterministic random public sample from {1..n-1};
+  held-out targets = all other nonzero scalars (complement of sample).
+  Fit kernel on S rows only (quotienting feature relations null on the S samples);
+  evaluate each relation basis vector on held-out points Q=[k]G; record whether
+  specialized polynomial is nonzero, its degree, root-list size, and whether k is a root.
+  NOTE: validrel/maxrel below are for the canonical RREF basis vectors only; exact
+  held-out-hit linear combinations of the restricted kernel are analyzed in PART C2.
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E11_13 (n=13)
+  d=2 F1         M= 6 D= 18 S=  6 held=  6 | M_tr= 6 feat_null_tr= 0 rank=  6 K_rest= 12 | rel=12 nondeg=72/72 degen=0 deg{1:36,2:36} roots[min=0 mean=1.097 max=2] hit=15/72 rate=0.2083 maxrel=1.000 validrel=1
+  d=2 F1+F2      M=14 D= 42 S=  6 held=  6 | M_tr= 6 feat_null_tr= 8 rank=  6 K_rest= 12 | rel=12 nondeg=72/72 degen=0 deg{1:36,2:36} roots[min=0 mean=1.097 max=2] hit=15/72 rate=0.2083 maxrel=1.000 validrel=1
+  d=2 F1+F2+F3   M=24 D= 72 S=  6 held=  6 | M_tr= 6 feat_null_tr=18 rank=  6 K_rest= 12 | rel=12 nondeg=72/72 degen=0 deg{1:36,2:36} roots[min=0 mean=1.097 max=2] hit=15/72 rate=0.2083 maxrel=1.000 validrel=1
+  d=2 F1+F2+F3+F4 M=46 D=138 S=  6 held=  6 | M_tr= 6 feat_null_tr=40 rank=  6 K_rest= 12 | rel=12 nondeg=72/72 degen=0 deg{1:36,2:36} roots[min=0 mean=1.097 max=2] hit=15/72 rate=0.2083 maxrel=1.000 validrel=1
+  d=3 F1         M= 6 D= 24 S=  6 held=  6 | M_tr= 6 feat_null_tr= 0 rank=  6 K_rest= 18 | rel=18 nondeg=108/108 degen=0 deg{1:36,2:36,3:36} roots[min=0 mean=1.065 max=3] hit=19/108 rate=0.1759 maxrel=1.000 validrel=1
+  d=3 F1+F2      M=14 D= 56 S=  6 held=  6 | M_tr= 6 feat_null_tr= 8 rank=  6 K_rest= 18 | rel=18 nondeg=108/108 degen=0 deg{1:36,2:36,3:36} roots[min=0 mean=1.065 max=3] hit=19/108 rate=0.1759 maxrel=1.000 validrel=1
+  d=3 F1+F2+F3   M=24 D= 96 S=  6 held=  6 | M_tr= 6 feat_null_tr=18 rank=  6 K_rest= 18 | rel=18 nondeg=108/108 degen=0 deg{1:36,2:36,3:36} roots[min=0 mean=1.065 max=3] hit=19/108 rate=0.1759 maxrel=1.000 validrel=1
+  d=3 F1+F2+F3+F4 M=46 D=184 S=  6 held=  6 | M_tr= 6 feat_null_tr=40 rank=  6 K_rest= 18 | rel=18 nondeg=108/108 degen=0 deg{1:36,2:36,3:36} roots[min=0 mean=1.065 max=3] hit=19/108 rate=0.1759 maxrel=1.000 validrel=1
+  d=4 F1         M= 6 D= 30 S=  6 held=  6 | M_tr= 6 feat_null_tr= 0 rank=  6 K_rest= 24 | rel=24 nondeg=144/144 degen=0 deg{1:36,2:36,3:36,4:36} roots[min=0 mean=1.146 max=4] hit=23/144 rate=0.1597 maxrel=1.000 validrel=1
+  d=4 F1+F2      M=14 D= 70 S=  6 held=  6 | M_tr= 6 feat_null_tr= 8 rank=  6 K_rest= 24 | rel=24 nondeg=144/144 degen=0 deg{1:36,2:36,3:36,4:36} roots[min=0 mean=1.146 max=4] hit=23/144 rate=0.1597 maxrel=1.000 validrel=1
+  d=4 F1+F2+F3   M=24 D=120 S=  6 held=  6 | M_tr= 6 feat_null_tr=18 rank=  6 K_rest= 24 | rel=24 nondeg=144/144 degen=0 deg{1:36,2:36,3:36,4:36} roots[min=0 mean=1.146 max=4] hit=23/144 rate=0.1597 maxrel=1.000 validrel=1
+  d=4 F1+F2+F3+F4 M=46 D=230 S=  6 held=  6 | M_tr= 6 feat_null_tr=40 rank=  6 K_rest= 24 | rel=24 nondeg=144/144 degen=0 deg{1:36,2:36,3:36,4:36} roots[min=0 mean=1.146 max=4] hit=23/144 rate=0.1597 maxrel=1.000 validrel=1
+  d=8 F1         M= 6 D= 54 S=  6 held=  6 | M_tr= 6 feat_null_tr= 0 rank=  6 K_rest= 48 | rel=48 nondeg=288/288 degen=0 deg{1:36,2:36,3:36,4:36,5:36,6:36,7:36,8:36} roots[min=0 mean=0.997 max=6] hit=34/288 rate=0.1181 maxrel=1.000 validrel=1
+  d=8 F1+F2      M=14 D=126 S=  6 held=  6 | M_tr= 6 feat_null_tr= 8 rank=  6 K_rest= 48 | rel=48 nondeg=288/288 degen=0 deg{1:36,2:36,3:36,4:36,5:36,6:36,7:36,8:36} roots[min=0 mean=0.997 max=6] hit=34/288 rate=0.1181 maxrel=1.000 validrel=1
+  d=8 F1+F2+F3   M=24 D=216 S=  6 held=  6 | M_tr= 6 feat_null_tr=18 rank=  6 K_rest= 48 | rel=48 nondeg=288/288 degen=0 deg{1:36,2:36,3:36,4:36,5:36,6:36,7:36,8:36} roots[min=0 mean=0.997 max=6] hit=34/288 rate=0.1181 maxrel=1.000 validrel=1
+  d=8 F1+F2+F3+F4 M=46 D=414 S=  6 held=  6 | M_tr= 6 feat_null_tr=40 rank=  6 K_rest= 48 | rel=48 nondeg=288/288 degen=0 deg{1:36,2:36,3:36,4:36,5:36,6:36,7:36,8:36} roots[min=0 mean=0.997 max=6] hit=34/288 rate=0.1181 maxrel=1.000 validrel=1
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E17_11 (n=11)
+  d=2 F1         M= 6 D= 18 S=  5 held=  5 | M_tr= 5 feat_null_tr= 1 rank=  5 K_rest= 10 | rel=10 nondeg=48/50 degen=2 deg{0:6,1:21,2:21} roots[min=0 mean=0.979 max=2] hit=9/48 rate=0.1875 maxrel=0.600 validrel=0
+  d=2 F1+F2      M=14 D= 42 S=  5 held=  5 | M_tr= 5 feat_null_tr= 9 rank=  5 K_rest= 10 | rel=10 nondeg=48/50 degen=2 deg{0:6,1:21,2:21} roots[min=0 mean=0.979 max=2] hit=9/48 rate=0.1875 maxrel=0.600 validrel=0
+  d=2 F1+F2+F3   M=24 D= 72 S=  5 held=  5 | M_tr= 5 feat_null_tr=19 rank=  5 K_rest= 10 | rel=10 nondeg=48/50 degen=2 deg{0:6,1:21,2:21} roots[min=0 mean=0.979 max=2] hit=9/48 rate=0.1875 maxrel=0.600 validrel=0
+  d=2 F1+F2+F3+F4 M=46 D=138 S=  5 held=  5 | M_tr= 5 feat_null_tr=41 rank=  5 K_rest= 10 | rel=10 nondeg=48/50 degen=2 deg{0:6,1:21,2:21} roots[min=0 mean=0.979 max=2] hit=9/48 rate=0.1875 maxrel=0.600 validrel=0
+  d=3 F1         M= 6 D= 24 S=  5 held=  5 | M_tr= 5 feat_null_tr= 1 rank=  5 K_rest= 15 | rel=15 nondeg=73/75 degen=2 deg{0:10,1:21,2:21,3:21} roots[min=0 mean=0.932 max=2] hit=11/73 rate=0.1507 maxrel=0.600 validrel=0
+  d=3 F1+F2      M=14 D= 56 S=  5 held=  5 | M_tr= 5 feat_null_tr= 9 rank=  5 K_rest= 15 | rel=15 nondeg=73/75 degen=2 deg{0:10,1:21,2:21,3:21} roots[min=0 mean=0.932 max=2] hit=11/73 rate=0.1507 maxrel=0.600 validrel=0
+  d=3 F1+F2+F3   M=24 D= 96 S=  5 held=  5 | M_tr= 5 feat_null_tr=19 rank=  5 K_rest= 15 | rel=15 nondeg=73/75 degen=2 deg{0:10,1:21,2:21,3:21} roots[min=0 mean=0.932 max=2] hit=11/73 rate=0.1507 maxrel=0.600 validrel=0
+  d=3 F1+F2+F3+F4 M=46 D=184 S=  5 held=  5 | M_tr= 5 feat_null_tr=41 rank=  5 K_rest= 15 | rel=15 nondeg=73/75 degen=2 deg{0:10,1:21,2:21,3:21} roots[min=0 mean=0.932 max=2] hit=11/73 rate=0.1507 maxrel=0.600 validrel=0
+  d=4 F1         M= 6 D= 30 S=  5 held=  5 | M_tr= 5 feat_null_tr= 1 rank=  5 K_rest= 20 | rel=20 nondeg=96/100 degen=4 deg{0:12,1:21,2:21,3:21,4:21} roots[min=0 mean=0.979 max=2] hit=20/96 rate=0.2083 maxrel=0.600 validrel=0
+  d=4 F1+F2      M=14 D= 70 S=  5 held=  5 | M_tr= 5 feat_null_tr= 9 rank=  5 K_rest= 20 | rel=20 nondeg=96/100 degen=4 deg{0:12,1:21,2:21,3:21,4:21} roots[min=0 mean=0.979 max=2] hit=20/96 rate=0.2083 maxrel=0.600 validrel=0
+  d=4 F1+F2+F3   M=24 D=120 S=  5 held=  5 | M_tr= 5 feat_null_tr=19 rank=  5 K_rest= 20 | rel=20 nondeg=96/100 degen=4 deg{0:12,1:21,2:21,3:21,4:21} roots[min=0 mean=0.979 max=2] hit=20/96 rate=0.2083 maxrel=0.600 validrel=0
+  d=4 F1+F2+F3+F4 M=46 D=230 S=  5 held=  5 | M_tr= 5 feat_null_tr=41 rank=  5 K_rest= 20 | rel=20 nondeg=96/100 degen=4 deg{0:12,1:21,2:21,3:21,4:21} roots[min=0 mean=0.979 max=2] hit=20/96 rate=0.2083 maxrel=0.600 validrel=0
+  d=8 F1         M= 6 D= 54 S=  5 held=  5 | M_tr= 5 feat_null_tr= 1 rank=  5 K_rest= 40 | rel=40 nondeg=192/200 degen=8 deg{0:24,1:21,2:21,3:21,4:21,5:21,6:21,7:21,8:21} roots[min=0 mean=1.068 max=5] hit=40/192 rate=0.2083 maxrel=0.600 validrel=0
+  d=8 F1+F2      M=14 D=126 S=  5 held=  5 | M_tr= 5 feat_null_tr= 9 rank=  5 K_rest= 40 | rel=40 nondeg=192/200 degen=8 deg{0:24,1:21,2:21,3:21,4:21,5:21,6:21,7:21,8:21} roots[min=0 mean=1.068 max=5] hit=40/192 rate=0.2083 maxrel=0.600 validrel=0
+  d=8 F1+F2+F3   M=24 D=216 S=  5 held=  5 | M_tr= 5 feat_null_tr=19 rank=  5 K_rest= 40 | rel=40 nondeg=192/200 degen=8 deg{0:24,1:21,2:21,3:21,4:21,5:21,6:21,7:21,8:21} roots[min=0 mean=1.068 max=5] hit=40/192 rate=0.2083 maxrel=0.600 validrel=0
+  d=8 F1+F2+F3+F4 M=46 D=414 S=  5 held=  5 | M_tr= 5 feat_null_tr=41 rank=  5 K_rest= 40 | rel=40 nondeg=192/200 degen=8 deg{0:24,1:21,2:21,3:21,4:21,5:21,6:21,7:21,8:21} roots[min=0 mean=1.068 max=5] hit=40/192 rate=0.2083 maxrel=0.600 validrel=0
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E23_31 (n=31)
+  d=2 F1         M= 6 D= 18 S= 15 held= 15 | M_tr= 6 feat_null_tr= 0 rank= 15 K_rest=  3 | rel=3 nondeg=45/45 degen=0 deg{1:1,2:44} roots[min=0 mean=0.867 max=2] hit=0/45 rate=0.0000 maxrel=0.000 validrel=0
+  d=2 F1+F2      M=14 D= 42 S= 15 held= 15 | M_tr= 8 feat_null_tr= 6 rank= 15 K_rest=  9 | rel=9 nondeg=135/135 degen=0 deg{0:2,1:19,2:114} roots[min=0 mean=0.889 max=2] hit=4/135 rate=0.0296 maxrel=0.133 validrel=0
+  d=2 F1+F2+F3   M=24 D= 72 S= 15 held= 15 | M_tr=15 feat_null_tr= 9 rank= 15 K_rest= 30 | rel=30 nondeg=446/450 degen=4 deg{0:56,1:195,2:195} roots[min=0 mean=0.879 max=2] hit=10/446 rate=0.0224 maxrel=0.133 validrel=0
+  d=2 F1+F2+F3+F4 M=46 D=138 S= 15 held= 15 | M_tr=15 feat_null_tr=31 rank= 15 K_rest= 30 | rel=30 nondeg=446/450 degen=4 deg{0:56,1:195,2:195} roots[min=0 mean=0.879 max=2] hit=10/446 rate=0.0224 maxrel=0.133 validrel=0
+  d=3 F1         M= 6 D= 24 S= 15 held= 15 | M_tr= 6 feat_null_tr= 0 rank= 15 K_rest=  9 | rel=9 nondeg=135/135 degen=0 deg{1:1,2:47,3:87} roots[min=0 mean=1.000 max=3] hit=6/135 rate=0.0444 maxrel=0.133 validrel=0
+  d=3 F1+F2      M=14 D= 56 S= 15 held= 15 | M_tr= 8 feat_null_tr= 6 rank= 15 K_rest= 17 | rel=17 nondeg=255/255 degen=0 deg{0:2,1:25,2:114,3:114} roots[min=0 mean=0.890 max=3] hit=9/255 rate=0.0353 maxrel=0.133 validrel=0
+  d=3 F1+F2+F3   M=24 D= 96 S= 15 held= 15 | M_tr=15 feat_null_tr= 9 rank= 15 K_rest= 45 | rel=45 nondeg=671/675 degen=4 deg{0:86,1:195,2:195,3:195} roots[min=0 mean=0.888 max=3] hit=16/671 rate=0.0238 maxrel=0.133 validrel=0
+  d=3 F1+F2+F3+F4 M=46 D=184 S= 15 held= 15 | M_tr=15 feat_null_tr=31 rank= 15 K_rest= 45 | rel=45 nondeg=671/675 degen=4 deg{0:86,1:195,2:195,3:195} roots[min=0 mean=0.888 max=3] hit=16/671 rate=0.0238 maxrel=0.133 validrel=0
+  d=4 F1         M= 6 D= 30 S= 15 held= 15 | M_tr= 6 feat_null_tr= 0 rank= 15 K_rest= 15 | rel=15 nondeg=225/225 degen=0 deg{1:1,2:50,3:87,4:87} roots[min=0 mean=1.111 max=4] hit=9/225 rate=0.0400 maxrel=0.133 validrel=0
+  d=4 F1+F2      M=14 D= 70 S= 15 held= 15 | M_tr= 8 feat_null_tr= 6 rank= 15 K_rest= 25 | rel=25 nondeg=375/375 degen=0 deg{0:2,1:31,2:114,3:114,4:114} roots[min=0 mean=0.965 max=4] hit=13/375 rate=0.0347 maxrel=0.133 validrel=0
+  d=4 F1+F2+F3   M=24 D=120 S= 15 held= 15 | M_tr=15 feat_null_tr= 9 rank= 15 K_rest= 60 | rel=60 nondeg=896/900 degen=4 deg{0:116,1:195,2:195,3:195,4:195} roots[min=0 mean=0.881 max=3] hit=24/896 rate=0.0268 maxrel=0.133 validrel=0
+  d=4 F1+F2+F3+F4 M=46 D=230 S= 15 held= 15 | M_tr=15 feat_null_tr=31 rank= 15 K_rest= 60 | rel=60 nondeg=896/900 degen=4 deg{0:116,1:195,2:195,3:195,4:195} roots[min=0 mean=0.881 max=3] hit=24/896 rate=0.0268 maxrel=0.133 validrel=0
+  d=8 F1         M= 6 D= 54 S= 15 held= 15 | M_tr= 6 feat_null_tr= 0 rank= 15 K_rest= 39 | rel=39 nondeg=585/585 degen=0 deg{1:4,2:59,3:87,4:87,5:87,6:87,7:87,8:87} roots[min=0 mean=1.060 max=5] hit=21/585 rate=0.0359 maxrel=0.133 validrel=0
+  d=8 F1+F2      M=14 D=126 S= 15 held= 15 | M_tr= 8 feat_null_tr= 6 rank= 15 K_rest= 57 | rel=57 nondeg=855/855 degen=0 deg{0:3,1:54,2:114,3:114,4:114,5:114,6:114,7:114,8:114} roots[min=0 mean=0.981 max=7] hit=30/855 rate=0.0351 maxrel=0.200 validrel=0
+  d=8 F1+F2+F3   M=24 D=216 S= 15 held= 15 | M_tr=15 feat_null_tr= 9 rank= 15 K_rest=120 | rel=120 nondeg=1791/1800 degen=9 deg{0:231,1:195,2:195,3:195,4:195,5:195,6:195,7:195,8:195} roots[min=0 mean=0.855 max=6] hit=49/1791 rate=0.0274 maxrel=0.200 validrel=0
+  d=8 F1+F2+F3+F4 M=46 D=414 S= 15 held= 15 | M_tr=15 feat_null_tr=31 rank= 15 K_rest=120 | rel=120 nondeg=1791/1800 degen=9 deg{0:231,1:195,2:195,3:195,4:195,5:195,6:195,7:195,8:195} roots[min=0 mean=0.855 max=6] hit=49/1791 rate=0.0274 maxrel=0.200 validrel=0
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE T101 (n=107)
+  d=2 F1         M= 6 D= 18 S= 22 held= 84 | M_tr= 6 feat_null_tr= 0 rank= 18 K_rest=  0 | K=0 (no relation)
+  d=2 F1+F2      M=14 D= 42 S= 46 held= 60 | M_tr= 8 feat_null_tr= 6 rank= 24 K_rest=  0 | K=0 (no relation)
+  d=2 F1+F2+F3   M=24 D= 72 S= 53 held= 53 | M_tr=15 feat_null_tr= 9 rank= 45 K_rest=  0 | K=0 (no relation)
+  d=2 F1+F2+F3+F4 M=46 D=138 S= 53 held= 53 | M_tr=37 feat_null_tr= 9 rank= 53 K_rest= 58 | rel=58 nondeg=3074/3074 degen=0 deg{0:11,1:1161,2:1902} roots[min=0 mean=0.998 max=2] hit=37/3074 rate=0.0120 maxrel=0.057 validrel=0
+  d=3 F1         M= 6 D= 24 S= 28 held= 78 | M_tr= 6 feat_null_tr= 0 rank= 24 K_rest=  0 | K=0 (no relation)
+  d=3 F1+F2      M=14 D= 56 S= 53 held= 53 | M_tr= 8 feat_null_tr= 6 rank= 32 K_rest=  0 | K=0 (no relation)
+  d=3 F1+F2+F3   M=24 D= 96 S= 53 held= 53 | M_tr=15 feat_null_tr= 9 rank= 53 K_rest=  7 | rel=7 nondeg=371/371 degen=0 deg{2:2,3:369} roots[min=0 mean=1.049 max=3] hit=3/371 rate=0.0081 maxrel=0.019 validrel=0
+  d=3 F1+F2+F3+F4 M=46 D=184 S= 53 held= 53 | M_tr=37 feat_null_tr= 9 rank= 53 K_rest= 95 | rel=95 nondeg=5035/5035 degen=0 deg{0:12,1:1219,2:1902,3:1902} roots[min=0 mean=1.006 max=3] hit=59/5035 rate=0.0117 maxrel=0.057 validrel=0
+  d=4 F1         M= 6 D= 30 S= 34 held= 72 | M_tr= 6 feat_null_tr= 0 rank= 30 K_rest=  0 | K=0 (no relation)
+  d=4 F1+F2      M=14 D= 70 S= 53 held= 53 | M_tr= 8 feat_null_tr= 6 rank= 40 K_rest=  0 | K=0 (no relation)
+  d=4 F1+F2+F3   M=24 D=120 S= 53 held= 53 | M_tr=15 feat_null_tr= 9 rank= 53 K_rest= 22 | rel=22 nondeg=1166/1166 degen=0 deg{2:2,3:404,4:760} roots[min=0 mean=1.014 max=4] hit=11/1166 rate=0.0094 maxrel=0.038 validrel=0
+  d=4 F1+F2+F3+F4 M=46 D=230 S= 53 held= 53 | M_tr=37 feat_null_tr= 9 rank= 53 K_rest=132 | rel=132 nondeg=6996/6996 degen=0 deg{0:13,1:1277,2:1902,3:1902,4:1902} roots[min=0 mean=1.009 max=4] hit=79/6996 rate=0.0113 maxrel=0.075 validrel=0
+  d=8 F1         M= 6 D= 54 S= 53 held= 53 | M_tr= 6 feat_null_tr= 0 rank= 53 K_rest=  1 | rel=1 nondeg=53/53 degen=0 deg{7:1,8:52} roots[min=0 mean=0.887 max=5] hit=0/53 rate=0.0000 maxrel=0.000 validrel=0
+  d=8 F1+F2      M=14 D=126 S= 53 held= 53 | M_tr= 8 feat_null_tr= 6 rank= 53 K_rest= 19 | rel=19 nondeg=1007/1007 degen=0 deg{5:4,6:163,7:420,8:420} roots[min=0 mean=1.035 max=5] hit=9/1007 rate=0.0089 maxrel=0.038 validrel=0
+  d=8 F1+F2+F3   M=24 D=216 S= 53 held= 53 | M_tr=15 feat_null_tr= 9 rank= 53 K_rest= 82 | rel=82 nondeg=4346/4346 degen=0 deg{2:5,3:541,4:760,5:760,6:760,7:760,8:760} roots[min=0 mean=1.001 max=6] hit=47/4346 rate=0.0108 maxrel=0.038 validrel=0
+  d=8 F1+F2+F3+F4 M=46 D=414 S= 53 held= 53 | M_tr=37 feat_null_tr= 9 rank= 53 K_rest=280 | rel=280 nondeg=14840/14840 degen=0 deg{0:18,1:1508,2:1902,3:1902,4:1902,5:1902,6:1902,7:1902,8:1902} roots[min=0 mean=1.003 max=5] hit=154/14840 rate=0.0104 maxrel=0.075 validrel=0
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE T211 (n=227)
+  d=2 F1         M= 6 D= 18 S= 22 held=204 | M_tr= 6 feat_null_tr= 0 rank= 18 K_rest=  0 | K=0 (no relation)
+  d=2 F1+F2      M=14 D= 42 S= 46 held=180 | M_tr= 8 feat_null_tr= 6 rank= 24 K_rest=  0 | K=0 (no relation)
+  d=2 F1+F2+F3   M=24 D= 72 S= 76 held=150 | M_tr=15 feat_null_tr= 9 rank= 45 K_rest=  0 | K=0 (no relation)
+  d=2 F1+F2+F3+F4 M=46 D=138 S=113 held=113 | M_tr=37 feat_null_tr= 9 rank=111 K_rest=  0 | K=0 (no relation)
+  d=3 F1         M= 6 D= 24 S= 28 held=198 | M_tr= 6 feat_null_tr= 0 rank= 24 K_rest=  0 | K=0 (no relation)
+  d=3 F1+F2      M=14 D= 56 S= 60 held=166 | M_tr= 8 feat_null_tr= 6 rank= 32 K_rest=  0 | K=0 (no relation)
+  d=3 F1+F2+F3   M=24 D= 96 S=100 held=126 | M_tr=15 feat_null_tr= 9 rank= 60 K_rest=  0 | K=0 (no relation)
+  d=3 F1+F2+F3+F4 M=46 D=184 S=113 held=113 | M_tr=37 feat_null_tr= 9 rank=113 K_rest= 35 | rel=35 nondeg=3955/3955 degen=0 deg{2:19,3:3936} roots[min=0 mean=0.999 max=3] hit=18/3955 rate=0.0046 maxrel=0.027 validrel=0
+  d=4 F1         M= 6 D= 30 S= 34 held=192 | M_tr= 6 feat_null_tr= 0 rank= 30 K_rest=  0 | K=0 (no relation)
+  d=4 F1+F2      M=14 D= 70 S= 74 held=152 | M_tr= 8 feat_null_tr= 6 rank= 40 K_rest=  0 | K=0 (no relation)
+  d=4 F1+F2+F3   M=24 D=120 S=113 held=113 | M_tr=15 feat_null_tr= 9 rank= 75 K_rest=  0 | K=0 (no relation)
+  d=4 F1+F2+F3+F4 M=46 D=230 S=113 held=113 | M_tr=37 feat_null_tr= 9 rank=113 K_rest= 72 | rel=72 nondeg=8136/8136 degen=0 deg{2:20,3:4041,4:4075} roots[min=0 mean=0.995 max=4] hit=41/8136 rate=0.0050 maxrel=0.027 validrel=0
+  d=8 F1         M= 6 D= 54 S= 58 held=168 | M_tr= 6 feat_null_tr= 0 rank= 54 K_rest=  0 | K=0 (no relation)
+  d=8 F1+F2      M=14 D=126 S=113 held=113 | M_tr= 8 feat_null_tr= 6 rank= 72 K_rest=  0 | K=0 (no relation)
+  d=8 F1+F2+F3   M=24 D=216 S=113 held=113 | M_tr=15 feat_null_tr= 9 rank=113 K_rest= 22 | rel=22 nondeg=2486/2486 degen=0 deg{6:2,7:882,8:1602} roots[min=0 mean=1.006 max=7] hit=4/2486 rate=0.0016 maxrel=0.009 validrel=0
+  d=8 F1+F2+F3+F4 M=46 D=414 S=113 held=113 | M_tr=37 feat_null_tr= 9 rank=113 K_rest=220 | rel=220 nondeg=24860/24860 degen=0 deg{2:23,3:4462,4:4075,5:4075,6:4075,7:4075,8:4075} roots[min=0 mean=1.006 max=7] hit=126/24860 rate=0.0051 maxrel=0.027 validrel=0
+
+======================================================================================================================
+PART D. RESTRICTED FIT AT EACH FIRST FULL-LABEL M (if not already a prefix)
+======================================================================================================================
+E11_13   d=2 M= 4 D= 12 S=  6 held=  6 | M_tr= 4 rank=  6 K_rest=  6 | rel=6 nondeg=36/36 degen=0 deg{1:12,2:24} roots[min=0 mean=1.167 max=2] hit=1/36 rate=0.0278 maxrel=0.167 validrel=0
+E11_13   d=3 M= 4 D= 16 S=  6 held=  6 | M_tr= 4 rank=  6 K_rest= 10 | rel=10 nondeg=60/60 degen=0 deg{1:12,2:24,3:24} roots[min=0 mean=1.067 max=3] hit=6/60 rate=0.1000 maxrel=0.500 validrel=0
+E11_13   d=4 M= 3 D= 15 S=  6 held=  6 | M_tr= 3 rank=  6 K_rest=  9 | rel=9 nondeg=54/54 degen=0 deg{2:18,3:18,4:18} roots[min=0 mean=1.000 max=4] hit=1/54 rate=0.0185 maxrel=0.167 validrel=0
+E11_13   d=8 M= 2 D= 18 S=  6 held=  6 | M_tr= 2 rank=  6 K_rest= 12 | rel=12 nondeg=72/72 degen=0 deg{3:12,4:12,5:12,6:12,7:12,8:12} roots[min=0 mean=1.458 max=4] hit=0/72 rate=0.0000 maxrel=0.000 validrel=0
+E17_11   d=2 M= 4 D= 12 S=  5 held=  5 | M_tr= 4 rank=  5 K_rest=  7 | rel=7 nondeg=33/35 degen=2 deg{1:16,2:17} roots[min=0 mean=1.030 max=2] hit=0/33 rate=0.0000 maxrel=0.000 validrel=0
+E17_11   d=3 M= 3 D= 12 S=  5 held=  5 | M_tr= 3 rank=  5 K_rest=  7 | rel=7 nondeg=35/35 degen=0 deg{1:9,2:13,3:13} roots[min=0 mean=1.114 max=3] hit=2/35 rate=0.0571 maxrel=0.200 validrel=0
+E17_11   d=4 M= 2 D= 10 S=  5 held=  5 | M_tr= 2 rank=  5 K_rest=  5 | rel=5 nondeg=24/25 degen=1 deg{2:6,3:9,4:9} roots[min=0 mean=1.625 max=4] hit=3/24 rate=0.1250 maxrel=0.200 validrel=0
+E17_11   d=8 M= 2 D= 18 S=  5 held=  5 | M_tr= 2 rank=  5 K_rest= 13 | rel=13 nondeg=64/65 degen=1 deg{2:10,3:9,4:9,5:9,6:9,7:9,8:9} roots[min=0 mean=1.969 max=4] hit=8/64 rate=0.1250 maxrel=0.200 validrel=0
+E23_31   d=2 M=17 D= 51 S= 15 held= 15 | M_tr=10 rank= 15 K_rest= 15 | rel=15 nondeg=225/225 degen=0 deg{0:4,1:79,2:142} roots[min=0 mean=0.916 max=2] hit=4/225 rate=0.0178 maxrel=0.067 validrel=0
+E23_31   d=3 M=11 D= 44 S= 15 held= 15 | M_tr= 8 rank= 15 K_rest= 17 | rel=17 nondeg=255/255 degen=0 deg{0:2,1:25,2:114,3:114} roots[min=0 mean=0.890 max=3] hit=9/255 rate=0.0353 maxrel=0.133 validrel=0
+E23_31   d=4 M= 6 (already prefix) D= 30 S= 15 held= 15 K_rest= 15 | rel=15 nondeg=225/225 degen=0 deg{1:1,2:50,3:87,4:87} roots[min=0 mean=1.111 max=4] hit=9/225 rate=0.0400 maxrel=0.133 validrel=0
+E23_31   d=8 M= 4 D= 36 S= 15 held= 15 | M_tr= 4 rank= 15 K_rest= 21 | rel=21 nondeg=315/315 degen=0 deg{2:1,3:24,4:58,5:58,6:58,7:58,8:58} roots[min=0 mean=1.016 max=5] hit=16/315 rate=0.0508 maxrel=0.133 validrel=0
+T101     d=2 M=45 D=135 S= 53 held= 53 | M_tr=36 rank= 53 K_rest= 55 | rel=55 nondeg=2914/2915 degen=1 deg{0:8,1:1056,2:1850} roots[min=0 mean=0.965 max=2] hit=33/2914 rate=0.0113 maxrel=0.038 validrel=0
+T101     d=3 M=36 D=144 S= 53 held= 53 | M_tr=27 rank= 53 K_rest= 55 | rel=55 nondeg=2915/2915 degen=0 deg{0:1,1:148,2:1383,3:1383} roots[min=0 mean=1.006 max=3] hit=29/2915 rate=0.0099 maxrel=0.038 validrel=0
+T101     d=4 M=31 D=155 S= 53 held= 53 | M_tr=22 rank= 53 K_rest= 57 | rel=57 nondeg=3021/3021 degen=0 deg{1:2,2:773,3:1123,4:1123} roots[min=0 mean=0.971 max=4] hit=25/3021 rate=0.0083 maxrel=0.038 validrel=0
+T101     d=8 M=20 D=180 S= 53 held= 53 | M_tr=12 rank= 53 K_rest= 55 | rel=55 nondeg=2915/2915 degen=0 deg{3:10,4:417,5:622,6:622,7:622,8:622} roots[min=0 mean=0.993 max=6] hit=28/2915 rate=0.0096 maxrel=0.057 validrel=0
+T211     d=2: no first-M (none within M<=46)
+T211     d=3: no first-M (none within M<=46)
+T211     d=4: no first-M (none within M<=46)
+T211     d=8 M=35 D=315 S=113 held=113 | M_tr=26 rank=113 K_rest=121 | rel=121 nondeg=13673/13673 degen=0 deg{3:13,4:2300,5:2840,6:2840,7:2840,8:2840} roots[min=0 mean=0.995 max=6] hit=53/13673 rate=0.0039 maxrel=0.018 validrel=0
+
+======================================================================================================================
+PART C2. RESTRICTED-KERNEL HELD-OUT HIT SUBSPACE (CANONICAL BASIS vs COMBINATIONS)
+======================================================================================================================
+For each restricted fit, let C_1..C_{K_rest} be the canonical RREF nullspace basis
+(rows of r.coeff, free columns ascending).  For held target k, contains-k is the
+linear equation a_k(c)=F_c(k,Q_k)=0, so H[t,b]=a_{k_t}(C_b) and combinations
+alpha^T C hit EVERY held-out target iff alpha is in null(H).  Thus
+  hitdim = K_rest - rank(H) = D_tr - rank(A_all on the training-pivot features).
+All nonzero combos in this subspace have held-out contains-k=1 on every nondegenerate
+target; hitdim>0 requires capacity saturation D_tr >= n-1 (equality only in the four
+tiny rankA=n-2 rows below; all T101/T211 cases have D_tr>n-1).  For D_tr<n-1, hitdim=0.
+When training pivots match the full orbit feature rank (T101/T211 large-M prefix rows),
+hitdim equals the full-label K_info and these combinations are exactly full-orbit
+relations of the training-pivot feature subspace, NOT affordable public discovery:
+they require D_tr ~ n >> D<=n^(1/9), and canonical basis validrel can be 0.
+
+name     d  M  S held M_tr D_tr fullK rktr rkH hitdim rkall canvalidrel  hit-all basis: rel nondeg/n_pairs hit rate
+E11_13    2  6   6   6    6  18     6    6   6      6    12          1  rel=6 nondeg=36/36 hit=36 rate=1.0000
+E11_13    2 14   6   6    6  18    12    6   6      6    12          1  rel=6 nondeg=36/36 hit=36 rate=1.0000
+E11_13    2 24   6   6    6  18    24    6   6      6    12          1  rel=6 nondeg=36/36 hit=36 rate=1.0000
+E11_13    2 46   6   6    6  18    24    6   6      6    12          1  rel=6 nondeg=36/36 hit=36 rate=1.0000
+E11_13    2  4   6   6    4  12     1    6   5      1    11          0  rel=1 nondeg=6/6 hit=6 rate=1.0000
+E11_13    3  6   6   6    6  24    12    6   6     12    12          1  rel=12 nondeg=72/72 hit=72 rate=1.0000
+E11_13    3 14   6   6    6  24    20    6   6     12    12          1  rel=12 nondeg=72/72 hit=72 rate=1.0000
+E11_13    3 24   6   6    6  24    36    6   6     12    12          1  rel=12 nondeg=72/72 hit=72 rate=1.0000
+E11_13    3 46   6   6    6  24    36    6   6     12    12          1  rel=12 nondeg=72/72 hit=72 rate=1.0000
+E11_13    3  4   6   6    4  16     4    6   6      4    12          0  rel=4 nondeg=24/24 hit=24 rate=1.0000
+E11_13    4  6   6   6    6  30    18    6   6     18    12          1  rel=18 nondeg=108/108 hit=108 rate=1.0000
+E11_13    4 14   6   6    6  30    28    6   6     18    12          1  rel=18 nondeg=108/108 hit=108 rate=1.0000
+E11_13    4 24   6   6    6  30    48    6   6     18    12          1  rel=18 nondeg=108/108 hit=108 rate=1.0000
+E11_13    4 46   6   6    6  30    48    6   6     18    12          1  rel=18 nondeg=108/108 hit=108 rate=1.0000
+E11_13    4  3   6   6    3  15     3    6   6      3    12          0  rel=3 nondeg=18/18 hit=18 rate=1.0000
+E11_13    8  6   6   6    6  54    42    6   6     42    12          1  rel=42 nondeg=252/252 hit=252 rate=1.0000
+E11_13    8 14   6   6    6  54    60    6   6     42    12          1  rel=42 nondeg=252/252 hit=252 rate=1.0000
+E11_13    8 24   6   6    6  54    96    6   6     42    12          1  rel=42 nondeg=252/252 hit=252 rate=1.0000
+E11_13    8 46   6   6    6  54    96    6   6     42    12          1  rel=42 nondeg=252/252 hit=252 rate=1.0000
+E11_13    8  2   6   6    2  18     6    6   6      6    12          0  rel=6 nondeg=36/36 hit=36 rate=1.0000
+E17_11    2  6   5   5    5  15     8    5   5      5    10          0  rel=5 nondeg=25/25 hit=25 rate=1.0000
+E17_11    2 14   5   5    5  15    20    5   5      5    10          0  rel=5 nondeg=25/25 hit=25 rate=1.0000
+E17_11    2 24   5   5    5  15    20    5   5      5    10          0  rel=5 nondeg=25/25 hit=25 rate=1.0000
+E17_11    2 46   5   5    5  15    20    5   5      5    10          0  rel=5 nondeg=25/25 hit=25 rate=1.0000
+E17_11    2  4   5   5    4  12     2    5   5      2    10          0  rel=2 nondeg=9/10 hit=9 rate=1.0000
+E17_11    3  6   5   5    5  20    14    5   5     10    10          0  rel=10 nondeg=49/50 hit=49 rate=1.0000
+E17_11    3 14   5   5    5  20    30    5   5     10    10          0  rel=10 nondeg=49/50 hit=49 rate=1.0000
+E17_11    3 24   5   5    5  20    30    5   5     10    10          0  rel=10 nondeg=49/50 hit=49 rate=1.0000
+E17_11    3 46   5   5    5  20    30    5   5     10    10          0  rel=10 nondeg=49/50 hit=49 rate=1.0000
+E17_11    3  3   5   5    3  12     2    5   5      2    10          0  rel=2 nondeg=10/10 hit=10 rate=1.0000
+E17_11    4  6   5   5    5  25    20    5   5     15    10          0  rel=15 nondeg=74/75 hit=74 rate=1.0000
+E17_11    4 14   5   5    5  25    40    5   5     15    10          0  rel=15 nondeg=74/75 hit=74 rate=1.0000
+E17_11    4 24   5   5    5  25    40    5   5     15    10          0  rel=15 nondeg=74/75 hit=74 rate=1.0000
+E17_11    4 46   5   5    5  25    40    5   5     15    10          0  rel=15 nondeg=74/75 hit=74 rate=1.0000
+E17_11    4  2   5   5    2  10     1    5   4      1     9          0  rel=1 nondeg=5/5 hit=5 rate=1.0000
+E17_11    8  6   5   5    5  45    44    5   5     35    10          0  rel=35 nondeg=173/175 hit=173 rate=1.0000
+E17_11    8 14   5   5    5  45    80    5   5     35    10          0  rel=35 nondeg=173/175 hit=173 rate=1.0000
+E17_11    8 24   5   5    5  45    80    5   5     35    10          0  rel=35 nondeg=173/175 hit=173 rate=1.0000
+E17_11    8 46   5   5    5  45    80    5   5     35    10          0  rel=35 nondeg=173/175 hit=173 rate=1.0000
+E17_11    8  2   5   5    2  18     8    5   5      8    10          0  rel=8 nondeg=40/40 hit=40 rate=1.0000
+E23_31    2  6  15  15    6  18     0   15   3      0    18          0  rel=0 (no hit-all combination)
+E23_31    2 14  15  15    8  24     0   15   9      0    24          0  rel=0 (no hit-all combination)
+E23_31    2 24  15  15   15  45    15   15  15     15    30          0  rel=15 nondeg=224/225 hit=224 rate=1.0000
+E23_31    2 46  15  15   15  45    60   15  15     15    30          0  rel=15 nondeg=224/225 hit=224 rate=1.0000
+E23_31    2 17  15  15   10  30     1   15  14      1    29          0  rel=1 nondeg=15/15 hit=15 rate=1.0000
+E23_31    3  6  15  15    6  24     0   15   9      0    24          0  rel=0 (no hit-all combination)
+E23_31    3 14  15  15    8  32     2   15  15      2    30          0  rel=2 nondeg=30/30 hit=30 rate=1.0000
+E23_31    3 24  15  15   15  60    30   15  15     30    30          0  rel=30 nondeg=448/450 hit=448 rate=1.0000
+E23_31    3 46  15  15   15  60    90   15  15     30    30          0  rel=30 nondeg=448/450 hit=448 rate=1.0000
+E23_31    3 11  15  15    8  32     2   15  15      2    30          0  rel=2 nondeg=30/30 hit=30 rate=1.0000
+E23_31    4  6  15  15    6  30     1   15  14      1    29          0  rel=1 nondeg=15/15 hit=15 rate=1.0000
+E23_31    4 14  15  15    8  40    10   15  15     10    30          0  rel=10 nondeg=150/150 hit=150 rate=1.0000
+E23_31    4 24  15  15   15  75    45   15  15     45    30          0  rel=45 nondeg=672/675 hit=672 rate=1.0000
+E23_31    4 46  15  15   15  75   120   15  15     45    30          0  rel=45 nondeg=672/675 hit=672 rate=1.0000
+E23_31    8  6  15  15    6  54    24   15  15     24    30          0  rel=24 nondeg=360/360 hit=360 rate=1.0000
+E23_31    8 14  15  15    8  72    42   15  15     42    30          0  rel=42 nondeg=630/630 hit=630 rate=1.0000
+E23_31    8 24  15  15   15 135   105   15  15    105    30          0  rel=105 nondeg=1569/1575 hit=1569 rate=1.0000
+E23_31    8 46  15  15   15 135   240   15  15    105    30          0  rel=105 nondeg=1569/1575 hit=1569 rate=1.0000
+E23_31    8  4  15  15    4  36     6   15  15      6    30          0  rel=6 nondeg=90/90 hit=90 rate=1.0000
+T101      2 46  53  53   37 111     5   53  53      5   106          0  rel=5 nondeg=265/265 hit=265 rate=1.0000
+T101      2 45  53  53   36 108     2   53  53      2   106          0  rel=2 nondeg=106/106 hit=106 rate=1.0000
+T101      3 24  53  53   15  60     0   53   7      0    60          0  rel=0 (no hit-all combination)
+T101      3 46  53  53   37 148    42   53  53     42   106          0  rel=42 nondeg=2226/2226 hit=2226 rate=1.0000
+T101      3 36  53  53   27 108     2   53  53      2   106          0  rel=2 nondeg=106/106 hit=106 rate=1.0000
+T101      4 24  53  53   15  75     0   53  22      0    75          0  rel=0 (no hit-all combination)
+T101      4 46  53  53   37 185    79   53  53     79   106          0  rel=79 nondeg=4187/4187 hit=4187 rate=1.0000
+T101      4 31  53  53   22 110     4   53  53      4   106          0  rel=4 nondeg=212/212 hit=212 rate=1.0000
+T101      8  6  53  53    6  54     0   53   1      0    54          0  rel=0 (no hit-all combination)
+T101      8 14  53  53    8  72     0   53  19      0    72          0  rel=0 (no hit-all combination)
+T101      8 24  53  53   15 135    29   53  53     29   106          0  rel=29 nondeg=1537/1537 hit=1537 rate=1.0000
+T101      8 46  53  53   37 333   227   53  53    227   106          0  rel=227 nondeg=12031/12031 hit=12031 rate=1.0000
+T101      8 20  53  53   12 108     2   53  53      2   106          0  rel=2 nondeg=106/106 hit=106 rate=1.0000
+T211      3 46 113 113   37 148     0  113  35      0   148          0  rel=0 (no hit-all combination)
+T211      4 46 113 113   37 185     0  113  72      0   185          0  rel=0 (no hit-all combination)
+T211      8 24 113 113   15 135     0  113  22      0   135          0  rel=0 (no hit-all combination)
+T211      8 46 113 113   37 333   107  113 113    107   226          0  rel=107 nondeg=12091/12091 hit=12091 rate=1.0000
+T211      8 35 113 113   26 234     8  113 113      8   226          0  rel=8 nondeg=904/904 hit=904 rate=1.0000
+
+Summary: rows with K_rest>0: 77; rows with hitdim>0: 67; hitdim>0 with D_tr<n-1: 0;
+  hitdim>0 with D_tr=n-1: 4 (E11_13 d=2 M=4, E17_11 d=4 M=2, E23_31 d=2 M=17, E23_31 d=4 M=6).
+
+EXACT HIT-ALL COMBINATIONS for T101/T211 restricted fits with hitdim>0
+alpha0 is the first null(H) basis vector; combination c = sum_i alpha0_i * C_i.
+Sparse exact form 'idx:coef' (omitted coordinates are 0; idx is 0-based canonical
+basis row).  Single-combination stats below verify nondeg/held and hit rate=1.0000.
+T101 d=2 M=46 D_tr=111 K_rest=58 hitdim=5 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{1:2,2:51} roots[min=1 mean=1.943 max=2] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:81,1:2,2:97,3:25,4:7,5:9,6:73,7:47,8:77,9:96,10:4,11:52,12:40,13:79,14:59,15:36,16:37,17:98,18:77,19:62,20:25,21:92,22:37,23:87,24:58,25:33,26:103,27:105,28:11,29:27,30:80,31:82,32:67,33:18,34:73,35:58,36:63,37:39,38:52,39:53,40:25,41:27,42:2,43:82,44:31,45:40,46:6,47:96,48:93,49:51,50:57,51:59,52:43,53:1}
+T101 d=2 M=45 D_tr=108 K_rest=55 hitdim=2 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{2:53} roots[min=2 mean=2.000 max=2] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:71,1:102,2:44,3:87,4:91,5:87,6:104,7:102,8:7,9:78,10:53,11:89,12:51,13:74,14:28,15:48,16:82,17:15,18:23,19:32,20:44,21:85,22:18,23:56,24:40,25:11,26:48,27:19,28:4,29:100,30:61,31:18,32:56,33:78,34:54,35:61,36:56,37:89,38:19,39:51,41:6,42:67,43:100,44:52,45:43,46:15,47:67,48:52,49:52,50:35,51:40,52:14,53:1}
+T101 d=3 M=46 D_tr=148 K_rest=95 hitdim=42 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{1:2,2:51} roots[min=1 mean=1.943 max=2] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:81,1:2,2:97,3:25,4:7,5:9,6:73,7:47,8:77,9:96,10:4,11:52,12:40,13:79,14:59,15:36,16:37,17:98,18:77,19:62,20:25,21:92,22:37,23:87,24:58,25:33,26:103,27:105,28:11,29:27,30:80,31:82,32:67,33:18,34:73,35:58,36:63,37:39,38:52,39:53,40:25,41:27,42:2,43:82,44:31,45:40,46:6,47:96,48:93,49:51,50:57,51:59,52:43,53:1}
+T101 d=3 M=36 D_tr=108 K_rest=55 hitdim=2 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{2:1,3:52} roots[min=1 mean=1.925 max=3] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:102,1:92,2:39,3:14,4:3,5:56,6:103,7:52,8:39,9:85,10:34,11:22,12:16,13:58,14:53,15:54,16:31,17:57,18:16,19:47,20:27,21:12,22:60,23:83,24:58,25:105,26:11,27:71,28:83,29:52,30:30,31:71,32:34,33:80,34:11,35:105,36:35,37:79,38:51,39:55,40:98,41:9,42:81,43:69,44:65,45:49,46:103,47:106,48:46,49:31,50:14,51:34,52:13,53:1}
+T101 d=4 M=46 D_tr=185 K_rest=132 hitdim=79 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{1:2,2:51} roots[min=1 mean=1.943 max=2] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:81,1:2,2:97,3:25,4:7,5:9,6:73,7:47,8:77,9:96,10:4,11:52,12:40,13:79,14:59,15:36,16:37,17:98,18:77,19:62,20:25,21:92,22:37,23:87,24:58,25:33,26:103,27:105,28:11,29:27,30:80,31:82,32:67,33:18,34:73,35:58,36:63,37:39,38:52,39:53,40:25,41:27,42:2,43:82,44:31,45:40,46:6,47:96,48:93,49:51,50:57,51:59,52:43,53:1}
+T101 d=4 M=31 D_tr=110 K_rest=57 hitdim=4 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{4:53} roots[min=1 mean=2.057 max=4] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:89,1:31,2:89,3:25,4:10,5:56,6:95,7:67,8:20,9:62,10:39,11:13,12:95,13:79,14:35,15:82,16:41,17:19,18:89,19:14,20:9,21:37,22:62,23:59,24:44,25:84,26:84,27:8,28:29,29:3,30:35,31:66,32:10,33:81,34:44,35:19,36:16,37:67,38:54,39:65,40:29,41:94,42:7,43:17,44:57,45:14,46:17,47:37,48:41,49:101,50:10,51:24,52:56,53:1}
+T101 d=8 M=24 D_tr=135 K_rest=82 hitdim=29 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{7:53} roots[min=1 mean=1.887 max=4] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:61,1:53,2:68,3:104,4:18,5:42,6:85,7:51,8:29,9:50,10:43,11:34,12:10,13:100,14:5,15:88,16:16,17:72,18:102,19:75,20:17,21:89,22:54,23:82,24:17,25:8,26:92,27:51,28:83,29:50,30:73,31:94,32:66,33:36,34:1,35:25,36:56,37:92,38:78,39:96,40:42,41:7,42:95,43:45,44:67,45:55,46:63,47:87,48:35,49:15,50:95,51:28,52:7,53:1}
+T101 d=8 M=46 D_tr=333 K_rest=280 hitdim=227 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{1:2,2:51} roots[min=1 mean=1.943 max=2] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:81,1:2,2:97,3:25,4:7,5:9,6:73,7:47,8:77,9:96,10:4,11:52,12:40,13:79,14:59,15:36,16:37,17:98,18:77,19:62,20:25,21:92,22:37,23:87,24:58,25:33,26:103,27:105,28:11,29:27,30:80,31:82,32:67,33:18,34:73,35:58,36:63,37:39,38:52,39:53,40:25,41:27,42:2,43:82,44:31,45:40,46:6,47:96,48:93,49:51,50:57,51:59,52:43,53:1}
+T101 d=8 M=20 D_tr=108 K_rest=55 hitdim=2 canonical_validrel=0 | single-combo rel=1 nondeg=53/53 degen=0 deg{7:1,8:52} roots[min=1 mean=1.774 max=4] hit=53/53 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:96,1:71,2:80,3:9,4:90,5:92,6:23,7:94,8:29,9:56,10:40,11:35,12:41,13:57,14:52,15:104,16:89,17:14,18:87,19:39,20:94,21:77,22:54,23:96,24:91,25:33,26:19,27:9,28:27,29:60,30:29,31:90,32:81,33:47,34:85,35:106,36:101,37:84,38:52,39:58,40:28,41:49,42:66,43:61,44:88,45:64,46:44,47:56,48:24,49:70,50:94,51:89,52:21,53:1}
+T211 d=8 M=46 D_tr=333 K_rest=220 hitdim=107 canonical_validrel=0 | single-combo rel=1 nondeg=113/113 degen=0 deg{6:113} roots[min=1 mean=1.956 max=4] hit=113/113 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:132,1:64,2:57,3:91,4:89,5:52,6:123,7:222,8:192,9:121,10:127,11:57,12:164,13:104,14:11,15:74,16:117,17:13,18:99,19:134,20:116,21:216,22:53,23:81,24:93,25:210,26:52,27:217,28:215,29:221,30:82,31:15,32:179,33:143,34:17,35:177,36:59,38:8,39:212,40:51,41:131,42:187,43:75,44:2,45:214,46:56,47:224,48:190,49:165,50:187,51:158,52:205,53:102,54:18,55:53,56:23,57:94,58:172,59:15,60:115,61:184,62:63,63:196,64:107,65:26,66:136,67:13,68:115,69:211,70:202,71:80,72:220,73:46,74:16,75:40,76:36,77:198,78:117,79:154,80:48,81:183,82:35,83:224,84:32,85:34,86:181,87:205,88:124,89:129,90:72,91:189,92:92,93:136,94:204,95:192,96:160,97:29,98:208,99:142,100:147,101:86,102:80,103:1,104:152,105:75,106:150,107:154,108:38,109:36,110:168,111:6,112:52,113:1}
+T211 d=8 M=35 D_tr=234 K_rest=121 hitdim=8 canonical_validrel=0 | single-combo rel=1 nondeg=113/113 degen=0 deg{8:113} roots[min=1 mean=2.000 max=5] hit=113/113 rate=1.0000 maxrel=1.000 validrel=1
+  alpha0 = {0:132,1:115,2:175,3:15,4:53,5:209,6:209,7:106,8:23,9:104,10:88,11:131,12:119,13:93,14:131,15:220,17:96,18:125,19:174,20:87,21:188,22:36,23:202,24:205,25:159,26:63,27:217,28:46,29:87,30:168,31:82,32:134,33:152,34:9,35:57,36:218,37:133,38:198,39:30,40:158,41:191,42:223,43:30,44:18,45:184,46:164,47:31,48:87,49:179,50:33,51:123,52:195,53:65,54:93,55:178,56:212,57:55,58:205,59:145,60:85,61:165,62:151,63:219,64:128,65:206,66:141,67:101,68:8,69:120,70:108,71:27,72:196,73:94,74:220,75:119,76:89,77:71,78:36,79:165,80:162,81:204,82:91,83:147,84:157,85:169,86:128,87:58,88:37,89:70,90:10,91:223,92:203,93:70,94:192,95:101,96:164,97:152,98:123,99:82,100:94,101:28,102:158,103:64,104:60,105:50,106:88,107:89,108:16,109:114,110:93,111:79,112:48,113:1}
+
+======================================================================================================================
+PART E. CONTROLS AT M* (smallest tested prefix with informative full-label relation, else M=46)
+======================================================================================================================
+Controls per (fixture,d):
+  P1 label-permuted restricted: training labels replaced by a fixed derangement pi of 1..n-1;
+     held-out validation still tests true scalar k.
+  P2 altered-RHS restricted: training labels replaced by independent random labels in 1..n-1;
+     held-out validation tests true k.
+  P3 random feature dictionary restricted: same nominal M*, all phi_l(P_i) iid uniform F_n
+     (row O zero), fit on same S samples, validate on true held-out targets.
+  P4 generator change G'=[2]G: fresh feature table/features relative to G'; same S protocol;
+     fresh restricted fit and validation on G' held-out targets. For point-only prefixes
+     (F1..F3) covariance c'_{j,l}=2^j c_{j,l} of a full-label relation is checked exactly.
+  P5 label-permuted FULL diagnostic at M*: all n permuted-label rows, probed at true k.
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E11_13 (n=13)
+  d=2 M*=6 D=18 S=6 held=6 full_K_info=6 full_hit_rate=1.0000 | restricted_orig K=12 rel=12 nondeg=72/72 degen=0 deg{1:36,2:36} roots[min=0 mean=1.097 max=2] hit=15/72 rate=0.2083 maxrel=1.000 validrel=1
+    P1 permuted-label restricted: K= 12 | rel=12 nondeg=72/72 degen=0 deg{1:36,2:36} roots[min=0 mean=1.083 max=2] hit=5/72 rate=0.0694 maxrel=0.167 validrel=0
+    P2 altered-label  restricted: K= 12 | rel=12 nondeg=72/72 degen=0 deg{1:36,2:36} roots[min=0 mean=0.931 max=2] hit=8/72 rate=0.1111 maxrel=0.333 validrel=0
+    P3 random-feature restricted: K= 12 | rel=12 nondeg=72/72 degen=0 deg{0:2,1:35,2:35} roots[min=0 mean=0.861 max=2] hit=5/72 rate=0.0694 maxrel=0.167 validrel=0
+    P4 generator-change restricted: K= 12 | rel=12 nondeg=72/72 degen=0 deg{1:36,2:36} roots[min=0 mean=1.097 max=2] hit=12/72 rate=0.1667 maxrel=1.000 validrel=1 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K=  6 | rel=6 nondeg=72/72 degen=0 deg{2:72} roots[min=1 mean=1.958 max=2] hit=10/72 rate=0.1389 maxrel=0.167 validrel=0
+  d=3 M*=6 D=24 S=6 held=6 full_K_info=12 full_hit_rate=1.0000 | restricted_orig K=18 rel=18 nondeg=108/108 degen=0 deg{1:36,2:36,3:36} roots[min=0 mean=1.065 max=3] hit=19/108 rate=0.1759 maxrel=1.000 validrel=1
+    P1 permuted-label restricted: K= 18 | rel=18 nondeg=108/108 degen=0 deg{1:36,2:36,3:36} roots[min=0 mean=1.204 max=3] hit=8/108 rate=0.0741 maxrel=0.167 validrel=0
+    P2 altered-label  restricted: K= 18 | rel=18 nondeg=108/108 degen=0 deg{1:36,2:36,3:36} roots[min=0 mean=1.037 max=3] hit=11/108 rate=0.1019 maxrel=0.333 validrel=0
+    P3 random-feature restricted: K= 18 | rel=18 nondeg=108/108 degen=0 deg{0:3,1:35,2:35,3:35} roots[min=0 mean=0.806 max=3] hit=6/108 rate=0.0556 maxrel=0.167 validrel=0
+    P4 generator-change restricted: K= 18 | rel=18 nondeg=108/108 degen=0 deg{1:36,2:36,3:36} roots[min=0 mean=0.963 max=3] hit=14/108 rate=0.1296 maxrel=1.000 validrel=1 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 12 | rel=12 nondeg=144/144 degen=0 deg{2:72,3:72} roots[min=1 mean=1.917 max=3] hit=15/144 rate=0.1042 maxrel=0.167 validrel=0
+  d=4 M*=6 D=30 S=6 held=6 full_K_info=18 full_hit_rate=1.0000 | restricted_orig K=24 rel=24 nondeg=144/144 degen=0 deg{1:36,2:36,3:36,4:36} roots[min=0 mean=1.146 max=4] hit=23/144 rate=0.1597 maxrel=1.000 validrel=1
+    P1 permuted-label restricted: K= 24 | rel=24 nondeg=144/144 degen=0 deg{1:36,2:36,3:36,4:36} roots[min=0 mean=1.035 max=4] hit=9/144 rate=0.0625 maxrel=0.167 validrel=0
+    P2 altered-label  restricted: K= 24 | rel=24 nondeg=144/144 degen=0 deg{1:36,2:36,3:36,4:36} roots[min=0 mean=1.056 max=4] hit=16/144 rate=0.1111 maxrel=0.333 validrel=0
+    P3 random-feature restricted: K= 24 | rel=24 nondeg=144/144 degen=0 deg{0:4,1:35,2:35,3:35,4:35} roots[min=0 mean=0.868 max=4] hit=8/144 rate=0.0556 maxrel=0.167 validrel=0
+    P4 generator-change restricted: K= 24 | rel=24 nondeg=144/144 degen=0 deg{1:36,2:36,3:36,4:36} roots[min=0 mean=0.854 max=4] hit=15/144 rate=0.1042 maxrel=1.000 validrel=1 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 18 | rel=18 nondeg=216/216 degen=0 deg{2:72,3:72,4:72} roots[min=1 mean=1.912 max=4] hit=21/216 rate=0.0972 maxrel=0.167 validrel=0
+  d=8 M*=6 D=54 S=6 held=6 full_K_info=42 full_hit_rate=1.0000 | restricted_orig K=48 rel=48 nondeg=288/288 degen=0 deg{1:36,2:36,3:36,4:36,5:36,6:36,7:36,8:36} roots[min=0 mean=0.997 max=6] hit=34/288 rate=0.1181 maxrel=1.000 validrel=1
+    P1 permuted-label restricted: K= 48 | rel=48 nondeg=288/288 degen=0 deg{1:36,2:36,3:36,4:36,5:36,6:36,7:36,8:36} roots[min=0 mean=1.007 max=6] hit=18/288 rate=0.0625 maxrel=0.167 validrel=0
+    P2 altered-label  restricted: K= 48 | rel=48 nondeg=288/288 degen=0 deg{1:36,2:36,3:36,4:36,5:36,6:36,7:36,8:36} roots[min=0 mean=1.007 max=6] hit=25/288 rate=0.0868 maxrel=0.333 validrel=0
+    P3 random-feature restricted: K= 48 | rel=48 nondeg=288/288 degen=0 deg{0:8,1:35,2:35,3:35,4:35,5:35,6:35,7:35,8:35} roots[min=0 mean=0.958 max=6] hit=18/288 rate=0.0625 maxrel=0.333 validrel=0
+    P4 generator-change restricted: K= 48 | rel=48 nondeg=288/288 degen=0 deg{1:36,2:36,3:36,4:36,5:36,6:36,7:36,8:36} roots[min=0 mean=1.094 max=6] hit=30/288 rate=0.1042 maxrel=1.000 validrel=1 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 42 | rel=42 nondeg=504/504 degen=0 deg{2:72,3:72,4:72,5:72,6:72,7:72,8:72} roots[min=1 mean=1.895 max=7] hit=40/504 rate=0.0794 maxrel=0.167 validrel=0
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E17_11 (n=11)
+  d=2 M*=6 D=18 S=5 held=5 full_K_info=8 full_hit_rate=1.0000 | restricted_orig K=10 rel=10 nondeg=48/50 degen=2 deg{0:6,1:21,2:21} roots[min=0 mean=0.979 max=2] hit=9/48 rate=0.1875 maxrel=0.600 validrel=0
+    P1 permuted-label restricted: K= 10 | rel=10 nondeg=50/50 degen=0 deg{0:8,1:21,2:21} roots[min=0 mean=0.960 max=2] hit=4/50 rate=0.0800 maxrel=0.200 validrel=0
+    P2 altered-label  restricted: K= 10 | rel=10 nondeg=50/50 degen=0 deg{0:8,1:21,2:21} roots[min=0 mean=0.880 max=2] hit=5/50 rate=0.1000 maxrel=0.200 validrel=0
+    P3 random-feature restricted: K= 10 | rel=10 nondeg=48/50 degen=2 deg{0:2,1:23,2:23} roots[min=0 mean=0.854 max=2] hit=5/48 rate=0.1042 maxrel=0.400 validrel=0
+    P4 generator-change restricted: K= 10 | rel=10 nondeg=50/50 degen=0 deg{0:4,1:23,2:23} roots[min=0 mean=0.760 max=2] hit=0/50 rate=0.0000 maxrel=0.000 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K=  8 | rel=8 nondeg=76/80 degen=4 deg{1:25,2:51} roots[min=1 mean=1.632 max=2] hit=4/76 rate=0.0526 maxrel=0.200 validrel=0
+  d=3 M*=6 D=24 S=5 held=5 full_K_info=14 full_hit_rate=1.0000 | restricted_orig K=15 rel=15 nondeg=73/75 degen=2 deg{0:10,1:21,2:21,3:21} roots[min=0 mean=0.932 max=2] hit=11/73 rate=0.1507 maxrel=0.600 validrel=0
+    P1 permuted-label restricted: K= 15 | rel=15 nondeg=75/75 degen=0 deg{0:12,1:21,2:21,3:21} roots[min=0 mean=0.920 max=2] hit=6/75 rate=0.0800 maxrel=0.200 validrel=0
+    P2 altered-label  restricted: K= 15 | rel=15 nondeg=74/75 degen=1 deg{0:11,1:21,2:21,3:21} roots[min=0 mean=0.878 max=2] hit=6/74 rate=0.0811 maxrel=0.250 validrel=0
+    P3 random-feature restricted: K= 15 | rel=15 nondeg=73/75 degen=2 deg{0:4,1:23,2:23,3:23} roots[min=0 mean=0.877 max=2] hit=6/73 rate=0.0822 maxrel=0.400 validrel=0
+    P4 generator-change restricted: K= 15 | rel=15 nondeg=75/75 degen=0 deg{0:6,1:23,2:23,3:23} roots[min=0 mean=0.813 max=2] hit=1/75 rate=0.0133 maxrel=0.200 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 14 | rel=14 nondeg=136/140 degen=4 deg{1:34,2:51,3:51} roots[min=1 mean=1.743 max=3] hit=7/136 rate=0.0515 maxrel=0.200 validrel=0
+  d=4 M*=6 D=30 S=5 held=5 full_K_info=20 full_hit_rate=1.0000 | restricted_orig K=20 rel=20 nondeg=96/100 degen=4 deg{0:12,1:21,2:21,3:21,4:21} roots[min=0 mean=0.979 max=2] hit=20/96 rate=0.2083 maxrel=0.600 validrel=0
+    P1 permuted-label restricted: K= 20 | rel=20 nondeg=100/100 degen=0 deg{0:16,1:21,2:21,3:21,4:21} roots[min=0 mean=0.970 max=2] hit=11/100 rate=0.1100 maxrel=0.400 validrel=0
+    P2 altered-label  restricted: K= 20 | rel=20 nondeg=99/100 degen=1 deg{0:15,1:21,2:21,3:21,4:21} roots[min=0 mean=0.909 max=2] hit=9/99 rate=0.0909 maxrel=0.400 validrel=0
+    P3 random-feature restricted: K= 20 | rel=20 nondeg=98/100 degen=2 deg{0:6,1:23,2:23,3:23,4:23} roots[min=0 mean=0.827 max=2] hit=8/98 rate=0.0816 maxrel=0.400 validrel=0
+    P4 generator-change restricted: K= 20 | rel=20 nondeg=100/100 degen=0 deg{0:8,1:23,2:23,3:23,4:23} roots[min=0 mean=0.830 max=2] hit=5/100 rate=0.0500 maxrel=0.400 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 20 | rel=20 nondeg=195/200 degen=5 deg{1:42,2:51,3:51,4:51} roots[min=1 mean=1.836 max=3] hit=10/195 rate=0.0513 maxrel=0.200 validrel=0
+  d=8 M*=6 D=54 S=5 held=5 full_K_info=44 full_hit_rate=1.0000 | restricted_orig K=40 rel=40 nondeg=192/200 degen=8 deg{0:24,1:21,2:21,3:21,4:21,5:21,6:21,7:21,8:21} roots[min=0 mean=1.068 max=5] hit=40/192 rate=0.2083 maxrel=0.600 validrel=0
+    P1 permuted-label restricted: K= 40 | rel=40 nondeg=197/200 degen=3 deg{0:29,1:21,2:21,3:21,4:21,5:21,6:21,7:21,8:21} roots[min=0 mean=1.178 max=5] hit=21/197 rate=0.1066 maxrel=0.600 validrel=0
+    P2 altered-label  restricted: K= 40 | rel=40 nondeg=194/200 degen=6 deg{0:26,1:21,2:21,3:21,4:21,5:21,6:21,7:21,8:21} roots[min=0 mean=1.124 max=5] hit=17/194 rate=0.0876 maxrel=0.500 validrel=0
+    P3 random-feature restricted: K= 40 | rel=40 nondeg=198/200 degen=2 deg{0:14,1:23,2:23,3:23,4:23,5:23,6:23,7:23,8:23} roots[min=0 mean=0.879 max=5] hit=15/198 rate=0.0758 maxrel=0.400 validrel=0
+    P4 generator-change restricted: K= 40 | rel=40 nondeg=200/200 degen=0 deg{0:16,1:23,2:23,3:23,4:23,5:23,6:23,7:23,8:23} roots[min=0 mean=0.840 max=5] hit=11/200 rate=0.0550 maxrel=0.400 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 44 | rel=44 nondeg=431/440 degen=9 deg{1:74,2:51,3:51,4:51,5:51,6:51,7:51,8:51} roots[min=1 mean=1.863 max=6] hit=34/431 rate=0.0789 maxrel=0.222 validrel=0
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E23_31 (n=31)
+  d=2 M*=24 D=72 S=15 held=15 full_K_info=15 full_hit_rate=1.0000 | restricted_orig K=30 rel=30 nondeg=446/450 degen=4 deg{0:56,1:195,2:195} roots[min=0 mean=0.879 max=2] hit=10/446 rate=0.0224 maxrel=0.133 validrel=0
+    P1 permuted-label restricted: K= 30 | rel=30 nondeg=449/450 degen=1 deg{0:59,1:195,2:195} roots[min=0 mean=0.853 max=2] hit=13/449 rate=0.0290 maxrel=0.200 validrel=0
+    P2 altered-label  restricted: K= 30 | rel=30 nondeg=446/450 degen=4 deg{0:56,1:195,2:195} roots[min=0 mean=0.868 max=2] hit=10/446 rate=0.0224 maxrel=0.200 validrel=0
+    P3 random-feature restricted: K= 30 | rel=30 nondeg=450/450 degen=0 deg{0:8,1:221,2:221} roots[min=0 mean=1.013 max=2] hit=14/450 rate=0.0311 maxrel=0.200 validrel=0
+    P4 generator-change restricted: K= 30 | rel=30 nondeg=449/450 degen=1 deg{0:63,1:193,2:193} roots[min=0 mean=0.844 max=2] hit=14/449 rate=0.0312 maxrel=0.200 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 15 | rel=15 nondeg=450/450 degen=0 deg{1:63,2:387} roots[min=1 mean=1.833 max=2] hit=14/450 rate=0.0311 maxrel=0.067 validrel=0
+  d=3 M*=14 D=56 S=15 held=15 full_K_info=2 full_hit_rate=1.0000 | restricted_orig K=17 rel=17 nondeg=255/255 degen=0 deg{0:2,1:25,2:114,3:114} roots[min=0 mean=0.890 max=3] hit=9/255 rate=0.0353 maxrel=0.133 validrel=0
+    P1 permuted-label restricted: K= 17 | rel=17 nondeg=255/255 degen=0 deg{0:2,1:25,2:114,3:114} roots[min=0 mean=0.941 max=3] hit=7/255 rate=0.0275 maxrel=0.133 validrel=0
+    P2 altered-label  restricted: K= 17 | rel=17 nondeg=255/255 degen=0 deg{1:27,2:114,3:114} roots[min=0 mean=1.016 max=3] hit=7/255 rate=0.0275 maxrel=0.133 validrel=0
+    P3 random-feature restricted: K= 41 | rel=41 nondeg=615/615 degen=0 deg{0:5,1:198,2:206,3:206} roots[min=0 mean=0.950 max=3] hit=19/615 rate=0.0309 maxrel=0.200 validrel=0
+    P4 generator-change restricted: K= 17 | rel=17 nondeg=255/255 degen=0 deg{0:1,1:28,2:113,3:113} roots[min=0 mean=0.906 max=3] hit=8/255 rate=0.0314 maxrel=0.133 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K=  2 | rel=2 nondeg=60/60 degen=0 deg{3:60} roots[min=1 mean=1.850 max=3] hit=2/60 rate=0.0333 maxrel=0.067 validrel=0
+  d=4 M*=6 D=30 S=15 held=15 full_K_info=1 full_hit_rate=1.0000 | restricted_orig K=15 rel=15 nondeg=225/225 degen=0 deg{1:1,2:50,3:87,4:87} roots[min=0 mean=1.111 max=4] hit=9/225 rate=0.0400 maxrel=0.133 validrel=0
+    P1 permuted-label restricted: K= 15 | rel=15 nondeg=225/225 degen=0 deg{1:1,2:50,3:87,4:87} roots[min=0 mean=1.151 max=4] hit=12/225 rate=0.0533 maxrel=0.200 validrel=0
+    P2 altered-label  restricted: K= 15 | rel=15 nondeg=225/225 degen=0 deg{1:1,2:50,3:87,4:87} roots[min=0 mean=0.831 max=3] hit=7/225 rate=0.0311 maxrel=0.133 validrel=0
+    P3 random-feature restricted: K= 15 | rel=15 nondeg=225/225 degen=0 deg{2:45,3:90,4:90} roots[min=0 mean=0.973 max=4] hit=6/225 rate=0.0267 maxrel=0.133 validrel=0
+    P4 generator-change restricted: K= 15 | rel=15 nondeg=225/225 degen=0 deg{1:2,2:49,3:87,4:87} roots[min=0 mean=1.004 max=4] hit=10/225 rate=0.0444 maxrel=0.133 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K=  0 | K=0 (no relation)
+  d=8 M*=6 D=54 S=15 held=15 full_K_info=24 full_hit_rate=1.0000 | restricted_orig K=39 rel=39 nondeg=585/585 degen=0 deg{1:4,2:59,3:87,4:87,5:87,6:87,7:87,8:87} roots[min=0 mean=1.060 max=5] hit=21/585 rate=0.0359 maxrel=0.133 validrel=0
+    P1 permuted-label restricted: K= 39 | rel=39 nondeg=585/585 degen=0 deg{1:1,2:62,3:87,4:87,5:87,6:87,7:87,8:87} roots[min=0 mean=1.003 max=4] hit=20/585 rate=0.0342 maxrel=0.200 validrel=0
+    P2 altered-label  restricted: K= 39 | rel=39 nondeg=585/585 degen=0 deg{1:1,2:62,3:87,4:87,5:87,6:87,7:87,8:87} roots[min=0 mean=0.947 max=4] hit=17/585 rate=0.0291 maxrel=0.200 validrel=0
+    P3 random-feature restricted: K= 39 | rel=39 nondeg=585/585 degen=0 deg{2:45,3:90,4:90,5:90,6:90,7:90,8:90} roots[min=0 mean=0.990 max=6] hit=17/585 rate=0.0291 maxrel=0.133 validrel=0
+    P4 generator-change restricted: K= 39 | rel=39 nondeg=585/585 degen=0 deg{1:2,2:61,3:87,4:87,5:87,6:87,7:87,8:87} roots[min=0 mean=1.005 max=4] hit=22/585 rate=0.0376 maxrel=0.133 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 24 | rel=24 nondeg=720/720 degen=0 deg{3:1,4:23,5:174,6:174,7:174,8:174} roots[min=1 mean=1.940 max=5] hit=16/720 rate=0.0222 maxrel=0.067 validrel=0
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE T101 (n=107)
+  d=2 M*=46 D=138 S=53 held=53 full_K_info=5 full_hit_rate=1.0000 | restricted_orig K=58 rel=58 nondeg=3074/3074 degen=0 deg{0:11,1:1161,2:1902} roots[min=0 mean=0.998 max=2] hit=37/3074 rate=0.0120 maxrel=0.057 validrel=0
+    P1 permuted-label restricted: K= 58 | rel=58 nondeg=3074/3074 degen=0 deg{0:7,1:1165,2:1902} roots[min=0 mean=0.979 max=2] hit=31/3074 rate=0.0101 maxrel=0.057 validrel=0
+    P2 altered-label  restricted: K= 58 | rel=58 nondeg=3074/3074 degen=0 deg{0:18,1:1154,2:1902} roots[min=0 mean=1.004 max=2] hit=20/3074 rate=0.0065 maxrel=0.038 validrel=0
+    P3 random-feature restricted: K= 85 | rel=85 nondeg=4505/4505 degen=0 deg{0:23,1:2069,2:2413} roots[min=0 mean=0.990 max=2] hit=41/4505 rate=0.0091 maxrel=0.057 validrel=0
+    P4 generator-change restricted: K= 58 | rel=58 nondeg=3074/3074 degen=0 deg{0:9,1:1180,2:1885} roots[min=0 mean=1.015 max=2] hit=28/3074 rate=0.0091 maxrel=0.075 validrel=0 | covariance_full_relation_under_G'=2G: n/a (F4 depends on G or full_K=0)
+    P5 permuted-label FULL:      K=  5 | rel=5 nondeg=65/65 degen=0 deg{1:1,2:64} roots[min=1 mean=1.985 max=2] hit=1/65 rate=0.0154 maxrel=0.077 validrel=0
+  d=3 M*=46 D=184 S=53 held=53 full_K_info=42 full_hit_rate=1.0000 | restricted_orig K=95 rel=95 nondeg=5035/5035 degen=0 deg{0:12,1:1219,2:1902,3:1902} roots[min=0 mean=1.006 max=3] hit=59/5035 rate=0.0117 maxrel=0.057 validrel=0
+    P1 permuted-label restricted: K= 95 | rel=95 nondeg=5035/5035 degen=0 deg{0:7,1:1224,2:1902,3:1902} roots[min=0 mean=0.997 max=3] hit=52/5035 rate=0.0103 maxrel=0.057 validrel=0
+    P2 altered-label  restricted: K= 95 | rel=95 nondeg=5035/5035 degen=0 deg{0:19,1:1212,2:1902,3:1902} roots[min=0 mean=1.013 max=3] hit=38/5035 rate=0.0075 maxrel=0.038 validrel=0
+    P3 random-feature restricted: K=131 | rel=131 nondeg=6943/6943 degen=0 deg{0:23,1:2094,2:2413,3:2413} roots[min=0 mean=0.985 max=3] hit=62/6943 rate=0.0089 maxrel=0.057 validrel=0
+    P4 generator-change restricted: K= 95 | rel=95 nondeg=5035/5035 degen=0 deg{0:9,1:1256,2:1885,3:1885} roots[min=0 mean=1.014 max=3] hit=49/5035 rate=0.0097 maxrel=0.075 validrel=0 | covariance_full_relation_under_G'=2G: n/a (F4 depends on G or full_K=0)
+    P5 permuted-label FULL:      K= 42 | rel=42 nondeg=546/546 degen=0 deg{1:2,2:112,3:432} roots[min=1 mean=1.989 max=3] hit=6/546 rate=0.0110 maxrel=0.154 validrel=0
+  d=4 M*=46 D=230 S=53 held=53 full_K_info=79 full_hit_rate=1.0000 | restricted_orig K=132 rel=132 nondeg=6996/6996 degen=0 deg{0:13,1:1277,2:1902,3:1902,4:1902} roots[min=0 mean=1.009 max=4] hit=79/6996 rate=0.0113 maxrel=0.075 validrel=0
+    P1 permuted-label restricted: K=132 | rel=132 nondeg=6996/6996 degen=0 deg{0:7,1:1283,2:1902,3:1902,4:1902} roots[min=0 mean=1.004 max=4] hit=72/6996 rate=0.0103 maxrel=0.057 validrel=0
+    P2 altered-label  restricted: K=132 | rel=132 nondeg=6996/6996 degen=0 deg{0:22,1:1268,2:1902,3:1902,4:1902} roots[min=0 mean=1.016 max=4] hit=55/6996 rate=0.0079 maxrel=0.057 validrel=0
+    P3 random-feature restricted: K=177 | rel=177 nondeg=9381/9381 degen=0 deg{0:23,1:2119,2:2413,3:2413,4:2413} roots[min=0 mean=0.988 max=4] hit=84/9381 rate=0.0090 maxrel=0.057 validrel=0
+    P4 generator-change restricted: K=132 | rel=132 nondeg=6996/6996 degen=0 deg{0:10,1:1331,2:1885,3:1885,4:1885} roots[min=0 mean=1.006 max=4] hit=62/6996 rate=0.0089 maxrel=0.075 validrel=0 | covariance_full_relation_under_G'=2G: n/a (F4 depends on G or full_K=0)
+    P5 permuted-label FULL:      K= 79 | rel=79 nondeg=1027/1027 degen=0 deg{1:3,2:160,3:432,4:432} roots[min=1 mean=1.995 max=4] hit=11/1027 rate=0.0107 maxrel=0.154 validrel=0
+  d=8 M*=24 D=216 S=53 held=53 full_K_info=29 full_hit_rate=1.0000 | restricted_orig K=82 rel=82 nondeg=4346/4346 degen=0 deg{2:5,3:541,4:760,5:760,6:760,7:760,8:760} roots[min=0 mean=1.001 max=6] hit=47/4346 rate=0.0108 maxrel=0.038 validrel=0
+    P1 permuted-label restricted: K= 82 | rel=82 nondeg=4346/4346 degen=0 deg{3:546,4:760,5:760,6:760,7:760,8:760} roots[min=0 mean=0.989 max=6] hit=39/4346 rate=0.0090 maxrel=0.057 validrel=0
+    P2 altered-label  restricted: K= 82 | rel=82 nondeg=4346/4346 degen=0 deg{2:5,3:541,4:760,5:760,6:760,7:760,8:760} roots[min=0 mean=1.028 max=6] hit=36/4346 rate=0.0083 maxrel=0.057 validrel=0
+    P3 random-feature restricted: K=163 | rel=163 nondeg=8639/8639 degen=0 deg{1:17,2:1062,3:1260,4:1260,5:1260,6:1260,7:1260,8:1260} roots[min=0 mean=1.010 max=6] hit=84/8639 rate=0.0097 maxrel=0.075 validrel=0
+    P4 generator-change restricted: K= 82 | rel=82 nondeg=4346/4346 degen=0 deg{2:6,3:575,4:753,5:753,6:753,7:753,8:753} roots[min=0 mean=1.025 max=7] hit=41/4346 rate=0.0094 maxrel=0.057 validrel=0 | covariance_full_relation_under_G'=2G: OK
+    P5 permuted-label FULL:      K= 29 | rel=29 nondeg=377/377 degen=0 deg{6:1,7:206,8:170} roots[min=1 mean=2.141 max=7] hit=2/377 rate=0.0053 maxrel=0.077 validrel=0
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE T211 (n=227)
+  d=2 M*=46 D=138 S=113 held=113 full_K_info=0 full_hit_rate=NA | restricted_orig K=0 K=0 (no relation)
+    P1 permuted-label restricted: K=  0 | K=0 (no relation)
+    P2 altered-label  restricted: K=  0 | K=0 (no relation)
+    P3 random-feature restricted: K= 25 | rel=25 nondeg=2825/2825 degen=0 deg{1:13,2:2812} roots[min=0 mean=0.987 max=2] hit=21/2825 rate=0.0074 maxrel=0.018 validrel=0
+    P4 generator-change restricted: K=  0 | K=0 (no relation) | covariance_full_relation_under_G'=2G: n/a (F4 depends on G or full_K=0)
+    P5 permuted-label FULL:      K=  0 | K=0 (no relation)
+  d=3 M*=46 D=184 S=113 held=113 full_K_info=0 full_hit_rate=NA | restricted_orig K=35 rel=35 nondeg=3955/3955 degen=0 deg{2:19,3:3936} roots[min=0 mean=0.999 max=3] hit=18/3955 rate=0.0046 maxrel=0.027 validrel=0
+    P1 permuted-label restricted: K= 35 | rel=35 nondeg=3955/3955 degen=0 deg{2:18,3:3937} roots[min=0 mean=0.986 max=3] hit=24/3955 rate=0.0061 maxrel=0.035 validrel=0
+    P2 altered-label  restricted: K= 35 | rel=35 nondeg=3955/3955 degen=0 deg{2:13,3:3942} roots[min=0 mean=0.995 max=3] hit=26/3955 rate=0.0066 maxrel=0.035 validrel=0
+    P3 random-feature restricted: K= 71 | rel=71 nondeg=8023/8023 degen=0 deg{1:14,2:2826,3:5183} roots[min=0 mean=0.992 max=3] hit=40/8023 rate=0.0050 maxrel=0.018 validrel=0
+    P4 generator-change restricted: K= 35 | rel=35 nondeg=3955/3955 degen=0 deg{2:16,3:3939} roots[min=0 mean=1.041 max=3] hit=22/3955 rate=0.0056 maxrel=0.018 validrel=0 | covariance_full_relation_under_G'=2G: n/a (F4 depends on G or full_K=0)
+    P5 permuted-label FULL:      K=  0 | K=0 (no relation)
+  d=4 M*=46 D=230 S=113 held=113 full_K_info=0 full_hit_rate=NA | restricted_orig K=72 rel=72 nondeg=8136/8136 degen=0 deg{2:20,3:4041,4:4075} roots[min=0 mean=0.995 max=4] hit=41/8136 rate=0.0050 maxrel=0.027 validrel=0
+    P1 permuted-label restricted: K= 72 | rel=72 nondeg=8136/8136 degen=0 deg{2:19,3:4042,4:4075} roots[min=0 mean=0.988 max=4] hit=36/8136 rate=0.0044 maxrel=0.035 validrel=0
+    P2 altered-label  restricted: K= 72 | rel=72 nondeg=8136/8136 degen=0 deg{2:13,3:4048,4:4075} roots[min=0 mean=0.989 max=4] hit=47/8136 rate=0.0058 maxrel=0.035 validrel=0
+    P3 random-feature restricted: K=117 | rel=117 nondeg=13221/13221 degen=0 deg{1:14,2:2841,3:5183,4:5183} roots[min=0 mean=1.004 max=4] hit=65/13221 rate=0.0049 maxrel=0.018 validrel=0
+    P4 generator-change restricted: K= 72 | rel=72 nondeg=8136/8136 degen=0 deg{2:18,3:4032,4:4086} roots[min=0 mean=1.026 max=4] hit=44/8136 rate=0.0054 maxrel=0.027 validrel=0 | covariance_full_relation_under_G'=2G: n/a (F4 depends on G or full_K=0)
+    P5 permuted-label FULL:      K=  0 | K=0 (no relation)
+  d=8 M*=46 D=414 S=113 held=113 full_K_info=107 full_hit_rate=1.0000 | restricted_orig K=220 rel=220 nondeg=24860/24860 degen=0 deg{2:23,3:4462,4:4075,5:4075,6:4075,7:4075,8:4075} roots[min=0 mean=1.006 max=7] hit=126/24860 rate=0.0051 maxrel=0.027 validrel=0
+    P1 permuted-label restricted: K=220 | rel=220 nondeg=24860/24860 degen=0 deg{2:22,3:4463,4:4075,5:4075,6:4075,7:4075,8:4075} roots[min=0 mean=0.997 max=7] hit=106/24860 rate=0.0043 maxrel=0.035 validrel=0
+    P2 altered-label  restricted: K=220 | rel=220 nondeg=24860/24860 degen=0 deg{2:14,3:4471,4:4075,5:4075,6:4075,7:4075,8:4075} roots[min=0 mean=0.988 max=6] hit=125/24860 rate=0.0050 maxrel=0.035 validrel=0
+    P3 random-feature restricted: K=301 | rel=301 nondeg=34013/34013 degen=0 deg{1:15,2:2900,3:5183,4:5183,5:5183,6:5183,7:5183,8:5183} roots[min=0 mean=0.999 max=6] hit=151/34013 rate=0.0044 maxrel=0.027 validrel=0
+    P4 generator-change restricted: K=220 | rel=220 nondeg=24860/24860 degen=0 deg{2:20,3:4410,4:4086,5:4086,6:4086,7:4086,8:4086} roots[min=0 mean=1.009 max=7] hit=113/24860 rate=0.0045 maxrel=0.027 validrel=0 | covariance_full_relation_under_G'=2G: n/a (F4 depends on G or full_K=0)
+    P5 permuted-label FULL:      K=107 | rel=107 nondeg=1391/1391 degen=0 deg{5:2,6:467,7:461,8:461} roots[min=1 mean=1.996 max=6] hit=2/1391 rate=0.0014 maxrel=0.077 validrel=0
+
+======================================================================================================================
+PART F. PLANTED DEGREE-d CORRESPONDENCE POSITIVE CONTROL (SYNTHETIC DICTIONARY)
+======================================================================================================================
+Synthetic dictionary on the orbit: phi_0(P_i)=1 (i!=0), phi_1(P_i)=i^d mod n, row O zero.
+Planted F*(Z,X,Y)=Z^d - phi_1(P), coefficients only 1 and -1 (small integers).
+This dictionary is NOT a legitimate public point-only feature dictionary (it uses the
+scalar index to plant the ground truth); it only tests discovery + held-out validation.
+M=2, D=2(d+1); S=min((n-1)//2,D+4); fresh restricted fit; planted relation membership checked.
+Extra kernel dimensions on tiny fixtures are due to D>S (sample interpolation capacity),
+not to D approaching/exceeding n: e.g. E23_31 d=8 has D=18<n=31 but S=15<D -> K=3;
+E11_13 d=3 has D=8<n=13 but S=6<D -> K=2.  The planted relation still has 100% held-out
+hits.  Psi_alt below is constructed identically to Psi (both use row index i^d), so it is
+numerically identical to Psi: the 'duplicate Psi' fit is the same data/fit relabeled,
+NOT an independent G'=2G generator-change test (it only checks deterministic replay).
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E11_13 (n=13)
+  d=2 D= 6 S= 6 held=  6 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=6/6 degen=0 deg{2:6} roots[min=2 mean=2.000 max=2] hit=6/6 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=6/6 degen=0 deg{2:6} roots[min=2 mean=2.000 max=2] hit=6/6 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=6/6 degen=0 deg{2:6} roots[min=2 mean=2.000 max=2] hit=6/6 rate=1.0000 maxrel=1.000 validrel=1
+  d=3 D= 8 S= 6 held=  6 | fit K=  2 planted_in_kernel=True planted_in_fitspan=True | fit:rel=2 nondeg=12/12 degen=0 deg{3:12} roots[min=1 mean=2.667 max=3] hit=6/12 rate=0.5000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=6/6 degen=0 deg{3:6} roots[min=3 mean=3.000 max=3] hit=6/6 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  2 in_kernel=True in_fitspan=True | rel=2 nondeg=12/12 degen=0 deg{3:12} roots[min=1 mean=2.667 max=3] hit=6/12 rate=0.5000 maxrel=1.000 validrel=1
+  d=4 D=10 S= 6 held=  6 | fit K=  4 planted_in_kernel=True planted_in_fitspan=True | fit:rel=4 nondeg=24/24 degen=0 deg{3:12,4:12} roots[min=1 mean=2.750 max=4] hit=7/24 rate=0.2917 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=6/6 degen=0 deg{4:6} roots[min=4 mean=4.000 max=4] hit=6/6 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  4 in_kernel=True in_fitspan=True | rel=4 nondeg=24/24 degen=0 deg{3:12,4:12} roots[min=1 mean=2.750 max=4] hit=7/24 rate=0.2917 maxrel=1.000 validrel=1
+  d=8 D=18 S= 6 held=  6 | fit K= 12 planted_in_kernel=True planted_in_fitspan=True | fit:rel=12 nondeg=72/72 degen=0 deg{3:12,4:12,5:12,6:12,7:12,8:12} roots[min=1 mean=3.056 max=5] hit=28/72 rate=0.3889 maxrel=1.000 validrel=4
+      planted relation itself: rel=1 nondeg=6/6 degen=0 deg{8:6} roots[min=4 mean=4.000 max=4] hit=6/6 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K= 12 in_kernel=True in_fitspan=True | rel=12 nondeg=72/72 degen=0 deg{3:12,4:12,5:12,6:12,7:12,8:12} roots[min=1 mean=3.056 max=5] hit=28/72 rate=0.3889 maxrel=1.000 validrel=4
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E17_11 (n=11)
+  d=2 D= 6 S= 5 held=  5 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=5/5 degen=0 deg{2:5} roots[min=2 mean=2.000 max=2] hit=5/5 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=5/5 degen=0 deg{2:5} roots[min=2 mean=2.000 max=2] hit=5/5 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=5/5 degen=0 deg{2:5} roots[min=2 mean=2.000 max=2] hit=5/5 rate=1.0000 maxrel=1.000 validrel=1
+  d=3 D= 8 S= 5 held=  5 | fit K=  3 planted_in_kernel=True planted_in_fitspan=True | fit:rel=3 nondeg=15/15 degen=0 deg{1:1,2:4,3:10} roots[min=0 mean=0.467 max=1] hit=5/15 rate=0.3333 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=5/5 degen=0 deg{3:5} roots[min=1 mean=1.000 max=1] hit=5/5 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  3 in_kernel=True in_fitspan=True | rel=3 nondeg=15/15 degen=0 deg{1:1,2:4,3:10} roots[min=0 mean=0.467 max=1] hit=5/15 rate=0.3333 maxrel=1.000 validrel=1
+  d=4 D=10 S= 5 held=  5 | fit K=  5 planted_in_kernel=True planted_in_fitspan=True | fit:rel=5 nondeg=25/25 degen=0 deg{1:1,2:4,3:10,4:10} roots[min=0 mean=1.800 max=4] hit=5/25 rate=0.2000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=5/5 degen=0 deg{4:5} roots[min=2 mean=2.000 max=2] hit=5/5 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  5 in_kernel=True in_fitspan=True | rel=5 nondeg=25/25 degen=0 deg{1:1,2:4,3:10,4:10} roots[min=0 mean=1.800 max=4] hit=5/25 rate=0.2000 maxrel=1.000 validrel=1
+  d=8 D=18 S= 5 held=  5 | fit K= 13 planted_in_kernel=True planted_in_fitspan=True | fit:rel=13 nondeg=65/65 degen=0 deg{2:5,3:10,4:10,5:10,6:10,7:10,8:10} roots[min=0 mean=1.785 max=5] hit=24/65 rate=0.3692 maxrel=1.000 validrel=4
+      planted relation itself: rel=1 nondeg=5/5 degen=0 deg{8:5} roots[min=2 mean=2.000 max=2] hit=5/5 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K= 13 in_kernel=True in_fitspan=True | rel=13 nondeg=65/65 degen=0 deg{2:5,3:10,4:10,5:10,6:10,7:10,8:10} roots[min=0 mean=1.785 max=5] hit=24/65 rate=0.3692 maxrel=1.000 validrel=4
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE E23_31 (n=31)
+  d=2 D= 6 S=10 held= 20 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=20/20 degen=0 deg{2:20} roots[min=2 mean=2.000 max=2] hit=20/20 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=20/20 degen=0 deg{2:20} roots[min=2 mean=2.000 max=2] hit=20/20 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=20/20 degen=0 deg{2:20} roots[min=2 mean=2.000 max=2] hit=20/20 rate=1.0000 maxrel=1.000 validrel=1
+  d=3 D= 8 S=12 held= 18 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=18/18 degen=0 deg{3:18} roots[min=3 mean=3.000 max=3] hit=18/18 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=18/18 degen=0 deg{3:18} roots[min=3 mean=3.000 max=3] hit=18/18 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=18/18 degen=0 deg{3:18} roots[min=3 mean=3.000 max=3] hit=18/18 rate=1.0000 maxrel=1.000 validrel=1
+  d=4 D=10 S=14 held= 16 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=16/16 degen=0 deg{4:16} roots[min=2 mean=2.000 max=2] hit=16/16 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=16/16 degen=0 deg{4:16} roots[min=2 mean=2.000 max=2] hit=16/16 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=16/16 degen=0 deg{4:16} roots[min=2 mean=2.000 max=2] hit=16/16 rate=1.0000 maxrel=1.000 validrel=1
+  d=8 D=18 S=15 held= 15 | fit K=  3 planted_in_kernel=True planted_in_fitspan=True | fit:rel=3 nondeg=45/45 degen=0 deg{7:15,8:30} roots[min=0 mean=1.044 max=3] hit=16/45 rate=0.3556 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=15/15 degen=0 deg{8:15} roots[min=2 mean=2.000 max=2] hit=15/15 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  3 in_kernel=True in_fitspan=True | rel=3 nondeg=45/45 degen=0 deg{7:15,8:30} roots[min=0 mean=1.044 max=3] hit=16/45 rate=0.3556 maxrel=1.000 validrel=1
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE T101 (n=107)
+  d=2 D= 6 S=10 held= 96 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=96/96 degen=0 deg{2:96} roots[min=2 mean=2.000 max=2] hit=96/96 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=96/96 degen=0 deg{2:96} roots[min=2 mean=2.000 max=2] hit=96/96 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=96/96 degen=0 deg{2:96} roots[min=2 mean=2.000 max=2] hit=96/96 rate=1.0000 maxrel=1.000 validrel=1
+  d=3 D= 8 S=12 held= 94 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=94/94 degen=0 deg{3:94} roots[min=1 mean=1.000 max=1] hit=94/94 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=94/94 degen=0 deg{3:94} roots[min=1 mean=1.000 max=1] hit=94/94 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=94/94 degen=0 deg{3:94} roots[min=1 mean=1.000 max=1] hit=94/94 rate=1.0000 maxrel=1.000 validrel=1
+  d=4 D=10 S=14 held= 92 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=92/92 degen=0 deg{4:92} roots[min=2 mean=2.000 max=2] hit=92/92 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=92/92 degen=0 deg{4:92} roots[min=2 mean=2.000 max=2] hit=92/92 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=92/92 degen=0 deg{4:92} roots[min=2 mean=2.000 max=2] hit=92/92 rate=1.0000 maxrel=1.000 validrel=1
+  d=8 D=18 S=22 held= 84 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=84/84 degen=0 deg{8:84} roots[min=2 mean=2.000 max=2] hit=84/84 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=84/84 degen=0 deg{8:84} roots[min=2 mean=2.000 max=2] hit=84/84 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=84/84 degen=0 deg{8:84} roots[min=2 mean=2.000 max=2] hit=84/84 rate=1.0000 maxrel=1.000 validrel=1
+
+----------------------------------------------------------------------------------------------------------------------
+FIXTURE T211 (n=227)
+  d=2 D= 6 S=10 held=216 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=216/216 degen=0 deg{2:216} roots[min=2 mean=2.000 max=2] hit=216/216 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=216/216 degen=0 deg{2:216} roots[min=2 mean=2.000 max=2] hit=216/216 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=216/216 degen=0 deg{2:216} roots[min=2 mean=2.000 max=2] hit=216/216 rate=1.0000 maxrel=1.000 validrel=1
+  d=3 D= 8 S=12 held=214 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=214/214 degen=0 deg{3:214} roots[min=1 mean=1.000 max=1] hit=214/214 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=214/214 degen=0 deg{3:214} roots[min=1 mean=1.000 max=1] hit=214/214 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=214/214 degen=0 deg{3:214} roots[min=1 mean=1.000 max=1] hit=214/214 rate=1.0000 maxrel=1.000 validrel=1
+  d=4 D=10 S=14 held=212 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=212/212 degen=0 deg{4:212} roots[min=2 mean=2.000 max=2] hit=212/212 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=212/212 degen=0 deg{4:212} roots[min=2 mean=2.000 max=2] hit=212/212 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=212/212 degen=0 deg{4:212} roots[min=2 mean=2.000 max=2] hit=212/212 rate=1.0000 maxrel=1.000 validrel=1
+  d=8 D=18 S=22 held=204 | fit K=  1 planted_in_kernel=True planted_in_fitspan=True | fit:rel=1 nondeg=204/204 degen=0 deg{8:204} roots[min=2 mean=2.000 max=2] hit=204/204 rate=1.0000 maxrel=1.000 validrel=1
+      planted relation itself: rel=1 nondeg=204/204 degen=0 deg{8:204} roots[min=2 mean=2.000 max=2] hit=204/204 rate=1.0000 maxrel=1.000 validrel=1
+      duplicate same-Psi fit (Psi_alt==Psi: True; NOT independent G'=2G): K=  1 in_kernel=True in_fitspan=True | rel=1 nondeg=204/204 degen=0 deg{8:204} roots[min=2 mean=2.000 max=2] hit=204/204 rate=1.0000 maxrel=1.000 validrel=1
+
+======================================================================================================================
+PART G. COST ACCOUNTING, BUDGET AUDIT, AND STOPPING VERDICT
+======================================================================================================================
+Model: T = C_features + O(S D) + C_kernel + C_root(d,b) + O(d poly(b)), D=(d+1)M.
+Dense elimination C_kernel = O(min(S,D)^2 max(S,D)) <= O(D^3) when S~D.
+Production root extraction C_root(d,b): gcd with Z^n-Z then equal-degree factorization,
+poly(d,b) randomized; this toy evaluates the degree<=d polynomial at all z in F_n exactly
+(O(n d) per specialization, toy only, not a production root algorithm).
+C_features: evaluating M features at one public point costs O(M log n) field/group ops
+(2P,P+G scalar/group additions); over S samples + held target evaluations.
+No hidden full-label scan/oracle is used by the restricted discovery path: restricted fit
+sees only S scalar-multiples (i,[i]G); full-label rows are computed only in PART A/B
+diagnostic and in the separately labelled P5 control. Positive-control psi uses scalar
+labels by construction and is labelled synthetic, not a public feature dictionary.
+
+Budget audit per fixture (affordable dense region D <= n^(1/9)):
+name     n    n^(1/9)  min_D_tested  min_D<=n^(1/9)?  D_first(d)  max_Dfirst^9/n  any_public_D_in_budget?
+E11_13     13    1.3298             3  NO               2:12,3:16,4:15,8:18  1.526e+10  NO
+E17_11     11    1.3053             3  NO               2:12,3:12,4:10,8:18  1.803e+10  NO
+E23_31     31    1.4646             3  NO               2:51,3:44,4:30,8:36  7.530e+13  NO
+T101      107    1.6807             3  NO               2:135,3:144,4:155,8:180  1.854e+18  NO
+T211      227    1.8272             3  NO               2:None,3:None,4:None,8:315  1.345e+20  NO
+
+Note: even the smallest tested matrices (D=3 for d=2,M=1) exceed n^(1/9) for all
+n<=227 (n^(1/9)<=1.83), so no toy setting lies in the asymptotic affordable region.
+For each fixture, D_first exceeded the affine dense budget D<=n^(1/9) by a factor of
+at least 7.66 at these toy sizes.
+
+Exact nondeg held-out contains-k rates over nonzero-kernel fits:
+  PART C:   E11_13 0.1181-0.2083; E17_11 0.1507-0.2083; E23_31 0.0000-0.0444; T101 0.0000-0.0120; T211 0.0016-0.0051
+  PART C+D: E11_13 0.0000-0.2083; E17_11 0.0000-0.2083; E23_31 0.0000-0.0508; T101 0.0000-0.0120; T211 0.0016-0.0051
+(E11_13/E17_11 PART C rates are above 1/n because of tiny-n/capacity effects, not
+ sub-capacity precision validation; the large fixtures sit at chance ~1/n.)
+
+Stopping-rule verdict:
+  1. Legitimate feature dictionaries, canonical basis vectors: restricted fits at
+     overdetermined S=D+4 (when D+4<=(n-1)/2) have K_rest=0 for generic rows.
+     Nonzero restricted kernels occur only when D_tr=(d+1)*M_tr>S (necessary, not
+     sufficient; six PART C rows have nominal D>S yet K=0 because D_tr<=S, e.g.
+     T211 d=2 M=46 has nominal D=138>S=113 but M_tr=37, D_tr=111<=S, rank=111, K=0).
+     Canonical basis vectors' held-out sets have exact ranges printed above; E11_13
+     is the tiny-capacity alignment exception: its canonical basis has validrel=1 for
+     EVERY tested d=2,3,4,8 at EVERY prefix M=6,14,24,46 (PART D at each first
+     full-label M has validrel=0); P1/P2/P3 have validrel=0, and only original/P4
+     retain the aligned canonical direction.  Restricted degrees at large d are
+     spread over the allowed range, not mostly d or d-1 (only first full-label
+     relations concentrate near d).
+  2. Restricted-kernel subspace correction (PART C2): validrel=0 on canonical basis
+     vectors does NOT mean the restricted kernel lacks a robust relation.  Exact
+     nullspace solve H alpha=0 gives linear combinations with 100% held-out hits
+     (hitdim>0) exactly at capacity saturation D_tr>=n-1: four tiny equality rows
+     have rank_all=n-2, and all T101/T211 positive-hitdim rows have D_tr>n-1; for
+     D_tr<n-1 hitdim=0.  Audit counterexamples with canonical validrel=0:
+       T101 d=2 M=46: D_tr=111, K_rest=58, hitdim=5, canonical_validrel=0, hit-all basis rel=5 nondeg=265/265 hit=265/265 rate=1.0000
+       T101 d=4 M=46: D_tr=185, K_rest=132, hitdim=79, canonical_validrel=0, hit-all basis rel=79 nondeg=4187/4187 hit=4187/4187 rate=1.0000
+       T101 d=8 M=46: D_tr=333, K_rest=280, hitdim=227, canonical_validrel=0, hit-all basis rel=227 nondeg=12031/12031 hit=12031/12031 rate=1.0000
+       T101 d=8 M=24: D_tr=135, K_rest=82, hitdim=29, canonical_validrel=0, hit-all basis rel=29 nondeg=1537/1537 hit=1537/1537 rate=1.0000
+       T211 d=8 M=35: D_tr=234, K_rest=121, hitdim=8, canonical_validrel=0, hit-all basis rel=8 nondeg=904/904 hit=904/904 rate=1.0000
+       T211 d=8 M=46: D_tr=333, K_rest=220, hitdim=107, canonical_validrel=0, hit-all basis rel=107 nondeg=12091/12091 hit=12091/12091 rate=1.0000
+     (Additional T101/T211 rows with hitdim>0: T101 d2 M45 hitdim=2; T101 d3 M36=2,
+     M46=42; T101 d4 M31=4; T101 d8 M20=2; all verify 100% on PART C2.)  On T101/T211
+     large-M rows hitdim equals full-label K_info and the combinations are exactly
+     the full-orbit relations of the training-pivot feature subspace.  They exist
+     only in the sample-capacity saturation region D_tr~n >> D<=n^(1/9), so they are
+     NOT public affordable discovery; for D_tr<n-1 the kernel is genuinely interpolative
+     with no full-orbit relation.
+  3. Full-label nontrivial relations appear only at D_eff ~ n (interpolation capacity),
+     not at small feature dimensions/in budget; controls (permuted labels, altered labels,
+     random features) reproduce the same capacity threshold and canonical-basis chance
+     behaviour; generator change G'=2G gives matching kernels/chance validation (and
+     exact covariance for point-only prefixes), while the synthetic planted relation is
+     recovered from restricted samples and validates at 100% on held-out targets (extra
+     synthetic kernel dimensions occur when D>S, and the duplicate Psi_alt fit is not
+     an independent generator-change test).
+  4. Therefore the stopping rule triggers for the stated bounded study: any genuine
+     full-orbit relation (canonical basis vector or noncanonical combination) requires
+     discovery dimension D_eff ~ n (>> D<=n^(1/9), derived from O(D^3) dense fitting
+     against n^(1/3+o(1)) work), not because the restricted kernel has no robust
+     relation.  High-heldout-hit combinations exist only at capacity/overfit regions
+     and are not public affordable discovery; no O(n^(1/9))-budget public implicit list
+     recovery is present.  No O(n^(1/3))-time algorithm or ECDLP claim is made.
+
+RREF calls: 864; matrix sizes min/median/max (rows x cols): (1, 6) / (13, 24) / (227, 414)
+TOTAL_RUNTIME_SECONDS: 6.275
