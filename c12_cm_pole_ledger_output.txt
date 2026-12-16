@@ -1,0 +1,430 @@
+﻿==============================================================================
+C12-17: Joint CM gate ledger for C9 interpolation shifts/nodes
+         and C10 exact pole denominators (actual C12-14 terms)
+==============================================================================
+Standard library only; deterministic; runtime and peak memory at end.
+Evidence labels: PROVED (cited/checked algebra), TOY (exact finite
+fixture), CONTROL (must fail / must erase savings). No generic-curve,
+O(n^(1/3)), practical-ECDLP, or leading-constant claim is made.
+
+==============================================================================
+SECTION 1. ACTUAL CM GATE TERM STRUCTURE (old paired columns)
+==============================================================================
+
+Fixture j1728_p29: j1728, p=29, E:y^2=x^3+2x+0, beta=12
+  #E(F_p)=26, odd prime subgroup r=13; trace t=4
+  pi=2+(-5)phi, T=pi-1=1I+(-5)J, base Y=3
+  old paired columns (P,phiP,Q,phiQ)=[(22, 22), (7, 3), (20, 23), (9, 15)]
+  scalar slice v(x)=(x,0,-1,0), Q=2P, solution x=2; chain steps (type,d,place)=[('I', 1, 0), ('J', -1, 0), ('J', -1, 0), ('J', -1, 1)]
+  prefixes (u_h,w_h)=[(0, 0), (1, 0), (1, -1), (1, -2), (1, -5)]; Ward terms t=4
+  fixed M_J bases Wt=[1, 28, 1, 28]; Wpair={(0, 1): 15, (0, 2): 1, (0, 3): 13, (1, 2): 13, (1, 3): 28, (2, 3): 11}
+  p_0=W_e^2 identically-one slot removed from 3 term(s) (C10-E18c h=0-only removal)
+  Term h=0: I digit/place=(1,0), signed=1, sign=+1
+    ordinary W factors (affine index)^mult: (2+1x,0,-1,0)^1; (1+1x,-1x,-1,1)^2; (1+1x,-2x,-1,2)^2; (1+1x,-5x,-1,5)^2
+    scalar quotients C_{b,w}: []
+    M_J external entries (label, base, q(x)): 
+  Term h=1: J digit/place=(-1,0), signed=-1, sign=-1
+    ordinary W factors (affine index)^mult: (2+2x,-1x,-2,1)^1; (1+1x,-2x,-1,2)^2; (1+1x,-5x,-1,5)^2
+    scalar quotients C_{b,w}: []
+    M_J external entries (label, base, q(x)): MJ.Wt[0]:1:(0+1x+1x^2); MJ.Wt[1]:28:(0); MJ.Wt[2]:1:(1+1x); MJ.Wt[3]:28:(0); MJ.Wpair[0,1]:15:(0); MJ.Wpair[0,2]:1:(0-1x); MJ.Wpair[0,3]:13:(0); MJ.Wpair[1,2]:13:(0); MJ.Wpair[1,3]:28:(0); MJ.Wpair[2,3]:11:(0); MJ.beta:12:(0-1x-1x^2)
+  Term h=2: J digit/place=(-1,0), signed=-1, sign=-1
+    ordinary W factors (affine index)^mult: (2+2x,-3x,-2,3)^1; (1+1x,0,-1,0)^2; (1+1x,-5x,-1,5)^2
+    scalar quotients C_{b,w}: []
+    M_J external entries (label, base, q(x)): MJ.Wt[0]:1:(0+1x+1x^2); MJ.Wt[1]:28:(0); MJ.Wt[2]:1:(1+1x); MJ.Wt[3]:28:(0); MJ.Wpair[0,1]:15:(0); MJ.Wpair[0,2]:1:(0-1x); MJ.Wpair[0,3]:13:(0); MJ.Wpair[1,2]:13:(0); MJ.Wpair[1,3]:28:(0); MJ.Wpair[2,3]:11:(0); MJ.beta:12:(0-1x-1x^2)
+  Term h=3: J digit/place=(-1,1), signed=-3, sign=-1
+    ordinary W factors (affine index)^mult: (2+2x,-7x,-2,7)^1; (1+1x,0,-1,0)^2; (1+1x,-1x,-1,1)^2
+    scalar quotients C_{b,w}: [(3, '(1x,0,-1,0)')]
+    M_J external entries (label, base, q(x)): MJ.Wt[0]:1:(0+9x+9x^2); MJ.Wt[1]:28:(0); MJ.Wt[2]:1:(9+9x); MJ.Wt[3]:28:(0); MJ.Wpair[0,1]:15:(0); MJ.Wpair[0,2]:1:(0-9x); MJ.Wpair[0,3]:13:(0); MJ.Wpair[1,2]:13:(0); MJ.Wpair[1,3]:28:(0); MJ.Wpair[2,3]:11:(0); MJ.beta:12:(-8-9x-9x^2)
+
+Fixture j0_p19: j0, p=19, E:y^2=x^3+0x+2, beta=7
+  #E(F_p)=13, odd prime subgroup r=13; trace t=7
+  pi=2+(-3)phi, T=pi-1=1I+(-3)J, base Y=3
+  old paired columns (P,phiP,Q,phiQ)=[(4, 3), (9, 3), (18, 18), (12, 18)]
+  scalar slice v(x)=(x,0,-1,0), Q=2P, solution x=2; chain steps (type,d,place)=[('I', 1, 0), ('J', -1, 1)]
+  prefixes (u_h,w_h)=[(0, 0), (1, 0), (1, -3)]; Ward terms t=2
+  fixed M_J bases Wt=[1, 18, 1, 18]; Wpair={(0, 1): 18, (0, 2): 1, (0, 3): 17, (1, 2): 17, (1, 3): 10, (2, 3): 18}
+  p_0=W_e^2 identically-one slot removed from 1 term(s) (C10-E18c h=0-only removal)
+  Term h=0: I digit/place=(1,0), signed=1, sign=+1
+    ordinary W factors (affine index)^mult: (2+1x,0,-1,0)^1; (1+1x,-3x,-1,3)^2
+    scalar quotients C_{b,w}: []
+    M_J external entries (label, base, q(x)): 
+  Term h=1: J digit/place=(-1,1), signed=-3, sign=-1
+    ordinary W factors (affine index)^mult: (2+2x,-3x,-2,3)^1
+    scalar quotients C_{b,w}: [(3, '(1x,0,-1,0)')]
+    M_J external entries (label, base, q(x)): MJ.Wt[0]:1:(0+9x+9x^2); MJ.Wt[1]:18:(0); MJ.Wt[2]:1:(9+9x); MJ.Wt[3]:18:(0); MJ.Wpair[0,1]:18:(0); MJ.Wpair[0,2]:1:(0-9x); MJ.Wpair[0,3]:17:(0); MJ.Wpair[1,2]:17:(0); MJ.Wpair[1,3]:10:(0); MJ.Wpair[2,3]:18:(0); MJ.beta:7:(-8-9x-9x^2)
+
+==============================================================================
+SECTION 2. FORMAL OBJECTIVE (implemented exactly below)
+==============================================================================
+For an admissible unimodular column matrix T (newcols = T columns in
+old coordinates) and every Ward term h:
+  new net/quotient index = Tinv * old affine index;
+  external entries = old M_J entries + J-change entries for each
+    old W factor (scale mult) and C factor (scale b^2-1), using
+    old fixed bases W_{tcols[k]}, W_{tcols[i]+tcols[j]};
+  collect equal bases b in F_p^*: q_b(h,x)=sum of quadratic
+    exponents; drop b=1 and q_b == 0;
+  C10 local pair exponents per term/x: E_pq = sum_W mult*e_pq(v)
+    + sum_C (b^2-1)[w_p w_q]_+, with E_j exponent 0 and
+    e_pq(v)=max(0,[v_p v_q]_+ - 1{supp(v)={p,q},v_p=v_q});
+  M_pq(T)=max_{h,x} E_pq; max_pole_order=max_pq M_pq;
+    denominator_degree=sum_pq M_pq; worst_term_pole=max_{h,x} sum E_pq.
+  C9: for each collected b, l_b=min(0,min_{h,x} q_b), u_b=max,
+    s_b=max(0,1-l_b), m_b=u_b+s_b; W9=sum_b m_b+(E_*+1);
+    N'_9=1+E_*+Kser*sum_b m_b; old tight uses u_b+2J0 with
+    J0=1+max(1,E_*,max_b max(|l_b|,|u_b|)).
+  C10: H_W=sum_p max|net index_p|, H_C=sum_p max|quot index_p|,
+    e0loc=h0 H_W^2 + H_C^2 sum b^2, K_loc=max(4Y^2,34(e0loc+1)),
+    N10=1+E_*+K_loc*sum_b m_b (combined with C9 shift).
+  CRT: U_Z=(2C+1)^s M0^h (m M0)^W9, D_Z=(m-1)W9; report exact
+    log2 U_Z, primes ell>D_Z+sumdeg+2 until product>2U_Z, register
+    bound (D_Z+1)(ceil log2(2U_Z)+ceil log2(ell_max)+1).
+Objective vector is lexicographic/componentwise (max_pole,
+denominator_degree, W9/N10/log2U_Z), never pole order alone.
+
+==============================================================================
+FIXTURE j1728_p29: column-shift enumeration and joint ledger
+==============================================================================
+Shift search: candidates=49, feasible=19, rejected={'inadmissible_cols': 30, 'zero_fixed_base': 0}, search_time=0.2115s, new W-cache misses=55, charged fixed-base net evals=190, column constructions=196, column point ops=268
+
+Canonical / shared plan ledger (exact; see formulas Section 2):
+plan                   T                 maxP   den worst  HW  HC   e0loc      Kloc rext   J0    W9 W9oldT    N9 N9oldT          N10    log2UZ
+I                      I                  360   656   394  65   7   30016   1020578    1  387   400   1560   787   1561    394963699   5862.43
+    columns=T=I (canonical old paired columns); M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 112, (1, 2): 96, (1, 3): 360, (2, 3): 0}; W9_old_paper=2322, N9_old_paper=2335, N10_old_tight=789927385, N10_paper=1184891071
+C12-14_change          col3+1col0         360   661   410  68   7   32809   1115540    4  387  1340   4303  2667   7047   1480321593  19561.93
+    columns=newcol3=oldcol3+(1)oldcol0; M_pq={(0, 1): 40, (0, 2): 104, (0, 3): 61, (1, 2): 96, (1, 3): 360, (2, 3): 0}; W9_old_paper=5805, N9_old_paper=9301, N10_old_tight=3923354193, N10_paper=5180567773
+shared_maxpole         col2-2col3         180   512   362  61   9   26776    910418    5  387   914   4927  1815   8295    820286631  13353.43
+    columns=newcol2=oldcol2+(-2)oldcol3; M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 126, (1, 2): 96, (1, 3): 180, (2, 3): 22}; W9_old_paper=6966, N9_old_paper=11623, N10_old_tight=3770040951, N10_paper=5284976503
+shared_mindenom        col2-2col3         180   512   362  61   9   26776    910418    5  387   914   4927  1815   8295    820286631  13353.43
+    columns=newcol2=oldcol2+(-2)oldcol3; M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 126, (1, 2): 96, (1, 3): 180, (2, 3): 22}; W9_old_paper=6966, N9_old_paper=11623, N10_old_tight=3770040951, N10_paper=5284976503
+shared_joint_minN10    I                  360   656   394  65   7   30016   1020578    1  387   400   1560   787   1561    394963699   5862.43
+    columns=T=I (canonical old paired columns); M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 112, (1, 2): 96, (1, 3): 360, (2, 3): 0}; W9_old_paper=2322, N9_old_paper=2335, N10_old_tight=789927385, N10_paper=1184891071
+shared_minW9           I                  360   656   394  65   7   30016   1020578    1  387   400   1560   787   1561    394963699   5862.43
+    columns=T=I (canonical old paired columns); M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 112, (1, 2): 96, (1, 3): 360, (2, 3): 0}; W9_old_paper=2322, N9_old_paper=2335, N10_old_tight=789927385, N10_paper=1184891071
+
+Best feasible shift by single ledger metric:
+  denom_deg : col2-2col3       value=512
+  max_pole  : col2-2col3       value=180
+  W9        : I                value=400
+  N9_new    : I                value=787
+  N10_new   : I                value=394963699
+  log2UZ    : I                value=5862.425519841993
+  Kloc      : col0-1col1       value=771698
+  e0loc     : col0-1col1       value=22696
+  HW        : col0-1col1       value=55
+  rext      : I                value=1
+
+Collected external-base ledger for j1728_p29 / I [I] (base=1 and zero-exponent bases dropped):
+  base  q(x)=(q0+q1 x+q2 x^2)             l      u      s      u+s
+    12  (0-1x-1x^2)                      -386      0    387    387
+  t^E explicit pair: l=0 u=12 s=1 u+s=13; sum_b m_b=387, W9=400, rext=1
+  h0=7 h1=1 sum_b2=9 H_W=65 (coord maxima [14, 42, 2, 7]) H_C=7 (coord maxima [6, 0, 1, 0]) e0loc=30016 K_loc=1020578
+  Kser=2 E*=12 J0=387 N9_new=787 N9_old_tight=1561 N9_old_paper=2335 N10_new=394963699 N10_paper=1184891071
+
+Collected external-base ledger for j1728_p29 / shared_maxpole [col2-2col3] (base=1 and zero-exponent bases dropped):
+  base  q(x)=(q0+q1 x+q2 x^2)             l      u      s      u+s
+     3  (0+16x)                           -96     96     97    193
+    12  (0-1x-1x^2)                      -386      0    387    387
+    18  (-2)                               -2     16      3     19
+    22  (17-9x)                           -37     71     38    109
+    25  (-8-7x)                          -104     88    105    193
+  t^E explicit pair: l=0 u=12 s=1 u+s=13; sum_b m_b=901, W9=914, rext=5
+  h0=7 h1=1 sum_b2=9 H_W=61 (coord maxima [14, 42, 2, 3]) H_C=9 (coord maxima [6, 0, 1, 2]) e0loc=26776 K_loc=910418
+  Kser=2 E*=12 J0=387 N9_new=1815 N9_old_tight=8295 N9_old_paper=11623 N10_new=820286631 N10_paper=5284976503
+
+Collected external-base ledger for j1728_p29 / T0(C12-14) [col3+1col0] (base=1 and zero-exponent bases dropped):
+  base  q(x)=(q0+q1 x+q2 x^2)             l      u      s      u+s
+    12  (0-1x-1x^2)                      -386      0    387    387
+    14  (-16)                             -16      0     17     17
+    27  (0-60x)                          -360    360    361    721
+    28  (-44+16x)                        -140     61    141    202
+  t^E explicit pair: l=0 u=12 s=1 u+s=13; sum_b m_b=1327, W9=1340, rext=4
+  h0=7 h1=1 sum_b2=9 H_W=68 (coord maxima [17, 42, 2, 7]) H_C=7 (coord maxima [6, 0, 1, 0]) e0loc=32809 K_loc=1115540
+  Kser=2 E*=12 J0=387 N9_new=2667 N9_old_tight=7047 N9_old_paper=9301 N10_new=1480321593 N10_paper=5180567773
+
+Per-term pole ledger for j1728_p29:
+  plan I        [I]
+    h=0: max_pair= 360, den= 602, worst_sum= 394, M_pq={(0, 1): 0, (0, 2): 34, (0, 3): 112, (1, 2): 96, (1, 3): 360, (2, 3): 0}
+    h=1: max_pair= 354, den= 602, worst_sum= 394, M_pq={(0, 1): 0, (0, 2): 40, (0, 3): 112, (1, 2): 96, (1, 3): 354, (2, 3): 0}
+    h=2: max_pair= 354, den= 602, worst_sum= 394, M_pq={(0, 1): 0, (0, 2): 40, (0, 3): 112, (1, 2): 96, (1, 3): 354, (2, 3): 0}
+    h=3: max_pair= 306, den= 602, worst_sum= 394, M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 112, (1, 2): 96, (1, 3): 306, (2, 3): 0}
+  plan T0       [col3+1col0]
+    h=0: max_pair= 360, den= 598, worst_sum= 410, M_pq={(0, 1): 40, (0, 2): 50, (0, 3): 52, (1, 2): 96, (1, 3): 360, (2, 3): 0}
+    h=1: max_pair= 354, den= 599, worst_sum= 410, M_pq={(0, 1): 40, (0, 2): 56, (0, 3): 53, (1, 2): 96, (1, 3): 354, (2, 3): 0}
+    h=2: max_pair= 354, den= 599, worst_sum= 410, M_pq={(0, 1): 40, (0, 2): 56, (0, 3): 53, (1, 2): 96, (1, 3): 354, (2, 3): 0}
+    h=3: max_pair= 306, den= 588, worst_sum= 410, M_pq={(0, 1): 21, (0, 2): 104, (0, 3): 61, (1, 2): 96, (1, 3): 306, (2, 3): 0}
+  plan maxpole  [col2-2col3]
+    h=0: max_pair= 180, den= 356, worst_sum= 236, M_pq={(0, 1): 0, (0, 2): 34, (0, 3): 42, (1, 2): 96, (1, 3): 180, (2, 3): 4}
+    h=1: max_pair= 180, den= 364, worst_sum= 256, M_pq={(0, 1): 0, (0, 2): 40, (0, 3): 42, (1, 2): 96, (1, 3): 180, (2, 3): 6}
+    h=2: max_pair= 180, den= 364, worst_sum= 256, M_pq={(0, 1): 0, (0, 2): 40, (0, 3): 42, (1, 2): 96, (1, 3): 180, (2, 3): 6}
+    h=3: max_pair= 126, den= 458, worst_sum= 362, M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 126, (1, 2): 96, (1, 3): 126, (2, 3): 22}
+  plan minden   [col2-2col3]
+    h=0: max_pair= 180, den= 356, worst_sum= 236, M_pq={(0, 1): 0, (0, 2): 34, (0, 3): 42, (1, 2): 96, (1, 3): 180, (2, 3): 4}
+    h=1: max_pair= 180, den= 364, worst_sum= 256, M_pq={(0, 1): 0, (0, 2): 40, (0, 3): 42, (1, 2): 96, (1, 3): 180, (2, 3): 6}
+    h=2: max_pair= 180, den= 364, worst_sum= 256, M_pq={(0, 1): 0, (0, 2): 40, (0, 3): 42, (1, 2): 96, (1, 3): 180, (2, 3): 6}
+    h=3: max_pair= 126, den= 458, worst_sum= 362, M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 126, (1, 2): 96, (1, 3): 126, (2, 3): 22}
+  plan joint    [I]
+    h=0: max_pair= 360, den= 602, worst_sum= 394, M_pq={(0, 1): 0, (0, 2): 34, (0, 3): 112, (1, 2): 96, (1, 3): 360, (2, 3): 0}
+    h=1: max_pair= 354, den= 602, worst_sum= 394, M_pq={(0, 1): 0, (0, 2): 40, (0, 3): 112, (1, 2): 96, (1, 3): 354, (2, 3): 0}
+    h=2: max_pair= 354, den= 602, worst_sum= 394, M_pq={(0, 1): 0, (0, 2): 40, (0, 3): 112, (1, 2): 96, (1, 3): 354, (2, 3): 0}
+    h=3: max_pair= 306, den= 602, worst_sum= 394, M_pq={(0, 1): 0, (0, 2): 88, (0, 3): 112, (1, 2): 96, (1, 3): 306, (2, 3): 0}
+
+Independent per-term optima vs one shared feasible choice for j1728_p29:
+  metric=maxp: independent per-term minima=[180, 180, 180, 126] (max=180, sum=666); ties=[['col2-2col3'], ['col2-2col3'], ['col2-2col3'], ['col2-2col3']]
+    common tie set (single T achieving all per-term minima)=['col2-2col3'] -> compatible=True
+    one shared best (min max, then sum): col2-2col3 values=[180, 180, 180, 126] (max=180, sum=666); gap sum(shared-indep)=0
+  metric=den: independent per-term minima=[356, 364, 364, 458] (max=458, sum=1542); ties=[['col2-2col3'], ['col2-2col3'], ['col2-2col3'], ['col2-2col3']]
+    common tie set (single T achieving all per-term minima)=['col2-2col3'] -> compatible=True
+    one shared best (min max, then sum): col2-2col3 values=[356, 364, 364, 458] (max=458, sum=1542); gap sum(shared-indep)=0
+  metric=worst: independent per-term minima=[236, 256, 256, 292] (max=292, sum=1040); ties=[['col2-2col3'], ['col2-2col3'], ['col2-2col3'], ['col3+2col1']]
+    common tie set (single T achieving all per-term minima)=[] -> compatible=False
+    one shared best (min max, then sum): col3+2col1 values=[274, 276, 276, 292] (max=292, sum=1118); gap sum(shared-indep)=78
+  distinct feasible shift names appearing in any per-term optimum: ['col2-2col3', 'col3+2col1'] (count=2)
+
+CRT / auxiliary-prime height ledger for j1728_p29 (M0=p^3=24389, e=2, h=2 levels, s=1, C=6, m=1):
+  plan                  W9 DZ(m=1)    log2UZ  UZ_bits primes  ell_max  log2prod  CRTreg_bits
+  I                    400       0   5862.43     5863    568     4133   5869.36         5878
+    sensitivity m=2 (illustrative height formula): DZ=400, log2UZ=6262.43, UZ_bits=6263
+    control old tight W9=1560: log2UZ=22768.20; old paper W9=2322: log2UZ=33873.54
+  T0                  1340       0  19561.93    19562   1619    13697  19565.05        19578
+  shared_maxpole       914       0  13353.43    13354   1159     9377  13362.35        13370
+  shared_mindenom      914       0  13353.43    13354   1159     9377  13362.35        13370
+  shared_joint         400       0   5862.43     5863    568     4133   5869.36         5878
+
+Setup/search-cost control for j1728_p29:
+  I                [I             ] delta_vs_I: den=+0, maxP=+0, W9=+0, N9=+0, N10=+0, log2UZ=+0.00, Kloc=+0
+  shared_maxpole   [col2-2col3    ] delta_vs_I: den=-144, maxP=-180, W9=+514, N9=+1028, N10=+425322932, log2UZ=+7491.01, Kloc=-110160
+  shared_mindenom  [col2-2col3    ] delta_vs_I: den=-144, maxP=-180, W9=+514, N9=+1028, N10=+425322932, log2UZ=+7491.01, Kloc=-110160
+  Charged search ops: 49 candidates * 4 column constructions = 196; column point ops=268; fixed-base net evaluations=190; distinct new W-cache misses=55; measured search time=0.2115s.
+  Setup erasure: pole-best shift delta_denom=-144, but delta_W9=+514, delta_N10=+425322932, delta_log2UZ=+7491.01; even pole-only degree saved=144 < search point ops 268+fixed evals 190.
+
+Term identity verification (field) for j1728_p29:
+  I                [I] term matches=8/8 at x=2,-3; wrong drop-CH control mismatches=0/8 (new net W calls=58, misses=20)
+  T0(C12-14)       [col3+1col0] term matches=8/8 at x=2,-3; wrong drop-CH control mismatches=7/8 (new net W calls=58, misses=20)
+  shared_maxpole   [col2-2col3] term matches=8/8 at x=2,-3; wrong drop-CH control mismatches=5/8 (new net W calls=58, misses=20)
+  shared_mindenom  [col2-2col3] term matches=8/8 at x=2,-3; wrong drop-CH control mismatches=5/8 (new net W calls=58, misses=20)
+C9 ring verification j1728_p29/I [I]: bases=1, checks=106, node positive powers=52, nonunit node bases=[(12, 29)] (zero divisors handled by positive powers only)
+C9 ring verification j1728_p29/shared_maxpole [col2-2col3]: bases=5, checks=522, node positive powers=260, nonunit node bases=[(3, 29)] (zero divisors handled by positive powers only)
+  C_b composition C_|d|Y^j = prod C_b: 8/8 (x=2,-3)
+
+==============================================================================
+FIXTURE j0_p19: column-shift enumeration and joint ledger
+==============================================================================
+Shift search: candidates=49, feasible=25, rejected={'inadmissible_cols': 24, 'zero_fixed_base': 0}, search_time=0.1258s, new W-cache misses=61, charged fixed-base net evals=250, column constructions=196, column point ops=268
+
+Canonical / shared plan ledger (exact; see formulas Section 2):
+plan                   T                 maxP   den worst  HW  HC   e0loc      Kloc rext   J0    W9 W9oldT    N9 N9oldT          N10    log2UZ
+I                      I                  108   254   122  37   7    4548    154666    1  387   400   1560   787   1561     59855755   5126.70
+    columns=T=I (canonical old paired columns); M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 36, (1, 3): 108, (2, 3): 0}; W9_old_paper=2322, N9_old_paper=2335, N10_old_tight=119711497, N10_paper=179567239
+C12-14_change          col3+1col0         108   257   128  36   7    4329    147220    4  387   706   4023  1399   6487    102023473   9026.30
+    columns=newcol3=oldcol3+(1)oldcol0; M_pq={(0, 1): 6, (0, 2): 74, (0, 3): 33, (1, 2): 36, (1, 3): 108, (2, 3): 0}; W9_old_paper=5805, N9_old_paper=9301, N10_old_tight=476551153, N10_paper=683689693
+shared_maxpole         col3+2col1          72   230   104  43   7    5988    203626    5  387   842   4896  1671   8233    168805967  10759.45
+    columns=newcol3=oldcol3+(2)oldcol1; M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 48, (1, 3): 72, (2, 3): 0}; W9_old_paper=6966, N9_old_paper=11623, N10_old_tight=836902873, N10_paper=1182048943
+shared_mindenom        col3+2col1          72   230   104  43   7    5988    203626    5  387   842   4896  1671   8233    168805967  10759.45
+    columns=newcol3=oldcol3+(2)oldcol1; M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 48, (1, 3): 72, (2, 3): 0}; W9_old_paper=6966, N9_old_paper=11623, N10_old_tight=836902873, N10_paper=1182048943
+shared_joint_minN10    I                  108   254   122  37   7    4548    154666    1  387   400   1560   787   1561     59855755   5126.70
+    columns=T=I (canonical old paired columns); M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 36, (1, 3): 108, (2, 3): 0}; W9_old_paper=2322, N9_old_paper=2335, N10_old_tight=119711497, N10_paper=179567239
+shared_minW9           I                  108   254   122  37   7    4548    154666    1  387   400   1560   787   1561     59855755   5126.70
+    columns=T=I (canonical old paired columns); M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 36, (1, 3): 108, (2, 3): 0}; W9_old_paper=2322, N9_old_paper=2335, N10_old_tight=119711497, N10_paper=179567239
+
+Best feasible shift by single ledger metric:
+  denom_deg : col3+2col1       value=230
+  max_pole  : col2-1col3       value=72
+  W9        : I                value=400
+  N9_new    : I                value=787
+  N10_new   : I                value=59855755
+  log2UZ    : I                value=5126.701020931106
+  Kloc      : col3+1col0       value=147220
+  e0loc     : col3+1col0       value=4329
+  HW        : col2-1col3       value=36
+  rext      : I                value=1
+
+Collected external-base ledger for j0_p19 / I [I] (base=1 and zero-exponent bases dropped):
+  base  q(x)=(q0+q1 x+q2 x^2)             l      u      s      u+s
+     7  (-8-9x-9x^2)                     -386      0    387    387
+  t^E explicit pair: l=0 u=12 s=1 u+s=13; sum_b m_b=387, W9=400, rext=1
+  h0=3 h1=1 sum_b2=9 H_W=37 (coord maxima [14, 18, 2, 3]) H_C=7 (coord maxima [6, 0, 1, 0]) e0loc=4548 K_loc=154666
+  Kser=2 E*=12 J0=387 N9_new=787 N9_old_tight=1561 N9_old_paper=2335 N10_new=59855755 N10_paper=179567239
+
+Collected external-base ledger for j0_p19 / shared_maxpole [col3+2col1] (base=1 and zero-exponent bases dropped):
+  base  q(x)=(q0+q1 x+q2 x^2)             l      u      s      u+s
+     5  (54+12x)                          -18    126     19    145
+     7  (-8-9x-9x^2)                     -386      0    387    387
+    14  (6+6x)                            -30     42     31     73
+    15  (-6)                               -6      0      7      7
+    18  (-36-18x)                        -144     72    145    217
+  t^E explicit pair: l=0 u=12 s=1 u+s=13; sum_b m_b=829, W9=842, rext=5
+  h0=3 h1=1 sum_b2=9 H_W=43 (coord maxima [14, 24, 2, 3]) H_C=7 (coord maxima [6, 0, 1, 0]) e0loc=5988 K_loc=203626
+  Kser=2 E*=12 J0=387 N9_new=1671 N9_old_tight=8233 N9_old_paper=11623 N10_new=168805967 N10_paper=1182048943
+
+Collected external-base ledger for j0_p19 / T0(C12-14) [col3+1col0] (base=1 and zero-exponent bases dropped):
+  base  q(x)=(q0+q1 x+q2 x^2)             l      u      s      u+s
+     3  (0-18x)                          -108    108    109    217
+     7  (-8-9x-9x^2)                     -386      0    387    387
+    15  (-12+6x)                          -48     33     49     82
+    17  (-6)                               -6      0      7      7
+  t^E explicit pair: l=0 u=12 s=1 u+s=13; sum_b m_b=693, W9=706, rext=4
+  h0=3 h1=1 sum_b2=9 H_W=36 (coord maxima [13, 18, 2, 3]) H_C=7 (coord maxima [6, 0, 1, 0]) e0loc=4329 K_loc=147220
+  Kser=2 E*=12 J0=387 N9_new=1399 N9_old_tight=6487 N9_old_paper=9301 N10_new=102023473 N10_paper=683689693
+
+Per-term pole ledger for j0_p19:
+  plan I        [I]
+    h=0: max_pair= 108, den= 200, worst_sum= 122, M_pq={(0, 1): 0, (0, 2): 14, (0, 3): 42, (1, 2): 36, (1, 3): 108, (2, 3): 0}
+    h=1: max_pair=  68, den= 200, worst_sum= 122, M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 36, (1, 3): 54, (2, 3): 0}
+  plan T0       [col3+1col0]
+    h=0: max_pair= 108, den= 194, worst_sum= 128, M_pq={(0, 1): 6, (0, 2): 20, (0, 3): 24, (1, 2): 36, (1, 3): 108, (2, 3): 0}
+    h=1: max_pair=  74, den= 197, worst_sum= 128, M_pq={(0, 1): 0, (0, 2): 74, (0, 3): 33, (1, 2): 36, (1, 3): 54, (2, 3): 0}
+  plan maxpole  [col3+2col1]
+    h=0: max_pair=  72, den= 176, worst_sum=  90, M_pq={(0, 1): 0, (0, 2): 14, (0, 3): 42, (1, 2): 48, (1, 3): 72, (2, 3): 0}
+    h=1: max_pair=  68, den= 194, worst_sum= 104, M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 48, (1, 3): 36, (2, 3): 0}
+  plan minden   [col3+2col1]
+    h=0: max_pair=  72, den= 176, worst_sum=  90, M_pq={(0, 1): 0, (0, 2): 14, (0, 3): 42, (1, 2): 48, (1, 3): 72, (2, 3): 0}
+    h=1: max_pair=  68, den= 194, worst_sum= 104, M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 48, (1, 3): 36, (2, 3): 0}
+  plan joint    [I]
+    h=0: max_pair= 108, den= 200, worst_sum= 122, M_pq={(0, 1): 0, (0, 2): 14, (0, 3): 42, (1, 2): 36, (1, 3): 108, (2, 3): 0}
+    h=1: max_pair=  68, den= 200, worst_sum= 122, M_pq={(0, 1): 0, (0, 2): 68, (0, 3): 42, (1, 2): 36, (1, 3): 54, (2, 3): 0}
+
+Independent per-term optima vs one shared feasible choice for j0_p19:
+  metric=maxp: independent per-term minima=[72, 54] (max=72, sum=126); ties=[['col3+2col1', 'col2-1col3'], ['col3-1col2']]
+    common tie set (single T achieving all per-term minima)=[] -> compatible=False
+    one shared best (min max, then sum): col3+2col1 values=[72, 68] (max=72, sum=140); gap sum(shared-indep)=14
+  metric=den: independent per-term minima=[151, 165] (max=165, sum=316); ties=[['col2-1col3'], ['col3-1col2']]
+    common tie set (single T achieving all per-term minima)=[] -> compatible=False
+    one shared best (min max, then sum): col2-1col3 values=[151, 178] (max=178, sum=329); gap sum(shared-indep)=13
+  metric=worst: independent per-term minima=[90, 104] (max=104, sum=194); ties=[['col3+2col1'], ['col3+2col1']]
+    common tie set (single T achieving all per-term minima)=['col3+2col1'] -> compatible=True
+    one shared best (min max, then sum): col3+2col1 values=[90, 104] (max=104, sum=194); gap sum(shared-indep)=0
+  distinct feasible shift names appearing in any per-term optimum: ['col2-1col3', 'col3+2col1', 'col3-1col2'] (count=3)
+
+CRT / auxiliary-prime height ledger for j0_p19 (M0=p^3=6859, e=2, h=2 levels, s=1, C=6, m=1):
+  plan                  W9 DZ(m=1)    log2UZ  UZ_bits primes  ell_max  log2prod  CRTreg_bits
+  I                    400       0   5126.70     5127    506     3623   5130.19         5141
+    sensitivity m=2 (illustrative height formula): DZ=400, log2UZ=5526.70, UZ_bits=5527
+    control old tight W9=1560: log2UZ=19909.49; old paper W9=2322: log2UZ=29620.25
+  T0                   706       0   9026.30     9027    824     6337   9030.11         9042
+  shared_maxpole       842       0  10759.45    10760    960     7573  10765.93        10775
+  shared_mindenom      842       0  10759.45    10760    960     7573  10765.93        10775
+  shared_joint         400       0   5126.70     5127    506     3623   5130.19         5141
+
+Setup/search-cost control for j0_p19:
+  I                [I             ] delta_vs_I: den=+0, maxP=+0, W9=+0, N9=+0, N10=+0, log2UZ=+0.00, Kloc=+0
+  shared_maxpole   [col3+2col1    ] delta_vs_I: den=-24, maxP=-36, W9=+442, N9=+884, N10=+108950212, log2UZ=+5632.75, Kloc=+48960
+  shared_mindenom  [col3+2col1    ] delta_vs_I: den=-24, maxP=-36, W9=+442, N9=+884, N10=+108950212, log2UZ=+5632.75, Kloc=+48960
+  Charged search ops: 49 candidates * 4 column constructions = 196; column point ops=268; fixed-base net evaluations=250; distinct new W-cache misses=61; measured search time=0.1258s.
+  Setup erasure: pole-best shift delta_denom=-24, but delta_W9=+442, delta_N10=+108950212, delta_log2UZ=+5632.75; even pole-only degree saved=24 < search point ops 268+fixed evals 250.
+
+Term identity verification (field) for j0_p19:
+  I                [I] term matches=4/4 at x=2,-3; wrong drop-CH control mismatches=0/4 (new net W calls=18, misses=12)
+  T0(C12-14)       [col3+1col0] term matches=4/4 at x=2,-3; wrong drop-CH control mismatches=4/4 (new net W calls=18, misses=12)
+  shared_maxpole   [col3+2col1] term matches=4/4 at x=2,-3; wrong drop-CH control mismatches=4/4 (new net W calls=18, misses=12)
+  shared_mindenom  [col3+2col1] term matches=4/4 at x=2,-3; wrong drop-CH control mismatches=4/4 (new net W calls=18, misses=12)
+  independent-first-opt [col2-1col3] term matches=2/2 at x=2
+  independent-first-opt [col3-1col2] term matches=2/2 at x=2
+C9 ring verification j0_p19/I [I]: bases=1, checks=54, node positive powers=26, nonunit node bases=[(7, 19)] (zero divisors handled by positive powers only)
+C9 ring verification j0_p19/shared_maxpole [col3+2col1]: bases=5, checks=262, node positive powers=130, nonunit node bases=[(5, 19)] (zero divisors handled by positive powers only)
+  C_b composition C_|d|Y^j = prod C_b: 4/4 (x=2,-3)
+
+==============================================================================
+SECTION 3. C10 POLE FORMULA CHECK (actual curves, local series)
+==============================================================================
+Exact truncated series in delta over F_p[[delta]]/delta^10 along the
+negation branch R_2=-R_1 (x_2=x_1+delta) and collision branch
+R_2=R_1 (y_2=+y_1+...). Predicted negation order = -e_pq(v).
+  j1728_p29  v=(1, 1)   e_pq(formula)= 0  ord_neg=  0  pole_neg= 0  ord_collision=  0  match=True
+  j1728_p29  v=(2, 1)   e_pq(formula)= 2  ord_neg= -2  pole_neg= 2  ord_collision=  0  match=True
+  j1728_p29  v=(2, 2)   e_pq(formula)= 3  ord_neg= -3  pole_neg= 3  ord_collision=  0  match=True
+  j1728_p29  v=(3, 1)   e_pq(formula)= 3  ord_neg= -3  pole_neg= 3  ord_collision=  0  match=True
+  j1728_p29  W_(2,0)=15=Z_1=2y_1, W_(0,2)=6=Z_2=2y_2; E_j exponent 0 (regular at Z_j=0); v=(3,3): e_pq=8, ord_neg=-8, ord_collision=0; C_{3,(1,1)} pole = -ord(W_3v)+ord(W_v) = 8 = (b^2-1)v_1v_2 = 8 [checked]
+  j0_p19     v=(1, 1)   e_pq(formula)= 0  ord_neg=  0  pole_neg= 0  ord_collision=  0  match=True
+  j0_p19     v=(2, 1)   e_pq(formula)= 2  ord_neg= -2  pole_neg= 2  ord_collision=  0  match=True
+  j0_p19     v=(2, 2)   e_pq(formula)= 3  ord_neg= -3  pole_neg= 3  ord_collision=  0  match=True
+  j0_p19     v=(3, 1)   e_pq(formula)= 3  ord_neg= -3  pole_neg= 3  ord_collision=  0  match=True
+  j0_p19     W_(2,0)=6=Z_1=2y_1, W_(0,2)=6=Z_2=2y_2; E_j exponent 0 (regular at Z_j=0); v=(3,3): e_pq=8, ord_neg=-8, ord_collision=0; C_{3,(1,1)} pole = -ord(W_3v)+ord(W_v) = 8 = (b^2-1)v_1v_2 = 8 [checked]
+
+==============================================================================
+SECTION 4. CONTROLS AND C11-30 COMPATIBILITY CELL
+==============================================================================
+Control A (C10-E18c h=0-only p_0=W_e^2=1 removal):
+  j1728_p29: p0 slots dropped=3 (one per term h>=1), max h0 dropped=7, max h0 with p0=7; K_loc uses max h0 and is unchanged (7==7: True)
+  j0_p19: p0 slots dropped=1 (one per term h>=1), max h0 dropped=3, max h0 with p0=3; K_loc uses max h0 and is unchanged (3==3: True)
+
+Control B (incompatible per-term shift optima):
+  j1728_p29 metric=maxp: per-term minima=[180, 180, 180, 126], ties=[['col2-2col3'], ['col2-2col3'], ['col2-2col3'], ['col2-2col3']], common single T=['col2-2col3'], compatible=True; shared=col2-2col3 values=[180, 180, 180, 126] sum_gap=0
+  j1728_p29 metric=den: per-term minima=[356, 364, 364, 458], ties=[['col2-2col3'], ['col2-2col3'], ['col2-2col3'], ['col2-2col3']], common single T=['col2-2col3'], compatible=True; shared=col2-2col3 values=[356, 364, 364, 458] sum_gap=0
+  j1728_p29 metric=worst: per-term minima=[236, 256, 256, 292], ties=[['col2-2col3'], ['col2-2col3'], ['col2-2col3'], ['col3+2col1']], common single T=[], compatible=False; shared=col3+2col1 values=[274, 276, 276, 292] sum_gap=78
+    CONTROL: no single feasible T attains the independent per-term optima for metric=worst; independent sum is infeasible.
+  j0_p19 metric=maxp: per-term minima=[72, 54], ties=[['col3+2col1', 'col2-1col3'], ['col3-1col2']], common single T=[], compatible=False; shared=col3+2col1 values=[72, 68] sum_gap=14
+    CONTROL: no single feasible T attains the independent per-term optima for metric=maxp; independent sum is infeasible.
+  j0_p19 metric=den: per-term minima=[151, 165], ties=[['col2-1col3'], ['col3-1col2']], common single T=[], compatible=False; shared=col2-1col3 values=[151, 178] sum_gap=13
+    CONTROL: no single feasible T attains the independent per-term optima for metric=den; independent sum is infeasible.
+  j0_p19 metric=worst: per-term minima=[90, 104], ties=[['col3+2col1'], ['col3+2col1']], common single T=['col3+2col1'], compatible=True; shared=col3+2col1 values=[90, 104] sum_gap=0
+
+Control C (setup/search cost erases pole-only savings):
+  j1728_p29: pole-best [col2-2col3] saves denom_degree 144 and max_pole 180 vs identity, but W9 400->914 (+514), N10 394963699->820286631 (+425322932), log2UZ 5862.43->13353.43 (+7491.01); charged search ops=458 (point ops 268 + fixed base evals 190) vs denom_degree saved=144. JOINT LEDGER WORSE; setup cannot be recovered.
+    independent-term control: 2 distinct optimal shift names ['col2-2col3', 'col3+2col1']; charging one 10-base fixed-set per adopted shift gives 20 vs 10 fixed bases (extra 10), plus extra column-net instances; this is strictly additional setup with no W/N/CRT recovery.
+  j0_p19: pole-best [col3+2col1] saves denom_degree 24 and max_pole 36 vs identity, but W9 400->842 (+442), N10 59855755->168805967 (+108950212), log2UZ 5126.70->10759.45 (+5632.75); charged search ops=518 (point ops 268 + fixed base evals 250) vs denom_degree saved=24. JOINT LEDGER WORSE; setup cannot be recovered.
+    independent-term control: 3 distinct optimal shift names ['col2-1col3', 'col3+2col1', 'col3-1col2']; charging one 10-base fixed-set per adopted shift gives 30 vs 10 fixed bases (extra 20), plus extra column-net instances; this is strictly additional setup with no W/N/CRT recovery.
+
+Control D (C11-30 compatibility cell resolution):
+  Cell CM x C10-4 (exact pole denominators on CM matrix gate terms):
+    Previously P (unverified cross-combination) in
+    C11_PORTFOLIO_CROSSOVER_OPTION.md. On the actual C12-14 term
+    lists, C10-4 formulas apply termwise with collected external
+    bases, E_j exponent 0, e_pq and quotient (b^2-1)[w_p w_q]_+;
+    exact branch-series checks and column-change identities pass.
+    Cell becomes C (algebraically compatible on the stated odd-block/
+    admissibility hypotheses and the finite actual term list),
+    conditional only on the same Zhang framework as the CM gate.
+  Cell CM x C9-1 (common-inverse shifts): C; combined ledger
+    N10=1+E_*+K_loc*sum_b(u_b+s_b) is well defined; undo U_sh once.
+  C10-4 vs C10-E9 denominators remain separate (net clearing Q(S)
+    vs Lemma 6.1 D_w/M0); no double counting is performed.
+  COST RESOLUTION: compatibility is exact but yields NO positive
+    hidden-factor saving on the CM joint ledger: optimal column
+    shifts for pole order/degree worsen W9/N10/log2UZ, and the
+    identity/canonical basis minimizes W9/N9/N10/log2UZ among all
+    feasible single-column shifts. Do not add a C10-4 saving to
+    the CM sqrt6 ledger; keep sqrt6 as the only leading-constant
+    improvement and D*=2^{O(sqrt n)} symbolic.
+
+Control E (wrong compiled change: drop all CH external entries):
+  j1728_p29 T0: dropping CH entries mismatches 7/8 terms (CONTROL fails as required).
+  j0_p19 T0: dropping CH entries mismatches 4/4 terms (CONTROL fails as required).
+
+==============================================================================
+SECTION 5. STOPPING RULE, CLAIMS, AND FINAL SUMMARY
+==============================================================================
+Stopping rule verdict:
+  * Identity/canonical paired columns minimize W9, N9, N10 and
+    log2 U_Z among all feasible single-column shifts enumerated
+    (49 candidates, 19/25 feasible on the two tiny curves).
+  * Shifts that reduce max pole order/denominator degree (e.g.
+    j1728 col2+=-2col3: maxP 360->180, den 656->512; j0
+    col3+=+2col1 or col2+=-1col3: maxP 108->72) increase W9,
+    N10, log2UZ and setup cost; setup/search ops exceed pole-only
+    degree savings on these fixtures. STOP: do not optimize column
+    shifts for pole order or count a CM pole-clearing gain.
+  * Independent per-term optima are incompatible with one shared
+    column basis (j0 maxp/den/worstsum and j1728 worstsum controls);
+    shared choice has strictly larger sum than the infeasible
+    per-term lower bound. STOP on any independent-savings claim.
+  * C11-30 cell CM x C10-4: algebraically compatible (P -> C on
+    actual term list) with zero net cost gain; CM x C9-1 remains C.
+  * Only proven gains here: the conditional CM matrix-gate sqrt6
+    constant (already published/audited) and C9's local 2/3 uniform
+    node/W reduction vs old uniform bounds (exact toy figures above).
+    C10 exact pole accounting is a valid sparse denominator cleanup,
+    not a rescuer of practical ECDLP or of the leading constant.
+  * PROVED vs TOY: PROVED = cited/checked algebraic formulas and
+    identities (C10 e_pq/E_j=0, C9 shift/undo identity, C_b
+    composition, unimodular column-change formula). TOY = exact
+    finite curves p=19,29, ball x in [-6,6], 49-shift enumeration,
+    ring series and CRT height arithmetic. Not proved at scale:
+    exhaustive shifts beyond the 49-family, asymptotic setup costs,
+    full Zhang pipeline. No generic-curve, O(n^(1/3)), practical
+    ECDLP, or numerical deployed-curve claim is made.
+
+Memory: tracemalloc peak=1721177 bytes (1.641 MiB), current=1682750 bytes
+Assertions passed=18114, failed=0
+Total runtime: 1.225 s
+VERDICT: ALL C12-17 CM POLE-LEDGER CHECKS PASSED (compatibility exact; no joint ledger saving; stop shift-pole optimization)
