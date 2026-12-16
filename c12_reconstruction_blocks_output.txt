@@ -1,0 +1,208 @@
+
+==============================================================================
+C12-22 RECONSTRUCTION BLOCKS BY MEASURED HEIGHTS (exact toy, stdlib only)
+==============================================================================
+p=3, e=1, q=9, R=(Z/9Z)[X]/(X^2+1), k=F9, extension degree m=2
+PROVEN: algebra/inequality parts cited in the note; TOY: every number below is exact finite toy computation.
+F_nu=[1,0,1]=Y^2+1, A_nu=1, H=6, G0=2m(H+3)=36, D0=3, h0=2mD0=12
+
+==============================================================================
+1. ROOT AVAILABILITY: MISSING ROOTS AND ROOT-SCAN COST
+==============================================================================
+Candidate odd primes 5..89; direct scan t=0..r-1 for F(t)=t^2+1 mod r:
+  r  root  evals   r mod 4
+   5    2     3      1
+   7 None     7      3
+  11 None    11      3
+  13    5     6      1
+  17    4     5      1
+  19 None    19      3
+  23 None    23      3
+  29   12    13      1
+  31 None    31      3
+  37    6     7      1
+  41    9    10      1
+  43 None    43      3
+  47 None    47      3
+  53   23    24      1
+  59 None    59      3
+  61   11    12      1
+  67 None    67      3
+  71 None    71      3
+  73   27    28      1
+  79 None    79      3
+  83 None    83      3
+  89   34    35      1
+  collect usable primes <=37: candidates=10, F-evals=125 (usable  34, missing  91), usable=5, missing=5
+  collect usable primes <=61: candidates=16, F-evals=320 (usable  80, missing 240), usable=8, missing=8
+  collect usable primes <=89: candidates=22, F-evals=683 (usable 143, missing 540), usable=10, missing=12
+  MISSING-ROOT CONTROL: r=7 -> root=None after 7 evaluations; t=0 gives F(0)=1 mod 7 !=0;
+  such a prime cannot enter T_W/C_W and must be skipped (root search charged).
+ROOT-CHOICE CONTROL: alternate roots r-t keep ||U_Q5||_1=1187, ||U_Q8||_1=458349 (same measured height),
+  and annihilation checks pass; roots still must be searched/canonicalized.
+
+==============================================================================
+2. MEASURED-HEIGHT PREFIX: 5 PRIMES VS HEXAGON G0 RULE (10 PRIMES)
+==============================================================================
+Single-block prefix [first n usable primes] measured-height certification:
+ n primes                 P          log2P  ||U||1  F=log2(A^2||U||)  boundH  margin8  cert8 cert2  ||L||1 <P/2  CRT  scalar
+ 2 [5, 13]                         65  6.022      9        3.1699      576   -6.148  False False      338 False  False 4
+ 3 [5, 13, 17]                   1105 10.110     37        5.2095     2368   -4.100  False False     1274 False  False 7
+ 4 [5, 13, 17, 29]              32045 14.968    219        7.7748    14016   -1.807  False True      8138 True   True  2
+ 5 [5, 13, 17, 29, 37]        1185665 20.177   1187       10.2131    75968    0.964  True  True     44694 True   True  2
+  5-prime block exact paper checks: credit=18>=h0=12; smallness lhs^4=1985193642961 <= W^3=1666809626278954625: True
+  4-prime P/8 fails by 1.807 bits; exact P/2 margin 0.193 bits; post-hoc CRT c_j match=True, s_hat=2
+  (4-prime exact-CRT recovery is not a P/8 paper certificate; actual |c_j| happened to fit.)
+
+Hexagon greedy G0 baseline (h0=12 blocks):
+  block 0 primes=[5, 13, 17, 29] credit=13 Wbits=15 ||U||1=219 factor=219 small=True
+  block 1 primes=[37, 41, 53] credit=15 Wbits=17 ||U||1=401 factor=401 small=True
+  block 2 primes=[61, 73, 89] credit=17 Wbits=19 ||U||1=885 factor=885 small=True
+  P bits=50 log2P=49.859; measured F=log2(prod factors)=26.2118; measured bound log2=32.2118; P/8 margin=14.6473
+  worst-case proxy bound log2=H+(3/4)log2P=43.3943; proxy P/8 margin=3.4648; P>=2^G0: True
+  scalar evals=10, root-scan F-evals=683, blocks=3, ||L||1=1525861766, s_hat=2
+
+Measured-height prime drop summary (same fixture, H=6, m=2):
+  strategy                         primes blocks scalar_evals root_Fevals LLLs  P_bits  P/8 cert  exact P/2
+  Hexagon greedy G0 rule              10      3           10          683    3      50     yes        yes
+  measured 5-prime single block         5      1            5          125    1      21     yes        yes
+  measured 4-prime single block         4      1            4           87    1      15     no         yes
+  measured 3-prime single block         3      1            3           32    1      11     no         no
+  saved by 5-prime measured stop        -5     -2           -5         -558   -2     -29
+
+==============================================================================
+3. EXHAUSTIVE PARTITIONS OF EIGHT PRIMES Q8 (Bell(8)=4140)
+==============================================================================
+Q8 = first eight usable primes below: [(5, 2), (13, 5), (17, 4), (29, 12), (37, 6), (41, 9), (53, 23), (61, 11)]
+  all 255 subsets: root/quotient identities True, annihilation True, U nonzero mod p True
+  per-block smallness inequality passes for 255/255 subsets; fails for 0 subsets
+  P8=157163452745, log2P8=37.193475, P8 bits=38
+  exhaustive partition measured factor F=log2(prod_W A_nu^2||U_W||_1) in bits:
+    minimum F=18.806087  partition=(255,) blocks=[[5, 13, 17, 29, 37, 41, 53, 61]]
+    maximum F=21.642810  all singletons [5, 13, 17, 29, 37, 41, 53, 61]
+    spread max-min=2.836723 bits
+    equal 4+4 F=19.004207 (masks (15, 240), primes [5, 13, 17, 29] | [37, 41, 53, 61])
+    best 2-block unequal F=18.811579 (masks (71, 184), primes [5, 13, 17, 53] | [29, 37, 41, 61]); gain over equal4=0.192628 bits
+    best partition by block count k:
+      k=1 F=18.806087 primes=[[5, 13, 17, 29, 37, 41, 53, 61]]
+      k=2 F=18.811579 primes=[[5, 13, 17, 53], [29, 37, 41, 61]]
+      k=3 F=18.821958 primes=[[5, 13], [17, 53], [29, 37, 41, 61]]
+      k=4 F=19.209151 primes=[[37], [13, 29, 41], [17, 53], [5, 61]]
+      k=5 F=19.621474 primes=[[5, 13], [29], [37], [17, 53], [41, 61]]
+      k=6 F=20.159131 primes=[[5, 13], [17], [29], [37], [53], [41, 61]]
+      k=7 F=20.896097 primes=[[5], [13], [17], [29], [37], [53], [41, 61]]
+      k=8 F=21.642810 primes=[[5], [13], [17], [29], [37], [41], [53], [61]]
+  partitions with every block credit>=h0=12 and smallness inequality passing: 76/4140
+  Q8 partition certification counts (paper P/8: 8*2^H*prod_factor < P8):
+    H= 6: 4140 / 4140 partitions pass
+    H= 7: 4140 / 4140 partitions pass
+    H= 8: 4140 / 4140 partitions pass
+    H= 9: 4140 / 4140 partitions pass
+    H=10: 4140 / 4140 partitions pass
+    H=11: 4140 / 4140 partitions pass
+    H=12: 4140 / 4140 partitions pass
+    H=13: 4110 / 4140 partitions pass
+    H=14: 2594 / 4140 partitions pass
+    H=15:   90 / 4140 partitions pass
+    H=16:    0 / 4140 partitions pass
+  equal4 and best1 pass/fail identically for every integer H=6..16: True
+
+  7-prime subsets (drop one from Q8); all diagnostics use Q8 subset cache:
+  drop  log2P7   bestF    best2F   bestMasks best2Masks  P8_margH12  P8_margH15  best7_singleblock
+    5  34.8715  17.9195  17.9355  k1          k2             1.952      -1.048   True
+   13  33.4930  17.1459  17.1513  k1          k2             1.347      -1.653   True
+   17  33.1060  16.9526  16.9646  k1          k2             1.153      -1.847   True
+   29  32.3355  16.4133  16.4169  k1          k2             0.922      -2.078   True
+   37  31.9840  16.3417  16.3548  k1          k2             0.642      -2.358   True
+   41  31.8359  16.3597  16.3672  k1          k2             0.476      -2.524   True
+   53  31.4656  15.8712  15.8746  k1          k2             0.594      -2.406   True
+   61  31.2627  16.0811  16.0889  k1          k2             0.182      -2.818   True
+
+  7-subset vs Q8 P/8 certification: some 7-subsets pass at H<=13 (best and best2 alike);
+  none pass at H>=14 although Q8 passes at H=14,15; at H=15 (boundary) Q8 passes, no 7-subset does.
+  Where a 7-subset certifies, best2 equal-block partition also certifies; Q8 best/equal4
+  thresholds coincide at every integer H=6..16 -> unequal partition search never drops a prime.
+
+  Representative Q8 partition table (fixture H=6, m=2, z_scalar):
+  label        blocks(primes)                                         F_log2  boundlog  P/8marg  cert8  cert2  ||L||1
+  best1        [[5, 13, 17, 29, 37, 41, 53, 61]]                    18.8061  24.8061    9.387  True   True   17146298
+  equal4       [[5, 13, 17, 29], [37, 41, 53, 61]]                  19.0042  25.0042    9.189  True   True   17146298
+  best2_uneq   [[5, 13, 17, 53], [29, 37, 41, 61]]                  18.8116  24.8116    9.382  True   True   17146298
+  all_single   [[5], [13], [17], [29], [37], [41], [53], [61]]      21.6428  27.6428    6.551  True   True   17146298
+
+==============================================================================
+4. PARTITION-SEARCH COST, STORAGE, MODULUS GROWTH, STOP DECISION
+==============================================================================
+  exhaustive Q8 partition search (subset-cache method):
+    LLL reductions: 255 distinct subset blocks (vs 1 for single block, 2 for equal4, 3 greedy blocks)
+    naive per-partition method: 17007 block LLL reductions (sum of block counts over 4140 partitions)
+    partition enumeration additions/comparisons: 4140; subset cache build wall=0.0434s, enum wall=0.0014s (indicative)
+    storage of all 255 subset records: U coefficient bits=4533 (max coeff 19 bits), W bit-length sum=4889
+    storage for single-block optimum: U coefficient bits=36, W bit-length=38
+    storage for equal4: U coefficient bits=34, total W bit-length=38
+    root search for Q8: 320 F-evaluations over 16 candidate primes (8 usable, 8 missing);
+    partition search cannot avoid these roots; measured-prefix 5 strategy used 125 evaluations.
+    modulus growth: Q8 fixed-prime P=2^37.193 stays unchanged by partition choice;
+    measured Q5 P=2^20.177 (21 bits) vs greedy10 P=2^49.859 (50 bits).
+    scalar evaluations: Q8 partition refinement can save at most 1 call (8->7), actual
+    partition-enabled drops in fixture = 0; Q5 measured prefix saves 5 calls (10->5) without search.
+    wall-clock indicative: subset LLL cache + partition enum = 0.0449s vs 5 scalar poly evals (negligible microseconds).
+  STOP DECISION: exhaustive/adaptive partition selection costs 255 LLL reductions (or 17007 naive)
+  plus 4140 partition comparisons and ~5x metadata storage to save at most 1 scalar call; in the
+  tested fixtures it saves 0 additional calls. Selection/search cost exceeds calls saved -> STOP
+  adaptive partition optimization. The fixed-order measured-height certificate (1 LLL, 5 evals)
+  is retained only as a finite toy gain; no exponent/leading-clock claim.
+
+==============================================================================
+5. NEGATIVE CONTROLS: NONSCALAR REMAINDER AND ACCIDENTAL SCALARITY
+==============================================================================
+  fixed Q5 best block on z_arb=[1,38] mod9=(1,2):
+    U=A5=[-1084, 103], L_arb=[-4998, -41089] ||L||1=46087; j=0 a_j mod9=5 c_j=-4998 c_j mod9=6
+    exact signed CRT recovers c_j: True; one-coordinate scalar output s_hat=3 (wrong; scalar target not defined)
+    A5*z_arb mod9=[6, 5] nonconstant coordinate=5 !=0; H_arb=(1,2) is not scalar before multiplication.
+  across all 4140 partitions of Q8 with z_arb:
+    A*z_arb mod 9 is accidentally scalar for 2139/4140 partitions; induced scalar distribution={4: 1055, 5: 1084}
+    z_arb itself mod9=(1,2) is non-scalar; partition choice changes the accidental scalar (4 vs 5).
+    NEGATIVE CONTROL VERDICT: optimized partition cannot repair failure of (H-scalar);
+    one-coordinate CRT reconstructs only a partition/A-dependent linear-functional scalar, not H_arb.
+
+==============================================================================
+6. SECONDARY DEGREE CONTROLS: EXHAUSTIVE 8-PRIME PARTITIONS FOR m=3,4
+==============================================================================
+m=3 F=[1, 0, 2, 1] A_nu=3 primes=[11, 13, 17, 23, 31, 37, 43, 47] P=2^36.9154 (bits 37) total_credit=33 h0=78
+  4140 partitions: min F=31.2370 (1 block) max F=78.5430 (8 singletons) spread=47.3060 bits
+  best F by k=1..8: 1:31.2370, 2:37.6333, 3:43.9305, 4:50.3274, 5:57.0448, 6:63.9264, 7:71.0230, 8:78.5430
+  paper proxy (1-1/(2m))log2P=30.7628; measured min - proxy=+0.4742 bits; small-block passes=0/255
+m=4 F=[1, 0, 1, 1, 1] A_nu=3 primes=[11, 13, 17, 19, 23, 29, 31, 41] P=2^35.1886 (bits 36) total_credit=31 h0=144
+  4140 partitions: min F=36.6531 (1 block) max F=107.5149 (8 singletons) spread=70.8617 bits
+  best F by k=1..8: 1:36.6531, 2:46.1965, 3:55.9798, 4:65.9418, 5:76.1841, 6:86.3876, 7:96.8365, 8:107.5149
+  paper proxy (1-1/(2m))log2P=30.7900; measured min - proxy=+5.8632 bits; small-block passes=0/255
+
+==============================================================================
+7. SUMMARY
+==============================================================================
+PROVEN (cited algebra, verified exactly in toy): for any prime partition,
+  ||L||_1 <= ||z||_1 * prod_blocks (A_nu^(2m-2)||U_W||_1) <= 2^H * prod factors;
+  signed CRT recovers c_j when 2*bound < P (and paper streaming CRT margin uses bound < P/8).
+TOY main fixture (m=2, F=Y^2+1, A_nu=1, H=6, G0=36, h0=12):
+  1. Root availability: usable primes r=1 mod 4; 8/16 candidates to Q8 are missing roots;
+     direct root scans cost 125/320/683 F-evals for 5/8/10 retained primes.
+  2. Q8 exhaustive 4140 partitions: F in [18.8061, 21.6428] (spread 2.837 bits);
+     best partition is single block; equal4 F=19.0042 (+0.198 bits); best unequal 2-block F=18.8116 (+0.005 vs single);
+     equal4 and best partition cross the certification threshold at the same integer H=15/16;
+     no 7-subset partition search can drop a prime where equal blocks cannot.
+  3. Measured-height prime drop: fixed 5-prime single block certifies P/8 with margin 0.964 bits
+     (4-prime fails P/8 by 1.807 bits, passes exact P/2); greedy G0 baseline uses 10 primes, 3 blocks, 10 scalar evals.
+     Saving: 5 scalar evals, 558 root-scan F-evals, 2 LLL blocks, P bits 50->21.
+  4. Cost/stop: exhaustive partition selection costs 255 LLLs (naive 17007), 4140 partition
+     comparisons and ~4533+4889 metadata bits to save at most 1 scalar call (actual 0 in fixture).
+     STOP adaptive partition search; keep only fixed-order measured-height certification as a finite toy gain.
+  5. Non-scalar negative control: 2139/4140 partitions accidentally make A*z_arb scalar mod9 with
+     partition-dependent scalar 4 or 5; one-coordinate output is not H_arb; no partition fixes it.
+  6. m=3,4 8-prime exhaustive checks: best partition still single block, spread 47.3/70.9 bits;
+     measured factors 31.24/36.65 bits exceed paper proxies 30.76/30.79 bits (tiny-block smallness fails).
+CONJECTURE (not proved): generic LLL norm ~W^(1-1/m) vs paper bound W^(1-1/(2m)) could halve
+  prime-product bits (roughly factor 2 in primes) at larger scale if constants stay bounded;
+  this is only a heuristic and changes no leading clock. No O(n^(1/3)), practical-ECDLP or generic-curve claim.
+
+Totals: assertions passed=317 failed=0; runtime_seconds=1.602 (wall-clock indicative)
