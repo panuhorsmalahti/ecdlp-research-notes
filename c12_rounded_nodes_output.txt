@@ -1,0 +1,83 @@
+==============================================================================
+C12-27: Audit - certify rounded conformal nodes end to end
+Python 3.13.14 | stdlib fractions/decimal/math only | deterministic
+==============================================================================
+
+[1] PROOF-LEVEL CONSTANTS AND LEDGER RE-CHECK (Lambda_0 = 64)
+  Lambda0=64 b=15 d=1 K=640 R_low=707 s=10 sigma=1/1024
+  exact adaptive circle: q=1/84, N=104, W0=3*(3/2)^103 in (2^61,2^62), ceil log2 W0=62, P=702
+  rho_N = rho*(1-1/(100N)) = 10399/1336400 (N=104)
+  -- section checks passed: 12 --
+
+[2] EXACT RATIONAL ENCLOSURES FOR THE N=104 CIRCLE NODES
+  qw=55 trig_bits=115 pi_bits=180; pi_lo<pi<pi_hi with width ~2^-185.7
+  nodes built: max box width ~2^-122.0; max eta=1.818e-17 (~2^-55.6); criterion=7.195e-11 (~2^-33.7)
+  exact safety: min Re z = 0.000976751034 > sigma = 0.000976562500 (margin 1.885e-07)
+  max |w| = 0.019454504639 (< 1), max |w-d| <= rho = 0.007782101167
+  closest pair: indices (4,3), chord=4.700e-04 (~2^-11.1), (eta_j+eta_k)/chord ~ 5.46e-14
+  ideal q_N = d/(1-d-rho_N): log2 q_N = -6.392318523736094, N log2 q_N = -664.8011264685538
+  exact rounded-node triangle bound: log2(B*tri) = -644.801126468553831 (target <= -640); exact check PASS
+  -- section checks passed: 20 --
+
+[3] EXACT WEIGHTS, INDEPENDENT ABSOLUTE SUM, PERTURBATION PROPAGATION
+  exact weights: max component bits=9256 (max denominator bits=9203)
+  independently summed |L_j|: log2 in [60.469603581743280, 60.469603581743280]; ideal formula log2 W0=61.836100075000242
+  perturbation: S0=1.128e-13 R0=1.000000000000; max derivative S_j=5.863e-13 at j=56 Rder=1.000000000001
+  Rmax=1.000000000001; W_formula_N log2=61.850388991710283; W_up log2=61.850388991711297; W_up/W0=1.00995353 < 1.03
+  2^61 < W_up < 2^62 => ceil log2 W_up = 62 (P=702 unchanged)
+  -- section checks passed: 11 --
+
+[4] NEARLY COLLIDING PAIR CONTROL (N=8, delta=2^-30)
+  N=8 near pair: delta=2^-30; exact l1 log2 in [24.030344870194706,24.030344870194706] vs ideal W0 log2=5.6797000057692494
+  ideal formula violated by ~18.3506448 bits; P_formula=646 FAILS, P_repaired=665 PASSES (+19 bits)
+  delta/eta_grid ~ 5.93e+06; derivative perturb ratio=3.37e-07 < 1/100
+  -- section checks passed: 10 --
+
+[5] CHEBYSHEV COMPARISON WITH INDEPENDENTLY SUMMED ABSOLUTE WEIGHTS
+  conf_cheb    N=8  log2 l1=9.15708691 | old RHS log2=3.10224636 VIOLATED=True | corrected RHS log2=11.1078709 HOLDS=True
+  conf_cheb    N=12 log2 l1=14.7030714 | old RHS log2=8.65618137 VIOLATED=True | corrected RHS log2=16.6618059 HOLDS=True
+  conf_cheb    N=16 log2 l1=20.2542767 | old RHS log2=14.2101166 VIOLATED=True | corrected RHS log2=22.2157412 HOLDS=True
+  direct_cheb  N=8  log2 l1=9.07023638 | old RHS log2=1.03520472 VIOLATED=True | corrected RHS log2=11.0352047 HOLDS=True
+  direct_cheb  N=12 log2 l1=14.5656502 | old RHS log2=6.53863425 VIOLATED=True | corrected RHS log2=16.5386342 HOLDS=True
+  direct_cheb  N=16 log2 l1=20.0663291 | old RHS log2=12.0420641 VIOLATED=True | corrected RHS log2=22.0420641 HOLDS=True
+  Cheb real z       N=118 err_log2=-644.25545 old log2W=152.3795 -> P_old=793 | corrected log2W=162.3795 -> P_corr=803
+  Conformal Cheb w  N=100 err_log2=-640.00070 old log2W=130.8427 -> P_old=771 | corrected log2W=138.8483 -> P_corr=779
+  -- section checks passed: 29 --
+
+[6] INNER RECIPROCAL REMOVAL, PRECISION CHARGE, COMMON DENOMINATORS
+  inner ledger exact: R=769 D=6152 J=4730888 B2=1240173903872 (ceil log2=41)
+  l1=6200 A1=302801632 base=605615664; exact W2 has 180878 bits; ceil log2 W2=180878
+  INNER PRECISION P+12+ceil log2W2 = 702 + 12 + 180878 = 181592 bits
+  inner error terms: grid log2=-1522 < -P-6=-708; t-interp log2=-5217.255137971321 < -P-6; reciprocal-rounding <=2^(-P-12); sum <2^(-P-4)
+  outer propagation log2=-644.14961100828; geometric log2=-644.80112646855; total log2=-643.43889934097 < -K=-640 (margin 3.43889934 bits below -K)
+  FINAL BUDGET exact inequality PASS: total < 2^-640
+  coordinate bits: max w num/den=50/56; max z num/den=105/112
+  common denominators: z-lcm=5480 bits; weight-lcm=106619 bits; product upper=1857449 bits
+  exact-weight + dyadic-inner common denominator <= 288204 bits (<2*P_inner)
+  formula (19) odd-r geometric polynomial identity: 45/45 exact checks PASS
+  formula (18) toy weight-sum checks (l1=5,8,10): 3/3 PASS
+  baseline paper inner precision ~= 420518136 bits (log2 W2 ~ 419469547.56); adaptive 181592 bits; reduction ~2315.7x
+  -- section checks passed: 19 --
+
+[7] CONTROLS
+  bad node Re z<sigma rejected: True; bad node |w|>=1 rejected: True
+  duplicate node ZeroDivisionError: True
+  coarse rounding qw=25 eta=1.323e-08 > criterion=1.216e-08 : caught as expected
+  -- section checks passed: 5 --
+
+[8] VERDICT
+  PASS: executable rational enclosures certify all 104 rounded circle nodes
+        at Lambda0=64 (using rho_N, Re z>sigma, |w|<1, exact triangle bound).
+  PASS: independently summed exact weights l1=2^60.46960 <= formula; perturbed bound
+        W_up < 2^62; P=702 unchanged; sum L_j=1 exact.
+  PASS: inner precision P+12+ceil log2W2 = 181592 bits charged;
+        coordinate/common-denominator bits (w/z=56/112, z-lcm=5480, w-lcm=106619)
+        combined < 2*P_inner; final budget exact PASS (log2 ~-643.438 < -640).
+  CONTROL/STOP: near-colliding pair breaks ideal-circle weight formula;
+        independent sum detects and repairs P; Chebyshev old weight rows fail,
+        corrected rows (add 1/sigma or 1/w1) pass; no failure in audited circle.
+  SCOPE: local rounded-node extrapolation audit only; no O(n^(1/3)),
+         practical-ECDLP, generic-curve, or leading-exponent claim.
+
+Checks passed: 106; failed: 0
+Runtime: 6.636 s
