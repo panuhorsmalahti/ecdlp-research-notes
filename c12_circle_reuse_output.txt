@@ -1,0 +1,79 @@
+C12-29 adaptive circle reuse trace audit
+q=16, N=256, synthetic scalar ring Z/257Z, deterministic seed 20261217
+
+================================================================================================
+A. Corrected C11-26 break-even thresholds (q=16)
+================================================================================================
+adds_only     direct/row=16.000 slope/K=0.000 fixed/r=2048.0 fwd=2048.0 ker=2048.0
+              K_r* marginal=128.000 standalone=256.000 fresh=384.000
+              Q* steady=2048.000 fresh=3968.000 (of 3840 norm rows)
+arith         direct/row=16.000 slope/K=0.000 fixed/r=2560.0 fwd=2560.0 ker=2048.0
+              K_r* marginal=160.000 standalone=320.000 fresh=448.000
+              Q* steady=2560.000 fresh=4480.000 (of 3840 norm rows)
+full_charged  direct/row=33.000 slope/K=2.000 fixed/r=4992.0 fwd=5120.0 ker=4608.0
+              K_r* marginal=161.032 standalone=326.194 fresh=474.839
+              Q* steady=2580.645 fresh=4810.323 (of 3840 norm rows)
+Matches C11_SPARSE_CIRCLE_AUDIT corrected numbers: K_r*=161.0, Q*=2581 (steady).
+
+================================================================================================
+B. Measured schedule: optimistic profile-trace grouping bound
+================================================================================================
+nonzero request states=242 total norm requests=29251 max state=721 global max K_r=63
+profile-trace classes (exact k_r vector)=60; largest class total=2016 rows
+adds_only     best nonempty class gain (cached kernels, free classification)=+3072.0
+              class states=8 total=2016 selected_radii=10 direct=32256.0 k_r=[23, 22, 20, 20, 20, 20, 20, 19, 18, 18, 14, 14, 12, 12]
+              best fresh-kernel gain=-3072.0
+arith         best nonempty class gain (cached kernels, free classification)=-1024.0
+              class states=8 total=1936 selected_radii=5 direct=30976.0 k_r=[24, 22, 22, 22, 22, 19, 18, 17, 16, 14, 12, 12, 12, 10]
+              best fresh-kernel gain=-4096.0
+full_charged  best nonempty class gain (cached kernels, free classification)=-2304.0
+              class states=8 total=1936 selected_radii=5 direct=63888.0 k_r=[24, 22, 22, 22, 22, 19, 18, 17, 16, 14, 12, 12, 12, 10]
+              best fresh-kernel gain=-8768.0
+Largest 1936-row class has per-radius aggregate up to 192 (>K_r* marginal 161.0),
+  yet full-charged subset gain stays negative because forward cost is shared and
+  all selected radii must jointly repay it.
+
+================================================================================================
+C. Exact affine norm-isometry group, equivariance, trace signature
+================================================================================================
+Convolution equivariance: 3 maps x 4 radii x 3 centers PASS
+Affine permutations=8704; one canonicalization entry reads=2228224
+Trace-signature invariance and exact canonical form: 4/4 transformed copies PASS
+One changed coefficient breaks trace signature and exact class: PASS
+
+================================================================================================
+D. Synthetic schedule traces: reference / forced reuse / changed coefficient
+================================================================================================
+reference                exact_classes=8(sizes=[1, 1, 1, 1, 1, 1, 1, 1]) trace_sigs=8
+   exact-class best gain=+0.0 total exact gain=+0.0 fresh=+0.0; profile-only gain=+98808.0
+forced_reuse             exact_classes=1(sizes=[8]) trace_sigs=1
+   exact-class best gain=+98808.0 total exact gain=+98808.0 fresh=+34928.0; profile-only gain=+98808.0
+one_changed_coefficient  exact_classes=8(sizes=[1, 1, 1, 1, 1, 1, 1, 1]) trace_sigs=8
+   exact-class best gain=+0.0 total exact gain=+0.0 fresh=+0.0; profile-only gain=+98808.0
+Forced-reuse 8-state class: total norm=5768, direct=190344.0, cached-kernel gain=+98808.0 (radii=15), fresh=+34928.0
+
+Charges:
+  affine map table bytes=2228224; map construction entries=2228224
+  naive exact canonicalization reads: 8 vectors=17825792; 242 measured states=539230208
+  measured direct raw norm adds=468016; canonicalization/direct adds ratio over 242 states=1152.2x
+  memory per reusable class: spectrum N=256 words + kernel table (q-1)N=3840 words;
+    full cached inverse outputs would add (q-1)N=3840 words; storing only requested rows=721 words.
+  invalidation: any one-coefficient change changes trace signature and exact class (verified).
+
+================================================================================================
+VERDICT
+================================================================================================
+STOP full-charged and arithmetic reuse on the measured schedule: even free
+profile-trace classification of all 242 measured states leaves every class
+below the corrected break-even (best class gains: arith -1024, full_charged -2304).
+RETAIN a conditional adds-only observation only: the largest 8-state profile
+class totals 2016 rows and could gain +3072 under adds-only adds if its 8 actual
+vectors were verified equivalent; actual vectors are absent from the measured
+trace, fresh-kernel adds-only gain is negative (-3072), and exact verified
+classification on 242 states would cost ~539M entry reads (~1150x direct norm adds).
+Synthetic forced reuse of 8 exact-equivalent distinct vectors does cross the
+fully charged break-even, but one changed coefficient splits the class and
+removes the gain. No practical-ECDLP or O(n^(1/3)) claim is made.
+
+Checks passed=118 failed=0
+Total internal runtime: 3.930 s
