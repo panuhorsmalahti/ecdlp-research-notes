@@ -1,0 +1,264 @@
+
+==============================================================================
+SECTION 0: Original fixture and explicit residue-root choice
+==============================================================================
+R  = (Z/27Z)[X]/(X^3 + 2X^2 + 1), f~ lower coefficients [1,0,2]
+p=3, e=2, M0=27, m=3; shell table [3, 0, 1, 0, 2] A=2,B=5,h=1,m=4
+scalar shell weight 225=9*25, D_w=9, shifts sP=7, sE=2, N'=18
+node lambda* = X = (0, 1, 0) U(lambda*) = (1, 1, 3) lambda*^{-1} = (0, 25, 26)
+[square OK 01] fbar_irreducible_over_F3_no_root
+[square OK 02] ring_R_relation_f
+alpha_bar = X+1 = (1, 1, 0) gbar(Y)=Y^3+2Y^2+2Y+2
+[square OK 03] gbar_is_irreducible_cubic
+[square OK 04] alpha_bar_is_root_of_gbar
+[square OK 05] alpha_bar_generates_F27_basis
+lifted presentation R' = (Z/27Z)[Y]/(Y^3+2Y^2+2Y+2), lower [2, 2, 2]
+
+==============================================================================
+SECTION 1: Hensel root lift, basis conversion, and transport squares
+==============================================================================
+Root lifting history (y, g~(y)):
+  step 0: y=(1, 1, 0), g~(y)=(6, 9, 3)
+  step 1: y=(10, 10, 15), g~(y)=(9, 9, 18)
+  step 2: y=(1, 10, 24), g~(y)=(0, 0, 0)
+Final lifted root y = (1, 10, 24)  g~(y)= (0, 0, 0)  g~'(y)= (0, 19, 9)
+Root lifting charge: 2 Newton updates; ring ops during lift = {'add': 22, 'sub': 4, 'mul': 38, 'inv': 2, 'smul': 0}; 0.000584 s
+[square OK 06] hensel_root_relation_g_tilde_y_zero
+[square OK 07] hensel_derivative_is_unit
+[square OK 08] basis_matrix_invertible_mod27
+Basis matrix M (columns 1,y,y^2 in X-basis): [[1, 1, 25], [0, 10, 11], [0, 24, 7]]
+Inverse M^{-1}: [[1, 11, 10], [0, 4, 13], [0, 21, 25]]
+Matrix inverse scalar ops: {'mul': 42, 'add': 0, 'sub': 24, 'inv': 3, 'swaps': 0}
+Basis conversion time (matrix build+inverse): 0.000215 s
+[square OK 09] basis_inverse_two_sided
+[square OK 10] phi_ring_homomorphism_on_basis_products
+[square OK 11] phi_compatible_with_reduction_theta
+[square OK 12] psi_X_is_root_of_f_tilde
+
+Transported fixture data in R' (Y-basis):
+  a' = psi(1+3X) = (7, 12, 9)
+  lambda*' = psi(X) = (11, 4, 21)  residue mod 3 = (2, 1, 0) = Y+2 in F27
+  U(lambda*)' = (15, 16, 15)  lambda*'^{-1} = (22, 6, 14)
+  transported 18 nodes = [(1, 0, 0), (2, 0, 0), (11, 4, 21), (12, 4, 21), (13, 4, 21), (22, 8, 15), (23, 8, 15), (24, 8, 15), (10, 13, 25), (11, 13, 25), (12, 13, 25), (21, 17, 19), (22, 17, 19), (23, 17, 19), (5, 21, 13), (6, 21, 13), (7, 21, 13), (20, 26, 23)]
+  basis conversion (a, lambda*, 18 nodes: 20 psi applications) time 0.000568 s; scalar apply ops={'mul': 180, 'add': 120, 'sub': 0, 'inv': 0, 'swaps': 0}
+[square OK 13] transported_nodes_distinct_nonzero_lambda_index
+[square OK 14] transport_of_a_lambda_nodes_U_linv
+
+Original C11-04 baseline recomputed:
+  T1= (0, 9, 0) (fast (0, 9, 0) ) stats= {'total': 10140, 'nonzero_weight': 4860, 'chi_nonzero': 2430, 'contrib': 2430}
+  raw low= [(9, 0, 0), (9, 0, 0)] direct raw= [(9, 0, 0), (9, 0, 0)] undone= [(9, 0, 0), (0, 0, 0)] rec_mod3= [(1, 0, 0), (0, 0, 0)]
+  Z degree= 33 max|coeff|= 4865525206425 ( 43 bits) cert U_Z= 857263183593750 ( 50 bits)
+  primes= 9 [53, 59, 61, 67, 71, 73, 79, 83, 89] threshold= 49
+[square OK 15] original_baseline_matches_C11_04
+
+STOP CHECK: all main transport squares above commute; continuing to five evaluations.
+
+==============================================================================
+SECTION 2: Evaluation (1) brute-force separated sum in R'
+==============================================================================
+  T1' full-tuple = (18, 9, 0)  fast = (18, 9, 0)  tuple stats = {'total': 10140, 'nonzero_weight': 4860, 'chi_nonzero': 2430, 'contrib': 2430}
+  phi(T1') = (0, 9, 0)  psi(T1_orig) = (18, 9, 0)
+  evaluation (1) ring ops = {'add': 3060, 'sub': 20, 'mul': 11024, 'inv': 20, 'smul': 3000}  time=0.110 s
+  transported node value statistics: zero= 1  nonzero nonunit= 17  unit= 0
+  nonunit U'(lambda) nodes: [(1, (2, 0, 0), (15, 24, 18))]
+[square OK 16] transported_node_value_full_vs_fast
+[square OK 17] transported_node_value_image_square
+[square OK 18] transported_matches_expected_9psiX
+
+==============================================================================
+SECTION 2b: Evaluation (2) integer Z'(Y), interpolation, late /9
+==============================================================================
+Base representatives at lambda*' in R' (coords in [0,27)):
+  U'(lambda*') = [15, 16, 15]  lambda*' = [11, 4, 21]  lambda*'^{-1} = [22, 6, 14]
+Exact integer Z'(Y): degree=40 (paper bound 42), max|coeff|=6505291147874093204196826278768600 (113 bits, log2=112.3252)
+  l1 norms=[46, 36, 42]; certified U_Z=65547858612632406510145960654405632000 (126 bits, log2=125.6239)
+  base degrees=[2, 2, 2] threshold=50 primes=20 [53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149] product bits=131 > 2UZ bits=127
+  Z' build time=0.013 s; reduction mod (27,g~) -> (18, 9, 0)  phi(T2')= (0, 9, 0)
+[square OK 19] transported_Z_reduction_square
+Interpolation in R' at 18 transported nodes (time 0.043 s):
+  interpolated degree=16 < 18
+  raw low coefficients=[(9, 0, 0), (9, 0, 0)] (direct=[(9, 0, 0), (9, 0, 0)])
+  undone coefficients=[(9, 0, 0), (0, 0, 0)]; phi(undone)=[(9, 0, 0), (0, 0, 0)]
+  recovered mod-3 low coefficients=[(1, 0, 0), (0, 0, 0)] (divides_by_9=True)
+[square OK 20] transported_interpolation_raw_low_square
+[square OK 21] transported_undo_square
+[square OK 22] transported_late_division_square
+
+==============================================================================
+SECTION 2c: Evaluation (3) auxiliary-prime discrete-log CRT in R'
+==============================================================================
+Direct auxiliary-prime evaluation in R' (time 1.790 s):
+  ell= 53 (N= 52): rho=2, trials=1, pow/log=52/53, Xpts=43, skipped=2, check=45
+  ell= 59 (N= 58): rho=2, trials=1, pow/log=58/59, Xpts=43, skipped=2, check=46
+  ell= 61 (N= 60): rho=2, trials=1, pow/log=60/61, Xpts=43, skipped=1, check=44
+  ell= 67 (N= 66): rho=2, trials=1, pow/log=66/67, Xpts=43, skipped=2, check=45
+  ell= 71 (N= 70): rho=7, trials=6, pow/log=70/71, Xpts=43, skipped=2, check=45
+  ell= 73 (N= 72): rho=5, trials=4, pow/log=72/73, Xpts=43, skipped=2, check=45
+  ell= 79 (N= 78): rho=3, trials=2, pow/log=78/79, Xpts=43, skipped=1, check=45
+  ell= 83 (N= 82): rho=2, trials=1, pow/log=82/83, Xpts=43, skipped=1, check=45
+  ell= 89 (N= 88): rho=3, trials=2, pow/log=88/89, Xpts=43, skipped=4, check=47
+  ell= 97 (N= 96): rho=5, trials=4, pow/log=96/97, Xpts=43, skipped=5, check=48
+  ell=101 (N=100): rho=2, trials=1, pow/log=100/101, Xpts=43, skipped=1, check=44
+  ell=103 (N=102): rho=5, trials=4, pow/log=102/103, Xpts=43, skipped=1, check=44
+  ell=107 (N=106): rho=2, trials=1, pow/log=106/107, Xpts=43, skipped=1, check=44
+  ell=109 (N=108): rho=6, trials=5, pow/log=108/109, Xpts=43, skipped=2, check=45
+  ell=113 (N=112): rho=3, trials=2, pow/log=112/113, Xpts=43, skipped=1, check=44
+  ell=127 (N=126): rho=3, trials=2, pow/log=126/127, Xpts=43, skipped=0, check=43
+  ell=131 (N=130): rho=2, trials=1, pow/log=130/131, Xpts=43, skipped=1, check=44
+  ell=137 (N=136): rho=3, trials=2, pow/log=136/137, Xpts=43, skipped=1, check=44
+  ell=139 (N=138): rho=2, trials=1, pow/log=138/139, Xpts=43, skipped=2, check=45
+  ell=149 (N=148): rho=2, trials=1, pow/log=148/149, Xpts=43, skipped=0, check=43
+  table entries total=3876; X-point evaluations=860; support terms/point=30
+  CRT modulus bits=131; exact coefficient match to Z'=True; T3'=(18, 9, 0); phi(T3')=(0, 9, 0)
+[square OK 23] aux_CRT_exact_Z_coefficients_new
+[square OK 24] aux_CRT_transport_square
+
+==============================================================================
+SECTION 2d: Evaluation (4) exact finite Fourier reconstruction in R'
+==============================================================================
+[square OK 25] exact_shell_Fourier_factor_is_15
+[square OK 26] Fourier_all_collapses_integral
+[square OK 27] Fourier_transport_square
+Exact Fourier in R' time=0.699 s
+  shell remainder constant=1200 (=80*15), nonconstant nonzero=0
+  root-collapse steps charged=2689064 (exact orthogonality closed form); Cartesian frequency tuples reported=12339200 (factorized)
+  T4'=(18, 9, 0); phi(T4')=(0, 9, 0)
+
+==============================================================================
+SECTION 2e: Evaluation (5) certified rational damping/precision in R'
+==============================================================================
+[square OK 28] damped_box_orthogonality_exact_15
+Box counts J=0..4: [1, 4, 4, 0, 4]  T_box = 15  exact orthogonality cells checked = 640
+Rational pi bounds: width ~2.147e-18; lo bits=277, hi bits=271
+[square OK 29] damped_error_bound_lt_quarter
+[square OK 30] damped_transport_square
+Certified damping in R' time=0.300 s
+  Pf=60: delta_tail <= 2.198415e-73 (exact rational 34516/34758 bits), E=-188.495559
+  Pf=64: delta_tail <= 1.049555e-76 (exact rational 34985/35238 bits), E=-201.061930
+  Pf=68: delta_tail <= 7.870514e-80 (exact rational 34495/34757 bits), E=-213.628300
+  Taylor lower-bound terms=120, Machin pi terms=12, exact rational arithmetic (no floats)
+  global rounded error bound <= 2.862336e-69 < 1/4; mismatches=0
+  T5'=(18, 9, 0); phi(T5')=(0, 9, 0)
+[square OK 31] five_way_transported_reconciliation
+
+Five-way reconciliation in transported R' (mod 27):
+  (1) brute force       = (18, 9, 0)
+  (2) Z' + interpolation= (18, 9, 0)
+  (3) aux-prime CRT     = (18, 9, 0)
+  (4) exact Fourier     = (18, 9, 0)
+  (5) rational damping  = (18, 9, 0)
+  all equal: True ; phi images all equal original (0,9,0): True
+  final reduced coefficients in R': [(1, 0, 0), (0, 0, 0)]  == original: [(1, 0, 0), (0, 0, 0)] ; constant 1 is theta-invariant.
+
+==============================================================================
+SECTION 3: Separate arbitrary lift changes and proven/observed equalities
+==============================================================================
+
+L1. Change ring-polynomial lift g~ -> g~ + 3h (same residue problem):
+  h=[0, 0, 0]: g~_h lower=[2, 2, 2] root=(1, 10, 24) Newton_steps=2 g(root)=0:True T'=(18, 9, 0) phi_h(T')=(0, 9, 0)
+  h=[1, 0, 0]: g~_h lower=[5, 2, 2] root=(19, 25, 18) Newton_steps=2 g(root)=0:True T'=(18, 9, 0) phi_h(T')=(0, 9, 0)
+  h=[0, 1, 0]: g~_h lower=[2, 5, 2] root=(16, 25, 0) Newton_steps=2 g(root)=0:True T'=(18, 9, 0) phi_h(T')=(0, 9, 0)
+  h=[0, 0, 1]: g~_h lower=[2, 2, 5] root=(22, 13, 9) Newton_steps=2 g(root)=0:True T'=(18, 9, 0) phi_h(T')=(0, 9, 0)
+  h=[1, 1, 1]: g~_h lower=[5, 5, 5] root=(19, 25, 24) Newton_steps=2 g(root)=0:True T'=(18, 9, 0) phi_h(T')=(0, 9, 0)
+[control OK] L1 ring-lift variants transported full node all (18,9,0) and map to (0,9,0)
+  PROVEN/TOY: each changed monic lift is an isomorphic unramified ring; explicit
+  Hensel root lift transports the fixture and T=9X; T lies in 9R so depends on
+  residue map only. Integer Z(Y) for different h is NOT claimed equal; only the
+  reduction modulo (27,g~_h), transported by phi_h, is equal.
+
+L2. Coherent p-multiple lift changes of a and nodes inside the same residue class:
+  delta=(1, 0, 0): a_alt=(10, 12, 9) lam_alt=(14, 4, 21) T_alt=(18, 9, 0) equal_T1':True
+  delta=(0, 1, 0): a_alt=(7, 15, 9) lam_alt=(11, 7, 21) T_alt=(18, 9, 0) equal_T1':True
+  delta=(0, 0, 1): a_alt=(7, 12, 12) lam_alt=(11, 4, 24) T_alt=(18, 9, 0) equal_T1':True
+  delta=(2, 0, 0): a_alt=(13, 12, 9) lam_alt=(17, 4, 21) T_alt=(18, 9, 0) equal_T1':True
+  delta=(1, 2, 2): a_alt=(10, 18, 15) lam_alt=(14, 10, 0) T_alt=(18, 9, 0) equal_T1':True
+  shifted all 18 node lifts by 3*delta_i and a by 3e0: raw_low=[(9, 0, 0), (9, 0, 0)] undone=[(9, 0, 0), (0, 0, 0)] rec=[(1, 0, 0), (0, 0, 0)]
+[control OK] L2 coherent p-multiple a/node lift changes preserve full node and reduced coefficients
+
+L3. Integer representative lifts in Z'(Y) (same ring elements, different integers):
+  Z_225 = 25*Z_9: True  max|Z_9|= 260211645914963728167873051150744
+  reductions: weight225 (18, 9, 0), weight9 (18, 9, 0), weight-18 (18, 9, 0)
+  raw integer polynomials equal? Z225==Z_9: False  Z225==Z_-18: False
+  U-coordinate +27 lift: max|Z| bits 113 -> 120, raw equal? False, reduction (18, 9, 0)
+  late quotient scaling (weight/9 mod3): 225->1, 9->1, -18->1 (all equal 1)
+[control OK] L3 integer representative lifts equal only after reduction modulo (27,g~) and /9 mod3
+
+L4. p^2-level tampering of one node value (same mod-3 residue, not a coherent lift):
+  tampered node0 value reduction mod3 unchanged: True  (= (0,0,0))
+  tampered undone=[(0, 18, 9), (9, 0, 9)] divisible_by_9=True recovered=[(0, 2, 1), (1, 0, 1)]
+  full node at lambda* (index 2) unchanged: True
+  final reduced coefficient mismatches vs correct: 2 /2
+[control OK] L4 p^2 node-value tamper changes divided output while full node at lambda* agrees
+
+L5. Inconsistent redundant-shell lift (violates the paper's shared-lift rule):
+  T1 inconsistent=(9, 0, 18) vs correct=(0, 9, 0); recovered=[(1, 0, 0), (1, 0, 0)] divisible_by_9=True mismatches=1/2
+[control OK] L5 inconsistent redundant-shell lift changes full node and quotient mod3
+
+==============================================================================
+SECTION 4: Controls
+==============================================================================
+
+Control A1: partial Hensel root lift (correct mod 9, not a root mod 27)
+  y_partial = (10, 10, 15)  g~(y_partial) = (9, 9, 18) ; y_partial mod 3 = (1, 1, 0)
+  first noncommuting square (control): phi_bad(g~(Y))=(9, 9, 18) != phi_bad(0)=(0, 0, 0)
+  two representatives of Y^3 differ by g~(y_partial): (0, 12, 19) vs (18, 3, 1) ; difference = (9, 9, 18)
+  naive basis conversion of T=9X with y_partial gives (18, 9, 0) (same as correct (18,9,0): the p^2-torsion node misses high-digit lift errors)
+[control OK] A1 partial Hensel lift fails first noncommuting square g~(Y)=0 -> g~(y)!=0
+
+Control A2: wrong residue root (conjugate alpha_bar^3 = X^2, valid isomorphism)
+  alpha_bar^3 in F27 = (0, 0, 1)  != alpha_bar: True
+  conjugate Hensel root y_sigma = (21, 21, 1)  g~(y_sigma) = (0, 0, 0)  mod3 = (0, 0, 1)
+  psi_sigma(9X) in R' = (18, 9, 18)  vs intended (18, 9, 0) ; mismatch: True
+  phi_sigma(T_sigma') = (0, 9, 0)  (valid transport under its own residue map)
+  reduced coefficients under conjugate transport = [(1, 0, 0), (0, 0, 0)]  (same scalar 1; final-reduced check alone misses wrong residue root)
+[control OK] A2 wrong residue root is a valid isomorphism but changes full node tuple; final reduced scalar still 1
+
+Control B: early division by nine in the transported presentation
+  divide raw shifted low coefficients by 9 immediately and reduce mod 3,
+  omitting U_sh^{-1} undo: recovered = [(1, 0, 0), (1, 0, 0)]  vs correct [(1, 0, 0), (0, 0, 0)] ; mismatches=1/2
+  early division of node values by 9 (all happen divisible here) + undo mod3 = [(1, 0, 0), (0, 0, 0)] (fixture-specific agreement: True )
+  Example 7.1 in (Z/9)[t]: low coeff 3 divisible by 3, node value at t=1 = 4 not divisible by 3 -> early node division undefined in general.
+[control OK] B early divide-before-undo fails (1/2 low coefficients wrong)
+[control OK] B example 7.1 early node division obstruction
+
+==============================================================================
+SECTION 5: Cost accounting, precision charge, and stopping verdict
+==============================================================================
+Root lifting charge:
+  chosen residue root alpha_bar = X+1; gbar computed by polynomial shift of fbar
+  lifted g~ lower=[2, 2, 2]; root lift Newton updates=2
+  ring ops during root lifting={'add': 22, 'sub': 4, 'mul': 38, 'inv': 2, 'smul': 0}; time=0.000584 s
+Basis conversion charge:
+  3x3 matrix build (1,y,y^2) + Gauss-Jordan mod 27: scalar ops={'mul': 42, 'add': 0, 'sub': 24, 'inv': 3, 'swaps': 0}
+  20 psi applications (a, lambda*, 18 nodes): scalar apply ops={'mul': 180, 'add': 120, 'sub': 0, 'inv': 0, 'swaps': 0}; time=0.000568 s
+Five evaluations generated in transported R':
+  (1) brute-force tuples: full range 10140, nonzero weight 4860, cone support 2430; time 0.110 s
+  (2) Z'(Y): degree 40 (bound 42), max|coeff| 6505291147874093204196826278768600 (113 bits), certified U_Z 65547858612632406510145960654405632000 (126 bits);
+      base degrees [2, 2, 2], threshold 50, 20 primes [53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149]; interpolation degree 16 < 18;
+      raw low=[(9, 0, 0), (9, 0, 0)] -> undone=[(9, 0, 0), (0, 0, 0)] -> divided mod3=[(1, 0, 0), (0, 0, 0)]
+  (3) auxiliary primes 20, X points 860, power/log table entries 3876, CRT modulus 131 bits;
+      direct outer support lookups 516000 (=20 primes*43 points*30 terms); time 1.790 s
+  (4) exact Fourier: shell factor 15; Cartesian frequency tuples reported 12339200;
+      root-collapse steps 2689064; time 0.699 s
+  (5) rational damping: box points 25, frequencies 80, P_f values [60, 64, 68];
+      exact rational tail bound bit sizes={60: (34516, 34758), 64: (34985, 35238), 68: (34495, 34757)}; Taylor lower-bound terms=120;
+      global error bound <= 2.862336e-69 << 1/4; no floating precision retries; time 0.300 s
+Comparison with original C11-04 presentation:
+  ring/polynomial presentation: R f~=[1,0,2] -> R' g~=[2,2,2] (new residue generator Y=X+1)
+  full node result: original (0,9,0) -> transported (18,9,0) = 9*psi(X); images agree
+  final reduced coefficients: original [(1, 0, 0), (0, 0, 0)] = transported [(1, 0, 0), (0, 0, 0)]
+  Z integer degree: 33 -> 40; max|coeff| bits: 43 -> 113; certified U_Z bits: 50 -> 126
+  auxiliary primes: 9 -> 20; X points: 387 -> 860; table entries: 1261 -> 3876
+  Fourier frequency tuples reported: 4006400 -> 12339200; root-collapse steps: 852200 -> 2689064
+  peak tracemalloc Python memory = 2.101 MiB
+  total deterministic runtime = 4.011 s
+
+Control summary: 9 controls OK, 0 unexpected
+
+STOPPING VERDICT: PASS (TOY).
+  Main path: 31 named squares commute; stopped at none.
+  Transported fixture gives T'=(18,9,0) in R' (phi(T')=(0,9,0) in R) in all five
+  evaluations; final reduced coefficients remain [(1,0,0),(0,0,0)] = 1 in F27[t]/t^2.
+  Wrong root lift is caught by the first noncommuting square; early /9 fails.
+  No shared-representation bug was found; no O(n^(1/3)), practical-ECDLP,
+  generic-curve, or leading-constant claim is made.
