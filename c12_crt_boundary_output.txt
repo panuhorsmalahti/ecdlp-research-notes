@@ -1,0 +1,216 @@
+
+==============================================================================
+SECTION 1: C11-19 fixture rebuild, exact Z's, and pre-reduction height ledger
+==============================================================================
+Exact Z stats and counts:
+  Z_support: deg=27, max=1923630525 (log2=30.8412), L1=14090746500 (log2=33.7140); poly_mul_calls=262, scalar_mults=4578, poly_add_calls=30
+  Z_centered: deg=33, max=17101374075 (log2=33.9934), L1=126811278900 (log2=36.8839); poly_mul_calls=390, scalar_mults=6212, poly_add_calls=30
+  Z_oracle: deg=33, max=4865525206425 (log2=42.1457), L1=36646882029900 (log2=45.0588); poly_mul_calls=390, scalar_mults=6212, poly_add_calls=30
+
+C11-19 pre-reduction ledger vs exact integer expansion:
+  S3e bound U_supp_sum=15562968750 (log2=33.8574, 34 bits)
+  Z_support max=1923630525 (log2=30.8412); L1=14090746500 (log2=33.7140)
+  margins: U/max = 8.0904x (3.0162 bits); U/L1 = 1.104481x (0.1434 bits)
+
+S3e schedule: D=27, sumdeg=3, threshold ell>32
+  primes=[37, 41, 43, 47, 53, 59, 61], P7=584803025179 (40 bits, log2=39.0892)
+  2*U_supp_sum=31125937500 (log2=34.8574); P7/(2U_supp_sum)=18.788286x = 4.231762 bits
+  floor half h=292401512589 (log2=38.0892); h/U_supp_sum=18.788286x = 4.231762 bits
+
+One-prime deletion products (a priori ledger vs exact Z_support):
+  delete 37: P6=15805487167 (log2=33.8797, 34 bits); half floor=7902743583; P6<2U=True; P6>2*maxZ=True; P6<2*L1Z=True
+  delete 41: P6=14263488419 (log2=33.7316, 34 bits); half floor=7131744209; P6<2U=True; P6>2*maxZ=True; P6<2*L1Z=True
+  delete 43: P6=13600070353 (log2=33.6629, 34 bits); half floor=6800035176; P6<2U=True; P6>2*maxZ=True; P6<2*L1Z=True
+  delete 47: P6=12442617557 (log2=33.5346, 34 bits); half floor=6221308778; P6<2U=True; P6>2*maxZ=True; P6<2*L1Z=True
+  delete 53: P6=11034019343 (log2=33.3612, 34 bits); half floor=5517009671; P6<2U=True; P6>2*maxZ=True; P6<2*L1Z=True
+  delete 59: P6=9911915681 (log2=33.2065, 34 bits); half floor=4955957840; P6<2U=True; P6>2*maxZ=True; P6<2*L1Z=True
+  delete 61: P6=9586934839 (log2=33.1584, 34 bits); half floor=4793467419; P6<2U=True; P6>2*maxZ=True; P6<2*L1Z=True
+
+==============================================================================
+SECTION 2: Boundary lift construction (top term cancels only after reduction mod (27,f~))
+==============================================================================
+Boundary lift table (all reduce to T1=(0,9,0); top degree 31, r=28):
+  base T1=[0,9,0]; Delta(c)=c*X^28*f~ with lower coeffs centered mod27; top coeff c kept
+               c         max|c|              L1   2L1-P7 strict max  strict L1 c mod27
+        M(h)   292401512589   292401512589    292401512613       47       True      False      12
+     M(h-23)   292401512566   292401512566    292401512591        3       True      False      16
+     M(h-24)   292401512565   292401512565    292401512589       -1       True       True      15
+     M(h-12)   292401512577   292401512577    292401512586       -7       True       True       0
+
+Delta(h) representative selection: k quotients (degree,k)=[(28, 10829685651), (30, 21659371303)]; bit lengths=[34, 35]
+  top coefficient h=292401512589 kept uncentered mod27 (h mod27=12); lower centered coeffs 12,-3; 2 integer divisions by 27
+  L1 comparison: U_supp_sum=15562968750; M_B L1=292401512613 (+4.2318 bits); Z_B L1=306492259104 (+4.2997 bits)
+
+Degree variants of the reduction-only top term (r shift changes degree):
+  r=25: deg=28, threshold ell>33, primes=[37, 41, 43, 47, 53, 59, 61], P=584803025179 (40 bits, log2=39.0892), Xmain=203, outer support terms=6090
+  r=28: deg=31, threshold ell>36, primes=[37, 41, 43, 47, 53, 59, 61], P=584803025179 (40 bits, log2=39.0892), Xmain=224, outer support terms=6720
+  r=29: deg=32, threshold ell>37, primes=[41, 43, 47, 53, 59, 61, 67], P=1058967640189 (40 bits, log2=39.9458), Xmain=231, outer support terms=6930
+  degree28: Xmain=203, outer terms=6090; degree31: Xmain=224, outer terms=6720; degree32: Xmain=231, outer terms=6930
+  degree32 product margin over 2h: 0.856636 bits (P_alt=1058967640189, 2h=584803025178)
+
+==============================================================================
+SECTION 3: Auxiliary-prime interpolation, skipped roots, CRT, alias and deletion controls
+==============================================================================
+  S3e_Zsupport_D27:
+    D=27, primes=[37, 41, 43, 47, 53, 59, 61] (7 primes), product=584803025179 (40 bits, log2=39.0892)
+    roots=[2, 6, 3, 5, 2, 2, 2], primitive trials=15, skipped roots=[3, 1, 1, 1, 2, 3, 1] (sum=12)
+    main X points=196, check points=7, accepted total=203; support terms main=5880, check=210; extra sparse term evals=0
+    extra check point passes=7/7; coef mismatches per prime=[0, 0, 0, 0, 0, 0, 0]; signed CRT exact=True, mismatches=0/28
+    recovered max=1923630525, L1=14090746500, reduce mod (27,f~)=(0, 9, 0)
+    support decomposition checks: points=203, term checks=6090, failures=0
+    ops: interp_inv=2646, interp_mul=10780, interp_sub=5292, interp_add=5488; crt_inv=7, crt_updates=196, decode_cmps=28; x_candidates=215, base_poly_evals=430
+  Boundary_ZB_D31:
+    D=31, primes=[37, 41, 43, 47, 53, 59, 61] (7 primes), product=584803025179 (40 bits, log2=39.0892)
+    roots=[2, 6, 3, 5, 2, 2, 2], primitive trials=15, skipped roots=[3, 1, 1, 1, 3, 3, 1] (sum=13)
+    main X points=224, check points=7, accepted total=231; support terms main=6720, check=210; extra sparse term evals=693
+    extra check point passes=7/7; coef mismatches per prime=[0, 0, 0, 0, 0, 0, 0]; signed CRT exact=True, mismatches=0/32
+    recovered max=292401512589, L1=306492259104, reduce mod (27,f~)=(0, 9, 0)
+    support decomposition checks: points=231, term checks=6930, failures=0
+    ops: interp_inv=3472, interp_mul=14112, interp_sub=6944, interp_add=7168; crt_inv=7, crt_updates=224, decode_cmps=32; x_candidates=244, base_poly_evals=488
+  CRT register bound: S3e (D27,U=U_supp_sum)=1171 bits; boundary D31 with coefficient bound U=h: 1473 bits (+302)
+  Boundary_MB_D31:
+    D=31, primes=[37, 41, 43, 47, 53, 59, 61] (7 primes), product=584803025179 (40 bits, log2=39.0892)
+    roots=[2, 6, 3, 5, 2, 2, 2], primitive trials=15, skipped roots=[3, 1, 1, 1, 3, 3, 1] (sum=13)
+    main X points=224, check points=7, accepted total=231; support terms main=6720, check=210; extra sparse term evals=0
+    extra check point passes=7/7; coef mismatches per prime=[0, 0, 0, 0, 0, 0, 0]; signed CRT exact=True, mismatches=0/32
+    recovered max=292401512589, L1=292401512613, reduce mod (27,f~)=(0, 9, 0)
+    ops: interp_inv=3472, interp_mul=14112, interp_sub=6944, interp_add=7168; crt_inv=7, crt_updates=224, decode_cmps=32; x_candidates=244, base_poly_evals=488
+  Boundary_Mminus_D31:
+    D=31, primes=[37, 41, 43, 47, 53, 59, 61] (7 primes), product=584803025179 (40 bits, log2=39.0892)
+    roots=[2, 6, 3, 5, 2, 2, 2], primitive trials=15, skipped roots=[3, 1, 1, 1, 3, 3, 1] (sum=13)
+    main X points=224, check points=7, accepted total=231; support terms main=6720, check=210; extra sparse term evals=0
+    extra check point passes=7/7; coef mismatches per prime=[0, 0, 0, 0, 0, 0, 0]; signed CRT exact=True, mismatches=0/32
+    recovered max=292401512589, L1=292401512613, reduce mod (27,f~)=(0, 9, 0)
+    ops: interp_inv=3472, interp_mul=14112, interp_sub=6944, interp_add=7168; crt_inv=7, crt_updates=224, decode_cmps=32; x_candidates=244, base_poly_evals=488
+  Boundary_Msafe_D31:
+    D=31, primes=[37, 41, 43, 47, 53, 59, 61] (7 primes), product=584803025179 (40 bits, log2=39.0892)
+    roots=[2, 6, 3, 5, 2, 2, 2], primitive trials=15, skipped roots=[3, 1, 1, 1, 3, 3, 1] (sum=13)
+    main X points=224, check points=7, accepted total=231; support terms main=6720, check=210; extra sparse term evals=0
+    extra check point passes=7/7; coef mismatches per prime=[0, 0, 0, 0, 0, 0, 0]; signed CRT exact=True, mismatches=0/32
+    recovered max=292401512565, L1=292401512589, reduce mod (27,f~)=(0, 9, 0)
+    ops: interp_inv=3472, interp_mul=14112, interp_sub=6944, interp_add=7168; crt_inv=7, crt_updates=224, decode_cmps=32; x_candidates=244, base_poly_evals=488
+  Alias_ZB_D27:
+    D=27, primes=[37, 41, 43, 47, 53, 59, 61] (7 primes), product=584803025179 (40 bits, log2=39.0892)
+    roots=[2, 6, 3, 5, 2, 2, 2], primitive trials=15, skipped roots=[3, 1, 1, 1, 2, 3, 1] (sum=12)
+    main X points=196, check points=7, accepted total=203; support terms main=5880, check=210; extra sparse term evals=0
+    extra check point passes=0/7; coef mismatches per prime=[28, 27, 27, 28, 28, 27, 28]; signed CRT exact=False, mismatches=28/28
+    recovered max=268113542040, L1=3746296548140, reduce mod (27,f~)=(20, 10, 23)
+    ops: interp_inv=2646, interp_mul=10780, interp_sub=5292, interp_add=5488; crt_inv=7, crt_updates=196, decode_cmps=28; x_candidates=215, base_poly_evals=430
+  alias control: recovered max=268113542040, L1=3746296548140, red=(20, 10, 23)
+
+One-prime deletion tests:
+  delete 37: rec_top= 7902743583, wrap=284498769006 (18*P6), mism=1, red=(18, 0, 0), max<=U=True, L1<=U=False
+  delete 41: rec_top= 7131744209, wrap=285269768380 (20*P6), mism=1, red=(19, 22, 3), max<=U=True, L1<=U=False
+  delete 43: rec_top= 6800035176, wrap=285601477413 (21*P6), mism=1, red=(21, 12, 9), max<=U=True, L1<=U=False
+  delete 47: rec_top= 6221308778, wrap=286180203811 (23*P6), mism=1, red=(13, 25, 12), max<=U=True, L1<=U=False
+  delete 53: rec_top= 5517009671, wrap=286884502918 (26*P6), mism=1, red=(16, 10, 21), max<=U=True, L1<=U=False
+  delete 59: rec_top= 4955957840, wrap=287445554749 (29*P6), mism=1, red=(1, 4, 3), max<=U=True, L1<=U=False
+  delete 61: rec_top= 4793467419, wrap=287608045170 (30*P6), mism=1, red=(3, 21, 9), max<=U=True, L1<=U=False
+  Z_support one-prime deletions (exact C11-19 polynomial, D=27):
+    all 7 deletions: exact Z_support recovered, max/L1<=U, reduction T1, but P6<2U
+  Silent_Zsilent_D28:
+    D=28, primes=[37, 41, 43, 47, 53, 59, 61] (7 primes), product=584803025179 (40 bits, log2=39.0892)
+    roots=[2, 6, 3, 5, 2, 2, 2], primitive trials=15, skipped roots=[3, 1, 1, 1, 3, 3, 1] (sum=13)
+    main X points=203, check points=7, accepted total=210; support terms main=6090, check=210; extra sparse term evals=210
+    extra check point passes=7/7; coef mismatches per prime=[0, 0, 0, 0, 0, 0, 0]; signed CRT exact=False, mismatches=1/29
+    recovered max=1923630525, L1=14090746525, reduce mod (27,f~)=(9, 3, 11)
+    support decomposition checks: points=210, term checks=6300, failures=0
+    ops: interp_inv=2842, interp_mul=11571, interp_sub=5684, interp_add=5887; crt_inv=7, crt_updates=203, decode_cmps=29; x_candidates=223, base_poly_evals=446
+  Silent_Zsilent2_D28:
+    D=28, primes=[37, 41, 43, 47, 53, 59, 61] (7 primes), product=584803025179 (40 bits, log2=39.0892)
+    roots=[2, 6, 3, 5, 2, 2, 2], primitive trials=15, skipped roots=[3, 1, 1, 1, 3, 3, 1] (sum=13)
+    main X points=203, check points=7, accepted total=210; support terms main=6090, check=210; extra sparse term evals=630
+    extra check point passes=7/7; coef mismatches per prime=[0, 0, 0, 0, 0, 0, 0]; signed CRT exact=False, mismatches=1/29
+    recovered max=1923630525, L1=14090746521, reduce mod (27,f~)=(9, 3, 11)
+    support decomposition checks: points=210, term checks=6300, failures=0
+    ops: interp_inv=2842, interp_mul=11571, interp_sub=5684, interp_add=5887; crt_inv=7, crt_updates=203, decode_cmps=29; x_candidates=223, base_poly_evals=446
+
+Unbounded lift family Z_K = Z_support + 27K X^28 (all reduce to T1):
+  K=0: Z_support, max=1923630525 <= U=15562968750
+  K_eq=576406250: coefficient=U=15562968750 exact ledger equality; certified by P7/2 strict bound (still << P7/2)
+  K_eq+1: coefficient=15562968777 > U by 27; still < P7/2=292401512589
+  K_silent=21659371302: coefficient=584803025154 > P7/2; wraps to -25; recovered max=1923630525<=U and L1=14090746525<=U; ring output (9, 3, 11)
+  K arbitrary: coefficients unbounded, ring element constant T1; no finite bound
+
+==============================================================================
+SECTION 4: Non-strict uniqueness, even-modulus ambiguity, decoder boundary
+==============================================================================
+Odd P7 boundary: no integer equality 2|c|=P7 because P7 is odd;
+  integers in (-P7/2, P7/2) are [-h,h] with h=292401512589; +h and -h distinct residues h, h+1.
+  For odd P and integer U, P>=2U is equivalent to P>2U (parity forbids equality).
+
+Off-by-one decoder control: residue h+1=292401512590 (mod P7); floor half=P7//2=h -> -292401512589; ceil half=(P7+1)//2=292401512590 -> 292401512590.
+  In box [-U,U] with U=h+1=292401512590, both 292401512590 and -292401512589 are present and congruent mod P7.
+
+Even-modulus non-strict control: P_even=2*P7=1169606050358 (41 bits);
+  c=+P7 and c=-P7 both in [-P_even/2,P_even/2] with 2|c|=P_even (equality);
+  same residue 584803025179; signed_crt returns 584803025179 for both input vectors.
+  Non-strict condition 2|c|<=P or P>=2U accepts both -> non-unique.
+  The paper's odd-prime rule excludes the factor 2; this is a strictness control.
+
+Strict uniqueness sweep near U=P7/2 on minimal lift M(c)=[0,9,0]+Delta(c):
+               c             L1            2L1   P7-2L1  2L1<P7 2max<P7
+    292401512589   292401512613   584803025226      -47   False    True
+    292401512566   292401512591   584803025182       -3   False    True
+    292401512565   292401512589   584803025178        1    True    True
+    292401512577   292401512586   584803025172        7    True    True
+
+==============================================================================
+SECTION 5: Charge ledger (representative selection, skipped roots, products, modulus bits, decoding)
+==============================================================================
+Summary of exact auxiliary runs:
+run                        D npr Pbits Xmain  skp   supT  extT  tbl crtUp decCmp           red
+----------------------------------------------------------------------------------------------
+S3e_Zsupport_D27          27   7    40   196   12   5880     0  675   196     28     (0, 9, 0)
+Boundary_ZB_D31           31   7    40   224   13   6720   693  675   224     32     (0, 9, 0)
+Boundary_MB_D31           31   7    40   224   13   6720     0  675   224     32     (0, 9, 0)
+Boundary_Mminus_D31       31   7    40   224   13   6720     0  675   224     32     (0, 9, 0)
+Boundary_Msafe_D31        31   7    40   224   13   6720     0  675   224     32     (0, 9, 0)
+Alias_ZB_D27              27   7    40   196   12   5880     0  675   196     28  (20, 10, 23)
+Silent_Zsilent_D28        28   7    40   203   13   6090   210  675   203     29    (9, 3, 11)
+Silent_Zsilent2_D28       28   7    40   203   13   6090   630  675   203     29    (9, 3, 11)
+
+Cost comparisons:
+  exact Z builds (ip_mul calls / scalar mults / ip_add calls):
+    Z_support: 262 / 4578 / 30
+    Z_centered: 390 / 6212 / 30
+    Z_oracle: 390 / 6212 / 30
+  boundary Delta(h): 3-channel raw c*X^r*f~ (f~ nonzero coeffs 1,2,1), 2 center-reductions/divisions by 27, k quotients [(28, 10829685651), (30, 21659371303)]; Z_B add calls delta=1; no ip_mul needed
+  skipped roots: S3e D27 [3, 1, 1, 1, 2, 3, 1] sum=12, accepted=203, candidates=215; boundary D31 [3, 1, 1, 1, 3, 3, 1] sum=13, accepted=231, candidates=244 (accepted+skipped)
+  primitive tables: S3e/boundary both power+log entries=675; trials=15 vs 15
+  interpolation ops (S3e D27 vs boundary D31):
+    inversions 2646 vs 3472
+    mults 10780 vs 14112; subs 5292 vs 6944; adds 5488 vs 7168
+  point evaluations: main X 196 vs 224 (+28); support terms main 5880 vs 6720 (+840); extra sparse Delta terms 693 (3 per accepted point)
+  signed CRT updates: 196 vs 224; decode comparisons: 28 vs 32
+  modulus bits: P7=584803025179 (40 bits, log2 39.0892); half h=292401512589 (39 bits, log2 38.0892);
+    strict margin P7-2h=1; L1-safe M_safe margin P7-2L1=1; M(h) L1 fails by 47; M_bad fails by 3
+  CRT register bound: S3e 1171 bits; boundary D31 U=h: 1473 bits (+302); boundary D31 U=L1(M_safe): 1473 bits
+  degree32 alternative: P=1058967640189 (40 bits, log2=39.9458), 7 primes [41..67], Xmain 231, support terms 6930
+  silent controls: D28 Xmain 203, support terms 6090, extra terms 210; decoded coefficients pass max and L1 ledger bounds
+  unbounded family K: coefficient 27K; K_eq=576406250 (exact U), K_silent=21659371302 (wrap P7 -> -25)
+
+Stopping-rule triggers demonstrated:
+  1. UNBOUNDED COEFFICIENT: Z_support + 27K X^28 reduces to T1 for every K>=0;
+     coefficients unbounded; K_silent/P7 wraps silently and passes all ledger bound checks
+     after decoding, yet yields wrong ring element (9,3,11) != T1. Stop.
+  2. NON-STRICT UNIQUENESS: even modulus P_even=2*P7 has c=+-P7 with 2|c|=P_even;
+     both in [-P_even/2,P_even/2], same residue; non-strict condition accepts ambiguity.
+     Odd P7 strict boundary 2h=P7-1<P7 is unique, but an off-by-one ceil-half decoder
+     or bound U=h+1 admits two congruent integers. Stop any non-strict rule.
+  3. SUPPORT-PRUNING/RECONSTRUCTION INTERFACE: the exact support-pruned Z_support ledger
+     is valid only for the pinned lift; adding a reduction-only top-degree term
+     creates a same-ring lift of degree31 (or 32) and max h near P7/2 whose ledger
+     and degree differ, changing prime admissibility, skipped roots, X points and exact
+     signed boundary. Guard: fix the lift, use odd primes with P>2U covering ALL
+     evaluated coefficients (max or L1), include any reduction-only top term in D/U,
+     and use strict floor-half decoding. Otherwise stop.
+
+Assertions passed=258, failed=0
+runtime_seconds=0.4373
+peak_tracemalloc_KiB=133.785
+
+Verdict (exact toy audit only; no O(n^(1/3))/practical-ECDLP/generic-curve claim):
+  C11-19 core arithmetic reproduced; boundary lift exposes unbounded equivalent lifts
+  and non-strict uniqueness failures; STOP relying on the pre-reduction ledger alone.
+  Add the explicit lift-pinning/strict-uniqueness guard above for any reconstruction use.
